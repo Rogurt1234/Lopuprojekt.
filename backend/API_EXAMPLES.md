@@ -8,6 +8,84 @@ For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your sh
 
 For a fresh screen feedback form, capture DEVICE_GENERATION from the generation in device status and send X-Hommik-Generation with the report. Preserve that generation on retries and discard the form on OWNERSHIP_CHANGED or PRIVATE_CONTEXT_CHANGED; never relabel an old comment under a new owner.
 
+## GET /api/v1/public/intro
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/public/intro'
+```
+
+## GET /api/v1/me/admin-mode
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/admin-mode'
+```
+
+## PUT /api/v1/me/admin-mode
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/me/admin-mode'
+```
+
+## GET /api/v1/onboarding/questions
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/onboarding/questions'
+```
+
+## PUT /api/v1/onboarding/answers/:questionId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/onboarding/answers/QUESTION_ID'
+```
+
+## GET /api/v1/me/loan
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/loan'
+```
+
+## PUT /api/v1/me/loan
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/me/loan'
+```
+
+## POST /api/v1/me/usage
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/usage'
+```
+
+## GET /api/v1/admin/stats/users
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/stats/users'
+```
+
+## GET /api/v1/admin/stats/onboarding
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/stats/onboarding'
+```
+
+## GET /api/v1/admin/stats/usage
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/stats/usage'
+```
+
+## GET /api/v1/admin/stats/devices
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/stats/devices'
+```
+
+## GET /api/v1/admin/stats/system
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/stats/system'
+```
+
 ## POST /api/v1/client-errors
 
 ```sh

@@ -2827,6 +2827,350 @@ export function useGetApiV1AdminJobsV2<Selected = api.GetApiV1AdminJobsV2Respons
   });
 }
 
+export function useGetApiV1AdminStatsDevices<Selected = api.GetApiV1AdminStatsDevicesResponse>(
+  request: api.GetApiV1AdminStatsDevicesRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsDevicesResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/devices'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsDevices',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsDevices(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/devices',
+      operationId: 'getApiV1AdminStatsDevices',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsDevicesV2<Selected = api.GetApiV1AdminStatsDevicesV2Response>(
+  request: api.GetApiV1AdminStatsDevicesV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsDevicesV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/devices'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsDevicesV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsDevicesV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/devices',
+      operationId: 'getApiV1AdminStatsDevicesV2',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsOnboarding<
+  Selected = api.GetApiV1AdminStatsOnboardingResponse,
+>(
+  request: api.GetApiV1AdminStatsOnboardingRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsOnboardingResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/onboarding'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsOnboarding',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsOnboarding(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/onboarding',
+      operationId: 'getApiV1AdminStatsOnboarding',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsOnboardingV2<
+  Selected = api.GetApiV1AdminStatsOnboardingV2Response,
+>(
+  request: api.GetApiV1AdminStatsOnboardingV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsOnboardingV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/onboarding'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsOnboardingV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsOnboardingV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/onboarding',
+      operationId: 'getApiV1AdminStatsOnboardingV2',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsSystem<Selected = api.GetApiV1AdminStatsSystemResponse>(
+  request: api.GetApiV1AdminStatsSystemRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsSystemResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/system'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsSystem',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsSystem(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/system',
+      operationId: 'getApiV1AdminStatsSystem',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsSystemV2<Selected = api.GetApiV1AdminStatsSystemV2Response>(
+  request: api.GetApiV1AdminStatsSystemV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsSystemV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/system'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsSystemV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsSystemV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/system',
+      operationId: 'getApiV1AdminStatsSystemV2',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsUsage<Selected = api.GetApiV1AdminStatsUsageResponse>(
+  request: api.GetApiV1AdminStatsUsageRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsUsageResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/usage'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsUsage',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsUsage(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/usage',
+      operationId: 'getApiV1AdminStatsUsage',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsUsageV2<Selected = api.GetApiV1AdminStatsUsageV2Response>(
+  request: api.GetApiV1AdminStatsUsageV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsUsageV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/usage'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsUsageV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsUsageV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/usage',
+      operationId: 'getApiV1AdminStatsUsageV2',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsUsers<Selected = api.GetApiV1AdminStatsUsersResponse>(
+  request: api.GetApiV1AdminStatsUsersRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsUsersResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/users'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsUsers',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsUsers(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/users',
+      operationId: 'getApiV1AdminStatsUsers',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsUsersV2<Selected = api.GetApiV1AdminStatsUsersV2Response>(
+  request: api.GetApiV1AdminStatsUsersV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsUsersV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/users'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsUsersV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsUsersV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/users',
+      operationId: 'getApiV1AdminStatsUsersV2',
+    },
+  });
+}
+
 export function useGetApiV1AdminStatus<Selected = api.GetApiV1AdminStatusResponse>(
   request: api.GetApiV1AdminStatusRequest | typeof skipToken = {},
   options?: Omit<
@@ -7897,6 +8241,63 @@ export function useGetApiV1MeAdminAccessV2<Selected = api.GetApiV1MeAdminAccessV
   });
 }
 
+export function useGetApiV1MeAdminMode<Selected = api.GetApiV1MeAdminModeResponse>(
+  request: api.GetApiV1MeAdminModeRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeAdminModeResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/admin-mode'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeAdminMode', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeAdminMode(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/admin-mode', operationId: 'getApiV1MeAdminMode' },
+  });
+}
+
+export function useGetApiV1MeAdminModeV2<Selected = api.GetApiV1MeAdminModeV2Response>(
+  request: api.GetApiV1MeAdminModeV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeAdminModeV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/admin-mode'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeAdminModeV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeAdminModeV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/admin-mode', operationId: 'getApiV1MeAdminModeV2' },
+  });
+}
+
 export function useGetApiV1MeAgenda<Selected = api.GetApiV1MeAgendaResponse>(
   request: api.GetApiV1MeAgendaRequest | typeof skipToken,
   options?: Omit<
@@ -9914,6 +10315,60 @@ export function useGetApiV1MeIntegrationsShellyByIdV2<
   });
 }
 
+export function useGetApiV1MeLoan<Selected = api.GetApiV1MeLoanResponse>(
+  request: api.GetApiV1MeLoanRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeLoanResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/loan'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeLoan', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeLoan(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/loan', operationId: 'getApiV1MeLoan' },
+  });
+}
+
+export function useGetApiV1MeLoanV2<Selected = api.GetApiV1MeLoanV2Response>(
+  request: api.GetApiV1MeLoanV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeLoanV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/loan'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeLoanV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeLoanV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/loan', operationId: 'getApiV1MeLoanV2' },
+  });
+}
+
 export function useGetApiV1MeNewsFilters<Selected = api.GetApiV1MeNewsFiltersResponse>(
   request: api.GetApiV1MeNewsFiltersRequest | typeof skipToken = {},
   options?: Omit<
@@ -11101,6 +11556,76 @@ export function useGetApiV1OnboardingV2<Selected = api.GetApiV1OnboardingV2Respo
   });
 }
 
+export function useGetApiV1OnboardingQuestions<Selected = api.GetApiV1OnboardingQuestionsResponse>(
+  request: api.GetApiV1OnboardingQuestionsRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingQuestionsResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/questions'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingQuestions',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingQuestions(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/questions',
+      operationId: 'getApiV1OnboardingQuestions',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingQuestionsV2<
+  Selected = api.GetApiV1OnboardingQuestionsV2Response,
+>(
+  request: api.GetApiV1OnboardingQuestionsV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingQuestionsV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/questions'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingQuestionsV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingQuestionsV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/questions',
+      operationId: 'getApiV1OnboardingQuestionsV2',
+    },
+  });
+}
+
 export function useGetApiV1ParcelsCarriers<Selected = api.GetApiV1ParcelsCarriersResponse>(
   request: api.GetApiV1ParcelsCarriersRequest | typeof skipToken = {},
   options?: Omit<
@@ -11220,6 +11745,63 @@ export function useGetApiV1PresetsV2<Selected = api.GetApiV1PresetsV2Response>(
               signal: requestSignal(signal, request.signal),
             }),
     meta: { hommik: true, path: '/api/v1/presets', operationId: 'getApiV1PresetsV2' },
+  });
+}
+
+export function useGetApiV1PublicIntro<Selected = api.GetApiV1PublicIntroResponse>(
+  request: api.GetApiV1PublicIntroRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1PublicIntroResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/public/intro'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1PublicIntro', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1PublicIntro(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/public/intro', operationId: 'getApiV1PublicIntro' },
+  });
+}
+
+export function useGetApiV1PublicIntroV2<Selected = api.GetApiV1PublicIntroV2Response>(
+  request: api.GetApiV1PublicIntroV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1PublicIntroV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/public/intro'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1PublicIntroV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1PublicIntroV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/public/intro', operationId: 'getApiV1PublicIntroV2' },
   });
 }
 
@@ -17479,6 +18061,52 @@ export function usePostApiV1MeStops(
   });
 }
 
+export function usePostApiV1MeUsage(
+  options?: Omit<
+    UseMutationOptions<api.PostApiV1MeUsageResponse, HommikApiError, api.PostApiV1MeUsageRequest>,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeUsage'],
+    mutationFn: (request) => api.postApiV1MeUsage(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeUsageV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeUsageV2Response,
+      HommikApiError,
+      api.PostApiV1MeUsageV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeUsageV2'],
+    mutationFn: (request) => api.postApiV1MeUsageV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1NewsTranslations(
   options?: Omit<
     UseMutationOptions<
@@ -17954,6 +18582,56 @@ export function usePutApiV1HouseholdsByIdDevicesByDeviceIdV2(
   });
 }
 
+export function usePutApiV1MeAdminMode(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeAdminModeResponse,
+      HommikApiError,
+      api.PutApiV1MeAdminModeRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeAdminMode'],
+    mutationFn: (request) => api.putApiV1MeAdminMode(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MeAdminModeV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeAdminModeV2Response,
+      HommikApiError,
+      api.PutApiV1MeAdminModeV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeAdminModeV2'],
+    mutationFn: (request) => api.putApiV1MeAdminModeV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePutApiV1MeAlertRules(
   options?: Omit<
     UseMutationOptions<
@@ -18354,6 +19032,48 @@ export function usePutApiV1MeIntegrationsHomeassistantV2(
   });
 }
 
+export function usePutApiV1MeLoan(
+  options?: Omit<
+    UseMutationOptions<api.PutApiV1MeLoanResponse, HommikApiError, api.PutApiV1MeLoanRequest>,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeLoan'],
+    mutationFn: (request) => api.putApiV1MeLoan(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MeLoanV2(
+  options?: Omit<
+    UseMutationOptions<api.PutApiV1MeLoanV2Response, HommikApiError, api.PutApiV1MeLoanV2Request>,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeLoanV2'],
+    mutationFn: (request) => api.putApiV1MeLoanV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePutApiV1MePortfolioById(
   options?: Omit<
     UseMutationOptions<
@@ -18547,6 +19267,56 @@ export function usePutApiV1MePushSettingsV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'putApiV1MePushSettingsV2'],
     mutationFn: (request) => api.putApiV1MePushSettingsV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1OnboardingAnswersByQuestionId(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1OnboardingAnswersByQuestionIdResponse,
+      HommikApiError,
+      api.PutApiV1OnboardingAnswersByQuestionIdRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1OnboardingAnswersByQuestionId'],
+    mutationFn: (request) => api.putApiV1OnboardingAnswersByQuestionId(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1OnboardingAnswersByQuestionIdV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1OnboardingAnswersByQuestionIdV2Response,
+      HommikApiError,
+      api.PutApiV1OnboardingAnswersByQuestionIdV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1OnboardingAnswersByQuestionIdV2'],
+    mutationFn: (request) => api.putApiV1OnboardingAnswersByQuestionIdV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

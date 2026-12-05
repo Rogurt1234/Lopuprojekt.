@@ -8,6 +8,7 @@ import { apiErrorCatalog } from './conventions/error-catalog.js';
 import { annotateCanonicalInputs } from './conventions/inputs-openapi.js';
 import { developmentNowSchema, developmentScenarioSchema } from './development-types.js';
 import { annotateDevelopmentScenarios } from './development-policy.js';
+import { publicDataPath } from './access-policy.js';
 const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { target: 'draft-2020-12' });
 export function createOpenApiDocument(
   endpoints: Endpoint[],
@@ -72,9 +73,6 @@ export function createOpenApiDocument(
       tags: [endpoint.path.split('/')[1]],
       parameters,
       ...(endpoint.path === '/email/bounces' ? { security: [{ emailBounce: [] }] } : {}),
-      ...(endpoint.path === '/capabilities'
-        ? { security: [{}, { cookieSession: [] }, { deviceToken: [] }] }
-        : {}),
       ...(endpoint.auth
         ? { security: [{ cookieSession: [] }] }
         : endpoint.path.startsWith('/devices/') && endpoint.path !== '/devices/register'
@@ -84,7 +82,9 @@ export function createOpenApiDocument(
                 ...(endpoint.path.endsWith('/display-settings') ? [{ cookieSession: [] }] : []),
               ],
             }
-          : {}),
+          : publicDataPath(endpoint.path)
+            ? {}
+            : { security: [{ cookieSession: [] }, { deviceToken: [] }] }),
       ...(endpoint.body
         ? {
             requestBody: {
@@ -321,7 +321,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '36.0.0' },
+    info: { title: 'Hommik API', version: '37.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

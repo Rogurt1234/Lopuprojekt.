@@ -2,6 +2,15 @@
 
 ## Active task: finalisation, Parts 1–3
 
+API37 account/questionnaire/statistics contract preparation passes its isolated
+fixture/OpenAPI test. Thirteen new operations have complete strict native and
+canonical examples; generated OpenAPI has 352 operations including SSE and the
+generated SDK has 351 JSON hooks. The existing authenticated preview operation is
+reused instead of adding a duplicate preview route. Contract37 documents the
+pending global login/language changes; handlers/storage are not activated yet.
+Next implement account authority, questionnaire and aggregate statistics, then
+the language removal and end-of-Part1 full suites/audit.
+
 Reset increment complete after the verified restore. The schema-derived reset
 script defaults to a printed dry-run plan, requires `--execute`, and refuses
 production without its explicit override. A regression test caught and fixed an

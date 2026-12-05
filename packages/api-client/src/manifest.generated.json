@@ -1,6 +1,6 @@
 {
-  "version": "36.0.0",
-  "schemaSha256": "2b2bd2790d0000cf1a16a0af1ec5866c8cb289d3f97cc06ebedc41f0bd491553",
+  "version": "37.0.0",
+  "schemaSha256": "b153ec22d991ac753f5e9355c6d86325cb671dee64081df62501a50060167635",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -519,6 +519,51 @@
       "representation": "application/json",
       "hook": "useGetApiV1AdminJobs",
       "canonicalHook": "useGetApiV1AdminJobsV2"
+    },
+    {
+      "id": "getApiV1AdminStatsDevices",
+      "method": "get",
+      "path": "/api/v1/admin/stats/devices",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminStatsDevices",
+      "canonicalHook": "useGetApiV1AdminStatsDevicesV2"
+    },
+    {
+      "id": "getApiV1AdminStatsOnboarding",
+      "method": "get",
+      "path": "/api/v1/admin/stats/onboarding",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminStatsOnboarding",
+      "canonicalHook": "useGetApiV1AdminStatsOnboardingV2"
+    },
+    {
+      "id": "getApiV1AdminStatsSystem",
+      "method": "get",
+      "path": "/api/v1/admin/stats/system",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminStatsSystem",
+      "canonicalHook": "useGetApiV1AdminStatsSystemV2"
+    },
+    {
+      "id": "getApiV1AdminStatsUsage",
+      "method": "get",
+      "path": "/api/v1/admin/stats/usage",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminStatsUsage",
+      "canonicalHook": "useGetApiV1AdminStatsUsageV2"
+    },
+    {
+      "id": "getApiV1AdminStatsUsers",
+      "method": "get",
+      "path": "/api/v1/admin/stats/users",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminStatsUsers",
+      "canonicalHook": "useGetApiV1AdminStatsUsersV2"
     },
     {
       "id": "getApiV1AdminStatus",
@@ -1246,6 +1291,15 @@
       "canonicalHook": "useGetApiV1MeAdminAccessV2"
     },
     {
+      "id": "getApiV1MeAdminMode",
+      "method": "get",
+      "path": "/api/v1/me/admin-mode",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeAdminMode",
+      "canonicalHook": "useGetApiV1MeAdminModeV2"
+    },
+    {
       "id": "getApiV1MeAgenda",
       "method": "get",
       "path": "/api/v1/me/agenda",
@@ -1532,6 +1586,15 @@
       "canonicalHook": "useGetApiV1MeIntegrationsShellyByIdV2"
     },
     {
+      "id": "getApiV1MeLoan",
+      "method": "get",
+      "path": "/api/v1/me/loan",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeLoan",
+      "canonicalHook": "useGetApiV1MeLoanV2"
+    },
+    {
       "id": "getApiV1MeNewsFilters",
       "method": "get",
       "path": "/api/v1/me/news-filters",
@@ -1711,6 +1774,15 @@
       "canonicalHook": "useGetApiV1OnboardingV2"
     },
     {
+      "id": "getApiV1OnboardingQuestions",
+      "method": "get",
+      "path": "/api/v1/onboarding/questions",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1OnboardingQuestions",
+      "canonicalHook": "useGetApiV1OnboardingQuestionsV2"
+    },
+    {
       "id": "getApiV1ParcelsCarriers",
       "method": "get",
       "path": "/api/v1/parcels/carriers",
@@ -1727,6 +1799,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1Presets",
       "canonicalHook": "useGetApiV1PresetsV2"
+    },
+    {
+      "id": "getApiV1PublicIntro",
+      "method": "get",
+      "path": "/api/v1/public/intro",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1PublicIntro",
+      "canonicalHook": "useGetApiV1PublicIntroV2"
     },
     {
       "id": "getApiV1PushKey",
@@ -2820,6 +2901,15 @@
       "hook": "usePostApiV1MeStops"
     },
     {
+      "id": "postApiV1MeUsage",
+      "method": "post",
+      "path": "/api/v1/me/usage",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeUsage",
+      "canonicalHook": "usePostApiV1MeUsageV2"
+    },
+    {
       "id": "postApiV1NewsTranslations",
       "method": "post",
       "path": "/api/v1/news/translations",
@@ -2902,6 +2992,15 @@
       "canonicalHook": "usePutApiV1HouseholdsByIdDevicesByDeviceIdV2"
     },
     {
+      "id": "putApiV1MeAdminMode",
+      "method": "put",
+      "path": "/api/v1/me/admin-mode",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1MeAdminMode",
+      "canonicalHook": "usePutApiV1MeAdminModeV2"
+    },
+    {
       "id": "putApiV1MeAlertRules",
       "method": "put",
       "path": "/api/v1/me/alert-rules",
@@ -2967,6 +3066,15 @@
       "canonicalHook": "usePutApiV1MeIntegrationsHomeassistantV2"
     },
     {
+      "id": "putApiV1MeLoan",
+      "method": "put",
+      "path": "/api/v1/me/loan",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1MeLoan",
+      "canonicalHook": "usePutApiV1MeLoanV2"
+    },
+    {
       "id": "putApiV1MePortfolioById",
       "method": "put",
       "path": "/api/v1/me/portfolio/{id}",
@@ -2994,6 +3102,15 @@
       "representation": "application/json",
       "hook": "usePutApiV1MePushSettings",
       "canonicalHook": "usePutApiV1MePushSettingsV2"
+    },
+    {
+      "id": "putApiV1OnboardingAnswersByQuestionId",
+      "method": "put",
+      "path": "/api/v1/onboarding/answers/{questionId}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1OnboardingAnswersByQuestionId",
+      "canonicalHook": "usePutApiV1OnboardingAnswersByQuestionIdV2"
     },
     {
       "id": "putApiV1OnboardingStepsByStepId",

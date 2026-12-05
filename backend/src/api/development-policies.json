@@ -395,6 +395,36 @@
       "unchangedReason": null
     },
     {
+      "operation": "GET /api/v1/admin/stats/devices",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
+      "operation": "GET /api/v1/admin/stats/onboarding",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
+      "operation": "GET /api/v1/admin/stats/system",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
+      "operation": "GET /api/v1/admin/stats/usage",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
+      "operation": "GET /api/v1/admin/stats/users",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
       "operation": "GET /api/v1/admin/status",
       "scenarios": ["empty", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": ["jobs"],
@@ -968,6 +998,12 @@
       "unchangedReason": null
     },
     {
+      "operation": "GET /api/v1/me/admin-mode",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
       "operation": "GET /api/v1/me/agenda",
       "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": ["items"],
@@ -1168,6 +1204,12 @@
       "unchangedReason": null
     },
     {
+      "operation": "GET /api/v1/me/loan",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
       "operation": "GET /api/v1/me/news-filters",
       "scenarios": ["error-upstream", "error-not-configured", "slow"],
       "emptyFields": [],
@@ -1294,6 +1336,12 @@
       "unchangedReason": null
     },
     {
+      "operation": "GET /api/v1/onboarding/questions",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
       "operation": "GET /api/v1/parcels/carriers",
       "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": [],
@@ -1304,6 +1352,12 @@
       "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": [],
       "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/public/intro",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
     },
     {
       "operation": "GET /api/v1/push/key",
@@ -2046,6 +2100,12 @@
       "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
     },
     {
+      "operation": "POST /api/v1/me/usage",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
       "operation": "POST /api/v1/news/translations",
       "scenarios": [],
       "emptyFields": [],
@@ -2100,6 +2160,12 @@
       "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
     },
     {
+      "operation": "PUT /api/v1/me/admin-mode",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
       "operation": "PUT /api/v1/me/alert-rules",
       "scenarios": [],
       "emptyFields": [],
@@ -2142,6 +2208,12 @@
       "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
     },
     {
+      "operation": "PUT /api/v1/me/loan",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
+    },
+    {
       "operation": "PUT /api/v1/me/portfolio/{id}",
       "scenarios": [],
       "emptyFields": [],
@@ -2158,6 +2230,12 @@
       "scenarios": [],
       "emptyFields": [],
       "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "PUT /api/v1/onboarding/answers/{questionId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Authentication and durable account/questionnaire/statistics semantics remain authoritative."
     },
     {
       "operation": "PUT /api/v1/onboarding/steps/{stepId}",

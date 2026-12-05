@@ -16,6 +16,7 @@ import { activityPageSchema, activityQuerySchema } from './activity-types.js';
 import { i18nBundleSchema, i18nParamsSchema } from './i18n-types.js';
 import { imageEndpoints } from './image-endpoints.js';
 import { clientErrorEndpoints } from './client-error-endpoints.js';
+import { finalisationEndpoints } from './finalisation-endpoints.js';
 import {
   unifiedSearchSchema,
   searchSourceSchema,
@@ -303,6 +304,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...finalisationEndpoints,
   ...clientErrorEndpoints,
   ...imageEndpoints,
   { method: 'get', path: '/demo/catalog', auth: true, response: demoCatalogueSchema },

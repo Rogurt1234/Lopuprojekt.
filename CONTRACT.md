@@ -1,4 +1,114 @@
-# Hommik API contract v36
+# Hommik API contract v37
+
+## Finalisation Part 1: accounts and questionnaire
+
+This section supersedes earlier guest access and language provisions. Interface,
+settings, onboarding, place labels and narration support **et (default), en**.
+Other content-language news source rows may remain stored, but Russian sources
+are disabled. Existing `/onboarding/steps/*` remains an authenticated compatibility
+API; it never creates guest sessions. `guestSessionId` is removed from auth inputs
+and onboarding responses. Every data operation requires a live cookie session or
+an authenticated device token; owner-only operations still require the owner
+session, and device tokens never inherit administration. Missing authentication
+returns 401 `AUTH_REQUIRED`. Public operations are `/health*`, `/auth/*`, device
+registration/pairing-code, device-authenticated unpaired status, `/s/:code` and
+`/public/intro`. Docs/OpenAPI contain no live data. Removed operations in later
+sections retain their documented 410 after authentication.
+
+The exact executable JSON shapes are in `backend/src/api/finalisation-types.ts`;
+complete request/response fixtures are `backend/src/mocks/data/v37-finalisation.json`.
+All dates below are ISO8601 instants; date-only values are YYYY-MM-DD. Each data
+response has `updatedAt` and `stale`. The existing canonical media envelope applies.
+
+| Method/path                         | Request                                                                                | Response                                                                                                                                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET /public/intro                   | `lang?: et\|en`                                                                        | `{ productName:"Hommik", language:et\|en, features:[string,string,string] }` (static)                                                                                                                                                              |
+| GET /me/admin-mode                  | none                                                                                   | `{adminModeEnabled:boolean,updatedAt,stale}`; verified stored admins only, including when off                                                                                                                                                      |
+| PUT /me/admin-mode                  | `{adminModeEnabled:boolean}`                                                           | same; atomic audited preference update, closes old live streams                                                                                                                                                                                    |
+| GET /onboarding/questions           | none                                                                                   | `Questionnaire` below                                                                                                                                                                                                                              |
+| PUT /onboarding/answers/:questionId | `{answer:QuestionValue,skipped?:boolean=false,revision:integer>=0}`                    | `Questionnaire`; 409 `ONBOARDING_CONFLICT` on stale revision; 409 `ONBOARDING_FINISHED` after completion/skip                                                                                                                                      |
+| GET /me/loan                        | none                                                                                   | `{loan:LoanSettings,updatedAt,stale}`                                                                                                                                                                                                              |
+| PUT /me/loan                        | partial LoanSettings                                                                   | same                                                                                                                                                                                                                                               |
+| POST /me/usage                      | `{kind:"open"\|"expand"\|"detail"\|"search-empty",module:UsageModule,count?:1..100=1}` | 202 `{accepted:true}`; only aggregated daily counters, never article IDs/search terms                                                                                                                                                              |
+| GET /admin/stats/users              | `from?,to?` (date-only, <=366 days)                                                    | `UserStatistics` below                                                                                                                                                                                                                             |
+| GET /admin/stats/onboarding         | same                                                                                   | `OnboardingStatistics` below                                                                                                                                                                                                                       |
+| GET /admin/stats/usage              | same                                                                                   | `{items:{day,kind,module,count}[],updatedAt,stale}`                                                                                                                                                                                                |
+| GET /admin/stats/devices            | same                                                                                   | `{total,online,offline,versions:{appVersion,agentVersion,count}[],errors,updatedAt,stale}`                                                                                                                                                         |
+| GET /admin/stats/system             | same                                                                                   | `{endpoints:{endpoint,method,requests,errors,errorRate,p50Ms,p95Ms}[],sources:{id,available,lastSuccessAt,lastError}[],jobFailures:{name,count}[],window:"since-process-start",updatedAt,stale}`; endpoint histograms are process-local aggregates |
+
+`UsageModule = news|weather|electricity|markets|currency|map|signals|transport|calendar|settings|search`.
+`LoanSettings = {enabled:boolean,tenorMonths:3|6|12,marginPct:number(0..20),balanceEur:number(0..10000000),remainingMonths:integer(1..600),previousRatePct:number(-5..30)|null,nextResetDate:date|null}`.
+Loan amounts are optional: defaults disabled,6,1.5,0,240,null,null; balances are
+never required to finish onboarding. PUT is owner-only and validates a real date.
+
+`Questionnaire = {revision:integer,status:"pending"|"in_progress"|"completed"|"skipped",currentQuestionId:QuestionId|null,questions:Question[],answers:Record<QuestionId,{answer:QuestionValue,skipped:boolean,answeredAt:instant}>,startedAt:instant|null,completedAt:instant|null,updatedAt,stale}`.
+Only answered IDs are present in `answers`.
+`Question = {id:QuestionId,title:{et,en},help:{et,en}|null,kind:"text"|"number"|"boolean"|"choice"|"multi"|"loan",options:{value:string|number|boolean,label:{et,en}}[],defaultAnswer:QuestionValue,optional:boolean,visible:boolean}`.
+`QuestionValue = string|number|boolean|string[]|LoanSettings|null`.
+
+| QuestionId       | Answer and default                    | Branch/help                                                                   |
+| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------- | ---------------- | -------------- | ------ |
+| name             | string 1..80; registered display name | always                                                                        |
+| city             | seeded city ID; tallinn               | always                                                                        |
+| nearby-stops     | stop ID array max20; []               | optional nearest stops from chosen city/GPS; no implicit home address storage |
+| interests        | category IDs max20; []                | always                                                                        |
+| news-balance     | number0..100;50                       | 0 Estonia,100 world                                                           |
+| electricity      | boolean;true                          | whether user pays                                                             |
+| network-operator | active operator ID;elektrilevi        | electricity=true; help points to bill/network contract                        |
+| network-package  | active package ID;vork-2              | electricity=true; official display name/help                                  |
+| energy-contract  | spot                                  | fixed;spot                                                                    | electricity=true |
+| consumption      | kWh1..100000;150                      | electricity=true; flat150/house600/electric heating1500                       |
+| stocks           | boolean;false                         | always                                                                        |
+| markets          | sp500/eurostoxx50/omxt array;[]       | stocks=true                                                                   |
+| watchlist        | supported ticker array max100;[]      | stocks=true                                                                   |
+| loan             | LoanSettings; disabled defaults       | optional                                                                      |
+| transport        | bus/tram/train/car/bike array;[]      | always                                                                        |
+| favourite-stops  | existing stop IDs array max20;[]      | transport contains bus/tram/train                                             |
+| screen           | computer                              | wall-tablet                                                                   | tv               | phone;computer | always |
+| orientation      | portrait                              | landscape;landscape                                                           | always           |
+
+Skipping saves the sensible default immediately. Hidden branch answers are retained
+for resuming, but do not enable a disabled feature. Updating an earlier answer
+recalculates the next visible question. Complete/skip uses existing onboarding
+terminal operations and cannot trigger automatic first-login onboarding again.
+Clients request existing `POST /onboarding/preview {preferences:{}}` after any
+saved answer; it previews the saved preferences with cache-only real sections. Nearest
+stops accept coordinates; an address lookup is explicit and separately documented
+before use. Raw addresses are never logged or stored by the questionnaire.
+
+Admin bootstrap runs atomically when an allowlisted address verifies its email;
+registration alone grants nothing. `ADMIN_EMAILS=radevall@mail.ee` is local config,
+not an account/password seed. Dev without SMTP prints a local verification URL,
+never a password. `Preferences.adminModeEnabled` defaults true. Disabling it keeps
+the role, suppresses effective admin fields/capabilities and causes all admin
+operations to return 403 `ADMIN_MODE_OFF`. The two `/me/admin-mode` operations are
+the explicit settings exception allowing the stored admin to switch back on.
+Ordinary users/device tokens cannot invoke them. Session checks and transactional
+admin writes both enforce this preference.
+
+`GET /admin/audit-log` additionally accepts `targetType?,targetId?,from?,to?`
+(instants), retains its cursor/limit/actor/action filters, and each item adds
+`before:JSON|null,after:JSON|null`. Only allowlisted administrative state is
+recorded: roles, disabled flags, source/feature flags, curation, queue IDs and
+sanitized configuration; never passwords, bearer tokens, private messages or
+arbitrary request bodies. Failed attempts retain null snapshots. Bootstrap and
+admin-mode role/preference changes are audited in their transaction.
+
+`UserStatistics = {total,verified,unverified,registrations:{date,count}[],active:{dau,wau,mau,method:"hyperloglog",relativeError:0.0325},retention:{signupWeek,registered,weeks:{week,active,rate}[]}[],updatedAt,stale}`.
+Counts exclude disabled accounts only where specifically labelled active. Active
+unique estimates use daily/cohort 1024-register sketches, without persisted user
+IDs, hashes, article IDs or reading histories; rates are bounded0..1. Retention
+week0 begins at signup cohort Monday in UTC; current incomplete weeks remain
+included. The date range filters registrations/cohorts; activity uses the final
+date's trailing1/7/30day windows. System latency histograms cover process lifetime;
+source/job statistics and devices are durable snapshots with filtered errors.
+
+`OnboardingStatistics = {started,completed,skipped,averageCompletionSeconds:number|null,questions:{id,answered,skipped,dropoffs}[],updatedAt,stale}`.
+Funnel counts aggregate resumable questionnaire state in the selected signup/date
+window. `dropoffs` counts incomplete users whose next visible question is that ID.
+No individual reading or search history is exposed by any statistics endpoint.
+
+## Earlier contract history (superseded where noted)
 
 ## Frontend error reports
 

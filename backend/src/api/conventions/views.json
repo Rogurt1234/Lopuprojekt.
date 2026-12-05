@@ -845,6 +845,34 @@
     "GET /me/preferences": {
       "fields": ["sources", "topics", "watchlist", "layout"],
       "reason": "Scalar values, coordinate tuples, enum selections or opaque protocol values retain their value semantics."
+    },
+    "GET /public/intro": {
+      "fields": ["features"],
+      "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
+    },
+    "GET /onboarding/questions": {
+      "fields": ["questions"],
+      "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
+    },
+    "GET /admin/stats/users": {
+      "fields": ["registrations", "retention"],
+      "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
+    },
+    "GET /admin/stats/onboarding": {
+      "fields": ["questions"],
+      "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
+    },
+    "GET /admin/stats/usage": {
+      "fields": ["items"],
+      "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
+    },
+    "GET /admin/stats/devices": {
+      "fields": ["versions"],
+      "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
+    },
+    "GET /admin/stats/system": {
+      "fields": ["endpoints", "sources", "jobFailures"],
+      "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
     }
   }
 }

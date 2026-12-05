@@ -1,0 +1,81 @@
+{
+  "measuredAt": "2026-12-05T09:13:05.621Z",
+  "host": {
+    "platform": "win32",
+    "node": "v24.21.0",
+    "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+    "logicalCpus": 16
+  },
+  "mode": "real",
+  "source": "consistent SQLite backup of current real-cache database",
+  "cloneBytes": 1860149248,
+  "isolation": {
+    "identities": "500 distinct users and actual cookie sessions in disposable clone only",
+    "fixturesServed": false,
+    "upstream": "disabled in worker; genuine cached data and honest stale/unavailable states",
+    "requestLimits": "API_RATE_LIMIT=100000 and USER_RATE_LIMIT=100000 in isolated worker only (one load-generator IP)",
+    "background": "screen refresh every 15s and normal SSE broker; external ingestion jobs disabled"
+  },
+  "warmup": {
+    "durationMs": 35942,
+    "populatedScreens": 500,
+    "minimumPopulatedSections": 10
+  },
+  "sse": {
+    "connected": 500,
+    "connectMs": 2917,
+    "heartbeats": 1000,
+    "dataFrames": 500,
+    "unexpectedDisconnects": 0,
+    "topics": [
+      "screen",
+      "prices",
+      "notifications"
+    ]
+  },
+  "burst": {
+    "samples": 500,
+    "p50Ms": 1475,
+    "p95Ms": 1797,
+    "p99Ms": 1799,
+    "maxMs": 1799,
+    "durationMs": 1838,
+    "requestsPerSecond": 272
+  },
+  "steady": {
+    "samples": 1000,
+    "p50Ms": 14,
+    "p95Ms": 62,
+    "p99Ms": 82,
+    "maxMs": 113,
+    "durationMs": 59982,
+    "requestsPerSecond": 16.67,
+    "pollIntervalSecondsPerUser": 30
+  },
+  "delivery": {
+    "cacheHitPct": 25.8,
+    "decodedResponseBytes": 185786427
+  },
+  "errors": {
+    "count": 0,
+    "examples": []
+  },
+  "blockedProviderSockets": 6,
+  "blockedProviderHosts": [
+    "query1.finance.yahoo.com"
+  ],
+  "server": {
+    "elapsedMs": 61850,
+    "cpuOneCorePct": 135,
+    "rssBytes": 1577234432,
+    "heapUsedBytes": 881176776,
+    "eventLoopP95Ms": 48,
+    "streamClients": 500,
+    "blockedUpstreamRequests": 0
+  },
+  "target": {
+    "screenP95Ms": 200,
+    "steadyPass": true,
+    "burstPass": false
+  }
+}

@@ -2,6 +2,18 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Part3 frozen full qualification is running at `bce3cfa` on SQLite and
+PostgreSQL. The repeatable500-user test now completes: all500 populated real-
+cache screens,500 SSE connections,1000 heartbeats, zero HTTP errors and zero
+unexpected disconnects. Steady30-second polling is62ms p95/82ms p99 (1000
+requests). A simultaneous500-request burst is1797ms p95 at272req/s, so it does
+not meet the200ms target. CPU135% of one core and1.58GB process RSS were
+observed on the Windows i7 host. Provider sockets are blocked in the worker;
+no fixture fallback or source freshness rewriting is used. See the load JSON
+for all conditions. One interrupted1.63GB snapshot remains ignored because
+automatic approval review blocked its deletion; subsequent runs clean their
+own disposable clones normally. No500-user data was written to the real DB.
+
 The500-client ramp exposed a real SSE concurrency bug: a revocation query
 checked one cohort, then closed newly added sessions absent from that earlier
 query. The contract clarification preceded the fix. Validation now applies

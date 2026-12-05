@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05T00:00:46.511Z",
+  "suiteSource": {
+    "date": "2026-12-04T23:35:03.209Z",
+    "head": "ab8b47005a9c9a3e1e02b797704d5f725a9236ed",
+    "files": 1048,
+    "sha256": "ce787d7e6d28aba47a997602cb725236146421985880cc8a0e71cbf6ab07b8cf",
+    "scope": [
+      "backend/src",
+      "backend/scripts",
+      "backend/prisma",
+      "backend/tests",
+      "packages/api-client/src",
+      "packages/api-client/tests",
+      "device",
+      "forecast"
+    ],
+    "note": "Full-suite retry after test-only isolation fixes; serving modules still match9ed7e7b."
+  },
+  "checkedTrackedFiles": 1048,
+  "unchangedFiles": 1046,
+  "unchangedFilesSha256": "b78ffa5579a1da0c0d5d4ea5f8b2514d5fb56a3ac7ae6dabd7747f3496d895a1",
+  "changedTrackedFiles": [
+    "backend/scripts/audit.ts",
+    "backend/scripts/e2e.mjs"
+  ],
+  "note": "Only audit.ts and the browser launcher changed inside the original tracked scope. All serving modules and Vitest test files match ab8b470 byte for byte. New demo browser files are a separate passing Playwright gate, outside the Vitest include pattern. CI/docs/config changes are qualified separately.",
+  "initialInspectorAttempt": {
+    "error": "ENOBUFS",
+    "reason": "git show exceeded the default 1MiB child-process buffer on schema.generated.ts; no source changed. This retry compares Git blob hashes without copying blob output."
+  },
+  "qualified": true
+}

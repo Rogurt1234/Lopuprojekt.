@@ -5,7 +5,18 @@ export default defineConfig({
   workers: 1,
   timeout: 60000,
   retries: 0,
-  reporter: [['list'], ['json', { outputFile: 'verification/e2e-v8.json' }]],
+  reporter: [
+    ['list'],
+    [
+      'json',
+      {
+        outputFile:
+          process.env.DEMO_MODE === 'true'
+            ? 'verification/e2e-demo-scenarios.json'
+            : 'verification/e2e-v8.json',
+      },
+    ],
+  ],
   use: {
     baseURL: 'http://127.0.0.1:4180',
     browserName: 'chromium',

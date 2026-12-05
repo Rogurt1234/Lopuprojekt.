@@ -101,3 +101,15 @@ neither this focused check nor the prior four passing states completes Phase2.
 The [failed full table](verification/audit-mock-scenarios-1796425907630-slow.md),
 [unqualified manifest](verification/mock-scenarios-1796425907630.json) and
 [direct probes](verification/frontend-phase2-direct-scenario-probes.json) are retained.
+
+Complete database retries pass on serving/test source ab8b470: SQLite9,291 passed
+with2 expected skips/170 files (1,301.97s), PostgreSQL9,289 passed with4 expected
+skips/170 files (1,165.80s), exits0. The only later code changes are audit and
+browser-test tooling; serving modules and Vitest test files are unchanged.
+`npm run test:e2e:demo` owns a new demo database and uses the existing frontend
+through Vite. Its final eleven-state run passes11/11 (32.7s), validating
+representative native/canonical JSON and ordinary reset. This is a browser
+transport/state rehearsal, not a finished-UI claim. CI now runs it after the five
+existing product/agent flows and retains a separate report. Hosted CI is unrun.
+Typecheck, six-language checks and full formatting pass. The all-operation HTTP
+matrix remains pending, so these results do not complete Phase2.

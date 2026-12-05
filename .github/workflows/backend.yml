@@ -205,6 +205,7 @@ jobs:
       - run: node --test ../ops/proxy-smoke.mjs ../ops/dev-service.test.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm run test:e2e:demo
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -216,6 +217,7 @@ jobs:
           name: product-e2e
           path: |
             backend/verification/e2e-v8.json
+            backend/verification/e2e-demo-scenarios.json
             backend/test-results
   postgres:
     runs-on: ubuntu-latest

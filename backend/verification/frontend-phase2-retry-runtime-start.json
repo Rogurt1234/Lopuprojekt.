@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04T23:35:03.209Z",
+  "head": "ab8b47005a9c9a3e1e02b797704d5f725a9236ed",
+  "files": 1048,
+  "sha256": "ce787d7e6d28aba47a997602cb725236146421985880cc8a0e71cbf6ab07b8cf",
+  "scope": [
+    "backend/src",
+    "backend/scripts",
+    "backend/prisma",
+    "backend/tests",
+    "packages/api-client/src",
+    "packages/api-client/tests",
+    "device",
+    "forecast"
+  ],
+  "note": "Full-suite retry after test-only isolation fixes; serving modules still match9ed7e7b."
+}

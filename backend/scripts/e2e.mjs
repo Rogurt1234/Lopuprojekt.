@@ -5,6 +5,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import { isolatedTestEnvironment } from './test-environment.mjs';
 const root = process.cwd(),
   folder = await mkdtemp(path.join(root, '.test-e2e-'));
+const demo = process.argv[2] === '--demo';
+const arguments_ = process.argv.slice(demo ? 3 : 2);
 const env = isolatedTestEnvironment({
   ...process.env,
   DATABASE_URL: 'file:' + path.join(folder, 'test.db').replaceAll('\\', '/'),
@@ -13,6 +15,7 @@ const env = isolatedTestEnvironment({
   SESSION_SECRET: 'isolated-browser-e2e-secret-over-32-characters',
   NODE_ENV: 'test',
   MOCK_MODE: 'true',
+  DEMO_MODE: String(demo),
   JOBS_ENABLED: 'false',
   MAP_JOBS_ENABLED: 'false',
   VITE_ORIGIN: 'http://127.0.0.1:4180',
@@ -33,11 +36,15 @@ let server,
 try {
   run(['scripts/database.mjs', 'generate']);
   run(['scripts/database.mjs', 'migrate']);
-  server = spawn(process.execPath, ['--import', 'tsx', 'tests/e2e/server.ts'], {
-    env,
-    stdio: 'inherit',
-    windowsHide: true,
-  });
+  server = spawn(
+    process.execPath,
+    ['--import', 'tsx', demo ? 'tests/e2e/demo-server.ts' : 'tests/e2e/server.ts'],
+    {
+      env,
+      stdio: 'inherit',
+      windowsHide: true,
+    },
+  );
   for (let i = 0; i < 120; i++) {
     try {
       const r = await fetch('http://127.0.0.1:8790/health');
@@ -46,7 +53,12 @@ try {
     await new Promise((r) => setTimeout(r, 500));
     if (i === 119) throw new Error('E2E server did not start');
   }
-  run(['node_modules/@playwright/test/cli.js', 'test', ...process.argv.slice(2)]);
+  run([
+    'node_modules/@playwright/test/cli.js',
+    'test',
+    demo ? 'scenarios.spec.ts' : 'product.spec.ts',
+    ...arguments_,
+  ]);
 } catch (error) {
   console.error(error.message);
   code = 1;

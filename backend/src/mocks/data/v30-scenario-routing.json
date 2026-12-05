@@ -3,7 +3,10 @@
   "cases": [
     { "path": "/api/v1/markets/heatmap", "operation": "GET /api/v1/markets/heatmap" },
     { "path": "/api/v1/markets/movers", "operation": "GET /api/v1/markets/movers" },
-    { "path": "/api/v1/markets/compare", "operation": "GET /api/v1/markets/compare" },
+    { "path": "/api/v1/markets/compare", "operation": null },
+    { "path": "/api/v1/transport/ferries", "operation": null },
+    { "path": "/api/v1/transport/roads", "operation": null },
+    { "path": "/api/v1/signals/predictions", "operation": null },
     { "path": "/api/v1/markets/whatif", "operation": "GET /api/v1/markets/whatif" },
     { "path": "/api/v1/markets/search", "operation": "GET /api/v1/markets/search" },
     { "path": "/api/v1/markets/AAPL", "operation": "GET /api/v1/markets/{symbol}" },

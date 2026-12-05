@@ -5,6 +5,9 @@
 SSE session-revocation checks validate the captured connection cohort only.
 A connection established while that database check is in flight is validated
 on a subsequent check; absence from an earlier query cannot revoke it.
+Retired GET paths have no development-scenario policy, including when a generic
+instrument-detail pattern could otherwise match the same URL. Their authenticated
+FEATURE_REMOVED response remains authoritative.
 
 Specified before implementation. JSON shapes stay unchanged, including mock
 fixtures. Successful finite GET responses expose `ETag` and `Cache-Control`.

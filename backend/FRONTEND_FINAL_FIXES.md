@@ -13,9 +13,15 @@ SSE assertion. An isolated cold fixture test passed in37.71s; subsequent staged
 measurements show seed3.58s plus fixtures16.40s, with V3 fixture charts the largest
 stage10.96s. Two heavy setup hooks now allow60s, matching other full-fixture
 suites; individual tests and global hooks remain unchanged. The first run remains
-unqualified. The full retry must establish whether the breaking assertion was
-caused by work continuing after a timed-out shared setup; its isolated and
-focused cross-file regressions pass, but those alone do not prove full isolation.
+unqualified. The completed first log established the breaking failure: the test
+reader stopped at the SSE event header before its larger JSON body ended, then
+parsed a truncated string. It now tests predicates only against complete frames
+and decodes UTF-8 across chunks. A regression splits JSON and an accented
+character between chunks. Server and SDK streaming code are unchanged.
+SQLite28/28 and PostgreSQL28/28 pass. Second full-suite attempts were deliberately
+stopped unqualified before restarting on this correction. First SQLite ended
+with2 failed tests and25 hook skips, in addition to2 expected skips; none are
+accepted as a passing gate.
 
 | Focused gate       | Result                                                       |
 | ------------------ | ------------------------------------------------------------ |

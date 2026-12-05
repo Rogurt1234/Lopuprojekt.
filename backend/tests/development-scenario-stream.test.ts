@@ -117,12 +117,17 @@ async function until(
   predicate: (text: string) => boolean,
 ) {
   let text = '';
-  while (!predicate(text)) {
+  const decoder = new TextDecoder();
+  for (;;) {
+    const boundary = text.lastIndexOf('\n\n');
+    if (boundary >= 0) {
+      const complete = text.slice(0, boundary + 2);
+      if (predicate(complete)) return complete;
+    }
     const chunk = await reader.read();
     if (chunk.done) throw new Error('Stream closed before the expected frame.');
-    text += new TextDecoder().decode(chunk.value);
+    text += decoder.decode(chunk.value, { stream: true });
   }
-  return text;
 }
 function frame(text: string) {
   const id = /^id: (\d+)$/m.exec(text)?.[1],
@@ -131,6 +136,22 @@ function frame(text: string) {
   if (!id || !type || !data) throw new Error('Missing complete SSE frame.');
   return { id: Number(id), type, payload: JSON.parse(data) as unknown };
 }
+it('waits for a complete SSE frame across split JSON and UTF-8 bytes', async () => {
+  const bytes = new TextEncoder().encode(
+    ': connected\n\nid: 7\nevent: price.tick\ndata: {"label":"Pärnu"}\n\n',
+  );
+  const split = bytes.indexOf(0xc3) + 1;
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(bytes.slice(0, split));
+      controller.enqueue(bytes.slice(split, -2));
+      controller.enqueue(bytes.slice(-2));
+      controller.close();
+    },
+  });
+  const text = await until(stream.getReader(), (value) => value.includes('event: price.tick\n'));
+  expect(frame(text)).toEqual({ id: 7, type: 'price.tick', payload: { label: 'Pärnu' } });
+});
 const marker = () => ({
   area: 'ee',
   date: new Date().toISOString().slice(0, 10),

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 C:/Users/radev/OneDrive/vsc projects/project/packages/api-client
+
+
+ Test Files  16 passed (16)
+      Tests  65 passed (65)
+   Start at  05:38:46
+   Duration  1.92s (transform 5.77s, setup 0ms, import 9.06s, tests 1.88s, environment 5ms)
+

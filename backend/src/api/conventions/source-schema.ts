@@ -6,7 +6,13 @@ export function sourceSchema(endpoints: Endpoint[], operation: string, pointer =
   let schema = endpoint.response;
   const parts = pointer.split('/').slice(1);
   for (let index = 0; index < parts.length; index++) {
-    if (parts[index] === 'properties' && schema instanceof z.ZodObject) {
+    if ((parts[index] === 'anyOf' || parts[index] === 'oneOf') && schema instanceof z.ZodUnion) {
+      const branch = Number(parts[++index]);
+      const option = Number.isInteger(branch) && branch >= 0 ? schema.options[branch] : undefined;
+      if (!(option instanceof z.ZodType))
+        throw new Error('Invalid source variant: ' + operation + pointer);
+      schema = option;
+    } else if (parts[index] === 'properties' && schema instanceof z.ZodObject) {
       const field = parts[++index]!;
       if (!schema.shape[field]) throw new Error('Invalid source field: ' + operation + pointer);
       schema = schema.shape[field];

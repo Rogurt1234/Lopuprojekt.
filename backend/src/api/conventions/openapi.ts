@@ -10,6 +10,7 @@ import i18nFixture from '../../mocks/data/v34-i18n.json' with { type: 'json' };
 import imageFixture from '../../mocks/data/v35-images.json' with { type: 'json' };
 import clientErrorFixture from '../../mocks/data/v36-client-errors.json' with { type: 'json' };
 import finalisationFixture from '../../mocks/data/v37-finalisation.json' with { type: 'json' };
+import transportFixture from '../../mocks/data/v38-transport.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
@@ -22,6 +23,9 @@ type Operation = {
 };
 export const canonicalExamples: Record<string, unknown> = {
   ...fixture.responses,
+  ...Object.fromEntries(
+    Object.entries(transportFixture.operations).map(([key, row]) => [key, row.canonicalResponse]),
+  ),
   ...Object.fromEntries(
     Object.entries(finalisationFixture.operations).map(([key, row]) => [
       key,

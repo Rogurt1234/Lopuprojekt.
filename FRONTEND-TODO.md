@@ -1,4 +1,22 @@
-# Frontend build plan — API37 finalisation in progress
+# Frontend build plan — API38 finalisation in progress
+
+Part2 transport contracts/fixtures are being implemented. Use the generated
+OpenAPI/SDK for the current shapes; wait for its qualification entry before
+depending on a new handler. The real server remains on the qualified API37
+build during implementation.
+
+- Replace ferry/road/prediction-market/stock-comparison entry points; their
+  authenticated tombstones return410 `FEATURE_REMOVED`.
+- Nearby stops: `/transport/stops/nearby` returns distance, an explicitly
+  approximate walk and lines/directions. Batch requests use
+  `/transport/departures?stopIds=...`; render nullable walking/`leaveIn` values
+  honestly and show a negative leave time as already passed. The old singular
+  `stopId` query remains a compatibility branch, without cursor pagination.
+- Use `/transport/vehicles?lines=...` and `/transport/lines/:id/shape` for the
+  stops map. Do not invent a next-stop or delay label when those fields are null.
+  Save per-stop line/direction filters with `PUT /me/stops/:stopId`.
+- Reuse one `/stream` connection. Opt into `topics=vehicles,departures` with
+  `lines`/`stopIds`; apply reset batches when reconnecting.
 
 The finalisation brief supersedes the older guest-first flow below. Backend
 Part1 account APIs are implemented; language cleanup and the end-of-part full

@@ -307,7 +307,6 @@ export const v4Endpoints: Endpoint[] = [
     response: banksSchema,
   },
   { method: 'get', path: '/signals/commodities', response: commoditiesSchema },
-  { method: 'get', path: '/signals/predictions', response: predictionsSchema },
   {
     method: 'get',
     path: '/signals/macro',

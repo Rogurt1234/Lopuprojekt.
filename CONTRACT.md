@@ -1,4 +1,183 @@
-# Hommik API contract v37
+# Hommik API contract v38
+
+## Finalisation Part 2: transport and retired operations
+
+These provisions supersede the corresponding older sections. New transport
+operations use the same session/paired-device gate as other data. Geographic
+coordinates are WGS84 degrees; timestamps are ISO8601 instants. Provider gaps
+remain null or unavailable, with cached real observations marked stale.
+
+The following authenticated GET operations are retired and return HTTP410
+`{"error":{"code":"FEATURE_REMOVED","message":"This feature has been removed."}}`
+(message localised et/en): `/transport/ferries`, `/transport/roads`,
+`/signals/predictions`, `/markets/compare`. They are absent from generated
+OpenAPI operations/SDK and from capabilities, search, settings and device scenes.
+Their tombstones remain testable; unauthenticated callers still receive401.
+Road conditions include road weather, ice roads and road warnings. General
+weather warnings and the airport board remain supported. Legacy travel
+collectors are disabled unless explicitly enabled for internal maintenance;
+enabling a collector does not restore retired HTTP operations.
+
+All new transport collections include these exact top-level metadata fields:
+
+```ts
+type TransportMeta = {
+  available: boolean;
+  reason: string | null;
+  source: string;
+  sourceUrl: string;
+  attribution: string;
+  updatedAt: string;
+  stale: boolean;
+};
+type TransportType = "bus" | "tram" | "trolley" | "train";
+type Stop = {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  code: string | null;
+};
+type Direction = { id: string; headsign: string };
+type Line = {
+  id: string;
+  shortName: string;
+  type: TransportType;
+  color: string | null;
+  directions: Direction[];
+};
+```
+
+`color` is a source-provided `#RRGGBB` colour or null. IDs are opaque: Tallinn
+lines use `tal:<type>:<line label>`, national routes use `gtfs:<route id>`.
+
+`GET /transport/stops/nearby?lat=&lon=&radius=1000&limit=10` requires both
+coordinates; radius100–5000 metres, limit1–20. Response:
+
+```ts
+TransportMeta & {
+  origin: { lat: number; lon: number }; radiusMeters: number;
+  walkingEstimate: "straight-line";
+  stops: (Stop & { distanceMeters: number; walkingMinutes: number; lines: Line[] })[];
+}
+```
+
+Walking minutes are explicitly an estimate from straight-line distance, not a
+routed walking journey. Request origins are not persisted.
+
+`GET /transport/departures?stopIds=1627,gtfs:123` accepts1–10 distinct stop IDs.
+Optional `lat`/`lon` must occur together and supply an ephemeral walking origin.
+Response:
+
+```ts
+type Departure = {
+  lineId: string;
+  route: string;
+  directionId: string | null;
+  headsign: string;
+  type: TransportType;
+  color: string | null;
+  scheduledAt: string;
+  realtimeAt: string | null;
+  minutesUntil: number;
+  isRealtime: boolean;
+  delaySeconds: number | null;
+  vehicleId: string | null;
+  leaveIn: number | null;
+};
+type Departures = TransportMeta & {
+  stops: {
+    stop: Stop;
+    walking: {
+      minutes: number | null;
+      distanceMeters: number | null;
+      weatherExtraMinutes: number;
+      origin: "request" | "consented-address" | null;
+      reason: "ORIGIN_REQUIRED" | "WEATHER_UNAVAILABLE" | null;
+    };
+    departures: Departure[];
+    available: boolean;
+    reason: string | null;
+    updatedAt: string;
+    stale: boolean;
+  }[];
+};
+```
+
+National schedules include Elron trains. Unknown realtime/delay/vehicle values
+are null; they are never inferred from an upstream failure. `minutesUntil` is
+rounded down from the best available departure time. A negative `leaveIn` means
+the estimated leave time has already passed. Without an explicit origin or a
+consented stored address, walking/leaveIn remain null (`ORIGIN_REQUIRED`);
+the city centre is never substituted for a home. Snow/ice adjustments require
+an actual weather observation. Per-stop failures do not remove other stops.
+The deprecated singular `?stopId=` keeps its previously documented single-stop
+response; it cannot be combined with `stopIds` or walking-origin parameters.
+Departures are bounded current snapshots (max300 departures per stop), so
+cursor/pageSize parameters are retired for this operation in both representations.
+
+`GET /transport/vehicles?lines=tal:bus:18,tal:tram:T1` optionally filters1–30
+line IDs/labels; absent `lines` returns the available Tallinn fleet:
+
+```ts
+type Vehicle = {
+  id: string; lineId: string; line: string; headsign: string | null;
+  type: TransportType; color: string | null; lat: number; lon: number;
+  heading: number | null; speedKmh: number | null; delaySeconds: number | null;
+  nextStop: { id: string; name: string; estimated: boolean } | null;
+  observedAt: string;
+};
+TransportMeta & { vehicles: Vehicle[]; lastUpdateAt: string | null }
+```
+
+`observedAt` is the time the source position was observed by this backend; the
+GPS feed supplies no independent fix timestamp. Missing speed, delay and next
+stop remain null. The provider's free-text tooltip is not a next-stop value.
+
+`GET /transport/lines/:id/shape` returns:
+
+```ts
+TransportMeta & {
+  type: "FeatureCollection"; line: Line | null;
+  features: {
+    type: "Feature"; id: string;
+    geometry: { type: "LineString"; coordinates: [number, number][] };
+    properties: {
+      lineId: string; shapeId: string; directionId: string | null;
+      headsign: string; color: string | null;
+    };
+  }[];
+}
+```
+
+Unknown lines return404 `NOT_FOUND`; a known line with no source geometry
+returns an empty unavailable collection, never a fabricated straight line.
+
+`GET /me/stops` now returns
+`{stops:(Stop & {lineIds:string[],directionIds:string[]})[]}`.
+`POST /me/stops {stopId,lineIds?:string[],directionIds?:string[]}` remains201
+with an empty body; omitted filters preserve an existing favourite.
+New `PUT /me/stops/:stopId {lineIds?:string[],directionIds?:string[]}` requires
+at least one field and returns `{stop:Stop & {lineIds:string[],directionIds:string[]},updatedAt,stale}`.
+Arrays are distinct, max30 line IDs and30 direction IDs. These remain owner-only
+operations; ordinary preference saves preserve filters for unchanged favourites.
+
+SSE gains optional `topics`, `lines`, `stopIds`: comma-separated distinct values.
+Topics are `prices,news,electricity,notifications,device,home,household,calendar,vehicles,departures`.
+Existing topics remain the default; `vehicles`/`departures` require explicit
+subscription. Lines max30, stops max10. New `transport.vehicles` payload is
+`{vehicles:Vehicle[],reset:boolean,updatedAt,stale}`; new `transport.departures`
+payload is `Departures`. Vehicle batches update every5–10seconds and are filtered
+to subscribed lines (and viewport when supplied). Reconnect retains existing
+cursor/authentication/ownership checks and supplies current position state.
+
+Verified sources (5December2026): Tallinn GTFS, SIRI departures and GPS all
+returned200; the city's own `planner.js` confirms GPS field meanings. Retain
+`Tallinn transport / originating operator`; explicit dataset redistribution
+terms remain unestablished. National GTFS returned200; the ministry's
+[open-data page](https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed)
+permits free use; retain `Regionaal- ja Põllumajandusministeerium / peatus.ee`.
+Source metadata/hashes: `backend/verification/finalisation-data-sources.json`.
 
 ## Finalisation Part 1: accounts and questionnaire
 

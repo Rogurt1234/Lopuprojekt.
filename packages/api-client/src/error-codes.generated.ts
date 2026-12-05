@@ -391,6 +391,11 @@ export const httpErrors = {
     meaning: 'Map ingestion is disabled.',
     recovery: 'permissions',
   },
+  FEATURE_REMOVED: {
+    httpStatuses: [410],
+    meaning: 'This operation has been retired and is no longer available.',
+    recovery: 'refresh',
+  },
   FEATURE_FLAG_CONFLICT: {
     httpStatuses: [409],
     meaning: 'A rule already exists for this scope.',

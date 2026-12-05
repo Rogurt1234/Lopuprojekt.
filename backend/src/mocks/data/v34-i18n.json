@@ -136,6 +136,7 @@
       "error.EXPIRY_OUT_OF_RANGE": "Aegumisaeg peab jääma lubatud ajavahemikku.",
       "error.EXPOSURE_REQUIRED": "Enne tegevuse loendamist peab katsevariant olema kuvatud.",
       "error.FEATURE_DISABLED": "See funktsioon on praegu välja lülitatud.",
+      "error.FEATURE_REMOVED": "See funktsioon on eemaldatud.",
       "error.FEATURE_FLAG_CONFLICT": "Selle sihtrühma ja keskkonna reegel on juba olemas.",
       "error.FEATURE_FLAG_NOT_FOUND": "Funktsioonilülitit ei leitud.",
       "error.FEATURE_FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
@@ -840,11 +841,11 @@
       "search.commands.night-off.title": "Lülita öörežiimi ajakava välja",
       "search.commands.night-off.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi."
     },
-    "bundleVersion": "14059baa87295526e2e68e7d77156bff2aa27bf3bba500d3d1be4da0d6658cfb",
+    "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
     "bundles": {
       "core": {
-        "keys": 538,
-        "hash": "3f7bcd1688fa17b049984b2c35b1e55ac392de95bf137c8c2993fdee8e82eb02"
+        "keys": 539,
+        "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
       },
       "settings": {
         "keys": 261,
@@ -861,15 +862,15 @@
     },
     "coverage": {
       "complete": true,
-      "totalKeys": 829,
+      "totalKeys": 830,
       "locales": {
         "et": {
-          "translatedKeys": 829,
+          "translatedKeys": 830,
           "missingKeys": [],
           "invalidKeys": []
         },
         "en": {
-          "translatedKeys": 829,
+          "translatedKeys": 830,
           "missingKeys": [],
           "invalidKeys": []
         }
@@ -1013,6 +1014,7 @@
         "error.EXPIRY_OUT_OF_RANGE": "Aegumisaeg peab jääma lubatud ajavahemikku.",
         "error.EXPOSURE_REQUIRED": "Enne tegevuse loendamist peab katsevariant olema kuvatud.",
         "error.FEATURE_DISABLED": "See funktsioon on praegu välja lülitatud.",
+        "error.FEATURE_REMOVED": "See funktsioon on eemaldatud.",
         "error.FEATURE_FLAG_CONFLICT": "Selle sihtrühma ja keskkonna reegel on juba olemas.",
         "error.FEATURE_FLAG_NOT_FOUND": "Funktsioonilülitit ei leitud.",
         "error.FEATURE_FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
@@ -1717,11 +1719,11 @@
         "search.commands.night-off.title": "Lülita öörežiimi ajakava välja",
         "search.commands.night-off.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi."
       },
-      "bundleVersion": "14059baa87295526e2e68e7d77156bff2aa27bf3bba500d3d1be4da0d6658cfb",
+      "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
       "bundles": {
         "core": {
-          "keys": 538,
-          "hash": "3f7bcd1688fa17b049984b2c35b1e55ac392de95bf137c8c2993fdee8e82eb02"
+          "keys": 539,
+          "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
         },
         "settings": {
           "keys": 261,
@@ -1738,15 +1740,15 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 829,
+        "totalKeys": 830,
         "locales": {
           "et": {
-            "translatedKeys": 829,
+            "translatedKeys": 830,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 829,
+            "translatedKeys": 830,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -1900,6 +1902,7 @@
         "error.EXPIRY_OUT_OF_RANGE": "Aegumisaeg peab jääma lubatud ajavahemikku.",
         "error.EXPOSURE_REQUIRED": "Enne tegevuse loendamist peab katsevariant olema kuvatud.",
         "error.FEATURE_DISABLED": "See funktsioon on praegu välja lülitatud.",
+        "error.FEATURE_REMOVED": "See funktsioon on eemaldatud.",
         "error.FEATURE_FLAG_CONFLICT": "Selle sihtrühma ja keskkonna reegel on juba olemas.",
         "error.FEATURE_FLAG_NOT_FOUND": "Funktsioonilülitit ei leitud.",
         "error.FEATURE_FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
@@ -2604,11 +2607,11 @@
         "search.commands.night-off.title": "Lülita öörežiimi ajakava välja",
         "search.commands.night-off.help": "Muuda valitud ekraani öörežiimi ajakava. Säilita kellaajad ja heledus; see valik ei sunni ekraani kohe öörežiimi."
       },
-      "bundleVersion": "14059baa87295526e2e68e7d77156bff2aa27bf3bba500d3d1be4da0d6658cfb",
+      "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
       "bundles": {
         "core": {
-          "keys": 538,
-          "hash": "3f7bcd1688fa17b049984b2c35b1e55ac392de95bf137c8c2993fdee8e82eb02"
+          "keys": 539,
+          "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
         },
         "settings": {
           "keys": 261,
@@ -2625,15 +2628,15 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 829,
+        "totalKeys": 830,
         "locales": {
           "et": {
-            "translatedKeys": 829,
+            "translatedKeys": 830,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 829,
+            "translatedKeys": 830,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -2776,6 +2779,7 @@
         "error.EXPIRY_OUT_OF_RANGE": "Expiry must be within the permitted period.",
         "error.EXPOSURE_REQUIRED": "Display the assigned variant before recording a conversion.",
         "error.FEATURE_DISABLED": "This feature is currently disabled.",
+        "error.FEATURE_REMOVED": "This feature has been removed.",
         "error.FEATURE_FLAG_CONFLICT": "A rule already exists for this scope and environment.",
         "error.FEATURE_FLAG_NOT_FOUND": "Feature flag not found.",
         "error.FEATURE_FLAGS_UNAVAILABLE": "Feature settings are temporarily unavailable.",
@@ -3480,11 +3484,11 @@
         "search.commands.night-off.title": "Disable night-mode schedule",
         "search.commands.night-off.help": "Change the selected display’s night schedule. Preserve times and brightness; this does not force immediate night mode."
       },
-      "bundleVersion": "14059baa87295526e2e68e7d77156bff2aa27bf3bba500d3d1be4da0d6658cfb",
+      "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
       "bundles": {
         "core": {
-          "keys": 538,
-          "hash": "3f7bcd1688fa17b049984b2c35b1e55ac392de95bf137c8c2993fdee8e82eb02"
+          "keys": 539,
+          "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
         },
         "settings": {
           "keys": 261,
@@ -3501,15 +3505,15 @@
       },
       "coverage": {
         "complete": true,
-        "totalKeys": 829,
+        "totalKeys": 830,
         "locales": {
           "et": {
-            "translatedKeys": 829,
+            "translatedKeys": 830,
             "missingKeys": [],
             "invalidKeys": []
           },
           "en": {
-            "translatedKeys": 829,
+            "translatedKeys": 830,
             "missingKeys": [],
             "invalidKeys": []
           }
@@ -3526,24 +3530,24 @@
   },
   "coverageReport": {
     "complete": true,
-    "totalKeys": 829,
+    "totalKeys": 830,
     "locales": {
       "et": {
-        "translatedKeys": 829,
+        "translatedKeys": 830,
         "missingKeys": [],
         "invalidKeys": []
       },
       "en": {
-        "translatedKeys": 829,
+        "translatedKeys": 830,
         "missingKeys": [],
         "invalidKeys": []
       }
     },
-    "bundleVersion": "14059baa87295526e2e68e7d77156bff2aa27bf3bba500d3d1be4da0d6658cfb",
+    "bundleVersion": "99216dbabc0655111902d9ad1f743a7797284a5fbba21648f1fa4679165b9341",
     "bundles": {
       "core": {
-        "keys": 538,
-        "hash": "3f7bcd1688fa17b049984b2c35b1e55ac392de95bf137c8c2993fdee8e82eb02"
+        "keys": 539,
+        "hash": "df53094068e60494d7d2d039a5bfcbfc578f03e4c6b7628d398c1d4911012d39"
       },
       "settings": {
         "keys": 261,

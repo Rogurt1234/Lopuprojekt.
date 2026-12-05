@@ -8,6 +8,30 @@ For a display, save `deviceToken` from registration as `DEVICE_TOKEN` in your sh
 
 For a fresh screen feedback form, capture DEVICE_GENERATION from the generation in device status and send X-Hommik-Generation with the report. Preserve that generation on retries and discard the form on OWNERSHIP_CHANGED or PRIVATE_CONTEXT_CHANGED; never relabel an old comment under a new owner.
 
+## GET /api/v1/transport/stops/nearby
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/stops/nearby'
+```
+
+## GET /api/v1/transport/vehicles
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/vehicles'
+```
+
+## GET /api/v1/transport/lines/:id/shape
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/lines/ID/shape'
+```
+
+## PUT /api/v1/me/stops/:stopId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/me/stops/1627'
+```
+
 ## POST /api/v1/onboarding/address
 
 ```sh
@@ -740,22 +764,10 @@ curl -i -X GET 'http://localhost:3001/api/v1/map/tiles/0/0/0.mvt'
 curl -i -X GET 'http://localhost:3001/api/v1/transport/status'
 ```
 
-## GET /api/v1/transport/ferries
-
-```sh
-curl -i -X GET 'http://localhost:3001/api/v1/transport/ferries'
-```
-
 ## GET /api/v1/transport/airport
 
 ```sh
 curl -i -X GET 'http://localhost:3001/api/v1/transport/airport?direction=departures'
-```
-
-## GET /api/v1/transport/roads
-
-```sh
-curl -i -X GET 'http://localhost:3001/api/v1/transport/roads'
 ```
 
 ## GET /api/v1/weather/radar
@@ -1610,12 +1622,6 @@ curl -i -X GET 'http://localhost:3001/api/v1/signals/central-banks'
 curl -i -X GET 'http://localhost:3001/api/v1/signals/commodities'
 ```
 
-## GET /api/v1/signals/predictions
-
-```sh
-curl -i -X GET 'http://localhost:3001/api/v1/signals/predictions'
-```
-
 ## GET /api/v1/signals/macro
 
 ```sh
@@ -1698,12 +1704,6 @@ curl -i -X GET 'http://localhost:3001/api/v1/markets/heatmap?universe=baltic'
 
 ```sh
 curl -i -X GET 'http://localhost:3001/api/v1/markets/movers?universe=us&limit=10'
-```
-
-## GET /api/v1/markets/compare
-
-```sh
-curl -i -X GET 'http://localhost:3001/api/v1/markets/compare?symbols=AAPL,MSFT&range=1Y'
 ```
 
 ## GET /api/v1/markets/whatif

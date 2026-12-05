@@ -15,8 +15,8 @@ import {
   type GetApiV1MeHistoryV2Response,
   type GetApiV1AdminJobsV2Response,
   type GetApiV1MarketsV2Response,
-  type GetApiV1TransportFerriesV2Response,
-  getApiV1TransportFerriesV2,
+  type GetApiV1MarketsMoversV2Response,
+  getApiV1MarketsMoversV2,
   type GetApiV1DashboardV2Response,
   type GetApiV1CountriesByIso2V2Response,
   type PostApiV1OnboardingPreviewV2Response,
@@ -112,13 +112,13 @@ expectTypeOf<
   GetApiV1MarketsV2Response['data']['items'][number]['symbol']
 >().toEqualTypeOf<string>();
 expectTypeOf<
-  GetApiV1TransportFerriesV2Response['data']['routes']['items'][number]['id']
+  GetApiV1MarketsMoversV2Response['data']['gainers']['items'][number]['symbol']
 >().toEqualTypeOf<string>();
-getApiV1TransportFerriesV2(client, {
-  params: { query: { collection: 'departures', pageSize: 2, cursor: 'opaque' } },
+getApiV1MarketsMoversV2(client, {
+  params: { query: { collection: 'gainers', pageSize: 2, cursor: 'opaque' } },
 });
 // @ts-expect-error Multi-collection selectors use the published field enum.
-getApiV1TransportFerriesV2(client, { params: { query: { collection: 'unknown' } } });
+getApiV1MarketsMoversV2(client, { params: { query: { collection: 'unknown' } } });
 expectTypeOf<GetApiV1CitiesV2Response['data']['items'][number]['id']>().toEqualTypeOf<string>();
 expectTypeOf<GetApiV1CitiesV2Response['data']['nextCursor']>().toEqualTypeOf<string | null>();
 expectTypeOf<

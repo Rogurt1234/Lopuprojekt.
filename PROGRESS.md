@@ -2,6 +2,14 @@
 
 ## Active task: finalisation, Parts 1–3
 
+API38's first Part2 increment is contract-first: four new transport/favourite
+operations, batched departures with the singular compatibility branch, two SSE
+payloads, and four documented410 tombstones. Exact native/canonical fixtures,
+OpenAPI and generated SDK are synced before handlers. The contract-only checks
+pass24 tests, backend/SDK TypeScript and65 SDK tests; implementation and route/audit qualification
+are pending. The error catalogue now includes253 codes and et/en830-key bundles.
+The compiled real server remains API37 until the new handlers are ready.
+
 The isolated mock baseline now passes421/421 HTTP probes, complementing the real
 audit422/422. The SDK passes65 tests/16 files, device agent86, forecast19 and
 development tooling14. SQLite's full run completed10187 passing tests with one

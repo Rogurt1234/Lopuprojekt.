@@ -17,6 +17,14 @@ import { i18nBundleSchema, i18nParamsSchema } from './i18n-types.js';
 import { imageEndpoints } from './image-endpoints.js';
 import { clientErrorEndpoints } from './client-error-endpoints.js';
 import { finalisationEndpoints } from './finalisation-endpoints.js';
+import { transportEndpoints } from './transport-endpoints.js';
+import {
+  departuresQuerySchema,
+  transportDeparturesSchema,
+  legacyDeparturesSchema,
+  favouriteStopSchema,
+  stopFiltersSchema,
+} from './transport-types.js';
 import {
   unifiedSearchSchema,
   searchSourceSchema,
@@ -304,6 +312,7 @@ const empty = object({}),
   limit = z.coerce.number().int().min(1).max(100).optional(),
   day = z.enum(['today', 'tomorrow']).optional();
 export const endpoints: Endpoint[] = [
+  ...transportEndpoints,
   ...finalisationEndpoints,
   ...clientErrorEndpoints,
   ...imageEndpoints,
@@ -702,22 +711,8 @@ export const endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/transport/departures',
-    query: object({ stopId: stopIdSchema }),
-    response: object({
-      stop,
-      departures: z.array(
-        object({
-          route: text,
-          mode: text,
-          destination: text,
-          scheduledAt: timestamp,
-          expectedAt: timestamp,
-          delaySeconds: number,
-          realtime: z.boolean(),
-        }),
-      ),
-      ...meta,
-    }),
+    query: departuresQuerySchema,
+    response: z.union([transportDeparturesSchema, legacyDeparturesSchema]),
   },
   {
     method: 'get',
@@ -837,13 +832,18 @@ export const endpoints: Endpoint[] = [
     response: object({ holding }),
   },
   { method: 'delete', path: '/me/portfolio/:id', auth: true, status: 204 },
-  { method: 'get', path: '/me/stops', auth: true, response: object({ stops: z.array(stop) }) },
+  {
+    method: 'get',
+    path: '/me/stops',
+    auth: true,
+    response: object({ stops: z.array(favouriteStopSchema) }),
+  },
   {
     method: 'post',
     path: '/me/stops',
     auth: true,
     status: 201,
-    body: object({ stopId: stopIdSchema }),
+    body: object({ stopId: stopIdSchema, ...stopFiltersSchema.partial().shape }),
   },
   { method: 'delete', path: '/me/stops/:stopId', auth: true, status: 204 },
   {
@@ -934,9 +934,7 @@ configureSceneSchemas({
     incidents: sceneResponse('/baltic/incidents').nullable(),
   }),
   transport: object({
-    stops: z.array(
-      object({ id: text, name: text, departures: sceneResponse('/transport/departures') }),
-    ),
+    stops: z.array(object({ id: text, name: text, departures: legacyDeparturesSchema })),
   }),
   calendar: sceneResponse('/calendar/today'),
   digest: sceneResponse('/me/digest/today'),

@@ -1355,20 +1355,6 @@
       "attribution": "example",
       "reason": null
     },
-    "GET /transport/ferries": {
-      "date": "2026-12-04",
-      "timezone": "Europe/Tallinn",
-      "routes": [],
-      "departures": [],
-      "capacityAvailable": false,
-      "available": false,
-      "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false,
-      "source": "example",
-      "sourceUrl": "example",
-      "attribution": "example",
-      "reason": null
-    },
     "GET /transport/airport": {
       "airport": "TLL",
       "direction": "departures",
@@ -1381,19 +1367,6 @@
       "sourceUrl": "example",
       "attribution": "example",
       "reason": null
-    },
-    "GET /transport/roads": {
-      "weather": [],
-      "warnings": [],
-      "iceRoads": [],
-      "available": false,
-      "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false,
-      "source": "example",
-      "sourceUrl": "example",
-      "attribution": "example",
-      "reason": null,
-      "iceRoadsReason": null
     },
     "GET /weather/radar": {
       "frames": [],
@@ -3001,6 +2974,7 @@
         "error.EXPIRY_OUT_OF_RANGE": "Aegumisaeg peab jääma lubatud ajavahemikku.",
         "error.EXPOSURE_REQUIRED": "Enne tegevuse loendamist peab katsevariant olema kuvatud.",
         "error.FEATURE_DISABLED": "See funktsioon on praegu välja lülitatud.",
+        "error.FEATURE_REMOVED": "See funktsioon on eemaldatud.",
         "error.FEATURE_FLAG_CONFLICT": "Selle sihtrühma ja keskkonna reegel on juba olemas.",
         "error.FEATURE_FLAG_NOT_FOUND": "Funktsioonilülitit ei leitud.",
         "error.FEATURE_FLAGS_UNAVAILABLE": "Funktsioonide seaded pole ajutiselt saadaval.",
@@ -4843,14 +4817,6 @@
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
     },
-    "GET /signals/predictions": {
-      "markets": [],
-      "informationalOnly": true,
-      "attribution": "example",
-      "available": false,
-      "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false
-    },
     "GET /signals/macro": {
       "region": "ee",
       "geo": "EE",
@@ -4949,12 +4915,6 @@
       "gainers": [],
       "losers": [],
       "mostActive": [],
-      "updatedAt": "2026-12-04T05:30:00.000Z",
-      "stale": false
-    },
-    "GET /markets/compare": {
-      "range": "1D",
-      "series": [],
       "updatedAt": "2026-12-04T05:30:00.000Z",
       "stale": false
     },
@@ -9739,9 +9699,6 @@
         "records": []
       }
     },
-    "GET /transport/ferries": {
-      "query": {}
-    },
     "GET /transport/airport": {
       "query": {}
     },
@@ -10240,11 +10197,6 @@
     },
     "GET /markets/movers": {
       "query": {}
-    },
-    "GET /markets/compare": {
-      "query": {
-        "symbols": "example"
-      }
     },
     "GET /markets/whatif": {
       "query": {

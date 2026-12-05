@@ -8,7 +8,7 @@ import { fetchBytes, fetchText } from '../lib/http.js';
 import { ZONE } from '../lib/time.js';
 import { AppError } from '../lib/errors.js';
 import { nationalDepartures, transitStatus } from './daily/national-transit.js';
-export const stopIdSchema = z.string().regex(/^(?:\d{1,12}|gtfs:[A-Za-z0-9._:-]{1,150})$/);
+export { stopIdSchema } from '../validation.js';
 const stopSchema = z.object({
   id: z.string(),
   name: z.string(),

@@ -5901,53 +5901,6 @@ export type GetApiV1MarketsBySymbolProfileV2Response = Awaited<
   ReturnType<typeof getApiV1MarketsBySymbolProfileV2>
 >;
 
-export type GetApiV1MarketsCompareRequest = LegacyRequest<
-  Omit<FetchOptions<WireOperation<operations['getApiV1MarketsCompare']>>, 'parseAs'>,
-  'lang' | 'tz'
->;
-export function getApiV1MarketsCompare(
-  client: HommikClient,
-  options: GetApiV1MarketsCompareRequest,
-) {
-  return client.execute(
-    (signal) =>
-      client.raw.GET('/api/v1/markets/compare', {
-        ...options,
-        signal: requestSignal(signal, options.signal),
-        parseAs: 'json',
-      }),
-    { id: 'getApiV1MarketsCompare', method: 'get', path: '/api/v1/markets/compare' },
-    options.signal,
-  );
-}
-export type GetApiV1MarketsCompareResponse = Awaited<ReturnType<typeof getApiV1MarketsCompare>>;
-
-export type GetApiV1MarketsCompareV2Request = Omit<
-  FetchOptions<WireOperation<operations['getApiV1MarketsCompare']>>,
-  'parseAs'
->;
-export function getApiV1MarketsCompareV2(
-  client: HommikClient,
-  options: GetApiV1MarketsCompareV2Request,
-) {
-  return client.execute(
-    (signal) =>
-      client.rawCanonical.GET('/api/v1/markets/compare', {
-        ...options,
-        signal: requestSignal(signal, options.signal),
-        parseAs: 'json',
-      }),
-    {
-      id: 'getApiV1MarketsCompareV2',
-      method: 'get',
-      path: '/api/v1/markets/compare',
-      canonical: true,
-    },
-    options.signal,
-  );
-}
-export type GetApiV1MarketsCompareV2Response = Awaited<ReturnType<typeof getApiV1MarketsCompareV2>>;
-
 export type GetApiV1MarketsHeatmapRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MarketsHeatmap']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -9254,57 +9207,6 @@ export function getApiV1SignalsMacroV2(
 }
 export type GetApiV1SignalsMacroV2Response = Awaited<ReturnType<typeof getApiV1SignalsMacroV2>>;
 
-export type GetApiV1SignalsPredictionsRequest = LegacyRequest<
-  Omit<FetchOptions<WireOperation<operations['getApiV1SignalsPredictions']>>, 'parseAs'>,
-  'lang' | 'tz' | 'cursor' | 'pageSize'
->;
-export function getApiV1SignalsPredictions(
-  client: HommikClient,
-  options: GetApiV1SignalsPredictionsRequest = {},
-) {
-  return client.execute(
-    (signal) =>
-      client.raw.GET('/api/v1/signals/predictions', {
-        ...options,
-        signal: requestSignal(signal, options.signal),
-        parseAs: 'json',
-      }),
-    { id: 'getApiV1SignalsPredictions', method: 'get', path: '/api/v1/signals/predictions' },
-    options.signal,
-  );
-}
-export type GetApiV1SignalsPredictionsResponse = Awaited<
-  ReturnType<typeof getApiV1SignalsPredictions>
->;
-
-export type GetApiV1SignalsPredictionsV2Request = Omit<
-  FetchOptions<WireOperation<operations['getApiV1SignalsPredictions']>>,
-  'parseAs'
->;
-export function getApiV1SignalsPredictionsV2(
-  client: HommikClient,
-  options: GetApiV1SignalsPredictionsV2Request = {},
-) {
-  return client.execute(
-    (signal) =>
-      client.rawCanonical.GET('/api/v1/signals/predictions', {
-        ...options,
-        signal: requestSignal(signal, options.signal),
-        parseAs: 'json',
-      }),
-    {
-      id: 'getApiV1SignalsPredictionsV2',
-      method: 'get',
-      path: '/api/v1/signals/predictions',
-      canonical: true,
-    },
-    options.signal,
-  );
-}
-export type GetApiV1SignalsPredictionsV2Response = Awaited<
-  ReturnType<typeof getApiV1SignalsPredictionsV2>
->;
-
 export type GetApiV1StreamRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Stream']>>, 'parseAs'>,
   never
@@ -9423,11 +9325,11 @@ export type GetApiV1TransportAirportV2Response = Awaited<
 
 export type GetApiV1TransportDeparturesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportDepartures']>>, 'parseAs'>,
-  'lang' | 'tz' | 'cursor' | 'pageSize'
+  'lang' | 'tz'
 >;
 export function getApiV1TransportDepartures(
   client: HommikClient,
-  options: GetApiV1TransportDeparturesRequest,
+  options: GetApiV1TransportDeparturesRequest = {},
 ) {
   return client.execute(
     (signal) =>
@@ -9450,7 +9352,7 @@ export type GetApiV1TransportDeparturesV2Request = Omit<
 >;
 export function getApiV1TransportDeparturesV2(
   client: HommikClient,
-  options: GetApiV1TransportDeparturesV2Request,
+  options: GetApiV1TransportDeparturesV2Request = {},
 ) {
   return client.execute(
     (signal) =>
@@ -9472,101 +9374,60 @@ export type GetApiV1TransportDeparturesV2Response = Awaited<
   ReturnType<typeof getApiV1TransportDeparturesV2>
 >;
 
-export type GetApiV1TransportFerriesRequest = LegacyRequest<
-  Omit<FetchOptions<WireOperation<operations['getApiV1TransportFerries']>>, 'parseAs'>,
-  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
+export type GetApiV1TransportLinesByIdShapeRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1TransportLinesByIdShape']>>, 'parseAs'>,
+  'lang' | 'tz'
 >;
-export function getApiV1TransportFerries(
+export function getApiV1TransportLinesByIdShape(
   client: HommikClient,
-  options: GetApiV1TransportFerriesRequest = {},
+  options: GetApiV1TransportLinesByIdShapeRequest,
 ) {
   return client.execute(
     (signal) =>
-      client.raw.GET('/api/v1/transport/ferries', {
-        ...options,
-        signal: requestSignal(signal, options.signal),
-        parseAs: 'json',
-      }),
-    { id: 'getApiV1TransportFerries', method: 'get', path: '/api/v1/transport/ferries' },
-    options.signal,
-  );
-}
-export type GetApiV1TransportFerriesResponse = Awaited<ReturnType<typeof getApiV1TransportFerries>>;
-
-export type GetApiV1TransportFerriesV2Request = Omit<
-  FetchOptions<WireOperation<operations['getApiV1TransportFerries']>>,
-  'parseAs'
->;
-export function getApiV1TransportFerriesV2(
-  client: HommikClient,
-  options: GetApiV1TransportFerriesV2Request = {},
-) {
-  return client.execute(
-    (signal) =>
-      client.rawCanonical.GET('/api/v1/transport/ferries', {
+      client.raw.GET('/api/v1/transport/lines/{id}/shape', {
         ...options,
         signal: requestSignal(signal, options.signal),
         parseAs: 'json',
       }),
     {
-      id: 'getApiV1TransportFerriesV2',
+      id: 'getApiV1TransportLinesByIdShape',
       method: 'get',
-      path: '/api/v1/transport/ferries',
-      canonical: true,
+      path: '/api/v1/transport/lines/{id}/shape',
     },
     options.signal,
   );
 }
-export type GetApiV1TransportFerriesV2Response = Awaited<
-  ReturnType<typeof getApiV1TransportFerriesV2>
+export type GetApiV1TransportLinesByIdShapeResponse = Awaited<
+  ReturnType<typeof getApiV1TransportLinesByIdShape>
 >;
 
-export type GetApiV1TransportRoadsRequest = LegacyRequest<
-  Omit<FetchOptions<WireOperation<operations['getApiV1TransportRoads']>>, 'parseAs'>,
-  'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
->;
-export function getApiV1TransportRoads(
-  client: HommikClient,
-  options: GetApiV1TransportRoadsRequest = {},
-) {
-  return client.execute(
-    (signal) =>
-      client.raw.GET('/api/v1/transport/roads', {
-        ...options,
-        signal: requestSignal(signal, options.signal),
-        parseAs: 'json',
-      }),
-    { id: 'getApiV1TransportRoads', method: 'get', path: '/api/v1/transport/roads' },
-    options.signal,
-  );
-}
-export type GetApiV1TransportRoadsResponse = Awaited<ReturnType<typeof getApiV1TransportRoads>>;
-
-export type GetApiV1TransportRoadsV2Request = Omit<
-  FetchOptions<WireOperation<operations['getApiV1TransportRoads']>>,
+export type GetApiV1TransportLinesByIdShapeV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1TransportLinesByIdShape']>>,
   'parseAs'
 >;
-export function getApiV1TransportRoadsV2(
+export function getApiV1TransportLinesByIdShapeV2(
   client: HommikClient,
-  options: GetApiV1TransportRoadsV2Request = {},
+  options: GetApiV1TransportLinesByIdShapeV2Request,
 ) {
   return client.execute(
     (signal) =>
-      client.rawCanonical.GET('/api/v1/transport/roads', {
+      client.rawCanonical.GET('/api/v1/transport/lines/{id}/shape', {
         ...options,
         signal: requestSignal(signal, options.signal),
         parseAs: 'json',
       }),
     {
-      id: 'getApiV1TransportRoadsV2',
+      id: 'getApiV1TransportLinesByIdShapeV2',
       method: 'get',
-      path: '/api/v1/transport/roads',
+      path: '/api/v1/transport/lines/{id}/shape',
       canonical: true,
     },
     options.signal,
   );
 }
-export type GetApiV1TransportRoadsV2Response = Awaited<ReturnType<typeof getApiV1TransportRoadsV2>>;
+export type GetApiV1TransportLinesByIdShapeV2Response = Awaited<
+  ReturnType<typeof getApiV1TransportLinesByIdShapeV2>
+>;
 
 export type GetApiV1TransportStatusRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TransportStatus']>>, 'parseAs'>,
@@ -9663,6 +9524,108 @@ export function getApiV1TransportStopsV2(
   );
 }
 export type GetApiV1TransportStopsV2Response = Awaited<ReturnType<typeof getApiV1TransportStopsV2>>;
+
+export type GetApiV1TransportStopsNearbyRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1TransportStopsNearby']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1TransportStopsNearby(
+  client: HommikClient,
+  options: GetApiV1TransportStopsNearbyRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/transport/stops/nearby', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1TransportStopsNearby', method: 'get', path: '/api/v1/transport/stops/nearby' },
+    options.signal,
+  );
+}
+export type GetApiV1TransportStopsNearbyResponse = Awaited<
+  ReturnType<typeof getApiV1TransportStopsNearby>
+>;
+
+export type GetApiV1TransportStopsNearbyV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1TransportStopsNearby']>>,
+  'parseAs'
+>;
+export function getApiV1TransportStopsNearbyV2(
+  client: HommikClient,
+  options: GetApiV1TransportStopsNearbyV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/stops/nearby', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportStopsNearbyV2',
+      method: 'get',
+      path: '/api/v1/transport/stops/nearby',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportStopsNearbyV2Response = Awaited<
+  ReturnType<typeof getApiV1TransportStopsNearbyV2>
+>;
+
+export type GetApiV1TransportVehiclesRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1TransportVehicles']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1TransportVehicles(
+  client: HommikClient,
+  options: GetApiV1TransportVehiclesRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/transport/vehicles', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1TransportVehicles', method: 'get', path: '/api/v1/transport/vehicles' },
+    options.signal,
+  );
+}
+export type GetApiV1TransportVehiclesResponse = Awaited<
+  ReturnType<typeof getApiV1TransportVehicles>
+>;
+
+export type GetApiV1TransportVehiclesV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1TransportVehicles']>>,
+  'parseAs'
+>;
+export function getApiV1TransportVehiclesV2(
+  client: HommikClient,
+  options: GetApiV1TransportVehiclesV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/transport/vehicles', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1TransportVehiclesV2',
+      method: 'get',
+      path: '/api/v1/transport/vehicles',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1TransportVehiclesV2Response = Awaited<
+  ReturnType<typeof getApiV1TransportVehiclesV2>
+>;
 
 export type GetApiV1WeatherRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Weather']>>, 'parseAs'>,
@@ -15993,6 +15956,55 @@ export function putApiV1MePushSettingsV2(
   );
 }
 export type PutApiV1MePushSettingsV2Response = Awaited<ReturnType<typeof putApiV1MePushSettingsV2>>;
+
+export type PutApiV1MeStopsByStopIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['putApiV1MeStopsByStopId']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function putApiV1MeStopsByStopId(
+  client: HommikClient,
+  options: PutApiV1MeStopsByStopIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.PUT('/api/v1/me/stops/{stopId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'putApiV1MeStopsByStopId', method: 'put', path: '/api/v1/me/stops/{stopId}' },
+    options.signal,
+  );
+}
+export type PutApiV1MeStopsByStopIdResponse = Awaited<ReturnType<typeof putApiV1MeStopsByStopId>>;
+
+export type PutApiV1MeStopsByStopIdV2Request = Omit<
+  FetchOptions<WireOperation<operations['putApiV1MeStopsByStopId']>>,
+  'parseAs'
+>;
+export function putApiV1MeStopsByStopIdV2(
+  client: HommikClient,
+  options: PutApiV1MeStopsByStopIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/stops/{stopId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeStopsByStopIdV2',
+      method: 'put',
+      path: '/api/v1/me/stops/{stopId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeStopsByStopIdV2Response = Awaited<
+  ReturnType<typeof putApiV1MeStopsByStopIdV2>
+>;
 
 export type PutApiV1OnboardingAnswersByQuestionIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1OnboardingAnswersByQuestionId']>>, 'parseAs'>,

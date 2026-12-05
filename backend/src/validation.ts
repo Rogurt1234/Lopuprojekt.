@@ -70,6 +70,7 @@ export const dateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/)
   .refine((value) => DateTime.fromISO(value).isValid, 'Invalid calendar date');
+export const stopIdSchema = z.string().regex(/^(?:\d{1,12}|gtfs:[A-Za-z0-9._:-]{1,150})$/);
 export const passwordSchema = z
   .string()
   .refine(

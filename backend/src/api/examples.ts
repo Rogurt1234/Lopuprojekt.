@@ -8,6 +8,7 @@ import i18nFixture from '../mocks/data/v34-i18n.json' with { type: 'json' };
 import imageFixture from '../mocks/data/v35-images.json' with { type: 'json' };
 import clientErrorFixture from '../mocks/data/v36-client-errors.json' with { type: 'json' };
 import finalisationFixture from '../mocks/data/v37-finalisation.json' with { type: 'json' };
+import transportFixture from '../mocks/data/v38-transport.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -19,6 +20,9 @@ export const apiExamples: {
   ...fixture,
   responses: {
     ...fixture.responses,
+    ...Object.fromEntries(
+      Object.entries(transportFixture.operations).map(([key, row]) => [key, row.response]),
+    ),
     ...Object.fromEntries(
       Object.entries(finalisationFixture.operations).map(([key, row]) => [key, row.response]),
     ),
@@ -37,6 +41,9 @@ export const apiExamples: {
   requests: {
     ...fixture.requests,
     ...Object.fromEntries(
+      Object.entries(transportFixture.operations).map(([key, row]) => [key, row.request]),
+    ),
+    ...Object.fromEntries(
       Object.entries(finalisationFixture.operations).map(([key, row]) => [key, row.request]),
     ),
     ...Object.fromEntries(
@@ -50,6 +57,7 @@ export const apiExamples: {
     'GET /search': { query: searchFixture.request },
     'GET /i18n/:lang': { query: i18nFixture.request.query, params: i18nFixture.request.params },
   },
+  events: { ...fixture.events, ...transportFixture.events },
 };
 
 export const exampleKey = (endpoint: Pick<Endpoint, 'method' | 'path'>) =>

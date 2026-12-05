@@ -7,6 +7,12 @@ import { homeStreamSchemas } from './home-types.js';
 import { householdStreamSchemas } from './household-types.js';
 import { forecastUpdatedSchema } from './forecast-types.js';
 import { deviceBroadcastSchema } from './admin-types.js';
+import {
+  transportStreamSchemas,
+  streamTopicsSchema,
+  transportLineCsvSchema,
+  transportStopCsvSchema,
+} from './transport-types.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const time = z.iso.datetime({ offset: true }),
   date = z.iso.date(),
@@ -63,6 +69,7 @@ export const electricityPublishedSchema = object({
   stale: z.literal(false),
 });
 export const streamSchemas = {
+  ...transportStreamSchemas,
   'device.broadcast': object({
     deviceId: text,
     generation: num.int().nonnegative(),
@@ -138,6 +145,9 @@ export const v3Endpoints: Endpoint[] = [
     stream: true,
     query: object({
       symbols: symbols.optional(),
+      topics: streamTopicsSchema.optional(),
+      lines: transportLineCsvSchema.optional(),
+      stopIds: transportStopCsvSchema.optional(),
       bbox: text.optional(),
       zoom: z.coerce.number().int().min(0).max(22).optional(),
       lastEventId: text.regex(/^\d{1,10}$/).optional(),
@@ -184,24 +194,6 @@ export const v3Endpoints: Endpoint[] = [
       gainers: z.array(mover),
       losers: z.array(mover),
       mostActive: z.array(mover),
-      ...meta,
-    }),
-  },
-  {
-    method: 'get',
-    path: '/markets/compare',
-    query: object({ symbols, range: marketRangeSchema.optional() }),
-    response: object({
-      range: marketRangeSchema,
-      series: z.array(
-        object({
-          symbol: text,
-          currency: text,
-          baselineTime: time.nullable(),
-          points: z.array(object({ time, changePct: num })),
-          error: text.nullable(),
-        }),
-      ),
       ...meta,
     }),
   },

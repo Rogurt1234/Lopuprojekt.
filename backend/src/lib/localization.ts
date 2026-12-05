@@ -32,6 +32,7 @@ const statuses: Record<number, Text> = {
 };
 const specific: Record<string, Text> = {
   ...ADMIN_ERROR_TEXT,
+  FEATURE_REMOVED: ['See funktsioon on eemaldatud.', 'This feature has been removed.'],
   AUTH_REQUIRED: statuses[401]!,
   FORBIDDEN: statuses[403]!,
   VALIDATION_ERROR: statuses[400]!,

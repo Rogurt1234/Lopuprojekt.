@@ -132,34 +132,9 @@
       },
       "selection": "current-view"
     },
-    "GET /transport/ferries": {
-      "fields": {
-        "routes": {
-          "identity": ["id"]
-        },
-        "departures": {
-          "identity": ["id"]
-        }
-      },
-      "selection": "current-view"
-    },
     "GET /transport/airport": {
       "fields": {
         "flights": {
-          "identity": ["id"]
-        }
-      },
-      "selection": "current-view"
-    },
-    "GET /transport/roads": {
-      "fields": {
-        "weather": {
-          "identity": ["id"]
-        },
-        "warnings": {
-          "identity": ["id"]
-        },
-        "iceRoads": {
           "identity": ["id"]
         }
       },
@@ -506,14 +481,6 @@
       },
       "selection": "current-view"
     },
-    "GET /signals/predictions": {
-      "fields": {
-        "markets": {
-          "identity": ["id"]
-        }
-      },
-      "selection": "current-view"
-    },
     "GET /me/alert-rules": {
       "fields": {
         "rules": {
@@ -628,14 +595,6 @@
       "fields": {
         "stops": {
           "identity": ["id"]
-        }
-      },
-      "selection": "current-view"
-    },
-    "GET /transport/departures": {
-      "fields": {
-        "departures": {
-          "identity": ["route", "destination", "scheduledAt"]
         }
       },
       "selection": "current-view"
@@ -798,10 +757,6 @@
       "fields": ["sectors"],
       "reason": "Sector/symbol values form a complete treemap snapshot."
     },
-    "GET /markets/compare": {
-      "fields": ["series"],
-      "reason": "Explicitly requested performance series form one comparison vector."
-    },
     "GET /markets/:symbol/candles": {
       "fields": ["candles"],
       "reason": "OHLC samples form an ordered chart time series."
@@ -873,6 +828,18 @@
     "GET /admin/stats/system": {
       "fields": ["endpoints", "sources", "jobFailures"],
       "reason": "Fixed questionnaire sequence, static feature lines, enum selection or bounded aggregate histogram/time series; never individual activity records."
+    },
+    "GET /transport/stops/nearby": {
+      "fields": ["stops"],
+      "reason": "Nearest stops are bounded by the explicit radius and limit, at most20."
+    },
+    "GET /transport/vehicles": {
+      "fields": ["vehicles"],
+      "reason": "Current source fleet snapshot, bounded at5000 positions; live state is not a historical cursor."
+    },
+    "GET /transport/lines/:id/shape": {
+      "fields": ["features"],
+      "reason": "The complete current set of static route geometry variants is returned together."
     }
   }
 }

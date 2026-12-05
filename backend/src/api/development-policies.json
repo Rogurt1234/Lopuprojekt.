@@ -956,12 +956,6 @@
       "unchangedReason": null
     },
     {
-      "operation": "GET /api/v1/markets/compare",
-      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
-      "emptyFields": ["series"],
-      "unchangedReason": null
-    },
-    {
       "operation": "GET /api/v1/markets/heatmap",
       "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": ["sectors"],
@@ -1420,12 +1414,6 @@
       "unchangedReason": null
     },
     {
-      "operation": "GET /api/v1/signals/predictions",
-      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
-      "emptyFields": [],
-      "unchangedReason": null
-    },
-    {
       "operation": "GET /api/v1/stream",
       "scenarios": [
         "empty",
@@ -1455,18 +1443,6 @@
       "operation": "GET /api/v1/transport/departures",
       "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": ["departures"],
-      "unchangedReason": null
-    },
-    {
-      "operation": "GET /api/v1/transport/ferries",
-      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
-      "emptyFields": ["departures"],
-      "unchangedReason": null
-    },
-    {
-      "operation": "GET /api/v1/transport/roads",
-      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
-      "emptyFields": [],
       "unchangedReason": null
     },
     {
@@ -2248,6 +2224,30 @@
       "scenarios": [],
       "emptyFields": [],
       "unchangedReason": "Mutations retain authentication, validation and actual outcomes."
+    },
+    {
+      "operation": "GET /api/v1/transport/lines/{id}/shape",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["features"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/stops/nearby",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["stops"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "GET /api/v1/transport/vehicles",
+      "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": ["vehicles"],
+      "unchangedReason": null
+    },
+    {
+      "operation": "PUT /api/v1/me/stops/{stopId}",
+      "scenarios": [],
+      "emptyFields": [],
+      "unchangedReason": "Owner authorization, validation and durable favourite filters remain authoritative."
     }
   ]
 }

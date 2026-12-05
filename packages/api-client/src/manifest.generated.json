@@ -1,6 +1,6 @@
 {
-  "version": "37.0.0",
-  "schemaSha256": "02e96b331f5a8120aa49da3c8f1e503d3afc578a6d8f8d699234b09b526ad419",
+  "version": "38.0.0",
+  "schemaSha256": "33d54072624827b83c9fdc01fa48391cbc613e4ae6edd0d33dd32e30795aaa13",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1228,15 +1228,6 @@
       "canonicalHook": "useGetApiV1MarketsBySymbolProfileV2"
     },
     {
-      "id": "getApiV1MarketsCompare",
-      "method": "get",
-      "path": "/api/v1/markets/compare",
-      "required": true,
-      "representation": "application/json",
-      "hook": "useGetApiV1MarketsCompare",
-      "canonicalHook": "useGetApiV1MarketsCompareV2"
-    },
-    {
       "id": "getApiV1MarketsHeatmap",
       "method": "get",
       "path": "/api/v1/markets/heatmap",
@@ -1899,15 +1890,6 @@
       "canonicalHook": "useGetApiV1SignalsMacroV2"
     },
     {
-      "id": "getApiV1SignalsPredictions",
-      "method": "get",
-      "path": "/api/v1/signals/predictions",
-      "required": false,
-      "representation": "application/json",
-      "hook": "useGetApiV1SignalsPredictions",
-      "canonicalHook": "useGetApiV1SignalsPredictionsV2"
-    },
-    {
       "id": "getApiV1Stream",
       "method": "get",
       "path": "/api/v1/stream",
@@ -1937,28 +1919,19 @@
       "id": "getApiV1TransportDepartures",
       "method": "get",
       "path": "/api/v1/transport/departures",
-      "required": true,
+      "required": false,
       "representation": "application/json",
       "hook": "useGetApiV1TransportDepartures",
       "canonicalHook": "useGetApiV1TransportDeparturesV2"
     },
     {
-      "id": "getApiV1TransportFerries",
+      "id": "getApiV1TransportLinesByIdShape",
       "method": "get",
-      "path": "/api/v1/transport/ferries",
-      "required": false,
+      "path": "/api/v1/transport/lines/{id}/shape",
+      "required": true,
       "representation": "application/json",
-      "hook": "useGetApiV1TransportFerries",
-      "canonicalHook": "useGetApiV1TransportFerriesV2"
-    },
-    {
-      "id": "getApiV1TransportRoads",
-      "method": "get",
-      "path": "/api/v1/transport/roads",
-      "required": false,
-      "representation": "application/json",
-      "hook": "useGetApiV1TransportRoads",
-      "canonicalHook": "useGetApiV1TransportRoadsV2"
+      "hook": "useGetApiV1TransportLinesByIdShape",
+      "canonicalHook": "useGetApiV1TransportLinesByIdShapeV2"
     },
     {
       "id": "getApiV1TransportStatus",
@@ -1977,6 +1950,24 @@
       "representation": "application/json",
       "hook": "useGetApiV1TransportStops",
       "canonicalHook": "useGetApiV1TransportStopsV2"
+    },
+    {
+      "id": "getApiV1TransportStopsNearby",
+      "method": "get",
+      "path": "/api/v1/transport/stops/nearby",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1TransportStopsNearby",
+      "canonicalHook": "useGetApiV1TransportStopsNearbyV2"
+    },
+    {
+      "id": "getApiV1TransportVehicles",
+      "method": "get",
+      "path": "/api/v1/transport/vehicles",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1TransportVehicles",
+      "canonicalHook": "useGetApiV1TransportVehiclesV2"
     },
     {
       "id": "getApiV1Weather",
@@ -3111,6 +3102,15 @@
       "representation": "application/json",
       "hook": "usePutApiV1MePushSettings",
       "canonicalHook": "usePutApiV1MePushSettingsV2"
+    },
+    {
+      "id": "putApiV1MeStopsByStopId",
+      "method": "put",
+      "path": "/api/v1/me/stops/{stopId}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1MeStopsByStopId",
+      "canonicalHook": "usePutApiV1MeStopsByStopIdV2"
     },
     {
       "id": "putApiV1OnboardingAnswersByQuestionId",

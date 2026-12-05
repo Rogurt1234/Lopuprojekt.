@@ -134,17 +134,10 @@ export const dailyEndpoints: Endpoint[] = [
   { method: 'get', path: '/transport/status', response: transitStatusSchema },
   {
     method: 'get',
-    path: '/transport/ferries',
-    query: o({ date: date.optional(), q: s.max(100).optional() }),
-    response: ferriesSchema,
-  },
-  {
-    method: 'get',
     path: '/transport/airport',
     query: o({ date: date.optional(), direction: z.enum(['departures', 'arrivals']).optional() }),
     response: airportSchema,
   },
-  { method: 'get', path: '/transport/roads', response: roadsSchema },
   { method: 'get', path: '/weather/radar', response: radarSchema },
   { method: 'get', path: '/weather/radar/tiles/:time/:z/:x/:y.png', binary: 'image/png' },
   { method: 'get', path: '/weather/nowcast', query: o(coordinates), response: nowcastSchema },

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05T00:20:27.763Z",
+  "version": 31,
+  "registered": false,
+  "fixtureValid": true,
+  "standaloneJsonSchema": true,
+  "locales": 6,
+  "sections": 16,
+  "writableFields": 87,
+  "describedEntries": 87,
+  "aliases": 3,
+  "stringChoices": 50,
+  "missingFields": [],
+  "missingAliases": [],
+  "missingValues": [],
+  "invalidQueriesRejected": 4,
+  "note": "Contract preparation only. Representative fixture is abbreviated; actual mock producer will return the full paginated catalogue. No serving endpoint, schema registry or package version has changed."
+}

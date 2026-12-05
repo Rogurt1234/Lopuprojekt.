@@ -1,0 +1,2284 @@
+{
+  "version": 1,
+  "values": {
+    "auto": {
+      "et": "Automaatne",
+      "en": "Automatic",
+      "ru": "Автоматически",
+      "lv": "Automātiski",
+      "lt": "Automatiškai",
+      "fi": "Automaattinen"
+    },
+    "baltic": {
+      "et": "Läänemeri",
+      "en": "Baltic Sea",
+      "ru": "Балтийское море",
+      "lv": "Baltijas jūra",
+      "lt": "Baltijos jūra",
+      "fi": "Itämeri"
+    },
+    "cables": {
+      "et": "Kaablid ja torujuhtmed",
+      "en": "Cables and pipelines",
+      "ru": "Кабели и трубопроводы",
+      "lv": "Kabeļi un cauruļvadi",
+      "lt": "Kabeliai ir vamzdynai",
+      "fi": "Kaapelit ja putkilinjat"
+    },
+    "calendar": {
+      "et": "Kalender",
+      "en": "Calendar",
+      "ru": "Календарь",
+      "lv": "Kalendārs",
+      "lt": "Kalendorius",
+      "fi": "Kalenteri"
+    },
+    "clock-only": {
+      "et": "Ainult kell",
+      "en": "Clock only",
+      "ru": "Только часы",
+      "lv": "Tikai pulkstenis",
+      "lt": "Tik laikrodis",
+      "fi": "Vain kello"
+    },
+    "clock-weather-electricity": {
+      "et": "Kell, ilm ja elekter",
+      "en": "Clock, weather and electricity",
+      "ru": "Часы, погода и электричество",
+      "lv": "Pulkstenis, laikapstākļi un elektrība",
+      "lt": "Laikrodis, orai ir elektra",
+      "fi": "Kello, sää ja sähkö"
+    },
+    "comfortable": {
+      "et": "Avar",
+      "en": "Comfortable",
+      "ru": "Просторно",
+      "lv": "Plaši",
+      "lt": "Erdvus",
+      "fi": "Väljä"
+    },
+    "compact": {
+      "et": "Kompaktne",
+      "en": "Compact",
+      "ru": "Компактно",
+      "lv": "Kompakti",
+      "lt": "Kompaktiškas",
+      "fi": "Tiivis"
+    },
+    "conflict": {
+      "et": "Konfliktisündmused",
+      "en": "Conflict events",
+      "ru": "Конфликтные события",
+      "lv": "Konfliktu notikumi",
+      "lt": "Konfliktų įvykiai",
+      "fi": "Konfliktitapahtumat"
+    },
+    "currency": {
+      "et": "Valuutad",
+      "en": "Currency",
+      "ru": "Валюты",
+      "lv": "Valūtas",
+      "lt": "Valiutos",
+      "fi": "Valuutat"
+    },
+    "dark": {
+      "et": "Tume",
+      "en": "Dark",
+      "ru": "Тёмная",
+      "lv": "Tumša",
+      "lt": "Tamsi",
+      "fi": "Tumma"
+    },
+    "digest": {
+      "et": "Hommikukokkuvõte",
+      "en": "Morning digest",
+      "ru": "Утренний обзор",
+      "lv": "Rīta apskats",
+      "lt": "Ryto apžvalga",
+      "fi": "Aamukooste"
+    },
+    "dim": {
+      "et": "Hämarda",
+      "en": "Dim",
+      "ru": "Затемнить",
+      "lv": "Aptumšot",
+      "lt": "Pritemdyti",
+      "fi": "Himmennä"
+    },
+    "disasters": {
+      "et": "Katastroofihoiatused",
+      "en": "Disaster alerts",
+      "ru": "Предупреждения о бедствиях",
+      "lv": "Katastrofu brīdinājumi",
+      "lt": "Nelaimių įspėjimai",
+      "fi": "Katastrofivaroitukset"
+    },
+    "earthquakes": {
+      "et": "Maavärinad",
+      "en": "Earthquakes",
+      "ru": "Землетрясения",
+      "lv": "Zemestrīces",
+      "lt": "Žemės drebėjimai",
+      "fi": "Maanjäristykset"
+    },
+    "electricity": {
+      "et": "Elekter",
+      "en": "Electricity",
+      "ru": "Электричество",
+      "lv": "Elektrība",
+      "lt": "Elektra",
+      "fi": "Sähkö"
+    },
+    "electricity-week": {
+      "et": "Nädala elekter",
+      "en": "Electricity this week",
+      "ru": "Электричество на неделю",
+      "lv": "Nedēļas elektrība",
+      "lt": "Savaitės elektra",
+      "fi": "Viikon sähkö"
+    },
+    "email": {
+      "et": "E-post",
+      "en": "Email",
+      "ru": "Электронная почта",
+      "lv": "E-pasts",
+      "lt": "El. paštas",
+      "fi": "Sähköposti"
+    },
+    "en": {
+      "et": "inglise",
+      "en": "English",
+      "ru": "английский",
+      "lv": "angļu",
+      "lt": "anglų",
+      "fi": "englanti"
+    },
+    "energy": {
+      "et": "Energiarajatised",
+      "en": "Energy infrastructure",
+      "ru": "Энергетическая инфраструктура",
+      "lv": "Enerģētikas infrastruktūra",
+      "lt": "Energetikos infrastruktūra",
+      "fi": "Energiainfrastruktuuri"
+    },
+    "et": {
+      "et": "eesti",
+      "en": "Estonian",
+      "ru": "эстонский",
+      "lv": "igauņu",
+      "lt": "estų",
+      "fi": "viro"
+    },
+    "fixed": {
+      "et": "Fikseeritud",
+      "en": "Fixed",
+      "ru": "Фиксированный",
+      "lv": "Fiksēts",
+      "lt": "Fiksuotas",
+      "fi": "Kiinteä"
+    },
+    "flights": {
+      "et": "Lennud",
+      "en": "Flights",
+      "ru": "Рейсы",
+      "lv": "Lidojumi",
+      "lt": "Skrydžiai",
+      "fi": "Lennot"
+    },
+    "full": {
+      "et": "Täisrežiim",
+      "en": "Full mode",
+      "ru": "Полный режим",
+      "lv": "Pilns režīms",
+      "lt": "Visas režimas",
+      "fi": "Täysi tila"
+    },
+    "in-app": {
+      "et": "Rakenduses",
+      "en": "In app",
+      "ru": "В приложении",
+      "lv": "Lietotnē",
+      "lt": "Programėlėje",
+      "fi": "Sovelluksessa"
+    },
+    "landscape": {
+      "et": "Rõhtne",
+      "en": "Landscape",
+      "ru": "Альбомная",
+      "lv": "Horizontāla",
+      "lt": "Gulsčia",
+      "fi": "Vaaka"
+    },
+    "light": {
+      "et": "Hele",
+      "en": "Light",
+      "ru": "Светлая",
+      "lv": "Gaiša",
+      "lt": "Šviesi",
+      "fi": "Vaalea"
+    },
+    "lite": {
+      "et": "Kergrežiim",
+      "en": "Lite mode",
+      "ru": "Облегчённый режим",
+      "lv": "Viegls režīms",
+      "lt": "Lengvas režimas",
+      "fi": "Kevyt tila"
+    },
+    "map": {
+      "et": "Kaart",
+      "en": "Map",
+      "ru": "Карта",
+      "lv": "Karte",
+      "lt": "Žemėlapis",
+      "fi": "Kartta"
+    },
+    "markets": {
+      "et": "Turud",
+      "en": "Markets",
+      "ru": "Рынки",
+      "lv": "Tirgi",
+      "lt": "Rinkos",
+      "fi": "Markkinat"
+    },
+    "natural": {
+      "et": "Loodussündmused",
+      "en": "Natural events",
+      "ru": "Природные события",
+      "lv": "Dabas notikumi",
+      "lt": "Gamtos įvykiai",
+      "fi": "Luonnontapahtumat"
+    },
+    "news": {
+      "et": "Uudised",
+      "en": "News",
+      "ru": "Новости",
+      "lv": "Ziņas",
+      "lt": "Naujienos",
+      "fi": "Uutiset"
+    },
+    "news-events": {
+      "et": "Uudissündmused",
+      "en": "News events",
+      "ru": "Новостные события",
+      "lv": "Ziņu notikumi",
+      "lt": "Naujienų įvykiai",
+      "fi": "Uutistapahtumat"
+    },
+    "none": {
+      "et": "Puudub",
+      "en": "None",
+      "ru": "Нет",
+      "lv": "Nav",
+      "lt": "Nėra",
+      "fi": "Ei mitään"
+    },
+    "off": {
+      "et": "Väljas",
+      "en": "Off",
+      "ru": "Выключено",
+      "lv": "Izslēgts",
+      "lt": "Išjungta",
+      "fi": "Pois"
+    },
+    "on": {
+      "et": "Sees",
+      "en": "On",
+      "ru": "Включено",
+      "lv": "Ieslēgts",
+      "lt": "Įjungta",
+      "fi": "Päällä"
+    },
+    "portrait": {
+      "et": "Püstine",
+      "en": "Portrait",
+      "ru": "Портретная",
+      "lv": "Vertikāla",
+      "lt": "Stačia",
+      "fi": "Pysty"
+    },
+    "push": {
+      "et": "Tõuketeade",
+      "en": "Push notification",
+      "ru": "Push-уведомление",
+      "lv": "Push paziņojums",
+      "lt": "Push pranešimas",
+      "fi": "Push-ilmoitus"
+    },
+    "ru": {
+      "et": "vene",
+      "en": "Russian",
+      "ru": "русский",
+      "lv": "krievu",
+      "lt": "rusų",
+      "fi": "venäjä"
+    },
+    "ships": {
+      "et": "Laevad",
+      "en": "Ships",
+      "ru": "Суда",
+      "lv": "Kuģi",
+      "lt": "Laivai",
+      "fi": "Laivat"
+    },
+    "signals": {
+      "et": "Signaalid",
+      "en": "Signals",
+      "ru": "Сигналы",
+      "lv": "Signāli",
+      "lt": "Signalai",
+      "fi": "Signaalit"
+    },
+    "smart": {
+      "et": "Nutikas",
+      "en": "Smart",
+      "ru": "Умный",
+      "lv": "Vieds",
+      "lt": "Išmanus",
+      "fi": "Älykäs"
+    },
+    "spot": {
+      "et": "Börsihind",
+      "en": "Spot price",
+      "ru": "Биржевая цена",
+      "lv": "Biržas cena",
+      "lt": "Biržos kaina",
+      "fi": "Pörssihinta"
+    },
+    "system": {
+      "et": "Süsteemi järgi",
+      "en": "Follow system",
+      "ru": "Как в системе",
+      "lv": "Pēc sistēmas",
+      "lt": "Pagal sistemą",
+      "fi": "Järjestelmän mukaan"
+    },
+    "ticker": {
+      "et": "Uudisteriba",
+      "en": "Ticker",
+      "ru": "Бегущая строка",
+      "lv": "Ziņu josla",
+      "lt": "Žinių juosta",
+      "fi": "Uutisnauha"
+    },
+    "transport": {
+      "et": "Transport",
+      "en": "Transport",
+      "ru": "Транспорт",
+      "lv": "Transports",
+      "lt": "Transportas",
+      "fi": "Liikenne"
+    },
+    "weather": {
+      "et": "Ilm",
+      "en": "Weather",
+      "ru": "Погода",
+      "lv": "Laikapstākļi",
+      "lt": "Orai",
+      "fi": "Sää"
+    },
+    "weather-alerts": {
+      "et": "Ilmahoiatused",
+      "en": "Weather warnings",
+      "ru": "Метеопредупреждения",
+      "lv": "Laikapstākļu brīdinājumi",
+      "lt": "Orų įspėjimai",
+      "fi": "Säävaroitukset"
+    },
+    "wildfires": {
+      "et": "Aktiivsed tulekahjud",
+      "en": "Active fires",
+      "ru": "Активные пожары",
+      "lv": "Aktīvi ugunsgrēki",
+      "lt": "Aktyvūs gaisrai",
+      "fi": "Aktiiviset palot"
+    },
+    "world-event": {
+      "et": "Maailmasündmus",
+      "en": "World event",
+      "ru": "Мировое событие",
+      "lv": "Pasaules notikums",
+      "lt": "Pasaulio įvykis",
+      "fi": "Maailman tapahtuma"
+    },
+    "true": {
+      "et": "Jah",
+      "en": "Yes",
+      "ru": "Да",
+      "lv": "Jā",
+      "lt": "Taip",
+      "fi": "Kyllä"
+    },
+    "false": {
+      "et": "Ei",
+      "en": "No",
+      "ru": "Нет",
+      "lv": "Nē",
+      "lt": "Ne",
+      "fi": "Ei"
+    }
+  },
+  "aliases": {
+    "push.quietHours.from": "notifications.quietHours.from",
+    "push.quietHours.to": "notifications.quietHours.to",
+    "device-analytics.enabled": "analytics.enabled"
+  },
+  "sections": {
+    "display": {
+      "label": {
+        "et": "Kuva ja keel",
+        "en": "Display and language",
+        "ru": "Экран и язык",
+        "lv": "Attēlojums un valoda",
+        "lt": "Rodymas ir kalba",
+        "fi": "Näyttö ja kieli"
+      },
+      "help": {
+        "et": "Kasutajaliidese keel, välimus ja ligipääsetavuse eelistused.",
+        "en": "Interface language, appearance and accessibility preferences.",
+        "ru": "Язык интерфейса, внешний вид и специальные возможности.",
+        "lv": "Saskarnes valoda, izskats un pieejamības izvēles.",
+        "lt": "Sąsajos kalba, išvaizda ir prieinamumo nuostatos.",
+        "fi": "Käyttöliittymän kieli, ulkoasu ja esteettömyysasetukset."
+      }
+    },
+    "privacy": {
+      "label": {
+        "et": "Privaatsus",
+        "en": "Privacy",
+        "ru": "Конфиденциальность",
+        "lv": "Privātums",
+        "lt": "Privatumas",
+        "fi": "Tietosuoja"
+      },
+      "help": {
+        "et": "Lugemisajalugu ja analüütika nõusolek on eraldi valikud.",
+        "en": "Reading history and analytics consent are separate choices.",
+        "ru": "История чтения и согласие на аналитику — разные настройки.",
+        "lv": "Lasīšanas vēsture un analītikas piekrišana ir atsevišķas izvēles.",
+        "lt": "Skaitymo istorija ir analitikos sutikimas yra atskiri pasirinkimai.",
+        "fi": "Lukuhistoria ja analytiikkalupa ovat erillisiä valintoja."
+      }
+    },
+    "email": {
+      "label": {
+        "et": "E-post",
+        "en": "Email",
+        "ru": "Электронная почта",
+        "lv": "E-pasts",
+        "lt": "El. paštas",
+        "fi": "Sähköposti"
+      },
+      "help": {
+        "et": "Vali saadetavate e-kirjade liigid; edastus sõltub teenuse saadavusest.",
+        "en": "Choose email categories; delivery depends on service availability.",
+        "ru": "Выберите виды писем; доставка зависит от доступности службы.",
+        "lv": "Izvēlieties e-pasta veidus; piegāde atkarīga no pakalpojuma.",
+        "lt": "Pasirinkite laiškų tipus; pristatymas priklauso nuo paslaugos.",
+        "fi": "Valitse sähköpostiluokat; toimitus riippuu palvelun saatavuudesta."
+      }
+    },
+    "push": {
+      "label": {
+        "et": "Tõuketeated",
+        "en": "Push notifications",
+        "ru": "Push-уведомления",
+        "lv": "Push paziņojumi",
+        "lt": "Push pranešimai",
+        "fi": "Push-ilmoitukset"
+      },
+      "help": {
+        "et": "Vali kategooriad; brauser küsib teadete kuvamiseks eraldi luba.",
+        "en": "Choose categories; the browser separately asks permission to show notifications.",
+        "ru": "Выберите категории; браузер отдельно запросит разрешение на показ.",
+        "lv": "Izvēlieties kategorijas; pārlūks atsevišķi prasa rādīšanas atļauju.",
+        "lt": "Pasirinkite kategorijas; naršyklė atskirai prašo leidimo rodyti.",
+        "fi": "Valitse luokat; selain pyytää erikseen luvan näyttää ilmoitukset."
+      }
+    },
+    "analytics": {
+      "label": {
+        "et": "Analüütika nõusolek",
+        "en": "Analytics consent",
+        "ru": "Согласие на аналитику",
+        "lv": "Piekrišana analītikai",
+        "lt": "Sutikimas analitikai",
+        "fi": "Analytiikkalupa"
+      },
+      "help": {
+        "et": "Nõusolek on vabatahtlik ja vaikimisi välja lülitatud.",
+        "en": "Consent is optional and disabled by default.",
+        "ru": "Согласие добровольное и по умолчанию выключено.",
+        "lv": "Piekrišana ir brīvprātīga un pēc noklusējuma izslēgta.",
+        "lt": "Sutikimas savanoriškas ir pagal numatymą išjungtas.",
+        "fi": "Lupa on vapaaehtoinen ja oletuksena pois käytöstä."
+      }
+    },
+    "forecast": {
+      "label": {
+        "et": "Elektriprognoosi teated",
+        "en": "Electricity forecast alerts",
+        "ru": "Уведомления прогноза электричества",
+        "lv": "Elektrības prognozes paziņojumi",
+        "lt": "Elektros prognozės pranešimai",
+        "fi": "Sähköennusteen ilmoitukset"
+      },
+      "help": {
+        "et": "Teatamiseks peavad täidetud olema mõlemad muutuse piirid.",
+        "en": "Both change thresholds must be met for a notification.",
+        "ru": "Для уведомления должны выполниться оба порога изменения.",
+        "lv": "Paziņojumam jāsasniedz abi izmaiņas sliekšņi.",
+        "lt": "Pranešimui turi būti pasiektos abi pokyčio ribos.",
+        "fi": "Ilmoitusta varten molempien muutosrajojen on täytyttävä."
+      }
+    },
+    "device-display": {
+      "label": {
+        "et": "Seadme ekraan",
+        "en": "Device display",
+        "ru": "Экран устройства",
+        "lv": "Ierīces ekrāns",
+        "lt": "Įrenginio ekranas",
+        "fi": "Laitteen näyttö"
+      },
+      "help": {
+        "et": "Seotud ekraani kuvaeelistused; riistvaratugi võib erineda.",
+        "en": "Display preferences for a paired screen; hardware support may vary.",
+        "ru": "Настройки сопряжённого экрана; поддержка оборудования может отличаться.",
+        "lv": "Pārī savienota ekrāna izvēles; aparatūras atbalsts var atšķirties.",
+        "lt": "Susieto ekrano nuostatos; aparatinės įrangos parama gali skirtis.",
+        "fi": "Paritetun näytön asetukset; laitetuki voi vaihdella."
+      }
+    },
+    "device-analytics": {
+      "label": {
+        "et": "Seadme analüütika",
+        "en": "Device analytics",
+        "ru": "Аналитика устройства",
+        "lv": "Ierīces analītika",
+        "lt": "Įrenginio analitika",
+        "fi": "Laitteen analytiikka"
+      },
+      "help": {
+        "et": "Seade pärib omaniku nõusoleku; muuta saab omanik oma kontol.",
+        "en": "The device inherits owner consent; the owner changes it in their account.",
+        "ru": "Устройство наследует согласие владельца; меняет его владелец в аккаунте.",
+        "lv": "Ierīce pārmanto īpašnieka piekrišanu; to maina īpašnieks savā kontā.",
+        "lt": "Įrenginys paveldi savininko sutikimą; jį keičia savininkas paskyroje.",
+        "fi": "Laite perii omistajan luvan; omistaja muuttaa sitä tilillään."
+      }
+    },
+    "location": {
+      "label": {
+        "et": "Asukoht",
+        "en": "Location",
+        "ru": "Местоположение",
+        "lv": "Atrašanās vieta",
+        "lt": "Vieta",
+        "fi": "Sijainti"
+      },
+      "help": {
+        "et": "Kohaliku info, ilma ja ajavööndi vaikevalikud.",
+        "en": "Defaults for local information, weather and time zone.",
+        "ru": "Настройки местных сведений, погоды и часового пояса.",
+        "lv": "Vietējās informācijas, laikapstākļu un laika joslas noklusējumi.",
+        "lt": "Vietinės informacijos, orų ir laiko juostos nuostatos.",
+        "fi": "Paikallistietojen, sään ja aikavyöhykkeen oletukset."
+      }
+    },
+    "features": {
+      "label": {
+        "et": "Töölaua paneelid",
+        "en": "Dashboard panels",
+        "ru": "Панели обзора",
+        "lv": "Pārskata paneļi",
+        "lt": "Apžvalgos skydeliai",
+        "fi": "Koontinäytön paneelit"
+      },
+      "help": {
+        "et": "Paneelide saadavus sõltub konto ja seadme võimalustest.",
+        "en": "Panel availability depends on your account and device capabilities.",
+        "ru": "Доступность панелей зависит от возможностей аккаунта и устройства.",
+        "lv": "Paneļu pieejamība atkarīga no konta un ierīces iespējām.",
+        "lt": "Skydelių prieinamumas priklauso nuo paskyros ir įrenginio galimybių.",
+        "fi": "Paneelien saatavuus riippuu tilisi ja laitteesi ominaisuuksista."
+      }
+    },
+    "news": {
+      "label": {
+        "et": "Uudised",
+        "en": "News",
+        "ru": "Новости",
+        "lv": "Ziņas",
+        "lt": "Naujienos",
+        "fi": "Uutiset"
+      },
+      "help": {
+        "et": "Allikad, keeled, teemad ja isiklikud peitmisvalikud.",
+        "en": "Sources, languages, topics and personal hiding preferences.",
+        "ru": "Источники, языки, темы и личные настройки скрытия.",
+        "lv": "Avoti, valodas, tēmas un personīgās slēpšanas izvēles.",
+        "lt": "Šaltiniai, kalbos, temos ir asmeninės slėpimo nuostatos.",
+        "fi": "Lähteet, kielet, aiheet ja omat piilotusvalinnat."
+      }
+    },
+    "energy": {
+      "label": {
+        "et": "Elekter",
+        "en": "Electricity",
+        "ru": "Электричество",
+        "lv": "Elektrība",
+        "lt": "Elektra",
+        "fi": "Sähkö"
+      },
+      "help": {
+        "et": "Lepingu andmed lõpphinna arvutamiseks; energiahinnad on ilma käibemaksuta.",
+        "en": "Contract details for final prices; energy inputs exclude VAT.",
+        "ru": "Данные договора для итоговой цены; входные цены без НДС.",
+        "lv": "Līguma dati gala cenai; ievades enerģijas cenas bez PVN.",
+        "lt": "Sutarties duomenys galutinei kainai; energijos įvestys be PVM.",
+        "fi": "Sopimustiedot loppuhinnalle; energian syötearvot ilman arvonlisäveroa."
+      }
+    },
+    "markets": {
+      "label": {
+        "et": "Turud",
+        "en": "Markets",
+        "ru": "Рынки",
+        "lv": "Tirgi",
+        "lt": "Rinkos",
+        "fi": "Markkinat"
+      },
+      "help": {
+        "et": "Jälgimisnimekiri ja kuvaeelistused; saadavus sõltub andmeallikast.",
+        "en": "Watchlist and display preferences; availability depends on the source.",
+        "ru": "Список наблюдения и вид; доступность зависит от источника.",
+        "lv": "Vērošanas saraksts un attēlojums; pieejamība atkarīga no avota.",
+        "lt": "Stebėjimo sąrašas ir rodymas; prieinamumas priklauso nuo šaltinio.",
+        "fi": "Seurantalista ja näyttöasetukset; saatavuus riippuu lähteestä."
+      }
+    },
+    "map": {
+      "label": {
+        "et": "Kaart",
+        "en": "Map",
+        "ru": "Карта",
+        "lv": "Karte",
+        "lt": "Žemėlapis",
+        "fi": "Kartta"
+      },
+      "help": {
+        "et": "Kaardi esialgne vaade, kihid ja huvipiirkonnad.",
+        "en": "Initial map view, layers and regions of interest.",
+        "ru": "Начальный вид карты, слои и интересующие регионы.",
+        "lv": "Sākotnējais kartes skats, slāņi un interešu reģioni.",
+        "lt": "Pradinis žemėlapio vaizdas, sluoksniai ir dominantys regionai.",
+        "fi": "Kartan aloitusnäkymä, tasot ja kiinnostavat alueet."
+      }
+    },
+    "transport": {
+      "label": {
+        "et": "Transport",
+        "en": "Transport",
+        "ru": "Транспорт",
+        "lv": "Transports",
+        "lt": "Transportas",
+        "fi": "Liikenne"
+      },
+      "help": {
+        "et": "Valitud peatused ilmuvad väljumiste ülevaates.",
+        "en": "Selected stops appear in your departures overview.",
+        "ru": "Выбранные остановки появляются в обзоре отправлений.",
+        "lv": "Izvēlētās pieturas parādās atiešanu pārskatā.",
+        "lt": "Pasirinktos stotelės rodomos išvykimų apžvalgoje.",
+        "fi": "Valitut pysäkit näkyvät lähtöjen yleiskatsauksessa."
+      }
+    },
+    "notifications": {
+      "label": {
+        "et": "Teavitused",
+        "en": "Notifications",
+        "ru": "Уведомления",
+        "lv": "Paziņojumi",
+        "lt": "Pranešimai",
+        "fi": "Ilmoitukset"
+      },
+      "help": {
+        "et": "Hinnapiirid ja ajastus ei anna brauseri ega e-posti luba.",
+        "en": "Thresholds and schedules do not grant browser or email permission.",
+        "ru": "Пороги и расписания не дают разрешения браузера или почты.",
+        "lv": "Sliekšņi un grafiki nedod pārlūka vai e-pasta atļauju.",
+        "lt": "Ribos ir tvarkaraščiai nesuteikia naršyklės ar el. pašto leidimo.",
+        "fi": "Rajat ja ajastukset eivät anna selain- tai sähköpostilupaa."
+      }
+    }
+  },
+  "fields": {
+    "device.nightMode.brightness": {
+      "label": {
+        "et": "Öine heledus",
+        "en": "Night brightness",
+        "ru": "Ночная яркость",
+        "lv": "Nakts spilgtums",
+        "lt": "Nakties ryškumas",
+        "fi": "Yökirkkaus"
+      },
+      "help": {
+        "et": "Öörežiimi soovitud heledus protsentides, kui tugi on olemas.",
+        "en": "Desired night brightness percentage when supported.",
+        "ru": "Желаемая ночная яркость в процентах при наличии поддержки.",
+        "lv": "Vēlamais nakts spilgtums procentos, ja ir atbalsts.",
+        "lt": "Pageidaujamas nakties ryškumas procentais, jei palaikoma.",
+        "fi": "Toivottu yökirkkaus prosentteina, jos tuettu."
+      }
+    },
+    "device.dayBrightness": {
+      "label": {
+        "et": "Päevane heledus",
+        "en": "Day brightness",
+        "ru": "Дневная яркость",
+        "lv": "Dienas spilgtums",
+        "lt": "Dienos ryškumas",
+        "fi": "Päiväkirkkaus"
+      },
+      "help": {
+        "et": "Päevase vaate soovitud heledus protsentides.",
+        "en": "Desired daytime display brightness percentage.",
+        "ru": "Желаемая дневная яркость экрана в процентах.",
+        "lv": "Vēlamais dienas ekrāna spilgtums procentos.",
+        "lt": "Pageidaujamas dienos ekrano ryškumas procentais.",
+        "fi": "Päivänäytön toivottu kirkkaus prosentteina."
+      }
+    },
+    "device.performance": {
+      "label": {
+        "et": "Jõudlusrežiim",
+        "en": "Performance mode",
+        "ru": "Режим производительности",
+        "lv": "Veiktspējas režīms",
+        "lt": "Našumo režimas",
+        "fi": "Suorituskykytila"
+      },
+      "help": {
+        "et": "Automaatne valik jätab sobiva koormuse valimise ekraanile.",
+        "en": "Automatic lets the display choose an appropriate workload.",
+        "ru": "Автоматический режим оставляет выбор нагрузки экрану.",
+        "lv": "Automātiskais režīms ļauj ekrānam izvēlēties slodzi.",
+        "lt": "Automatinis režimas leidžia ekranui pasirinkti apkrovą.",
+        "fi": "Automaattinen antaa näytön valita sopivan kuormituksen."
+      }
+    },
+    "device.burnInProtection": {
+      "label": {
+        "et": "Sissepõlemise kaitse",
+        "en": "Burn-in protection",
+        "ru": "Защита от выгорания",
+        "lv": "Aizsardzība pret iedegšanu",
+        "lt": "Apsauga nuo išdegimo",
+        "fi": "Kiinnipalamissuoja"
+      },
+      "help": {
+        "et": "Salvesta eelistus, et püsiva pildi asukoht veidi muutuks.",
+        "en": "Request slight shifts of persistent screen content.",
+        "ru": "Запрашивает небольшое смещение постоянного изображения.",
+        "lv": "Pieprasa nelielas pastāvīgā attēla nobīdes.",
+        "lt": "Prašo nedidelių pastovaus vaizdo poslinkių.",
+        "fi": "Pyydä pysyvän näyttösisällön pientä siirtämistä."
+      }
+    },
+    "device.scenes[].type": {
+      "label": {
+        "et": "Stseeni tüüp",
+        "en": "Scene type",
+        "ru": "Тип сцены",
+        "lv": "Ainas tips",
+        "lt": "Scenos tipas",
+        "fi": "Näkymän tyyppi"
+      },
+      "help": {
+        "et": "Iga stseeni tüüp tohib loendis olla ainult ühe korra.",
+        "en": "Each scene type may occur only once in the list.",
+        "ru": "Каждый тип сцены допускается в списке только один раз.",
+        "lv": "Katrs ainas tips sarakstā drīkst būt tikai vienu reizi.",
+        "lt": "Kiekvienas scenos tipas sąraše gali būti tik kartą.",
+        "fi": "Kukin näkymätyyppi saa esiintyä luettelossa vain kerran."
+      }
+    },
+    "device.scenes[].enabled": {
+      "label": {
+        "et": "Stseen lubatud",
+        "en": "Scene enabled",
+        "ru": "Сцена включена",
+        "lv": "Aina ieslēgta",
+        "lt": "Scena įjungta",
+        "fi": "Näkymä käytössä"
+      },
+      "help": {
+        "et": "Lubatud stseen vajab ka vastava sisu saadavust.",
+        "en": "An enabled scene also needs its content to be available.",
+        "ru": "Включённой сцене также нужны доступные данные.",
+        "lv": "Ieslēgtai ainai vajadzīgs arī pieejams saturs.",
+        "lt": "Įjungtai scenai taip pat būtinas prieinamas turinys.",
+        "fi": "Käytössä oleva näkymä tarvitsee myös saatavilla olevaa sisältöä."
+      }
+    },
+    "device.scenes[].durationSec": {
+      "label": {
+        "et": "Stseeni kestus",
+        "en": "Scene duration",
+        "ru": "Длительность сцены",
+        "lv": "Ainas ilgums",
+        "lt": "Scenos trukmė",
+        "fi": "Näkymän kesto"
+      },
+      "help": {
+        "et": "Kestus sekundites; eri stseenidel võivad olla erinevad vaikeväärtused.",
+        "en": "Duration in seconds; different scenes may have different defaults.",
+        "ru": "Длительность в секундах; у разных сцен могут быть разные значения.",
+        "lv": "Ilgums sekundēs; dažādām ainām var būt atšķirīgi noklusējumi.",
+        "lt": "Trukmė sekundėmis; skirtingos scenos gali turėti skirtingus numatymus.",
+        "fi": "Kesto sekunteina; eri näkymillä voi olla eri oletusarvot."
+      }
+    },
+    "device.nightMode.enabled": {
+      "label": {
+        "et": "Öörežiim",
+        "en": "Night mode",
+        "ru": "Ночной режим",
+        "lv": "Nakts režīms",
+        "lt": "Nakties režimas",
+        "fi": "Yötila"
+      },
+      "help": {
+        "et": "Luba ekraani seadistatud öörežiim.",
+        "en": "Enable the display's configured night mode.",
+        "ru": "Включает настроенный ночной режим экрана.",
+        "lv": "Ieslēdz konfigurēto ekrāna nakts režīmu.",
+        "lt": "Įjungia nustatytą ekrano nakties režimą.",
+        "fi": "Ota näytön määritetty yötila käyttöön."
+      }
+    },
+    "device.nightMode.from": {
+      "label": {
+        "et": "Öörežiimi algus",
+        "en": "Night mode start",
+        "ru": "Начало ночного режима",
+        "lv": "Nakts režīma sākums",
+        "lt": "Nakties režimo pradžia",
+        "fi": "Yötilan alku"
+      },
+      "help": {
+        "et": "Öörežiimi algus omaniku kohalikus ajas.",
+        "en": "Night-mode start in the owner's local time.",
+        "ru": "Начало ночного режима по местному времени владельца.",
+        "lv": "Nakts režīma sākums īpašnieka vietējā laikā.",
+        "lt": "Nakties režimo pradžia savininko vietos laiku.",
+        "fi": "Yötilan alku omistajan paikallisajassa."
+      }
+    },
+    "device.nightMode.to": {
+      "label": {
+        "et": "Öörežiimi lõpp",
+        "en": "Night mode end",
+        "ru": "Конец ночного режима",
+        "lv": "Nakts režīma beigas",
+        "lt": "Nakties režimo pabaiga",
+        "fi": "Yötilan loppu"
+      },
+      "help": {
+        "et": "Öörežiimi lõpp võib olla järgmisel päeval.",
+        "en": "Night mode may end on the following day.",
+        "ru": "Ночной режим может закончиться на следующий день.",
+        "lv": "Nakts režīms var beigties nākamajā dienā.",
+        "lt": "Nakties režimas gali baigtis kitą dieną.",
+        "fi": "Yötila voi päättyä seuraavana päivänä."
+      }
+    },
+    "device.nightMode.behaviour": {
+      "label": {
+        "et": "Öörežiimi käitumine",
+        "en": "Night mode behaviour",
+        "ru": "Поведение ночного режима",
+        "lv": "Nakts režīma darbība",
+        "lt": "Nakties režimo veikimas",
+        "fi": "Yötilan toiminta"
+      },
+      "help": {
+        "et": "Vali hämardamine, ainult kell või väljalülitatud ekraan.",
+        "en": "Choose dimming, clock only or screen off.",
+        "ru": "Выберите затемнение, только часы или выключенный экран.",
+        "lv": "Izvēlieties aptumšošanu, tikai pulksteni vai izslēgtu ekrānu.",
+        "lt": "Pasirinkite pritemdymą, tik laikrodį arba išjungtą ekraną.",
+        "fi": "Valitse himmennys, pelkkä kello tai näytön sammutus."
+      }
+    },
+    "device.orientation": {
+      "label": {
+        "et": "Ekraani asend",
+        "en": "Screen orientation",
+        "ru": "Ориентация экрана",
+        "lv": "Ekrāna orientācija",
+        "lt": "Ekrano orientacija",
+        "fi": "Näytön suunta"
+      },
+      "help": {
+        "et": "Vali püst- või rõhtpaigutus.",
+        "en": "Choose portrait or landscape layout.",
+        "ru": "Выберите портретное или альбомное расположение.",
+        "lv": "Izvēlieties vertikālu vai horizontālu izkārtojumu.",
+        "lt": "Pasirinkite stačią arba gulsčią išdėstymą.",
+        "fi": "Valitse pysty- tai vaaka-asettelu."
+      }
+    },
+    "device.rotationDegrees": {
+      "label": {
+        "et": "Ekraani pöördenurk",
+        "en": "Screen rotation",
+        "ru": "Поворот экрана",
+        "lv": "Ekrāna pagrieziens",
+        "lt": "Ekrano pasukimas",
+        "fi": "Näytön kierto"
+      },
+      "help": {
+        "et": "Soovitud pöördenurk kraadides; riistvaratugi kontrollitakse eraldi.",
+        "en": "Desired rotation in degrees; hardware support is checked separately.",
+        "ru": "Желаемый поворот в градусах; поддержка проверяется отдельно.",
+        "lv": "Vēlamais pagrieziens grādos; aparatūras atbalstu pārbauda atsevišķi.",
+        "lt": "Pageidaujamas pasukimas laipsniais; aparatinė parama tikrinama atskirai.",
+        "fi": "Toivottu kierto asteina; laitetuki tarkistetaan erikseen."
+      }
+    },
+    "device.screenSize.widthPx": {
+      "label": {
+        "et": "Ekraani laius",
+        "en": "Screen width",
+        "ru": "Ширина экрана",
+        "lv": "Ekrāna platums",
+        "lt": "Ekrano plotis",
+        "fi": "Näytön leveys"
+      },
+      "help": {
+        "et": "Seadistatud laius pikslites; vaikimisi väärtus pole riistvaramõõtmine.",
+        "en": "Configured width in pixels; the default is not a hardware measurement.",
+        "ru": "Настроенная ширина в пикселях; значение по умолчанию не измерение.",
+        "lv": "Konfigurētais platums pikseļos; noklusējums nav aparatūras mērījums.",
+        "lt": "Nustatytas plotis pikseliais; numatytoji reikšmė nėra matavimas.",
+        "fi": "Määritetty leveys pikseleinä; oletus ei ole laitemittaus."
+      }
+    },
+    "device.screenSize.heightPx": {
+      "label": {
+        "et": "Ekraani kõrgus",
+        "en": "Screen height",
+        "ru": "Высота экрана",
+        "lv": "Ekrāna augstums",
+        "lt": "Ekrano aukštis",
+        "fi": "Näytön korkeus"
+      },
+      "help": {
+        "et": "Seadistatud kõrgus pikslites; kontrolli oma ekraani andmeid.",
+        "en": "Configured height in pixels; check your screen's specifications.",
+        "ru": "Настроенная высота в пикселях; сверьте параметры экрана.",
+        "lv": "Konfigurētais augstums pikseļos; pārbaudiet ekrāna parametrus.",
+        "lt": "Nustatytas aukštis pikseliais; patikrinkite ekrano duomenis.",
+        "fi": "Määritetty korkeus pikseleinä; tarkista näyttösi tiedot."
+      }
+    },
+    "device.screenSize.diagonalInch": {
+      "label": {
+        "et": "Ekraani diagonaal",
+        "en": "Screen diagonal",
+        "ru": "Диагональ экрана",
+        "lv": "Ekrāna diagonāle",
+        "lt": "Ekrano įstrižainė",
+        "fi": "Näytön lävistäjä"
+      },
+      "help": {
+        "et": "Käsitsi määratud diagonaal tollides; null tähendab teadmata.",
+        "en": "Manually configured diagonal in inches; null means unknown.",
+        "ru": "Диагональ в дюймах задаётся вручную; null означает неизвестно.",
+        "lv": "Manuāli iestatīta diagonāle collās; null nozīmē nezināmu.",
+        "lt": "Rankiniu būdu nustatyta įstrižainė coliais; null reiškia nežinomą.",
+        "fi": "Käsin asetettu lävistäjä tuumina; null tarkoittaa tuntematonta."
+      }
+    },
+    "device.scenes": {
+      "label": {
+        "et": "Ekraani stseenid",
+        "en": "Display scenes",
+        "ru": "Сцены экрана",
+        "lv": "Ekrāna ainas",
+        "lt": "Ekrano scenos",
+        "fi": "Näyttönäkymät"
+      },
+      "help": {
+        "et": "Vali ekraanil näidatavad vaated ja nende kestus.",
+        "en": "Choose the views shown on the display and their duration.",
+        "ru": "Выберите показываемые на экране виды и их длительность.",
+        "lv": "Izvēlieties ekrāna skatus un to ilgumu.",
+        "lt": "Pasirinkite ekrane rodomus rodinius ir jų trukmę.",
+        "fi": "Valitse näytön näkymät ja niiden kesto."
+      }
+    },
+    "device.sceneOrder": {
+      "label": {
+        "et": "Stseenide järjekord",
+        "en": "Scene order",
+        "ru": "Порядок сцен",
+        "lv": "Ainu secība",
+        "lt": "Scenų tvarka",
+        "fi": "Näkymien järjestys"
+      },
+      "help": {
+        "et": "Vali nutikas järjestus või seadistatud püsijärjekord.",
+        "en": "Choose smart ordering or the configured fixed order.",
+        "ru": "Выберите умный или настроенный фиксированный порядок.",
+        "lv": "Izvēlieties viedo vai konfigurēto fiksēto secību.",
+        "lt": "Pasirinkite išmanią arba nustatytą fiksuotą tvarką.",
+        "fi": "Valitse älykäs tai määritetty kiinteä järjestys."
+      }
+    },
+    "device.fixedZones.top": {
+      "label": {
+        "et": "Püsiv ülaosa",
+        "en": "Fixed top area",
+        "ru": "Постоянная верхняя область",
+        "lv": "Pastāvīgā augšējā zona",
+        "lt": "Pastovi viršutinė sritis",
+        "fi": "Kiinteä yläalue"
+      },
+      "help": {
+        "et": "Ülaosa sisaldab kella, ilma ja elektrihinda.",
+        "en": "The top area contains the clock, weather and electricity price.",
+        "ru": "Верхняя область содержит часы, погоду и цену электричества.",
+        "lv": "Augšējā zona satur pulksteni, laikapstākļus un elektrības cenu.",
+        "lt": "Viršutinėje srityje yra laikrodis, orai ir elektros kaina.",
+        "fi": "Yläalue sisältää kellon, sään ja sähkön hinnan."
+      }
+    },
+    "device.fixedZones.bottom": {
+      "label": {
+        "et": "Püsiv alaosa",
+        "en": "Fixed bottom area",
+        "ru": "Постоянная нижняя область",
+        "lv": "Pastāvīgā apakšējā zona",
+        "lt": "Pastovi apatinė sritis",
+        "fi": "Kiinteä ala-alue"
+      },
+      "help": {
+        "et": "Vali uudisteriba või peida püsiv alaosa.",
+        "en": "Choose a ticker or hide the fixed bottom area.",
+        "ru": "Выберите бегущую строку или скройте нижнюю область.",
+        "lv": "Izvēlieties ziņu joslu vai paslēpiet apakšējo zonu.",
+        "lt": "Pasirinkite žinių juostą arba paslėpkite apatinę sritį.",
+        "fi": "Valitse uutisnauha tai piilota kiinteä ala-alue."
+      }
+    },
+    "device.idleReturnSec": {
+      "label": {
+        "et": "Tagasipöördumise viivitus",
+        "en": "Idle return delay",
+        "ru": "Задержка возврата",
+        "lv": "Atgriešanās aizkave",
+        "lt": "Grįžimo delsa",
+        "fi": "Paluuviive"
+      },
+      "help": {
+        "et": "Tegevusetuse sekundid enne automaatsele vaatele naasmist.",
+        "en": "Idle seconds before returning to the automatic view.",
+        "ru": "Секунды бездействия до возврата к автоматическому виду.",
+        "lv": "Dīkstāves sekundes pirms atgriešanās automātiskajā skatā.",
+        "lt": "Neveiklos sekundės iki grįžimo į automatinį rodinį.",
+        "fi": "Toimettomuusaika sekunteina ennen paluuta automaattinäkymään."
+      }
+    },
+    "email.categories.digest": {
+      "label": {
+        "et": "Hommikukokkuvõte e-postiga",
+        "en": "Digest email",
+        "ru": "Обзор по почте",
+        "lv": "Apskats e-pastā",
+        "lt": "Apžvalga el. paštu",
+        "fi": "Kooste sähköpostitse"
+      },
+      "help": {
+        "et": "Saada lubatud hommikukokkuvõte seadistatud e-postiteenusega.",
+        "en": "Send an opted-in digest through configured email delivery.",
+        "ru": "Отправляет разрешённый обзор через настроенную почту.",
+        "lv": "Sūta atļauto apskatu ar konfigurēto e-pasta pakalpojumu.",
+        "lt": "Siunčia leistą apžvalgą per sukonfigūruotą el. paštą.",
+        "fi": "Lähetä sallittu kooste määritetyllä sähköpostipalvelulla."
+      }
+    },
+    "email.categories.alerts": {
+      "label": {
+        "et": "Teated e-postiga",
+        "en": "Alert email",
+        "ru": "Уведомления по почте",
+        "lv": "Paziņojumi e-pastā",
+        "lt": "Pranešimai el. paštu",
+        "fi": "Ilmoitukset sähköpostitse"
+      },
+      "help": {
+        "et": "Saada sinu lubatud teated e-postiga.",
+        "en": "Send your opted-in alerts by email.",
+        "ru": "Отправляет разрешённые вами уведомления по почте.",
+        "lv": "Sūta jūsu atļautos paziņojumus e-pastā.",
+        "lt": "Siunčia jūsų leistus pranešimus el. paštu.",
+        "fi": "Lähetä sallimasi ilmoitukset sähköpostitse."
+      }
+    },
+    "email.categories.invites": {
+      "label": {
+        "et": "Kutsed e-postiga",
+        "en": "Invitation email",
+        "ru": "Приглашения по почте",
+        "lv": "Ielūgumi e-pastā",
+        "lt": "Kvietimai el. paštu",
+        "fi": "Kutsut sähköpostitse"
+      },
+      "help": {
+        "et": "Võta vastu leibkonna kutsete e-kirju.",
+        "en": "Receive household invitation emails.",
+        "ru": "Получать письма с приглашениями в домохозяйство.",
+        "lv": "Saņemt mājsaimniecības ielūgumus e-pastā.",
+        "lt": "Gauti namų ūkio kvietimus el. paštu.",
+        "fi": "Vastaanota kotitalouden kutsuja sähköpostitse."
+      }
+    },
+    "email.categories.weeklyRecap": {
+      "label": {
+        "et": "Nädalakokkuvõte e-postiga",
+        "en": "Weekly recap email",
+        "ru": "Недельный обзор по почте",
+        "lv": "Nedēļas apskats e-pastā",
+        "lt": "Savaitės apžvalga el. paštu",
+        "fi": "Viikkokooste sähköpostitse"
+      },
+      "help": {
+        "et": "Salvestab eelistuse; automaatne nädalakokkuvõte pole veel saadaval.",
+        "en": "Saves the preference; automatic weekly recaps are not yet available.",
+        "ru": "Сохраняет выбор; автоматический недельный обзор пока недоступен.",
+        "lv": "Saglabā izvēli; automātisks nedēļas apskats vēl nav pieejams.",
+        "lt": "Išsaugo nuostatą; automatinė savaitės apžvalga dar nepasiekiama.",
+        "fi": "Tallentaa toiveen; automaattista viikkokoostetta ei vielä ole."
+      }
+    },
+    "push.categories.electricity": {
+      "label": {
+        "et": "Elektriteated",
+        "en": "Electricity alerts",
+        "ru": "Уведомления об электричестве",
+        "lv": "Elektrības paziņojumi",
+        "lt": "Elektros pranešimai",
+        "fi": "Sähköilmoitukset"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.world": {
+      "label": {
+        "et": "Maailmasündmused",
+        "en": "World events",
+        "ru": "Мировые события",
+        "lv": "Pasaules notikumi",
+        "lt": "Pasaulio įvykiai",
+        "fi": "Maailman tapahtumat"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.transport": {
+      "label": {
+        "et": "Transporditeated",
+        "en": "Transport alerts",
+        "ru": "Транспортные уведомления",
+        "lv": "Transporta paziņojumi",
+        "lt": "Transporto pranešimai",
+        "fi": "Liikenneilmoitukset"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.calendar": {
+      "label": {
+        "et": "Kalendriteated",
+        "en": "Calendar alerts",
+        "ru": "Уведомления календаря",
+        "lv": "Kalendāra paziņojumi",
+        "lt": "Kalendoriaus pranešimai",
+        "fi": "Kalenteri-ilmoitukset"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.household": {
+      "label": {
+        "et": "Leibkonna teated",
+        "en": "Household alerts",
+        "ru": "Уведомления домохозяйства",
+        "lv": "Mājsaimniecības paziņojumi",
+        "lt": "Namų ūkio pranešimai",
+        "fi": "Kotitalouden ilmoitukset"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.automation": {
+      "label": {
+        "et": "Automaatikateated",
+        "en": "Automation alerts",
+        "ru": "Уведомления автоматизации",
+        "lv": "Automatizācijas paziņojumi",
+        "lt": "Automatikos pranešimai",
+        "fi": "Automaatioilmoitukset"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.forecast": {
+      "label": {
+        "et": "Prognoositeated",
+        "en": "Forecast alerts",
+        "ru": "Уведомления прогноза",
+        "lv": "Prognozes paziņojumi",
+        "lt": "Prognozės pranešimai",
+        "fi": "Ennusteilmoitukset"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.digest": {
+      "label": {
+        "et": "Hommikukokkuvõte",
+        "en": "Morning digest",
+        "ru": "Утренний обзор",
+        "lv": "Rīta apskats",
+        "lt": "Ryto apžvalga",
+        "fi": "Aamukooste"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "push.categories.system": {
+      "label": {
+        "et": "Süsteemiteated",
+        "en": "System alerts",
+        "ru": "Системные уведомления",
+        "lv": "Sistēmas paziņojumi",
+        "lt": "Sistemos pranešimai",
+        "fi": "Järjestelmäilmoitukset"
+      },
+      "help": {
+        "et": "Luba selle kategooria tõuketeated; brauseriluba on eraldi.",
+        "en": "Opt in to this push category; browser permission is separate.",
+        "ru": "Включает эту категорию push; разрешение браузера отдельно.",
+        "lv": "Atļauj šo push kategoriju; pārlūka atļauja ir atsevišķa.",
+        "lt": "Leidžia šią push kategoriją; naršyklės leidimas atskiras.",
+        "fi": "Salli tämä push-luokka; selaimen lupa on erillinen."
+      }
+    },
+    "display.language": {
+      "label": {
+        "et": "Keel",
+        "en": "Language",
+        "ru": "Язык",
+        "lv": "Valoda",
+        "lt": "Kalba",
+        "fi": "Kieli"
+      },
+      "help": {
+        "et": "Salvestatav keelevalik on praegu eesti, inglise või vene.",
+        "en": "Saved language choices currently are Estonian, English or Russian.",
+        "ru": "Сохраняемый язык пока эстонский, английский или русский.",
+        "lv": "Pašlaik saglabā igauņu, angļu vai krievu valodu.",
+        "lt": "Šiuo metu išsaugoma estų, anglų arba rusų kalba.",
+        "fi": "Tallennettava kieli on nyt viro, englanti tai venäjä."
+      }
+    },
+    "display.theme": {
+      "label": {
+        "et": "Värviteema",
+        "en": "Colour theme",
+        "ru": "Цветовая тема",
+        "lv": "Krāsu tēma",
+        "lt": "Spalvų tema",
+        "fi": "Väriteema"
+      },
+      "help": {
+        "et": "Süsteemne teema järgib seadme heledat või tumedat režiimi.",
+        "en": "System theme follows the device's light or dark mode.",
+        "ru": "Системная тема следует светлому или тёмному режиму устройства.",
+        "lv": "Sistēmas tēma seko ierīces gaišajam vai tumšajam režīmam.",
+        "lt": "Sisteminė tema seka įrenginio šviesų ar tamsų režimą.",
+        "fi": "Järjestelmäteema seuraa laitteen vaaleaa tai tummaa tilaa."
+      }
+    },
+    "display.density": {
+      "label": {
+        "et": "Paigutuse tihedus",
+        "en": "Layout density",
+        "ru": "Плотность интерфейса",
+        "lv": "Izkārtojuma blīvums",
+        "lt": "Išdėstymo tankis",
+        "fi": "Asettelun tiheys"
+      },
+      "help": {
+        "et": "Vali kompaktsem või avaram eelistatud paigutus.",
+        "en": "Choose a preferred compact or spacious layout.",
+        "ru": "Выберите компактное или просторное расположение.",
+        "lv": "Izvēlieties kompaktu vai plašāku izkārtojumu.",
+        "lt": "Pasirinkite kompaktišką arba erdvesnį išdėstymą.",
+        "fi": "Valitse tiivis tai väljempi asettelu."
+      }
+    },
+    "display.reducedMotion": {
+      "label": {
+        "et": "Vähendatud animatsioon",
+        "en": "Reduced motion",
+        "ru": "Уменьшение анимации",
+        "lv": "Samazināta animācija",
+        "lt": "Mažiau animacijos",
+        "fi": "Vähennetty liike"
+      },
+      "help": {
+        "et": "Süsteemne valik järgib seadme ligipääsetavuse eelistust.",
+        "en": "System follows the device's accessibility preference.",
+        "ru": "Системный выбор следует настройке доступности устройства.",
+        "lv": "Sistēmas izvēle seko ierīces pieejamības iestatījumam.",
+        "lt": "Sisteminis pasirinkimas seka įrenginio prieinamumo nuostatą.",
+        "fi": "Järjestelmävalinta seuraa laitteen esteettömyysasetusta."
+      }
+    },
+    "display.narrationVoice": {
+      "label": {
+        "et": "Ettelugemise hääl",
+        "en": "Narration voice",
+        "ru": "Голос озвучивания",
+        "lv": "Lasīšanas balss",
+        "lt": "Skaitymo balsas",
+        "fi": "Lukuääni"
+      },
+      "help": {
+        "et": "Soovitud brauserihääl; selle olemasolu kontrollib brauser.",
+        "en": "Preferred browser voice; the browser checks its availability.",
+        "ru": "Желаемый голос; его наличие проверяет браузер.",
+        "lv": "Vēlamā pārlūka balss; pieejamību pārbauda pārlūks.",
+        "lt": "Pageidaujamas naršyklės balsas; prieinamumą tikrina naršyklė.",
+        "fi": "Toivottu selainääni; selain tarkistaa sen saatavuuden."
+      }
+    },
+    "readingHistoryEnabled": {
+      "label": {
+        "et": "Isiklik lugemisajalugu",
+        "en": "Personal reading history",
+        "ru": "Личная история чтения",
+        "lv": "Personīgā lasīšanas vēsture",
+        "lt": "Asmeninė skaitymo istorija",
+        "fi": "Henkilökohtainen lukuhistoria"
+      },
+      "help": {
+        "et": "Lubab isiklikku lugemisajalugu; analüütika nõusolek on eraldi.",
+        "en": "Enables personal reading history; analytics consent is separate.",
+        "ru": "Включает личную историю; согласие на аналитику отдельно.",
+        "lv": "Ieslēdz personīgo vēsturi; analītikas piekrišana ir atsevišķa.",
+        "lt": "Įjungia asmeninę istoriją; analitikos sutikimas atskiras.",
+        "fi": "Sallii oman lukuhistorian; analytiikkalupa on erillinen."
+      }
+    },
+    "analytics.enabled": {
+      "label": {
+        "et": "Koondanalüütika nõusolek",
+        "en": "Aggregate analytics consent",
+        "ru": "Согласие на агрегированную аналитику",
+        "lv": "Piekrišana apkopotai analītikai",
+        "lt": "Sutikimas apibendrintai analitikai",
+        "fi": "Koostetun analytiikan lupa"
+      },
+      "help": {
+        "et": "Vajab teadlikku nõusolekut; muudab omaniku ühiskasutatavat valikut.",
+        "en": "Requires deliberate consent; changes the owner's shared preference.",
+        "ru": "Требует явного согласия; меняет общую настройку владельца.",
+        "lv": "Vajadzīga apzināta piekrišana; maina īpašnieka kopīgo izvēli.",
+        "lt": "Būtinas sąmoningas sutikimas; keičia savininko bendrą nuostatą.",
+        "fi": "Vaatii tietoisen luvan; muuttaa omistajan yhteistä asetusta."
+      }
+    },
+    "forecast.notifyChanges": {
+      "label": {
+        "et": "Teavita prognoosi muutusest",
+        "en": "Notify forecast changes",
+        "ru": "Уведомлять об изменении прогноза",
+        "lv": "Ziņot par prognozes izmaiņām",
+        "lt": "Pranešti apie prognozės pokyčius",
+        "fi": "Ilmoita ennusteen muutoksista"
+      },
+      "help": {
+        "et": "Luba hinnaprognoosi oluliste muutuste teated.",
+        "en": "Enable notifications of significant price-forecast changes.",
+        "ru": "Включает уведомления о значимых изменениях прогноза цен.",
+        "lv": "Ieslēdz paziņojumus par būtiskām cenu prognozes izmaiņām.",
+        "lt": "Įjungia pranešimus apie reikšmingus kainų prognozės pokyčius.",
+        "fi": "Salli ilmoitukset merkittävistä hintaennusteen muutoksista."
+      }
+    },
+    "forecast.minChangeCentsKwh": {
+      "label": {
+        "et": "Muutuse piir sentides",
+        "en": "Change threshold in cents",
+        "ru": "Порог изменения в центах",
+        "lv": "Izmaiņas slieksnis centos",
+        "lt": "Pokyčio riba centais",
+        "fi": "Muutoksen raja sentteinä"
+      },
+      "help": {
+        "et": "Teatamiseks peavad täidetud olema nii sendi- kui protsendipiir.",
+        "en": "Both the cents and percentage thresholds must be met.",
+        "ru": "Должны выполняться и абсолютный, и процентный пороги.",
+        "lv": "Jāsasniedz gan centu, gan procentu slieksnis.",
+        "lt": "Turi būti pasiektos ir centų, ir procentinė ribos.",
+        "fi": "Sekä sentti- että prosenttirajan on täytyttävä."
+      }
+    },
+    "forecast.minChangePercent": {
+      "label": {
+        "et": "Muutuse piir protsentides",
+        "en": "Percentage change threshold",
+        "ru": "Процентный порог изменения",
+        "lv": "Izmaiņas slieksnis procentos",
+        "lt": "Procentinė pokyčio riba",
+        "fi": "Muutoksen prosenttiraja"
+      },
+      "help": {
+        "et": "Suhteline muutus peab täitma selle piiri koos sendipiiriga.",
+        "en": "Relative change must meet this and the cents threshold.",
+        "ru": "Относительное изменение должно выполнить и этот, и абсолютный порог.",
+        "lv": "Relatīvajai izmaiņai jāsasniedz šis un centu slieksnis.",
+        "lt": "Santykinis pokytis turi pasiekti šią ir centų ribą.",
+        "fi": "Suhteellisen muutoksen on täytettävä myös senttiraja."
+      }
+    },
+    "notifications.emailEnabled": {
+      "label": {
+        "et": "Teated e-postiga",
+        "en": "Email alerts",
+        "ru": "Уведомления по почте",
+        "lv": "E-pasta paziņojumi",
+        "lt": "Pranešimai el. paštu",
+        "fi": "Sähköposti-ilmoitukset"
+      },
+      "help": {
+        "et": "Luba teavituste e-post; edastus vajab seadistatud teenust.",
+        "en": "Enable alert email; delivery needs a configured service.",
+        "ru": "Разрешает письма; доставка требует настроенной службы.",
+        "lv": "Atļauj e-pasta paziņojumus; vajadzīgs konfigurēts pakalpojums.",
+        "lt": "Leidžia el. pašto pranešimus; būtina sukonfigūruota paslauga.",
+        "fi": "Salli ilmoitusviestit; toimitus vaatii määritetyn palvelun."
+      }
+    },
+    "notifications.electricityBelowCents": {
+      "label": {
+        "et": "Odava elektri piir",
+        "en": "Cheap-electricity threshold",
+        "ru": "Порог дешёвого электричества",
+        "lv": "Lētas elektrības slieksnis",
+        "lt": "Pigios elektros riba",
+        "fi": "Halvan sähkön raja"
+      },
+      "help": {
+        "et": "Odava hinna teavituspiir; tühi väärtus lülitab selle välja.",
+        "en": "Cheap-price alert threshold; leave empty to disable it.",
+        "ru": "Порог уведомления о низкой цене; пустое значение отключает его.",
+        "lv": "Zemas cenas paziņojuma slieksnis; tukša vērtība to izslēdz.",
+        "lt": "Mažos kainos pranešimo riba; tuščia reikšmė ją išjungia.",
+        "fi": "Halvan hinnan ilmoitusraja; poista käytöstä jättämällä tyhjäksi."
+      }
+    },
+    "notifications.electricityAboveCents": {
+      "label": {
+        "et": "Kalli elektri piir",
+        "en": "Expensive-electricity threshold",
+        "ru": "Порог дорогого электричества",
+        "lv": "Dārgas elektrības slieksnis",
+        "lt": "Brangios elektros riba",
+        "fi": "Kalliin sähkön raja"
+      },
+      "help": {
+        "et": "Kalli hinna teavituspiir; tühi väärtus lülitab selle välja.",
+        "en": "High-price alert threshold; leave empty to disable it.",
+        "ru": "Порог уведомления о высокой цене; пустое значение отключает его.",
+        "lv": "Augstas cenas paziņojuma slieksnis; tukša vērtība to izslēdz.",
+        "lt": "Didelės kainos pranešimo riba; tuščia reikšmė ją išjungia.",
+        "fi": "Korkean hinnan ilmoitusraja; poista käytöstä jättämällä tyhjäksi."
+      }
+    },
+    "notifications.breakingMinImportance": {
+      "label": {
+        "et": "Kiiruudise olulisus",
+        "en": "Breaking-news importance",
+        "ru": "Важность срочной новости",
+        "lv": "Ātro ziņu nozīmīgums",
+        "lt": "Skubios naujienos svarba",
+        "fi": "Pikauutisen merkittävyys"
+      },
+      "help": {
+        "et": "Minimaalne sündmuse olulisus; tühi väärtus lülitab piiri välja.",
+        "en": "Minimum event importance; leave empty to disable the threshold.",
+        "ru": "Минимальная важность события; пустое значение отключает порог.",
+        "lv": "Minimālais notikuma nozīmīgums; tukša vērtība izslēdz slieksni.",
+        "lt": "Mažiausia įvykio svarba; tuščia reikšmė išjungia ribą.",
+        "fi": "Tapahtuman vähimmäismerkittävyys; tyhjä poistaa rajan."
+      }
+    },
+    "notifications.quietHours.from": {
+      "label": {
+        "et": "Vaikse aja algus",
+        "en": "Quiet hours start",
+        "ru": "Начало тихих часов",
+        "lv": "Kluso stundu sākums",
+        "lt": "Tylos laiko pradžia",
+        "fi": "Hiljaisten tuntien alku"
+      },
+      "help": {
+        "et": "Vaikse aja algus asukoha kohalikus ajas.",
+        "en": "Start of quiet hours in the location's time zone.",
+        "ru": "Начало тихих часов в часовом поясе места.",
+        "lv": "Kluso stundu sākums atrašanās vietas laika joslā.",
+        "lt": "Tylos laiko pradžia vietos laiko juostoje.",
+        "fi": "Hiljaisten tuntien alku sijainnin aikavyöhykkeessä."
+      }
+    },
+    "notifications.quietHours.to": {
+      "label": {
+        "et": "Vaikse aja lõpp",
+        "en": "Quiet hours end",
+        "ru": "Конец тихих часов",
+        "lv": "Kluso stundu beigas",
+        "lt": "Tylos laiko pabaiga",
+        "fi": "Hiljaisten tuntien loppu"
+      },
+      "help": {
+        "et": "Vaikse aja lõpp võib olla järgmisel päeval.",
+        "en": "Quiet hours may end on the following day.",
+        "ru": "Тихие часы могут закончиться на следующий день.",
+        "lv": "Klusās stundas var beigties nākamajā dienā.",
+        "lt": "Tylos laikas gali baigtis kitą dieną.",
+        "fi": "Hiljaiset tunnit voivat päättyä seuraavana päivänä."
+      }
+    },
+    "notifications.digest.enabled": {
+      "label": {
+        "et": "Hommikukokkuvõte",
+        "en": "Morning digest",
+        "ru": "Утренний обзор",
+        "lv": "Rīta apskats",
+        "lt": "Ryto apžvalga",
+        "fi": "Aamukooste"
+      },
+      "help": {
+        "et": "Luba ajastatud kokkuvõte valitud kanalis.",
+        "en": "Enable a scheduled digest in the selected channel.",
+        "ru": "Включает обзор по расписанию в выбранном канале.",
+        "lv": "Ieslēdz plānotu apskatu izvēlētajā kanālā.",
+        "lt": "Įjungia suplanuotą apžvalgą pasirinktu kanalu.",
+        "fi": "Ota ajastettu kooste käyttöön valitussa kanavassa."
+      }
+    },
+    "notifications.digest.time": {
+      "label": {
+        "et": "Kokkuvõtte kellaaeg",
+        "en": "Digest time",
+        "ru": "Время обзора",
+        "lv": "Apskata laiks",
+        "lt": "Apžvalgos laikas",
+        "fi": "Koosteen aika"
+      },
+      "help": {
+        "et": "Kokkuvõtte soovitud aeg asukoha kohalikus ajas.",
+        "en": "Preferred digest time in the location's time zone.",
+        "ru": "Желаемое время обзора в часовом поясе места.",
+        "lv": "Vēlamais apskata laiks atrašanās vietas laika joslā.",
+        "lt": "Pageidaujamas apžvalgos laikas vietos laiko juostoje.",
+        "fi": "Koosteen toivottu aika sijainnin aikavyöhykkeessä."
+      }
+    },
+    "notifications.digest.channel": {
+      "label": {
+        "et": "Kokkuvõtte kanal",
+        "en": "Digest channel",
+        "ru": "Канал обзора",
+        "lv": "Apskata kanāls",
+        "lt": "Apžvalgos kanalas",
+        "fi": "Koosteen kanava"
+      },
+      "help": {
+        "et": "Väline kanal vajab teenuse saadavust ja eraldi luba.",
+        "en": "External channels need service availability and separate permission.",
+        "ru": "Внешний канал требует доступной службы и отдельного разрешения.",
+        "lv": "Ārējam kanālam vajadzīgs pakalpojums un atsevišķa atļauja.",
+        "lt": "Išoriniam kanalui būtina paslauga ir atskiras leidimas.",
+        "fi": "Ulkoinen kanava vaatii palvelun ja erillisen luvan."
+      }
+    },
+    "markets.watchlist": {
+      "label": {
+        "et": "Väärtpaberite jälgimisnimekiri",
+        "en": "Stock watchlist",
+        "ru": "Список ценных бумаг",
+        "lv": "Vērtspapīru saraksts",
+        "lt": "Vertybinių popierių sąrašas",
+        "fi": "Arvopaperien seurantalista"
+      },
+      "help": {
+        "et": "Vali väärtpaberid, mille hindu soovid jälgida.",
+        "en": "Choose the securities whose prices you want to follow.",
+        "ru": "Выберите ценные бумаги, за ценами которых хотите следить.",
+        "lv": "Izvēlieties vērtspapīrus, kuru cenām vēlaties sekot.",
+        "lt": "Pasirinkite vertybinius popierius, kurių kainas norite sekti.",
+        "fi": "Valitse arvopaperit, joiden hintoja haluat seurata."
+      }
+    },
+    "markets.presets": {
+      "label": {
+        "et": "Turgude valmiskogud",
+        "en": "Market presets",
+        "ru": "Подборки рынков",
+        "lv": "Tirgu izlases",
+        "lt": "Rinkų rinkiniai",
+        "fi": "Markkinavalinnat"
+      },
+      "help": {
+        "et": "Vali eelkoostatud väärtpaberite rühmad.",
+        "en": "Choose prepared groups of securities.",
+        "ru": "Выберите готовые группы ценных бумаг.",
+        "lv": "Izvēlieties sagatavotas vērtspapīru grupas.",
+        "lt": "Pasirinkite paruoštas vertybinių popierių grupes.",
+        "fi": "Valitse valmiita arvopaperiryhmiä."
+      }
+    },
+    "markets.showCrypto": {
+      "label": {
+        "et": "Näita krüptovarasid",
+        "en": "Show cryptoassets",
+        "ru": "Показывать криптоактивы",
+        "lv": "Rādīt kriptoaktīvus",
+        "lt": "Rodyti kriptoturtą",
+        "fi": "Näytä kryptovarat"
+      },
+      "help": {
+        "et": "Näita krüptovarasid ainult siis, kui andmed on saadaval.",
+        "en": "Show cryptoassets only when data is available.",
+        "ru": "Показывает криптоактивы, только если доступны данные.",
+        "lv": "Rāda kriptoaktīvus tikai tad, ja pieejami dati.",
+        "lt": "Rodo kriptoturtą tik esant duomenims.",
+        "fi": "Näytä kryptovarat vain, jos tietoja on saatavilla."
+      }
+    },
+    "markets.showCommodities": {
+      "label": {
+        "et": "Näita tooraineid",
+        "en": "Show commodities",
+        "ru": "Показывать сырьё",
+        "lv": "Rādīt izejvielas",
+        "lt": "Rodyti žaliavas",
+        "fi": "Näytä raaka-aineet"
+      },
+      "help": {
+        "et": "Näita tooraineandmeid vastavalt allikate saadavusele.",
+        "en": "Show commodity data according to source availability.",
+        "ru": "Показывает сырьевые данные при наличии источников.",
+        "lv": "Rāda izejvielu datus atbilstoši avotu pieejamībai.",
+        "lt": "Rodo žaliavų duomenis pagal šaltinių prieinamumą.",
+        "fi": "Näytä raaka-ainetiedot lähteiden saatavuuden mukaan."
+      }
+    },
+    "markets.baseCurrency": {
+      "label": {
+        "et": "Baasvaluuta",
+        "en": "Base currency",
+        "ru": "Базовая валюта",
+        "lv": "Pamata valūta",
+        "lt": "Bazinė valiuta",
+        "fi": "Perusvaluutta"
+      },
+      "help": {
+        "et": "Eelistatud valuuta; noteering säilitab oma algse valuuta.",
+        "en": "Preferred currency; quotes retain their original currency.",
+        "ru": "Предпочитаемая валюта; котировки сохраняют исходную валюту.",
+        "lv": "Vēlamā valūta; kotējumi saglabā sākotnējo valūtu.",
+        "lt": "Pageidaujama valiuta; kotiruotės išlaiko pradinę valiutą.",
+        "fi": "Valuuttatoive; kurssit säilyttävät alkuperäisen valuuttansa."
+      }
+    },
+    "map.layers": {
+      "label": {
+        "et": "Kaardikihid",
+        "en": "Map layers",
+        "ru": "Слои карты",
+        "lv": "Kartes slāņi",
+        "lt": "Žemėlapio sluoksniai",
+        "fi": "Karttatasot"
+      },
+      "help": {
+        "et": "Vali kaardil vaikimisi nähtavad kihid.",
+        "en": "Choose which map layers are visible by default.",
+        "ru": "Выберите слои карты, видимые по умолчанию.",
+        "lv": "Izvēlieties pēc noklusējuma redzamos kartes slāņus.",
+        "lt": "Pasirinkite pagal numatymą matomus žemėlapio sluoksnius.",
+        "fi": "Valitse oletuksena näkyvät karttatasot."
+      }
+    },
+    "map.regionsOfInterest": {
+      "label": {
+        "et": "Huvipiirkonnad",
+        "en": "Regions of interest",
+        "ru": "Интересующие регионы",
+        "lv": "Interešu reģioni",
+        "lt": "Dominantys regionai",
+        "fi": "Kiinnostavat alueet"
+      },
+      "help": {
+        "et": "Vali piirkonnad, mille sündmusi soovid jälgida.",
+        "en": "Choose regions whose events you want to follow.",
+        "ru": "Выберите регионы, за событиями которых хотите следить.",
+        "lv": "Izvēlieties reģionus, kuru notikumiem vēlaties sekot.",
+        "lt": "Pasirinkite regionus, kurių įvykius norite sekti.",
+        "fi": "Valitse alueet, joiden tapahtumia haluat seurata."
+      }
+    },
+    "map.defaultView.bbox": {
+      "label": {
+        "et": "Kaardi piirid",
+        "en": "Map bounds",
+        "ru": "Границы карты",
+        "lv": "Kartes robežas",
+        "lt": "Žemėlapio ribos",
+        "fi": "Kartan rajat"
+      },
+      "help": {
+        "et": "Järjekord: lääs, lõuna, ida, põhi; koordinaadid kraadides.",
+        "en": "Order: west, south, east, north; coordinates in degrees.",
+        "ru": "Порядок: запад, юг, восток, север; координаты в градусах.",
+        "lv": "Secība: rietumi, dienvidi, austrumi, ziemeļi; grādos.",
+        "lt": "Tvarka: vakarai, pietūs, rytai, šiaurė; koordinatės laipsniais.",
+        "fi": "Järjestys: länsi, etelä, itä, pohjoinen; asteina."
+      }
+    },
+    "map.defaultView.zoom": {
+      "label": {
+        "et": "Kaardi suum",
+        "en": "Map zoom",
+        "ru": "Масштаб карты",
+        "lv": "Kartes mērogs",
+        "lt": "Žemėlapio mastelis",
+        "fi": "Kartan zoomaus"
+      },
+      "help": {
+        "et": "Suurem väärtus näitab väiksemat piirkonda lähemalt.",
+        "en": "A larger value shows a smaller area in more detail.",
+        "ru": "Большее значение приближает меньшую область.",
+        "lv": "Lielāka vērtība tuvina mazāku apgabalu.",
+        "lt": "Didesnė reikšmė priartina mažesnę sritį.",
+        "fi": "Suurempi arvo näyttää pienemmän alueen lähempää."
+      }
+    },
+    "transport.favouriteStops": {
+      "label": {
+        "et": "Lemmikpeatused",
+        "en": "Favourite stops",
+        "ru": "Избранные остановки",
+        "lv": "Izlases pieturas",
+        "lt": "Mėgstamos stotelės",
+        "fi": "Suosikkipysäkit"
+      },
+      "help": {
+        "et": "Lisa peatused, mille väljumisi soovid kiirelt näha.",
+        "en": "Add stops whose departures you want to see quickly.",
+        "ru": "Добавьте остановки, отправления с которых хотите быстро видеть.",
+        "lv": "Pievienojiet pieturas, kuru atiešanas vēlaties ātri redzēt.",
+        "lt": "Pridėkite stoteles, kurių išvykimus norite greitai matyti.",
+        "fi": "Lisää pysäkit, joiden lähdöt haluat nähdä nopeasti."
+      }
+    },
+    "location.cityId": {
+      "label": {
+        "et": "Linn",
+        "en": "City",
+        "ru": "Город",
+        "lv": "Pilsēta",
+        "lt": "Miestas",
+        "fi": "Kaupunki"
+      },
+      "help": {
+        "et": "Ilma ja kohaliku info vaikimisi linn.",
+        "en": "Default city for weather and local information.",
+        "ru": "Город по умолчанию для погоды и местных сведений.",
+        "lv": "Noklusējuma pilsēta laikapstākļiem un vietējai informācijai.",
+        "lt": "Numatytasis miestas orams ir vietinei informacijai.",
+        "fi": "Sään ja paikallisten tietojen oletuskaupunki."
+      }
+    },
+    "location.lat": {
+      "label": {
+        "et": "Laiuskraad",
+        "en": "Latitude",
+        "ru": "Широта",
+        "lv": "Platums",
+        "lt": "Platuma",
+        "fi": "Leveysaste"
+      },
+      "help": {
+        "et": "Käsitsi valitud asukoha laiuskraad.",
+        "en": "Latitude of the manually selected location.",
+        "ru": "Широта выбранного вручную места.",
+        "lv": "Manuāli izvēlētās vietas platums.",
+        "lt": "Rankiniu būdu pasirinktos vietos platuma.",
+        "fi": "Käsin valitun sijainnin leveysaste."
+      }
+    },
+    "location.lon": {
+      "label": {
+        "et": "Pikkuskraad",
+        "en": "Longitude",
+        "ru": "Долгота",
+        "lv": "Garums",
+        "lt": "Ilguma",
+        "fi": "Pituusaste"
+      },
+      "help": {
+        "et": "Käsitsi valitud asukoha pikkuskraad.",
+        "en": "Longitude of the manually selected location.",
+        "ru": "Долгота выбранного вручную места.",
+        "lv": "Manuāli izvēlētās vietas garums.",
+        "lt": "Rankiniu būdu pasirinktos vietos ilguma.",
+        "fi": "Käsin valitun sijainnin pituusaste."
+      }
+    },
+    "location.timezone": {
+      "label": {
+        "et": "Ajavöönd",
+        "en": "Time zone",
+        "ru": "Часовой пояс",
+        "lv": "Laika josla",
+        "lt": "Laiko juosta",
+        "fi": "Aikavyöhyke"
+      },
+      "help": {
+        "et": "Määrab päeva alguse ja vaiksete tundide kohaliku aja.",
+        "en": "Sets local day boundaries and quiet-hour times.",
+        "ru": "Задаёт местные границы суток и тихие часы.",
+        "lv": "Nosaka vietējās dienas robežas un klusās stundas.",
+        "lt": "Nustato vietinės dienos ribas ir tylos laiką.",
+        "fi": "Määrittää vuorokauden rajat ja hiljaisten tuntien paikallisajan."
+      }
+    },
+    "location.useGeolocation": {
+      "label": {
+        "et": "Kasuta seadme asukohta",
+        "en": "Use device location",
+        "ru": "Использовать местоположение устройства",
+        "lv": "Izmantot ierīces atrašanās vietu",
+        "lt": "Naudoti įrenginio vietą",
+        "fi": "Käytä laitteen sijaintia"
+      },
+      "help": {
+        "et": "Brauser küsib asukohale juurdepääsuks eraldi luba.",
+        "en": "Your browser asks separate permission to access your location.",
+        "ru": "Браузер отдельно запросит разрешение на доступ к местоположению.",
+        "lv": "Pārlūks atsevišķi lūgs atļauju piekļūt jūsu atrašanās vietai.",
+        "lt": "Naršyklė atskirai paprašys leidimo pasiekti jūsų vietą.",
+        "fi": "Selain pyytää erillisen luvan käyttää sijaintiasi."
+      }
+    },
+    "features.enabled": {
+      "label": {
+        "et": "Nähtavad paneelid",
+        "en": "Visible panels",
+        "ru": "Видимые панели",
+        "lv": "Redzamie paneļi",
+        "lt": "Matomi skydeliai",
+        "fi": "Näkyvät paneelit"
+      },
+      "help": {
+        "et": "Vali töölaual nähtavad paneelid ja nende järjekord.",
+        "en": "Choose dashboard panels and their order.",
+        "ru": "Выберите панели обзора и их порядок.",
+        "lv": "Izvēlieties paneļus un to secību.",
+        "lt": "Pasirinkite skydelius ir jų tvarką.",
+        "fi": "Valitse koontinäytön paneelit ja niiden järjestys."
+      }
+    },
+    "features.hidden": {
+      "label": {
+        "et": "Peidetud paneelid",
+        "en": "Hidden panels",
+        "ru": "Скрытые панели",
+        "lv": "Slēptie paneļi",
+        "lt": "Paslėpti skydeliai",
+        "fi": "Piilotetut paneelit"
+      },
+      "help": {
+        "et": "Paneel ei saa olla korraga nähtav ja peidetud.",
+        "en": "A panel cannot be both visible and hidden.",
+        "ru": "Панель не может быть одновременно видимой и скрытой.",
+        "lv": "Panelis nevar būt reizē redzams un slēpts.",
+        "lt": "Skydelis negali būti ir matomas, ir paslėptas.",
+        "fi": "Paneeli ei voi olla sekä näkyvä että piilotettu."
+      }
+    },
+    "news.regionBalance": {
+      "label": {
+        "et": "Eesti ja maailma tasakaal",
+        "en": "Estonia–world balance",
+        "ru": "Баланс Эстонии и мира",
+        "lv": "Igaunijas un pasaules līdzsvars",
+        "lt": "Estijos ir pasaulio santykis",
+        "fi": "Viron ja maailman tasapaino"
+      },
+      "help": {
+        "et": "0 näitab ainult Eestit, 100 ainult maailma uudiseid.",
+        "en": "0 selects Estonia only; 100 selects world news only.",
+        "ru": "0 — только Эстония, 100 — только мировые новости.",
+        "lv": "0 rāda tikai Igauniju; 100 — tikai pasaules ziņas.",
+        "lt": "0 rodo tik Estiją, 100 — tik pasaulio naujienas.",
+        "fi": "0 näyttää vain Viron, 100 vain maailman uutiset."
+      }
+    },
+    "news.categories": {
+      "label": {
+        "et": "Uudiste teemad",
+        "en": "News topics",
+        "ru": "Темы новостей",
+        "lv": "Ziņu tēmas",
+        "lt": "Naujienų temos",
+        "fi": "Uutisaiheet"
+      },
+      "help": {
+        "et": "Tühi valik jätab kõik teemad lubatuks.",
+        "en": "An empty selection allows all topics.",
+        "ru": "Пустой выбор разрешает все темы.",
+        "lv": "Tukša izvēle atļauj visas tēmas.",
+        "lt": "Tuščias pasirinkimas leidžia visas temas.",
+        "fi": "Tyhjä valinta sallii kaikki aiheet."
+      }
+    },
+    "news.sources": {
+      "label": {
+        "et": "Uudiste allikad",
+        "en": "News sources",
+        "ru": "Источники новостей",
+        "lv": "Ziņu avoti",
+        "lt": "Naujienų šaltiniai",
+        "fi": "Uutislähteet"
+      },
+      "help": {
+        "et": "Vali väljaanded, mille uudiseid soovid lugeda.",
+        "en": "Choose the outlets whose news you want to read.",
+        "ru": "Выберите издания, новости которых хотите читать.",
+        "lv": "Izvēlieties izdevumus, kuru ziņas vēlaties lasīt.",
+        "lt": "Pasirinkite leidinius, kurių naujienas norite skaityti.",
+        "fi": "Valitse julkaisut, joiden uutisia haluat lukea."
+      }
+    },
+    "news.languages": {
+      "label": {
+        "et": "Allikate keeled",
+        "en": "Source languages",
+        "ru": "Языки источников",
+        "lv": "Avotu valodas",
+        "lt": "Šaltinių kalbos",
+        "fi": "Lähteiden kielet"
+      },
+      "help": {
+        "et": "Filtreerib allika algkeelt, mitte tõlke keelt.",
+        "en": "Filters the source language, not the translation language.",
+        "ru": "Фильтрует язык источника, а не перевода.",
+        "lv": "Filtrē avota valodu, nevis tulkojuma valodu.",
+        "lt": "Filtruoja šaltinio, o ne vertimo kalbą.",
+        "fi": "Suodattaa lähteen kieltä, ei käännöksen kieltä."
+      }
+    },
+    "news.mutedKeywords": {
+      "label": {
+        "et": "Peidetud märksõnad",
+        "en": "Muted keywords",
+        "ru": "Скрытые ключевые слова",
+        "lv": "Slēptie atslēgvārdi",
+        "lt": "Nutildyti raktažodžiai",
+        "fi": "Piilotetut avainsanat"
+      },
+      "help": {
+        "et": "Vähenda nende märksõnadega lugude nähtavust.",
+        "en": "Reduce visibility of stories matching these keywords.",
+        "ru": "Уменьшает показ материалов с этими словами.",
+        "lv": "Samazina šo atslēgvārdu stāstu redzamību.",
+        "lt": "Sumažina šiuos raktažodžius atitinkančių istorijų matomumą.",
+        "fi": "Vähennä näitä avainsanoja vastaavien uutisten näkyvyyttä."
+      }
+    },
+    "news.mutedSources": {
+      "label": {
+        "et": "Peidetud allikad",
+        "en": "Muted sources",
+        "ru": "Скрытые источники",
+        "lv": "Slēptie avoti",
+        "lt": "Nutildyti šaltiniai",
+        "fi": "Piilotetut lähteet"
+      },
+      "help": {
+        "et": "Jäta valitud väljaannete lood isiklikust voost välja.",
+        "en": "Exclude selected outlets from the personal feed.",
+        "ru": "Исключает выбранные издания из личной ленты.",
+        "lv": "Izslēdz izvēlētos izdevumus no personīgās plūsmas.",
+        "lt": "Pašalina pasirinktus leidinius iš asmeninio srauto.",
+        "fi": "Jätä valitut julkaisut pois omasta syötteestä."
+      }
+    },
+    "news.mutedCategories": {
+      "label": {
+        "et": "Peidetud teemad",
+        "en": "Muted topics",
+        "ru": "Скрытые темы",
+        "lv": "Slēptās tēmas",
+        "lt": "Nutildytos temos",
+        "fi": "Piilotetut aiheet"
+      },
+      "help": {
+        "et": "Jäta valitud teemad isiklikust voost välja.",
+        "en": "Exclude selected topics from the personal feed.",
+        "ru": "Исключает выбранные темы из личной ленты.",
+        "lv": "Izslēdz izvēlētās tēmas no personīgās plūsmas.",
+        "lt": "Pašalina pasirinktas temas iš asmeninio srauto.",
+        "fi": "Jätä valitut aiheet pois omasta syötteestä."
+      }
+    },
+    "energy.operator": {
+      "label": {
+        "et": "Võrguettevõtja",
+        "en": "Network operator",
+        "ru": "Сетевой оператор",
+        "lv": "Tīkla operators",
+        "lt": "Tinklo operatorius",
+        "fi": "Verkkoyhtiö"
+      },
+      "help": {
+        "et": "Vali oma arvel märgitud võrguettevõtja.",
+        "en": "Choose the network operator shown on your bill.",
+        "ru": "Выберите сетевого оператора из своего счёта.",
+        "lv": "Izvēlieties rēķinā norādīto tīkla operatoru.",
+        "lt": "Pasirinkite sąskaitoje nurodytą tinklo operatorių.",
+        "fi": "Valitse laskussasi mainittu verkkoyhtiö."
+      }
+    },
+    "energy.package": {
+      "label": {
+        "et": "Võrgupakett",
+        "en": "Network package",
+        "ru": "Сетевой пакет",
+        "lv": "Tīkla tarifs",
+        "lt": "Tinklo planas",
+        "fi": "Verkkotuote"
+      },
+      "help": {
+        "et": "Pakett peab kuuluma valitud võrguettevõtjale.",
+        "en": "The package must belong to the selected operator.",
+        "ru": "Пакет должен принадлежать выбранному оператору.",
+        "lv": "Tarifam jāatbilst izvēlētajam operatoram.",
+        "lt": "Planas turi priklausyti pasirinktam operatoriui.",
+        "fi": "Tuotteen on kuuluttava valitulle verkkoyhtiölle."
+      }
+    },
+    "energy.fuseAmps": {
+      "label": {
+        "et": "Peakaitsme suurus",
+        "en": "Main fuse size",
+        "ru": "Размер главного предохранителя",
+        "lv": "Galvenā drošinātāja lielums",
+        "lt": "Pagrindinio saugiklio dydis",
+        "fi": "Pääsulakkeen koko"
+      },
+      "help": {
+        "et": "Arvel olev peakaitse määrab paketi kuutasu.",
+        "en": "The billed main fuse affects the monthly network fee.",
+        "ru": "Указанный в счёте предохранитель влияет на абонплату.",
+        "lv": "Rēķinā norādītais drošinātājs ietekmē mēneša maksu.",
+        "lt": "Sąskaitoje nurodytas saugiklis lemia mėnesio mokestį.",
+        "fi": "Laskun pääsulake vaikuttaa verkon kuukausimaksuun."
+      }
+    },
+    "energy.phaseCount": {
+      "label": {
+        "et": "Faaside arv",
+        "en": "Number of phases",
+        "ru": "Число фаз",
+        "lv": "Fāžu skaits",
+        "lt": "Fazių skaičius",
+        "fi": "Vaiheiden määrä"
+      },
+      "help": {
+        "et": "Vali liitumise ühe- või kolmefaasiline ühendus.",
+        "en": "Choose the connection's single or three phases.",
+        "ru": "Выберите однофазное или трёхфазное подключение.",
+        "lv": "Izvēlieties vienfāzes vai trīsfāžu pieslēgumu.",
+        "lt": "Pasirinkite vienfazį arba trifazį prijungimą.",
+        "fi": "Valitse yksi- tai kolmivaiheinen liittymä."
+      }
+    },
+    "energy.contract": {
+      "label": {
+        "et": "Elektrileping",
+        "en": "Electricity contract",
+        "ru": "Договор на электричество",
+        "lv": "Elektrības līgums",
+        "lt": "Elektros sutartis",
+        "fi": "Sähkösopimus"
+      },
+      "help": {
+        "et": "Börsileping kasutab turuhinda; fikseeritud leping sinu hinda.",
+        "en": "Spot uses market prices; fixed uses your contracted price.",
+        "ru": "Биржевой договор использует рынок, фиксированный — вашу цену.",
+        "lv": "Biržas līgums izmanto tirgus cenu; fiksēts — līguma cenu.",
+        "lt": "Biržos sutartis naudoja rinkos, fiksuota — sutarties kainą.",
+        "fi": "Pörssisopimus käyttää markkinahintaa, kiinteä sopimushintaasi."
+      }
+    },
+    "energy.sellerMarginCentsKwh": {
+      "label": {
+        "et": "Müüja marginaal",
+        "en": "Seller margin",
+        "ru": "Наценка продавца",
+        "lv": "Pārdevēja uzcenojums",
+        "lt": "Tiekėjo antkainis",
+        "fi": "Myyjän marginaali"
+      },
+      "help": {
+        "et": "Müüja juurdehindlus sentides kWh kohta ilma käibemaksuta.",
+        "en": "Seller margin in cents per kWh excluding VAT.",
+        "ru": "Наценка продавца в центах за кВт⋅ч без НДС.",
+        "lv": "Pārdevēja uzcenojums centos par kWh bez PVN.",
+        "lt": "Tiekėjo antkainis centais už kWh be PVM.",
+        "fi": "Myyjän marginaali sentteinä kilowattitunnilta ilman arvonlisäveroa."
+      }
+    },
+    "energy.fixedPriceCentsKwh": {
+      "label": {
+        "et": "Fikseeritud energiahind",
+        "en": "Fixed energy price",
+        "ru": "Фиксированная цена энергии",
+        "lv": "Fiksētā enerģijas cena",
+        "lt": "Fiksuota energijos kaina",
+        "fi": "Kiinteä energiahinta"
+      },
+      "help": {
+        "et": "Vajalik fikseeritud lepingule; hind on ilma käibemaksuta.",
+        "en": "Required for a fixed contract; price excludes VAT.",
+        "ru": "Обязательно для фиксированного договора; цена без НДС.",
+        "lv": "Obligāta fiksētam līgumam; cena bez PVN.",
+        "lt": "Būtina fiksuotai sutarčiai; kaina be PVM.",
+        "fi": "Vaaditaan kiinteään sopimukseen; hinta ei sisällä arvonlisäveroa."
+      }
+    },
+    "energy.monthlyConsumptionKwh": {
+      "label": {
+        "et": "Kuu tarbimine",
+        "en": "Monthly consumption",
+        "ru": "Месячное потребление",
+        "lv": "Mēneša patēriņš",
+        "lt": "Mėnesio suvartojimas",
+        "fi": "Kuukausikulutus"
+      },
+      "help": {
+        "et": "Kasuta hinnangu jaoks oma eeldatavat kuu tarbimist.",
+        "en": "Use expected monthly consumption for bill estimates.",
+        "ru": "Ожидаемое потребление для оценки месячного счёта.",
+        "lv": "Paredzamais mēneša patēriņš rēķina aprēķinam.",
+        "lt": "Numatomas mėnesio suvartojimas sąskaitos įverčiui.",
+        "fi": "Arvioitu kuukausikulutus laskuarviota varten."
+      }
+    },
+    "energy.showVat": {
+      "label": {
+        "et": "Näita käibemaksu",
+        "en": "Show VAT",
+        "ru": "Показывать НДС",
+        "lv": "Rādīt PVN",
+        "lt": "Rodyti PVM",
+        "fi": "Näytä arvonlisävero"
+      },
+      "help": {
+        "et": "Lõpphinnad sisaldavad alati käibemaksu.",
+        "en": "Final prices always include VAT.",
+        "ru": "Итоговые цены всегда включают НДС.",
+        "lv": "Gala cenas vienmēr ietver PVN.",
+        "lt": "Galutinės kainos visada apima PVM.",
+        "fi": "Lopulliset hinnat sisältävät aina arvonlisäveron."
+      }
+    },
+    "energy.paysForElectricity": {
+      "label": {
+        "et": "Elektrikulud on minu kanda",
+        "en": "I pay for electricity",
+        "ru": "Я оплачиваю электричество",
+        "lv": "Es maksāju par elektrību",
+        "lt": "Aš moku už elektrą",
+        "fi": "Maksan sähköstä"
+      },
+      "help": {
+        "et": "Kohanda elektrikulude valikute nähtavust.",
+        "en": "Adjust visibility of electricity-cost options.",
+        "ru": "Настраивает видимость параметров расходов на электричество.",
+        "lv": "Pielāgo elektrības izmaksu iespēju redzamību.",
+        "lt": "Keičia elektros išlaidų parinkčių matomumą.",
+        "fi": "Muokkaa sähkökustannusten valintojen näkyvyyttä."
+      }
+    }
+  }
+}

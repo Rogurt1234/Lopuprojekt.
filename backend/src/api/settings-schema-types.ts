@@ -21,6 +21,7 @@ export const settingFieldSchema = object({
   nullable: z.boolean(),
   default: settingValueSchema,
   allowedValues: z.array(settingValueSchema).nullable(),
+  valueLabels: z.array(object({ value: settingValueSchema, label: uiTextSchema })),
   minimum: z.number().nullable(),
   maximum: z.number().nullable(),
   maxLength: count.nullable(),
@@ -45,7 +46,8 @@ export const settingSectionSchema = object({
 });
 export const settingsCatalogueSchema = object({
   schemaVersion: z.literal(1),
-  sections: z.array(settingSectionSchema),
+  items: z.array(settingSectionSchema),
+  nextCursor: z.string().nullable(),
   updatedAt: z.iso.datetime({ offset: true }),
   stale: z.boolean(),
   source: object({
@@ -56,6 +58,8 @@ export const settingsCatalogueSchema = object({
 });
 export const settingsCatalogueQuerySchema = object({
   scope: z.enum(['all', 'user', 'device']).optional().meta({ default: 'all' }),
+  cursor: z.string().min(1).max(512).optional(),
+  limit: z.coerce.number().int().min(1).max(100).optional().meta({ default: 20 }),
 });
 export type SettingField = z.infer<typeof settingFieldSchema>;
 export type SettingSection = z.infer<typeof settingSectionSchema>;

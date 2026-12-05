@@ -2,8 +2,8 @@
 
 ## Settings metadata (specified before implementation)
 
-`GET /api/v1/settings/schema?scope=all|user|device` is public. The default scope is
-`all`. It describes supported cloud settings and their defaults; it never returns
+`GET /api/v1/settings/schema?scope=all|user|device&cursor=&limit=20` is public. The
+default scope is `all`; limit is 1–100. It describes supported cloud settings and their defaults; it never returns
 the current account/device's values. Read those from the declared read operation
 and use `/capabilities` for the current actor's actual availability. Metadata does
 not authorize a write, select a device, grant consent or execute a command.
@@ -17,7 +17,7 @@ and JSON values. `Text6 = { et, en, ru, lv, lt, fi }`, each a nonempty string.
 ```ts
 type SettingsCatalogue = {
   schemaVersion: 1;
-  sections: {
+  items: {
     id: string;
     scope: "user" | "device";
     title: Text6;
@@ -37,6 +37,7 @@ type SettingsCatalogue = {
       nullable: boolean;
       default: JsonValue;
       allowedValues: JsonValue[] | null;
+      valueLabels: { value: JsonValue; label: Text6 }[];
       minimum: number | null;
       maximum: number | null;
       maxLength: number | null;
@@ -55,6 +56,7 @@ type SettingsCatalogue = {
       inputSchema: JsonObject;
     }[];
   }[];
+  nextCursor: string | null;
   updatedAt: string;
   stale: boolean;
   source: {
@@ -67,15 +69,24 @@ type SettingsCatalogue = {
 
 Paths in read/write/options are `/api/v1/...` templates with `{id}` for an owned
 device. A field path is relative to that write body, using dots for nested
-objects. Arrays/objects carry their complete input JSON Schema in `inputSchema`;
-the UI must preserve unedited siblings when replacing an array. This is metadata,
+objects. `valueLabels` supplies human-readable labels for enumerated choices;
+machine identifiers remain unchanged. Arrays/objects carry their complete input
+JSON Schema in `inputSchema`; nested editable properties may also carry
+`x-hommik-label` and `x-hommik-help`, both Text6, for their child controls, plus
+`x-hommik-value-labels` with the same shape as valueLabels for nested choices.
+The UI must preserve unedited siblings when replacing an array. This is metadata,
 not a replacement for server validation of dates, catalogue ids, relationships,
 consent, permissions, revision/generation fences or cross-field constraints.
 `sensitive:true` requires a deliberate UI action; defaults are never consent.
 
 The catalogue covers the nine canonical preference sections, reading-history
 privacy, email categories, push categories/quiet hours, analytics consent,
-forecast notices and owned-device display/analytics settings. Read-only fields
+forecast notices and owned-device display/analytics settings. Device analytics
+inherits the owner's consent: its device endpoint is read-only, and the declared
+write uses the owner-authenticated account endpoint. There is no independent
+device-consent toggle. Bindings describe the default JSON DTO and its native
+input units; choosing canonical writes instead requires the published canonical
+input DTO. Read-only fields
 (versions, revisions, availability, timestamps, account ids) and duplicate legacy
 preference aliases are omitted. Energy defaults remain Elektrilevi/Võrk2,
 25A/three-phase, spot, zero seller margin and VAT shown. Dynamic options point to
@@ -83,12 +94,17 @@ the existing authoritative catalogues; no provider values are invented. The
 persisted preference language enum remains `et|en|ru` even though all metadata help
 has six translations. A separate contract change is required to expand storage.
 
+Items are setting sections ordered by stable section id. Cursors are signed,
+bind the scope and definition/default snapshot, and reject tampering or changed
+definitions with400 `INVALID_CURSOR`. Follow nextCursor to obtain the complete
+catalogue; nested field/choice arrays are finite metadata definitions.
+
 Metadata caches for five minutes, with a matching last successful catalogue
 allowed for up to24h as `stale:true` after a database/catalogue read failure. With
 no valid catalogue, return503 `UPSTREAM_UNAVAILABLE`; never fill missing real
 defaults with fixture data. Responses support the existing canonical media type
 and GET-only development clock/scenarios. Unsupported scenario combinations keep
-ordinary results; `empty` clears sections, `stale` marks freshness, configured
+ordinary results; `empty` clears items/cursor, `stale` marks freshness, configured
 error states return their documented503, and `slow` delays three seconds.
 Mock mode uses the same schema/default producers over its explicit seeded DB.
 This specification precedes registration/implementation; the unchanged running

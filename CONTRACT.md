@@ -2,6 +2,10 @@
 
 ## Finalisation Part 3: HTTP delivery and bounded read snapshots
 
+SSE session-revocation checks validate the captured connection cohort only.
+A connection established while that database check is in flight is validated
+on a subsequent check; absence from an earlier query cannot revoke it.
+
 Specified before implementation. JSON shapes stay unchanged, including mock
 fixtures. Successful finite GET responses expose `ETag` and `Cache-Control`.
 `If-None-Match` may return HTTP304 with no body after the usual authentication,

@@ -2,6 +2,8 @@
 
 ## Active task — frontend readiness
 
+API34 i18n is committed a9c19b6. Contract35 now specifies unified image bytes/metadata and owner/device private-asset APIs before implementation: bounded transforms/uploads/quotas, encrypted DB storage, opt-in display sharing, live session/generation URL fences and export schema20. Strict inactive image types are prepared; full self-authored binary/JSON fixtures come next, before routes or migrations. BlurHash2.0.5 was verified against npm/official API/MIT license. No new DB table, dependency or image endpoint is active yet; serving/OpenAPI remain34. Remaining client-errors/final gates/Phase4 still open.
+
 API34 backend/client build controllers exited0; all documented i18n increment gates are complete. Save this increment next, then contract35 images before any producer/schema migration. Final task gates remain pending.
 
 API34 i18n is active after e1282c2/957fa31 contract/fixtures:813 identical keys per locale (525core/258settings/10activity/20search), complete legacy catalogue, stable all-language hashes, missing/damage/collision CI report and path-controlled locale. Added typed path-schema/example support after the first typecheck found the absent registry property. SQLite317/3 and PostgreSQL317/3, SDK61/14,327-operation/21-event coverage, drift/types/format pass. Twelve real/demo locale probes plus canonical Finnish/cache check pass. Final build controllers are finishing; report backend/FRONTEND_I18N.md. Next image service and client-error intake; final combined matrix/full suites/real audit/clean rehearsal/ordered TODO/handoff remain open. No UI source edited.

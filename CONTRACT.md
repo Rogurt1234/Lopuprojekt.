@@ -1,4 +1,175 @@
-# Hommik API contract v34
+# Hommik API contract v35
+
+## Unified images and private assets (specified before implementation)
+
+All image bytes use `GET /api/v1/img`. Public sources use an encoded `url`;
+private assets use `assetId` and an opaque authenticated `token` obtained below.
+Choose exactly one source. Optional w/h are integers1–2560; w defaults960.
+fit is inside (default) or cover; cover requires both dimensions. format is
+webp/avif. Binary requests without format negotiate these two formats using
+Accept, defaulting to WebP. Metadata requests default to WebP and return a URL
+with the resolved format/transform pinned. Resizing preserves aspect ratio for
+inside and does not enlarge the source. All dimensions below describe real output.
+
+New endpoints, all under /api/v1:
+
+| Method/path                           | Input                                                         | Success                            |
+| ------------------------------------- | ------------------------------------------------------------- | ---------------------------------- |
+| GET /img                              | ImageQuery below                                              | 200 image/webp or image/avif bytes |
+| GET /img/info                         | ImageQuery                                                    | 200 ImageInfo                      |
+| GET /me/images                        | cursor?, limit=20 (1–100)                                     | 200 OwnerImagePage                 |
+| POST /me/images                       | UploadImage                                                   | 201 ImageRecord                    |
+| PATCH /me/images/:id                  | { label?: string, sharedWithDevices?: boolean }; at least one | 200 ImageRecord                    |
+| DELETE /me/images/:id                 | no body                                                       | 204                                |
+| POST /me/images/:id/url               | ImageLinkOptions plus optional deviceId                       | 200 ImageInfo                      |
+| GET /devices/:id/images               | cursor?, limit=20 (1–100)                                     | 200 DeviceImagePage                |
+| POST /devices/:id/images/:imageId/url | ImageLinkOptions                                              | 200 ImageInfo                      |
+
+The /me routes require a cookie session. Device routes require that exact paired
+display's captured credential/generation. Tokens in image URLs authorize bytes
+and metadata only; they grant no account/device API access. All keys in response
+types below are required. Strict Zod schemas and exact fixtures are added under
+backend/src/api/image-types.ts and backend/src/mocks/data/v35-images.json before
+route activation; binary fixtures are self-authored geometric images.
+
+```ts
+type ImageQuery = {
+  url?: string; // absolute public HTTP(S), max4096 characters
+  assetId?: string;
+  token?: string;
+  w?: number;
+  h?: number;
+  fit?: "inside" | "cover";
+  format?: "webp" | "avif";
+};
+type ImageLinkOptions = {
+  w?: number;
+  h?: number;
+  fit?: "inside" | "cover";
+  format?: "webp" | "avif";
+  expiresInSeconds?: number; //60–300, default300; always the real clock
+};
+type UploadImage = {
+  contentType: "image/jpeg" | "image/png" | "image/webp" | "image/avif";
+  contentBase64: string; // canonical base64, default max3MiB decoded
+  label?: string; //0–100 characters, default empty
+  sharedWithDevices?: boolean; //default false; explicit owner consent
+};
+type PrivateImage = {
+  id: string;
+  label: string;
+  sharedWithDevices: boolean;
+  width: number;
+  height: number;
+  bytes: number;
+  contentType: "image/webp";
+  blurhash: string;
+  createdAt: string;
+  updatedAt: string;
+};
+type ImageMeta = {
+  updatedAt: string;
+  stale: boolean;
+  source: { id: "hommik:images"; type: "derived" | "mock"; observedAt: string };
+};
+type ImageInfo = ImageMeta & {
+  image: {
+    url: string;
+    width: number;
+    height: number;
+    bytes: number;
+    contentType: "image/webp" | "image/avif";
+    blurhash: string;
+    sourceUrl: string | null;
+    private: boolean;
+    expiresAt: string | null;
+  };
+};
+type ImageRecord = ImageMeta & { image: PrivateImage };
+type DeviceImagePage = ImageMeta & {
+  items: PrivateImage[];
+  nextCursor: string | null;
+};
+type OwnerImagePage = DeviceImagePage & {
+  storage: {
+    usedBytes: number;
+    maxBytes: number;
+    remainingBytes: number;
+    imageCount: number;
+    maxImages: number;
+  };
+};
+```
+
+Public requests use the existing pinned-DNS/public-address checks on every
+redirect, bounded timeouts/retries and a real-origin cache. Safe SVG geometry is
+rasterized; scripts, external resources, DTD/entities and unsupported active SVG
+content are rejected. Upstream input is bounded to8MiB/25 million pixels and
+outputs to2MiB. Cache lifetime is6h, with failed-upstream stale fallback up to7d;
+at most IMAGE_CACHE_MAX_ENTRIES (default128) public variants are retained. Mock
+variants are isolated and never become a real-mode fallback. Missing/failed cold
+sources return503. Metadata exposes original sourceUrl for publisher attribution.
+
+Private uploads are static rasters. The service validates actual format/pixel
+limits, applies orientation, strips metadata, normalizes to WebP with a maximum
+2560-pixel edge and encrypts the stored bytes in ImageAsset using the existing
+integration keyring and asset/owner-bound authenticated encryption. Original
+upload bytes are discarded. No private variant is written into the public cache.
+Keep INTEGRATIONS_KEY/INTEGRATIONS_PREVIOUS_KEYS with database backups.
+
+Default owner limits are100MiB normalized bytes and500 assets, configured by
+IMAGE_STORAGE_BYTES and IMAGE_MAX_ASSETS. IMAGE_MAX_UPLOAD_BYTES defaults3MiB;
+only this authenticated upload route accepts its bounded base64 JSON body above
+the ordinary64KiB API limit. Authentication and upload rate limiting precede that
+parser. Quota check/insertion serialize per owner. The server exposes actual
+capacity/usage; no paid plan is inferred. Lists use descending createdAt/id
+keysets, signed ten-minute cursors bound to account/session or device generation.
+Device lists contain shared images only and omit private owner storage totals.
+
+URL transforms are authenticated and cannot be changed after minting. Owner URLs
+bind the issuing live session; display URLs bind the current owner, device id and
+generation and require sharedWithDevices=true. Every image/metadata request
+rechecks those database facts, including after loading/rendering a cached variant.
+Logout/session revocation, unsharing, deletion, disabled accounts and device
+transfer/reset invalidate the corresponding URLs. ExpiresInSeconds uses the real
+security clock, including in development time travel. Private bytes/metadata,
+management responses and signed URL responses use private,no-store; public
+variants use public,max-age=900 with Vary:Accept. Binary responses include
+X-Hommik-Stale and X-Hommik-Updated-At. No image credentials are logged.
+
+New error codes: IMAGE_INVALID400, IMAGE_STORAGE_LIMIT409, IMAGE_LINK_INVALID403
+and IMAGE_NOT_SHARED403. Missing assets use the existing NOT_FOUND404; missing
+encryption/failed decryption and unsupported media retain their existing codes.
+No error substitutes a placeholder into a real data path.
+
+Capabilities add images.storage (user) and images.display (paired display), with
+explicit missing-key reasons. limits.photoStorage reports limited/unavailable
+capacity for these assets; limits.imageUpload reports maxDecodedBytes,
+maxRequestBytes and maxImages. The existing photos capability continues to
+describe the separate unimplemented scheduled photo scene. Asset APIs can be
+used directly for image upload/gallery/display views. Existing scene enums and
+demo preview actions remain unchanged.
+
+Portable account export advances to schemaVersion20 with58 groups, adding
+imageAssets: own image metadata plus stored normalized contentBase64. It exports
+no encryption bytes, link tokens or another user's assets. Account/asset deletion
+removes the encrypted database bytes by cascade. Public cache entries contain
+public images only. No private filesystem cleanup is required.
+
+Protected device proxy7.2.11 permits the new own-device JSON image routes and
+image reads with its existing origin, size, captured-generation and response
+fences. Signed URLs are short-lived online resources; frontend callers renew
+them before expiry and handle revoked/offline states explicitly.
+
+The verified BlurHash2.0.5 encoder is MIT-licensed; retain its copyright/permission
+notice when distributing the package. [Upstream API](https://github.com/woltapp/blurhash/tree/master/TypeScript)
+and [license](https://github.com/woltapp/blurhash/blob/master/License.md) were checked;
+the npm registry reports MIT and58,793 unpacked bytes. Existing Sharp is reused.
+Image rights and attribution follow the original publisher/owner; the proxy
+preserves source URLs and grants no additional image rights.
+
+API35 is specified first. Runtime/OpenAPI remain34 while full fixtures, storage
+migrations and the implementation are prepared. No UI code is part of this work.
 
 ## Complete interface bundle (specified before implementation)
 

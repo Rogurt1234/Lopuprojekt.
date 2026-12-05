@@ -161,6 +161,7 @@ function inspect(body: unknown, canonical = false): Pick<Row, 'count' | 'newest'
       return;
     }
     if (value && typeof value === 'object') {
+      if (key === 'messages') arrays.push(Object.values(value));
       if (key === 'results' && 'items' in value && Array.isArray(value.items))
         arrays.push(value.items);
       for (const [name, item] of Object.entries(value)) {
@@ -558,6 +559,7 @@ try {
   for (const path of [
     '/capabilities?pageSize=200',
     '/settings/schema',
+    '/i18n/et',
     '/news/sources',
     '/cities',
     '/catalog/i18n?language=ru',

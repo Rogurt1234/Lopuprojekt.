@@ -1,4 +1,11 @@
-# Hommik backend v33
+# Hommik backend v34
+
+GET /api/v1/i18n/:lang serves the complete server interface catalogue in
+et/en/ru/lv/lt/fi, including settings/activity/search copy. Path language is
+authoritative. The existing catalogue endpoint keeps its native three-language
+query and gains the same key set. `npm run typecheck` writes the current
+verification/i18n-coverage.json missing/invalid-key report; CI uploads it.
+That live report is ignored; uniquely named qualification evidence is committed.
 
 Run `npm run test:e2e` for the five existing product/agent browser flows and `npm run test:e2e:demo` for eleven scenario rehearsals through the current frontend and Vite proxy. Each harness owns a new hash-bound test database and temporary media directories; neither uses the persistent demo or real database. The scenario run seeds the full demo, checks native/canonical schemas and selected states in the browser, and resets the selector afterward. It verifies transport and representative responses, not every page's finished UI. Reports are `verification/e2e-v8.json` and `verification/e2e-demo-scenarios.json`. CI requires the frontend owner's committed source and lockfile.
 

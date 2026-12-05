@@ -1,5 +1,6 @@
 import {
   localizationCatalog,
+  uiCatalogueMessages,
   languageSchema,
   localizedCity,
   requestLanguage,
@@ -64,7 +65,8 @@ v6Router.post('/onboarding/preview', async (req, res) => {
 });
 v6Router.get('/catalog/i18n', (req, res) => {
   const { language } = z.object({ language: languageSchema.optional() }).strict().parse(req.query);
-  res.json(localizationCatalog(language ?? requestLanguage(req, res)));
+  const selected = language ?? requestLanguage(req, res);
+  res.json({ ...localizationCatalog(selected), messages: uiCatalogueMessages(selected) });
 });
 v6Router.get('/catalog/features', async (req, res) => {
   res.json(await featureCatalog(req.user?.id, await guestEnergy(req)));

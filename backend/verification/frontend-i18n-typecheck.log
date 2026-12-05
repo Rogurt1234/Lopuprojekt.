@@ -1,0 +1,7 @@
+
+> hommik-backend@34.0.0 typecheck
+> tsc --noEmit && tsx scripts/check-localization.ts
+
+src/api/schemas.ts(306,5): error TS2322: Type 'Endpoint | { method: "get"; path: string; params: ZodObject<{ lang: ZodEnum<{ et: "et"; en: "en"; ru: "ru"; lv: "lv"; lt: "lt"; fi: "fi"; }>; }, $strict>; query: ZodObject<...>; response: ZodObject<...>; } | ... 60 more ... | { ...; }' is not assignable to type 'Endpoint'.
+  Object literal may only specify known properties, and 'params' does not exist in type 'Endpoint'.
+src/api/schemas.ts(306,5): error TS2353: Object literal may only specify known properties, and 'params' does not exist in type 'Endpoint'.

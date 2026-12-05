@@ -20,6 +20,12 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 curl -i -X GET 'http://localhost:3001/api/v1/capabilities'
 ```
 
+## GET /api/v1/i18n/:lang
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/i18n/LANG'
+```
+
 ## GET /api/v1/me/activity
 
 ```sh

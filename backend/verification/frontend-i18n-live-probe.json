@@ -1,0 +1,143 @@
+{
+  "at": "2026-12-05T01:43:45.901Z",
+  "observations": [
+    {
+      "port": 3001,
+      "language": "et",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "derived",
+      "contentLanguage": "et",
+      "elapsedMs": 120
+    },
+    {
+      "port": 3001,
+      "language": "en",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "derived",
+      "contentLanguage": "en",
+      "elapsedMs": 13
+    },
+    {
+      "port": 3001,
+      "language": "ru",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "derived",
+      "contentLanguage": "ru",
+      "elapsedMs": 10
+    },
+    {
+      "port": 3001,
+      "language": "lv",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "derived",
+      "contentLanguage": "lv",
+      "elapsedMs": 10
+    },
+    {
+      "port": 3001,
+      "language": "lt",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "derived",
+      "contentLanguage": "lt",
+      "elapsedMs": 9
+    },
+    {
+      "port": 3001,
+      "language": "fi",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "derived",
+      "contentLanguage": "fi",
+      "elapsedMs": 9
+    },
+    {
+      "port": 3102,
+      "language": "et",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "mock",
+      "contentLanguage": "et",
+      "elapsedMs": 97
+    },
+    {
+      "port": 3102,
+      "language": "en",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "mock",
+      "contentLanguage": "en",
+      "elapsedMs": 10
+    },
+    {
+      "port": 3102,
+      "language": "ru",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "mock",
+      "contentLanguage": "ru",
+      "elapsedMs": 7
+    },
+    {
+      "port": 3102,
+      "language": "lv",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "mock",
+      "contentLanguage": "lv",
+      "elapsedMs": 7
+    },
+    {
+      "port": 3102,
+      "language": "lt",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "mock",
+      "contentLanguage": "lt",
+      "elapsedMs": 6
+    },
+    {
+      "port": 3102,
+      "language": "fi",
+      "status": 200,
+      "keys": 813,
+      "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+      "expectedHash": true,
+      "source": "mock",
+      "contentLanguage": "fi",
+      "elapsedMs": 6
+    }
+  ],
+  "canonical": {
+    "status": 200,
+    "locale": "fi",
+    "language": "fi",
+    "cacheControl": "private, no-store"
+  }
+}

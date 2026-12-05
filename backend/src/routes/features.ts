@@ -22,8 +22,25 @@ import { AppError } from '../lib/errors.js';
 import { settingsCatalogueQuerySchema } from '../api/settings-schema-types.js';
 import { settingsCatalogue } from '../services/settings-schema.js';
 import { settingsPage } from '../services/settings-page.js';
+import { i18nParamsSchema } from '../api/i18n-types.js';
+import { interfaceBundle } from '../services/i18n.js';
+import { wantsCanonical } from '../api/conventions/negotiation.js';
+import { requestContext } from '../lib/request-context.js';
 export const featureRouter = Router({ caseSensitive: true });
 const empty = z.object({}).strict();
+featureRouter.get('/i18n/:lang', (req, res) => {
+  const { lang } = i18nParamsSchema.parse(req.params);
+  empty.parse(req.query);
+  const supplied = new URL(req.originalUrl, 'http://hommik.local').searchParams.get('lang');
+  if (wantsCanonical(req) && supplied !== null)
+    z.object({ lang: z.literal(lang) }).parse({ lang: supplied });
+  const context = requestContext.getStore();
+  if (context) context.locale = lang;
+  res.locals.uiLocale = lang;
+  res.set('Content-Language', lang);
+  res.set('Cache-Control', wantsCanonical(req) ? 'private, no-store' : 'private, max-age=3600');
+  res.json(interfaceBundle(lang));
+});
 featureRouter.get('/settings/schema', async (req, res) => {
   const query = settingsCatalogueQuerySchema.parse(req.query);
   const catalogue = await settingsCatalogue();

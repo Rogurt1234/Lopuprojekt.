@@ -78,8 +78,9 @@ and user-authored text, proper names and content-language narration remain on
 their resource DTOs. Metadata messages never include saved preferences or private
 content. Adding/removing strings changes bundleVersion consistently for every
 locale. updatedAt is the in-process catalogue observation time. The static server
-cache contains public strings only. HTTP responses use private,max-age=3600,
-because the canonical envelope retains the caller's resolved timezone.
+cache contains public strings only. Native HTTP responses use private,max-age=3600.
+Canonical responses use private,no-store because the envelope retains the caller's
+resolved timezone, which can change with account preferences.
 
 CI emits verification/i18n-coverage.json with identical-key checks, missing/invalid
 keys per language and counts/hashes per bundle. Missing/blank text, replacement
@@ -88,7 +89,8 @@ no silent language substitution is used. Responses have empty missingKeys and
 invalidKeys. Mock stale/upstream-error/not-configured/slow states are supported;
 empty has no collection to remove and retains the bundle.
 
-API34 is specified first; runtime/OpenAPI remain33 until activation.
+API34 is active after the contract/fixture commits. The generated registry and
+client expose the path-language endpoint and the expanded existing catalogue.
 
 ## Unified search results (specified before implementation)
 

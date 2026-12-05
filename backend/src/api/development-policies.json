@@ -824,6 +824,12 @@
       "unchangedReason": null
     },
     {
+      "operation": "GET /api/v1/i18n/{lang}",
+      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "emptyFields": [],
+      "unchangedReason": null
+    },
+    {
       "operation": "GET /api/v1/layers",
       "scenarios": ["empty", "stale", "error-upstream", "error-not-configured", "slow"],
       "emptyFields": ["layers"],

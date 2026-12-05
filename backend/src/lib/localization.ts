@@ -10,6 +10,7 @@ import { wantsCanonical } from '../api/conventions/negotiation.js';
 import { dataLabelMessages } from './ui-data.js';
 import { capabilityUiMessages } from './capability-text.js';
 import inputSpecification from '../api/conventions/inputs.json' with { type: 'json' };
+import { interfaceCopyMessages } from './interface-copy.js';
 export const languageSchema = z.enum(['et', 'en', 'ru']);
 export type Language = z.infer<typeof languageSchema>;
 type Text = readonly [string, string, string];
@@ -317,6 +318,10 @@ export function uiCatalogueMessages(locale: UiLocale): Record<string, string> {
   Object.assign(messages, dataLabelMessages(locale));
   Object.assign(messages, capabilityUiMessages(locale));
   messages['error.' + inputSpecification.error.code] = inputSpecification.error.messages[locale];
+  for (const [key, text] of Object.entries(interfaceCopyMessages(locale))) {
+    if (Object.hasOwn(messages, key)) throw new Error('Duplicate interface message key: ' + key);
+    messages[key] = text;
+  }
   interfaceCatalogues.set(locale, messages);
   return { ...messages };
 }

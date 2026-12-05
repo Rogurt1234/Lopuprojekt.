@@ -1,6 +1,6 @@
 {
-  "version": "33.0.0",
-  "schemaSha256": "151a2ab7705e6edc9a262559a3362120f92f2ec89fca2fa560f4d73a98fe991c",
+  "version": "34.0.0",
+  "schemaSha256": "573175a93bebfe4915e78981865b2ac62ebe113f74d6faa617a890c1dbb9b9d7",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1032,6 +1032,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1HouseholdsByIdSpace",
       "canonicalHook": "useGetApiV1HouseholdsByIdSpaceV2"
+    },
+    {
+      "id": "getApiV1I18nByLang",
+      "method": "get",
+      "path": "/api/v1/i18n/{lang}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1I18nByLang",
+      "canonicalHook": "useGetApiV1I18nByLangV2"
     },
     {
       "id": "getApiV1Layers",

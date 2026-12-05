@@ -4988,6 +4988,42 @@ export type GetApiV1HouseholdsByIdSpaceV2Response = Awaited<
   ReturnType<typeof getApiV1HouseholdsByIdSpaceV2>
 >;
 
+export type GetApiV1I18nByLangRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1I18nByLang']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1I18nByLang(client: HommikClient, options: GetApiV1I18nByLangRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/i18n/{lang}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1I18nByLang', method: 'get', path: '/api/v1/i18n/{lang}' },
+    options.signal,
+  );
+}
+export type GetApiV1I18nByLangResponse = Awaited<ReturnType<typeof getApiV1I18nByLang>>;
+
+export type GetApiV1I18nByLangV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1I18nByLang']>>,
+  'parseAs'
+>;
+export function getApiV1I18nByLangV2(client: HommikClient, options: GetApiV1I18nByLangV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/i18n/{lang}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1I18nByLangV2', method: 'get', path: '/api/v1/i18n/{lang}', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1I18nByLangV2Response = Awaited<ReturnType<typeof getApiV1I18nByLangV2>>;
+
 export type GetApiV1LayersRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Layers']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'

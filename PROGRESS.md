@@ -2,6 +2,10 @@
 
 ## Active task — frontend readiness
 
+API34 backend/client build controllers exited0; all documented i18n increment gates are complete. Save this increment next, then contract35 images before any producer/schema migration. Final task gates remain pending.
+
+API34 i18n is active after e1282c2/957fa31 contract/fixtures:813 identical keys per locale (525core/258settings/10activity/20search), complete legacy catalogue, stable all-language hashes, missing/damage/collision CI report and path-controlled locale. Added typed path-schema/example support after the first typecheck found the absent registry property. SQLite317/3 and PostgreSQL317/3, SDK61/14,327-operation/21-event coverage, drift/types/format pass. Twelve real/demo locale probes plus canonical Finnish/cache check pass. Final build controllers are finishing; report backend/FRONTEND_I18N.md. Next image service and client-error intake; final combined matrix/full suites/real audit/clean rehearsal/ordered TODO/handoff remain open. No UI source edited.
+
 Search API33 is committed4e203a9. Contract34 localization is specified before implementation, with exact complete fixtures for all six languages:813 keys each (core525/settings258/activity10/search20), stable bundle hashes and a missing/invalid-key CI report. All six fixture responses validate. Runtime/OpenAPI remain33 until activation. Implement this bundle/coverage next, then images/client-errors and the combined final gates/Phase4. No UI source edited.
 
 API33 search final build/client-build/drift/full formatting/coverage pass. Actual public real3001/demo3102 probes returned200 for võrgupakett and lülita öörežiim, with expected derived/mock provenance and both command intents. Save this increment next. Next localization bundle/CI coverage for the new metadata, then image service and client-error intake; the final matrix/full suites/clean rehearsal/handoff are still open. No UI source, real fixture fallback or physical/outbound action added.

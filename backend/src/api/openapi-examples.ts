@@ -33,7 +33,12 @@ export function annotateOpenApiExamples(
         key = endpoint ? exampleKey(endpoint) : method.toUpperCase() + ' ' + path,
         request = apiExamples.requests[key];
       for (const parameter of operation.parameters ?? []) {
-        const collection = parameter.in === 'query' ? request?.query : request?.headers;
+        const collection =
+          parameter.in === 'query'
+            ? request?.query
+            : parameter.in === 'path'
+              ? request?.params
+              : request?.headers;
         if (collection && typeof collection === 'object' && parameter.name in collection)
           parameter.example = (collection as Record<string, unknown>)[parameter.name];
         else if (parameter.in === 'path')

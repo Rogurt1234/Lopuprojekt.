@@ -13,6 +13,7 @@ import { effectiveFlagEndpoints } from './v12-flags.js';
 import { capabilityEndpoints } from './capability-endpoints.js';
 import { settingsCatalogueSchema, settingsCatalogueQuerySchema } from './settings-schema-types.js';
 import { activityPageSchema, activityQuerySchema } from './activity-types.js';
+import { i18nBundleSchema, i18nParamsSchema } from './i18n-types.js';
 import {
   unifiedSearchSchema,
   searchSourceSchema,
@@ -282,6 +283,7 @@ export type Endpoint = {
   response?: z.ZodType;
   body?: z.ZodType;
   query?: z.ZodType;
+  params?: z.ZodType;
   headers?: z.ZodType;
   status?: number;
   auth?: boolean;
@@ -299,6 +301,13 @@ const empty = object({}),
 export const endpoints: Endpoint[] = [
   { method: 'get', path: '/demo/catalog', auth: true, response: demoCatalogueSchema },
   ...capabilityEndpoints,
+  {
+    method: 'get',
+    path: '/i18n/:lang',
+    params: i18nParamsSchema,
+    query: empty,
+    response: i18nBundleSchema,
+  },
   {
     method: 'get',
     path: '/me/activity',

@@ -1,0 +1,6 @@
+
+> hommik-backend@34.0.0 format:check
+> prettier --check src tests scripts prisma/seed.ts prisma/demo.ts README.md PR_NOTES.md V7_NOTES.md V8_NOTES.md REVIEW.md SECURITY.md API_EXAMPLES.md openapi.json package.json tsconfig.json tsconfig.build.json vitest.config.ts ../CONTRACT.md ../docker-compose.yml ../.github/workflows/backend.yml ../FORECAST.md ../FRONTEND-TODO.md ../forecast/README.md V10_NOTES.md ../DATA-SOURCES.md ../PRIVACY.md ../RANKING.md
+
+Checking formatting...
+All matched files use Prettier code style!

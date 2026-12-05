@@ -14,3 +14,4 @@ test-results/
 playwright-report/
 verification/soak-v8.json
 verification/v2-raw/
+verification/i18n-coverage.json

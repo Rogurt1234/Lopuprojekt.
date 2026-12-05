@@ -1,0 +1,55 @@
+{
+  "complete": true,
+  "totalKeys": 813,
+  "locales": {
+    "et": {
+      "translatedKeys": 813,
+      "missingKeys": [],
+      "invalidKeys": []
+    },
+    "en": {
+      "translatedKeys": 813,
+      "missingKeys": [],
+      "invalidKeys": []
+    },
+    "ru": {
+      "translatedKeys": 813,
+      "missingKeys": [],
+      "invalidKeys": []
+    },
+    "lv": {
+      "translatedKeys": 813,
+      "missingKeys": [],
+      "invalidKeys": []
+    },
+    "lt": {
+      "translatedKeys": 813,
+      "missingKeys": [],
+      "invalidKeys": []
+    },
+    "fi": {
+      "translatedKeys": 813,
+      "missingKeys": [],
+      "invalidKeys": []
+    }
+  },
+  "bundleVersion": "c24c9668e21a617caa7dac0118f7fd3bc9ce806dcfba521f37b50f14274d6af4",
+  "bundles": {
+    "core": {
+      "keys": 525,
+      "hash": "5eb9fb645d2eacd1d7c684752cb1c12f34a052f64471c24ce408b1c28915f7cd"
+    },
+    "settings": {
+      "keys": 258,
+      "hash": "e807025a833e818d2e3c7b97749809767fac5889ec1a1c697ab854d1859f12cf"
+    },
+    "activity": {
+      "keys": 10,
+      "hash": "207bc88a452a2dc5bf317a06621006c132bb867134e3c2a01bbd5c5c26ef0207"
+    },
+    "search": {
+      "keys": 20,
+      "hash": "c8ed57ea797b50e826effdf550d77a72fcf248c1322d37650c387fb0e152b5f3"
+    }
+  }
+}

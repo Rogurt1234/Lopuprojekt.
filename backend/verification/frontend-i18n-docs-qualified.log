@@ -1,0 +1,5 @@
+
+> hommik-backend@34.0.0 docs:generate
+> tsx scripts/write-api-examples.ts
+
+Generated 328 endpoint examples and OpenAPI 3.1.

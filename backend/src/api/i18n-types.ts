@@ -3,6 +3,7 @@ import { uiLocaleSchema } from '../lib/ui-locale.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
 const count = z.number().int().nonnegative();
+export const i18nParamsSchema = object({ lang: uiLocaleSchema });
 const bundle = object({ keys: count, hash });
 const languageCoverage = object({
   translatedKeys: count,

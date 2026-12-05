@@ -193,6 +193,12 @@ jobs:
         working-directory: .
       - run: npm run lint
       - run: npm run typecheck
+      - name: Upload six-language missing-key report
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: interface-translation-coverage
+          path: backend/verification/i18n-coverage.json
       - run: npm run test:devices
       - run: npm --prefix ../device run check
       - run: find ../device -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n

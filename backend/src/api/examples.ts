@@ -4,9 +4,10 @@ import demoFixture from '../mocks/data/v28-demo-catalog.json' with { type: 'json
 import settingsFixture from '../mocks/data/v31-settings-schema.json' with { type: 'json' };
 import activityFixture from '../mocks/data/v32-activity.json' with { type: 'json' };
 import searchFixture from '../mocks/data/v33-search.json' with { type: 'json' };
+import i18nFixture from '../mocks/data/v34-i18n.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
-type RequestExample = { body?: unknown; query?: unknown; headers?: unknown };
+type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
 export const apiExamples: {
   responses: Record<string, unknown>;
   requests: Record<string, RequestExample>;
@@ -19,12 +20,14 @@ export const apiExamples: {
     'GET /settings/schema': settingsFixture.response,
     'GET /me/activity': activityFixture.response,
     'GET /search': searchFixture.response,
+    'GET /i18n/:lang': i18nFixture.response,
   },
   requests: {
     ...fixture.requests,
     'GET /settings/schema': { query: settingsFixture.request },
     'GET /me/activity': { query: activityFixture.request },
     'GET /search': { query: searchFixture.request },
+    'GET /i18n/:lang': { query: i18nFixture.request.query, params: i18nFixture.request.params },
   },
 };
 
@@ -46,7 +49,7 @@ export function assertApiExamples(endpoints: Endpoint[], events: Record<string, 
       if (!Object.hasOwn(apiExamples.responses, key)) problems.push(key + ': missing response');
       else check(key, endpoint.response, apiExamples.responses[key]);
     }
-    for (const kind of ['body', 'query', 'headers'] as const) {
+    for (const kind of ['body', 'query', 'headers', 'params'] as const) {
       const schema = endpoint[kind];
       if (!schema) continue;
       const request = apiExamples.requests[key];

@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import {
@@ -11,6 +11,7 @@ import { apiErrorCatalog } from '../src/api/conventions/error-catalog.js';
 import { assertUiCatalogues } from '../src/lib/localization.js';
 import { assertDataLabels } from '../src/lib/ui-data.js';
 import { collectFixedUiLabels } from './ui-label-inventory.js';
+import { interfaceCatalogueReport } from '../src/lib/i18n-catalogue.js';
 async function files(dir: string): Promise<string[]> {
   const result: string[] = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -99,5 +100,11 @@ if (process.argv.includes('--write')) {
     'Localized catalogue and reference cover ' + inventory.size + ' actual HTTP error codes.',
   );
 }
+const i18nReport = interfaceCatalogueReport();
+await mkdir('verification', { recursive: true });
+await writeFile('verification/i18n-coverage.json', JSON.stringify(i18nReport, null, 2) + '\n');
+if (!i18nReport.complete)
+  throw new Error('Interface translations are incomplete; see verification/i18n-coverage.json');
+console.log('Complete interface coverage: ' + JSON.stringify(i18nReport));
 console.log('Interface catalogues: ' + JSON.stringify(assertUiCatalogues()));
 console.log('Fixed data labels: ' + JSON.stringify(assertDataLabels(fixedLabels)));

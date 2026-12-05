@@ -19,8 +19,23 @@ export function createOpenApiDocument(
   for (const endpoint of endpoints) {
     const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}'),
       parameters: Record<string, unknown>[] = [];
-    for (const match of endpoint.path.matchAll(/:([A-Za-z][A-Za-z0-9_]*)/g))
-      parameters.push({ name: match[1], in: 'path', required: true, schema: { type: 'string' } });
+    const pathNames = [...endpoint.path.matchAll(/:([A-Za-z][A-Za-z0-9_]*)/g)].map(
+      (match) => match[1]!,
+    );
+    const pathSchema = endpoint.params ? jsonSchema(endpoint.params) : undefined;
+    if (
+      pathSchema &&
+      JSON.stringify(Object.keys(pathSchema.properties ?? {}).sort()) !==
+        JSON.stringify([...pathNames].sort())
+    )
+      throw new Error('Invalid path parameter schema: ' + endpoint.path);
+    for (const name of pathNames)
+      parameters.push({
+        name,
+        in: 'path',
+        required: true,
+        schema: pathSchema?.properties?.[name] ?? { type: 'string' },
+      });
     if (endpoint.method === 'get')
       parameters.push({
         name: 'X-Hommik-Now',
@@ -301,7 +316,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '33.0.0' },
+    info: { title: 'Hommik API', version: '34.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

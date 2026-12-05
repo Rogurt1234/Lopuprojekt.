@@ -6557,6 +6557,60 @@ export function useGetApiV1HouseholdsByIdSpaceV2<
   });
 }
 
+export function useGetApiV1I18nByLang<Selected = api.GetApiV1I18nByLangResponse>(
+  request: api.GetApiV1I18nByLangRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1I18nByLangResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/i18n/{lang}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1I18nByLang', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1I18nByLang(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/i18n/{lang}', operationId: 'getApiV1I18nByLang' },
+  });
+}
+
+export function useGetApiV1I18nByLangV2<Selected = api.GetApiV1I18nByLangV2Response>(
+  request: api.GetApiV1I18nByLangV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1I18nByLangV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/i18n/{lang}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1I18nByLangV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1I18nByLangV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/i18n/{lang}', operationId: 'getApiV1I18nByLangV2' },
+  });
+}
+
 export function useGetApiV1Layers<Selected = api.GetApiV1LayersResponse>(
   request: api.GetApiV1LayersRequest | typeof skipToken = {},
   options?: Omit<

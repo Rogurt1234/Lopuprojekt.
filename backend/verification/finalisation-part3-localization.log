@@ -1,0 +1,4 @@
+Localized catalogue and reference cover 252 actual HTTP error codes.
+Complete interface coverage: {"complete":true,"totalKeys":829,"locales":{"et":{"translatedKeys":829,"missingKeys":[],"invalidKeys":[]},"en":{"translatedKeys":829,"missingKeys":[],"invalidKeys":[]}},"bundleVersion":"127b9e6a429de4bfe47cf0d508221ae4b66457b90229781b528e0d76c868e57c","bundles":{"core":{"keys":538,"hash":"109c787fbcc7fc1983d488e6041e2ec737957c0f689b73d1d8935fa355e84598"},"settings":{"keys":261,"hash":"358e227e769b4eea404b69f279fb734aa032e9a0e1665752848b66df64d06858"},"activity":{"keys":10,"hash":"96c4307bc5c9c4f6fdf8d006b43758c144d7895353a33a8b9f779bc50a25285a"},"search":{"keys":20,"hash":"6983930ac2724ae97ba74d829986b11795376d52474c853a1d566342842b5c1d"}}}
+Interface catalogues: {"locales":2,"keys":829}
+Fixed data labels: {"labels":149,"weatherCodes":28,"outlookStrings":8}

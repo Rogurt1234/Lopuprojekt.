@@ -2,6 +2,15 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Final real audit passes438/438 checks across357 active JSON operations plus
+SSE, retained410 tombstones and security/alternate branches. The explicit mock
+baseline passes437/437. Seven real503s are documented optional push/email/
+calendar/narration configuration or permission guards; there are no HTTP500s
+or invalid response shapes. All11 ancillary checks pass, including the final
+65-test SDK suite,86 device tests,19 forecast tests,14 tooling tests, SDK
+drift/types/build, contract coverage,252-code localization and646-file UTF-8
+scan. The complete backend suites remain running against frozen `5baf5a0`.
+
 Final catalogue cleanup: the strict localization inventory found obsolete
 SESSION_EXPIRED after expired logins were standardized on AUTH_REQUIRED. Its
 contract/mock removal preceded the252-code enum/reference/client update.

@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-05T09:21:29.049Z",
+  "rows": [
+    {
+      "name": "sdk-tests",
+      "exitCode": 0,
+      "durationMs": 5948,
+      "log": "verification/finalisation-part3-sdk-tests.log"
+    },
+    {
+      "name": "sdk-drift",
+      "exitCode": 0,
+      "durationMs": 27742,
+      "log": "verification/finalisation-part3-sdk-drift.log"
+    },
+    {
+      "name": "sdk-types",
+      "exitCode": 0,
+      "durationMs": 29390,
+      "log": "verification/finalisation-part3-sdk-types.log"
+    },
+    {
+      "name": "sdk-build",
+      "exitCode": 0,
+      "durationMs": 33861,
+      "log": "verification/finalisation-part3-sdk-build.log"
+    },
+    {
+      "name": "device-tests",
+      "exitCode": 0,
+      "durationMs": 6123,
+      "log": "verification/finalisation-part3-device-tests.log"
+    },
+    {
+      "name": "ops-tests",
+      "exitCode": 0,
+      "durationMs": 20972,
+      "log": "verification/finalisation-part3-ops-tests.log"
+    },
+    {
+      "name": "forecast-tests",
+      "exitCode": 0,
+      "durationMs": 15577,
+      "log": "verification/finalisation-part3-forecast-tests.log"
+    },
+    {
+      "name": "forecast-lint",
+      "exitCode": 0,
+      "durationMs": 421,
+      "log": "verification/finalisation-part3-forecast-lint.log"
+    },
+    {
+      "name": "contract-check",
+      "exitCode": 0,
+      "durationMs": 22045,
+      "log": "verification/finalisation-part3-contract-check.log"
+    },
+    {
+      "name": "localization",
+      "exitCode": 0,
+      "durationMs": 10761,
+      "log": "verification/finalisation-part3-localization.log"
+    },
+    {
+      "name": "utf8",
+      "exitCode": 0,
+      "durationMs": 18526,
+      "log": "verification/finalisation-part3-utf8.log"
+    }
+  ]
+}

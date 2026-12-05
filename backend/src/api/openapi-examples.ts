@@ -128,11 +128,17 @@ export function openApiStreamCatalog(events: Record<string, z.ZodType>) {
         {
           payload: { $ref: '#/components/schemas/' + streamComponentName(name) },
           example: apiExamples.events[name],
-          delivery: name === 'positions.updated' ? 'volatile' : 'durable',
+          delivery: ['positions.updated', 'transport.vehicles', 'transport.departures'].includes(
+            name,
+          )
+            ? 'volatile'
+            : 'durable',
           audience: name.startsWith('device.')
             ? 'device'
             : [
                   'notification.unread',
+                  'screen.updated',
+                  'transport.departures',
                   'alert.triggered',
                   'home.updated',
                   'automation.updated',

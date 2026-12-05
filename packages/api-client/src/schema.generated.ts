@@ -6637,6 +6637,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -6664,8 +6666,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -6849,6 +6859,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -7149,6 +7181,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -7176,8 +7210,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -7265,6 +7307,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -7559,6 +7623,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -7586,8 +7652,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -7660,6 +7734,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -8318,6 +8414,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -8345,8 +8443,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -8467,6 +8573,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -8764,6 +8892,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -8791,8 +8921,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -8924,6 +9062,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -9424,6 +9584,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -9451,8 +9613,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -9644,6 +9814,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -9943,6 +10135,8 @@ export interface operations {
         version?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -9970,8 +10164,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -10160,6 +10362,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -10454,6 +10678,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -10481,8 +10707,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -10548,6 +10782,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -11193,6 +11449,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -11220,8 +11478,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -11404,6 +11670,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -11700,6 +11988,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -11727,8 +12017,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -11807,6 +12105,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -12315,6 +12635,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -12342,8 +12664,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -12426,6 +12756,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -12720,6 +13072,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -12747,8 +13101,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -12815,6 +13177,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -13110,6 +13494,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -13137,8 +13523,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -13218,6 +13612,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -13932,6 +14348,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -13959,8 +14377,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -14151,6 +14577,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -14442,6 +14890,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -14472,8 +14922,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -14685,6 +15143,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -14980,6 +15460,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -15010,8 +15492,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -15086,6 +15576,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -15588,6 +16100,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -15620,8 +16134,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -15739,6 +16261,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -16035,6 +16579,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -16062,8 +16608,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -16143,6 +16697,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -16438,6 +17014,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -16465,8 +17043,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -16532,6 +17118,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -16968,6 +17576,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -16995,8 +17605,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -17177,6 +17795,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -18161,6 +18801,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -18191,8 +18833,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -18452,6 +19102,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -18750,6 +19422,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -18777,8 +19451,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -18855,6 +19537,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -19718,6 +20422,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -19745,8 +20451,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -19807,6 +20521,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -20103,6 +20839,8 @@ export interface operations {
         userId?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -20130,8 +20868,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -20212,6 +20958,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -20507,6 +21275,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -20534,8 +21304,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -20706,6 +21484,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -21601,6 +22401,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -21628,8 +22430,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -21766,6 +22576,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -22063,6 +22895,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -22090,8 +22924,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -22240,6 +23082,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -22535,6 +23399,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -22562,8 +23428,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -22648,6 +23522,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -22942,6 +23838,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -22969,8 +23867,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -23038,6 +23944,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -23336,6 +24264,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -23363,8 +24293,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -23426,6 +24364,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -24142,6 +25102,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -24156,8 +25118,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -24205,6 +25175,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -24342,6 +25321,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -24356,8 +25337,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -24447,6 +25436,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -24584,6 +25582,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -24598,8 +25598,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -24671,6 +25679,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -24808,6 +25825,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -24822,8 +25841,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -24892,6 +25919,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -25029,6 +26065,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -25043,8 +26081,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -25126,6 +26172,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -25261,6 +26316,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -25288,8 +26345,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -25396,6 +26461,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -26508,6 +27595,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -26535,8 +27624,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -26605,6 +27702,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -27856,6 +28975,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -27883,8 +29004,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -27947,6 +29076,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -28993,6 +30144,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -29020,8 +30173,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -29103,6 +30264,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -29398,6 +30581,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -29425,8 +30610,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -29514,6 +30707,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -29809,6 +31024,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -29836,8 +31053,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -29926,6 +31151,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -30217,6 +31464,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -30244,8 +31493,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -30321,6 +31578,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -30618,6 +31897,8 @@ export interface operations {
         year?: number;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -30645,8 +31926,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -30717,6 +32006,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -31014,6 +32325,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -31041,8 +32354,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -31120,6 +32441,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -31417,6 +32760,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -31444,8 +32789,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /**
            * @description Verified generation when a device is selected; absent for an unscoped web request.
            * @example 1
@@ -31786,6 +33139,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -32082,6 +33457,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -32109,8 +33486,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -32426,6 +33811,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -32720,6 +34127,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -32747,8 +34156,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -35061,6 +36478,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -35352,6 +36791,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -35379,8 +36820,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -35433,6 +36882,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -35730,6 +37201,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -35757,8 +37230,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -35914,6 +37395,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -36209,6 +37712,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -36236,8 +37741,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -36296,6 +37809,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -36593,6 +38128,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -36620,8 +38157,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -36729,6 +38274,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -37024,6 +38591,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -37051,8 +38620,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -37189,6 +38766,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -37485,6 +39084,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -37512,8 +39113,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -37564,6 +39173,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -37860,6 +39491,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -37887,8 +39520,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -37947,6 +39588,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -38459,6 +40122,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -38489,8 +40154,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -40159,6 +41832,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -40459,6 +42154,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -40489,8 +42186,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -40800,6 +42505,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -41094,6 +42821,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -41121,8 +42850,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -41188,6 +42925,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -41482,6 +43241,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -41509,8 +43270,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -41580,6 +43349,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -41873,6 +43664,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -41900,8 +43693,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -41959,6 +43760,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -42250,6 +44073,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -42277,8 +44102,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -44026,6 +45859,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -44316,6 +46171,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -44343,8 +46200,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -44865,6 +46730,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -45159,6 +47046,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -45189,8 +47078,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -45257,6 +47154,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -45934,6 +47853,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -45964,8 +47885,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -46076,6 +48005,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -46367,6 +48318,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -46397,8 +48350,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -46457,6 +48418,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -47280,6 +49263,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -47310,8 +49295,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -47380,6 +49373,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -48011,6 +50026,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -48041,8 +50058,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -48177,6 +50202,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -48941,6 +50988,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -48971,8 +51020,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -49124,6 +51181,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -49630,6 +51709,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -49660,8 +51741,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -49748,6 +51837,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -50039,6 +52150,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -50069,8 +52182,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -53732,6 +55853,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -54657,6 +56800,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -54687,8 +56832,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -54966,6 +57119,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -56015,6 +58190,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -56045,8 +58222,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -56313,6 +58498,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -56842,6 +59049,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -56872,8 +59081,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -56961,6 +59178,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -57486,6 +59725,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -57516,8 +59757,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -57592,6 +59841,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -58410,6 +60681,8 @@ export interface operations {
         version: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -58440,8 +60713,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -58533,6 +60814,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -58978,6 +61281,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -59008,8 +61313,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -59199,6 +61512,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -60016,6 +62351,8 @@ export interface operations {
         version: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -60046,8 +62383,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -60116,6 +62461,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -61090,6 +63457,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -61117,8 +63486,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -61785,6 +64162,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -62079,6 +64478,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -62106,8 +64507,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -62165,6 +64574,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -62461,6 +64892,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -62488,8 +64921,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -62664,6 +65105,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -62957,6 +65420,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -62984,8 +65449,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -63118,6 +65591,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -63409,6 +65904,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -63436,8 +65933,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -63610,6 +66115,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -63904,6 +66431,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -63931,8 +66460,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -64050,6 +66587,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -64344,6 +66903,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -64371,8 +66932,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -64493,6 +67062,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -64784,6 +67375,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -64811,8 +67404,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -65041,6 +67642,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -65333,6 +67956,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -65360,8 +67985,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -65550,6 +68183,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -65841,6 +68496,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -65868,8 +68525,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -66302,6 +68967,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -66598,6 +69285,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -66625,8 +69314,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -66839,6 +69536,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -67131,6 +69850,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -67158,8 +69879,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -67308,6 +70037,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -67606,6 +70357,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -67633,8 +70386,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -67937,6 +70698,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -68229,6 +71012,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -68256,8 +71041,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -68417,6 +71210,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -68904,6 +71719,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -68931,8 +71748,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -68991,6 +71816,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -69490,6 +72337,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -69517,8 +72366,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -69704,6 +72561,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -69996,6 +72875,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -70026,8 +72907,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -70110,6 +72999,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -70406,6 +73317,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -70436,8 +73349,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -70567,6 +73488,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -70850,6 +73793,8 @@ export interface operations {
     parameters: {
       query?: never;
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -70864,6 +73809,14 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -70919,6 +73872,15 @@ export interface operations {
             }[];
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -71096,6 +74058,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -71126,8 +74090,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -71233,6 +74205,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -72214,6 +75208,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -72244,8 +75240,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -72319,6 +75323,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -75599,6 +78625,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -75629,8 +78657,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -75897,6 +78933,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -76389,6 +79447,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -76419,8 +79479,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -76560,6 +79628,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -76883,6 +79973,14 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -77207,6 +80305,8 @@ export interface operations {
         w?: number;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -77234,8 +80334,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -77319,6 +80427,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -77614,6 +80744,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -77641,8 +80773,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -77766,6 +80906,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -78062,6 +81224,8 @@ export interface operations {
         zoom?: number;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -78092,8 +81256,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -78373,6 +81545,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -78664,6 +81858,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -78691,8 +81887,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -78771,6 +81975,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -79062,6 +82288,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -79089,8 +82317,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -79246,6 +82482,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -79563,6 +82821,14 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -79893,6 +83159,14 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -80209,6 +83483,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -80236,8 +83512,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -80327,6 +83611,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -80619,6 +83925,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -80649,8 +83957,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -80801,6 +84117,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -81094,6 +84432,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -81124,8 +84464,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -81227,6 +84575,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -81523,6 +84893,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -81553,8 +84925,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -81702,6 +85082,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -81994,6 +85396,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -82024,8 +85428,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -82121,6 +85533,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -82416,6 +85850,8 @@ export interface operations {
         universe?: 'baltic' | 'us' | 'eu';
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -82443,8 +85879,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -82665,6 +86109,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -82964,6 +86430,8 @@ export interface operations {
         universe?: 'baltic' | 'us' | 'eu';
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -82991,8 +86459,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -83132,6 +86608,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -83428,6 +86926,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -83455,8 +86955,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -83525,6 +87033,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -83822,6 +87352,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -83849,8 +87381,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -83988,6 +87528,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -84436,6 +87998,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -84463,8 +88027,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -84672,6 +88244,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -84963,6 +88557,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -84990,8 +88586,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -85036,6 +88640,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -85327,6 +88953,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -85341,8 +88969,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -85374,6 +89010,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -85698,6 +89343,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -85725,8 +89372,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -85837,6 +89492,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -86132,6 +89809,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -86159,8 +89838,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -86253,6 +89940,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -87521,6 +91230,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -87548,8 +91259,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -87614,6 +91333,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -88253,6 +91994,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -88280,8 +92023,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -88338,6 +92089,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -88825,6 +92598,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -88852,8 +92627,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -89005,6 +92788,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -89661,6 +93466,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -89691,8 +93498,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -89838,6 +93653,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -90610,6 +94447,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -90640,8 +94479,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -90712,6 +94559,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -91291,6 +95160,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -91321,8 +95192,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -91468,6 +95347,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -91764,6 +95665,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -91791,8 +95694,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -91901,6 +95812,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -92198,6 +96131,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -92225,8 +96160,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -92335,6 +96278,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -93843,6 +97808,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -93870,8 +97837,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -94066,6 +98041,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -94823,6 +98820,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -94853,8 +98852,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -94923,6 +98930,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -95558,6 +99587,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -95585,8 +99616,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -97323,6 +101362,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -97618,6 +101679,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -97645,8 +101708,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -97776,6 +101847,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -98067,6 +102160,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -98094,8 +102189,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -98180,6 +102283,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -98696,6 +102821,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -98723,8 +102850,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -98800,6 +102935,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -99345,6 +103502,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -99372,8 +103531,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -99523,6 +103690,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -100012,6 +104201,8 @@ export interface operations {
     parameters: {
       query?: never;
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -100026,6 +104217,14 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -100339,6 +104538,15 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -100477,6 +104685,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -100504,8 +104714,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -100592,6 +104810,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -100886,6 +105126,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -100913,8 +105155,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -101085,6 +105335,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -101790,6 +106062,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -101817,8 +106091,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -101879,6 +106161,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -102385,6 +106689,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -102412,8 +106718,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -102558,6 +106872,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -103340,6 +107676,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -103367,8 +107705,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -103437,6 +107783,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -103929,6 +108297,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -103956,8 +108326,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -104059,6 +108437,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -105176,6 +109576,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -105203,8 +109605,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -105291,6 +109701,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -105582,6 +110014,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -105612,8 +110046,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -105815,6 +110257,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -106106,6 +110570,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -106133,8 +110599,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -106219,6 +110693,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -107038,6 +111534,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -107065,8 +111563,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -107160,6 +111666,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -107797,6 +112325,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -107824,8 +112354,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -107894,6 +112432,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -108189,6 +112749,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -108216,8 +112778,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -108304,6 +112874,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -108978,6 +113570,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -109008,8 +113602,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -109137,6 +113739,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -110251,6 +114875,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -110265,8 +114891,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -110314,6 +114948,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -110655,6 +115298,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -110682,8 +115327,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -110742,6 +115395,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -111368,6 +116043,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -111395,8 +116072,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -111495,6 +116180,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -112242,6 +116949,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -112269,8 +116978,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -112348,6 +117065,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -112995,6 +117734,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -113022,8 +117763,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -113175,6 +117924,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -114061,6 +118832,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -114088,8 +118861,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -114471,6 +119252,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -115429,6 +120232,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -115456,8 +120261,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -115546,6 +120359,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -116079,6 +120914,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -116106,8 +120943,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -116177,6 +121022,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -116794,6 +121661,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -116821,8 +121690,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -116968,6 +121845,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -117263,6 +122162,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -117290,8 +122191,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -117427,6 +122336,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -118007,6 +122938,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -118034,8 +122967,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -118097,6 +123038,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -119060,6 +124023,8 @@ export interface operations {
     parameters: {
       query?: never;
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -119090,6 +124055,14 @@ export interface operations {
       /** @description Resized publisher image */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -119110,6 +124083,28 @@ export interface operations {
         content: {
           'image/webp': string;
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -119402,6 +124397,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -119429,8 +124426,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -119473,6 +124478,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -119786,6 +124813,14 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -120137,6 +125172,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -120164,8 +125201,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -120307,6 +125352,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -120600,6 +125667,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -120630,8 +125699,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -120750,6 +125827,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -121045,6 +126144,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -121072,8 +126173,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -121184,6 +126293,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -121481,6 +126612,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -121508,8 +126641,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -121765,6 +126906,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -122062,6 +127225,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -122092,8 +127257,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -122306,6 +127479,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -122597,6 +127792,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -122627,8 +127824,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -122732,6 +127937,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -123294,6 +128521,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -123321,8 +128550,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -123383,6 +128620,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -123674,6 +128933,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -123701,8 +128962,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -123816,6 +129085,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -126963,6 +132254,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -126977,8 +132270,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -127221,6 +132522,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -128614,6 +133924,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -128641,8 +133953,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -128708,6 +134028,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -129003,6 +134345,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -129030,8 +134374,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -129092,6 +134444,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -129388,6 +134762,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -129402,8 +134778,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           [name: string]: unknown;
@@ -129438,6 +134822,15 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -129573,6 +134966,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -129600,8 +134995,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -129643,6 +135046,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -129938,6 +135363,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -129965,8 +135392,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -130052,6 +135487,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -130347,6 +135804,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -130374,8 +135833,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -130535,6 +136002,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -130833,6 +136322,8 @@ export interface operations {
         version?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -130860,8 +136351,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -130937,6 +136436,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -131220,6 +136741,8 @@ export interface operations {
     parameters: {
       query?: never;
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -131250,13 +136773,43 @@ export interface operations {
       /** @description Redirect to the original article */
       302: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /**
            * @description Original publisher URL
            * @example https://example.com/original-article
            */
           Location?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
           'X-Hommik-Scenario'?:
             | 'empty'
@@ -131566,6 +137119,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -131593,8 +137148,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -138411,6 +143974,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -138713,6 +144298,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -138740,8 +144327,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -139399,6 +144994,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -139694,6 +145311,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -139721,8 +145340,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -140026,6 +145653,28 @@ export interface operations {
           };
         };
       };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description Validation error */
       400: {
         headers: {
@@ -140321,6 +145970,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -140348,8 +145999,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -140437,6 +146096,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -140732,6 +146413,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -140759,8 +146442,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -140908,6 +146599,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -141199,6 +146912,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -141226,8 +146941,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -141390,6 +147113,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -141683,6 +147428,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -141710,8 +147457,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -141837,6 +147592,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -142170,6 +147947,8 @@ export interface operations {
       /** @description Server-Sent Events with durable Last-Event-ID replay; heartbeat every 25s */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -142484,6 +148263,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -142511,8 +148292,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -142603,6 +148392,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -142900,6 +148711,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -142927,8 +148740,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -143017,6 +148838,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -143313,6 +149156,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -143340,8 +149185,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -143513,6 +149366,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -143804,6 +149679,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -143834,8 +149711,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -143948,6 +149833,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -144239,6 +150146,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -144266,8 +150175,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -144338,6 +150255,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -144634,6 +150573,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -144661,8 +150602,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -144725,6 +150674,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -145024,6 +150995,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -145051,8 +151024,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -145159,6 +151140,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -145452,6 +151455,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -145479,8 +151484,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -145576,6 +151589,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -145869,6 +151904,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -145896,8 +151933,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -146071,6 +152116,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -146365,6 +152432,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -146392,8 +152461,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -146533,6 +152610,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -146825,6 +152924,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -146852,8 +152953,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -146980,6 +153089,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -147273,6 +153404,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -147300,8 +153433,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -147383,6 +153524,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -147674,6 +153837,8 @@ export interface operations {
         tz?: string;
       };
       header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
         /**
          * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
          * @example 2026-12-24T07:30:00+02:00
@@ -147701,8 +153866,16 @@ export interface operations {
       /** @description Success */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
@@ -147778,6 +153951,28 @@ export interface operations {
             updatedAt: string;
           };
         };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation error */
       400: {
@@ -148097,6 +154292,14 @@ export interface operations {
       /** @description Binary data */
       200: {
         headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
           /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
           'X-Hommik-Now'?: string;
           /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */

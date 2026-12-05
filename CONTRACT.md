@@ -1,5 +1,43 @@
 # Hommik API contract v38
 
+## Finalisation Part 3: HTTP delivery and bounded read snapshots
+
+Specified before implementation. JSON shapes stay unchanged, including mock
+fixtures. Successful finite GET responses expose `ETag` and `Cache-Control`.
+`If-None-Match` may return HTTP304 with no body after the usual authentication,
+scope and feature checks; reuse the retained representation. JSON weak ETags
+describe the uncompressed representation. Supported encodings are Brotli and
+gzip, selected by `Accept-Encoding` quality values for compressible bodies of
+at least1024bytes. `Vary:Accept-Encoding` keeps representations separate.
+Binary/range responses retain their existing handling; SSE is never compressed
+and keeps `Cache-Control:no-cache,no-transform`. HTTP keep-alive is60seconds.
+
+Ordinary account data uses private caching with immediate revalidation. Auth,
+account exports/settings, administration, device credentials and other
+explicitly sensitive responses keep `no-store`; errors/redirects also use
+`no-store`. Existing stricter cache policies remain in force. Public static
+intro/documentation can cache publicly. API cache validators never bypass
+login, disabled-account, admin-mode, paired-device or generation checks.
+
+The backend may retain a validated, serialized read snapshot for15seconds for
+the screen/dashboard, current electricity summary, index heatmaps/movers,
+signals, map-layer reads and aggregate forecast/data-quality administration.
+It is keyed by owner/device generation, preferences, current effective flags,
+market-data policy, complete query and representation/locale/calendar context.
+Account/settings mutations invalidate that owner's snapshots; administration,
+feature-rule changes and shared-content invalidation invalidate affected
+snapshots. Screen completion invalidates the old HTTP snapshot **before** its
+private stream notification. Household/private-record detail routes are not
+included. Only successful validated bodies are retained; no fixture is a real
+fallback. `X-Hommik-Cache:HIT|MISS` is a diagnostic header, without user data.
+Source timestamps and stale indicators remain in the body.
+
+Use one `/stream` connection for all selected topics. `screen.updated` is a
+private durable user event. `transport.vehicles` and `transport.departures` are
+volatile reset snapshots without replay IDs; departures use the requesting
+owner's walking/filter context. Reconnect triggers fresh transport snapshots.
+The same behavior and HTTP headers apply to explicit mock mode.
+
 ## S&P reference correction (specified before adapter change)
 
 The DataHub CSV returned200 but retained AES and TECH after they disappeared

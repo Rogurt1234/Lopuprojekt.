@@ -2,6 +2,14 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Part3 HTTP delivery/read-snapshot behavior is now documented before handlers:
+negotiated Brotli/gzip, authenticated conditional GET/304, private/no-store
+policies,60-second keep-alive and15-second context-scoped serialized snapshots.
+OpenAPI/SDK also correct the screen event's private audience and transport's
+volatile delivery metadata. Full Part2 runs have exposed stale catalogue/version
+fixtures and pagination tests still using a retired ferry route; these are being
+updated while retaining the same validation/pagination coverage.
+
 The S&P reference correction is documented before adapter changes. State Street's
 published SPY workbook (3December holdings,503 USD equity rows) replaces stale
 AES/TECH entries with SN/RKT; fund positions/weights are not retained or used

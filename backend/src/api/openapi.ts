@@ -187,6 +187,29 @@ export function createOpenApiDocument(
         const metadata = response as { headers?: Record<string, unknown> };
         metadata.headers = {
           ...metadata.headers,
+          'Cache-Control': {
+            description:
+              'Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.',
+            schema: { type: 'string' },
+          },
+          ...(!endpoint.stream
+            ? {
+                ETag: {
+                  description:
+                    'Validator for the finite representation; If-None-Match may return304 after normal access checks.',
+                  schema: { type: 'string' },
+                },
+                'Content-Encoding': {
+                  description:
+                    'Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions.',
+                  schema: { type: 'string', enum: ['br', 'gzip'] },
+                },
+                'X-Hommik-Cache': {
+                  description: 'Optional backend read-snapshot diagnostic.',
+                  schema: { type: 'string', enum: ['HIT', 'MISS'] },
+                },
+              }
+            : {}),
           'X-Hommik-Now': {
             description:
               'Normalized accepted mock business clock; absent in real mode, production or without the header.',
@@ -194,6 +217,24 @@ export function createOpenApiDocument(
           },
         };
       }
+    if (endpoint.method === 'get' && !endpoint.stream && !endpoint.binary) {
+      parameters.push({
+        name: 'If-None-Match',
+        in: 'header',
+        required: false,
+        schema: { type: 'string' },
+        description:
+          'Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation.',
+      });
+      operation.responses['304'] = {
+        description:
+          'Not modified. Reuse the retained representation; authentication/scope checks still apply.',
+        headers: {
+          ETag: { schema: { type: 'string' } },
+          'Cache-Control': { schema: { type: 'string' } },
+        },
+      };
+    }
     for (const [status, description] of Object.entries({
       '400': 'Validation error',
       '401': 'Authentication required',

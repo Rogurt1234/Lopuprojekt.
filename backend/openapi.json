@@ -264596,6 +264596,13 @@
             "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
           },
           {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["sp500", "eurostoxx50", "omxt"] },
+            "example": "omxt"
+          },
+          {
             "name": "universe",
             "in": "query",
             "required": false,
@@ -264666,76 +264673,170 @@
               "application/json": {
                 "schema": {
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "universe": { "type": "string", "enum": ["baltic", "us", "eu"] },
-                    "sectors": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "sector": { "type": "string" },
-                          "sectorId": { "type": "string" },
-                          "sectorNames": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "index": { "type": "string", "enum": ["sp500", "eurostoxx50", "omxt"] },
+                        "name": { "type": "string" },
+                        "currency": { "type": "string", "enum": ["EUR", "USD"] },
+                        "constituentsAsOf": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "constituentsUpdatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "constituentsStale": { "type": "boolean" },
+                        "constituentCount": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "pricedCount": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "marketCapCount": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "top100Complete": { "type": "boolean" },
+                        "marketCapBasis": { "type": "string", "const": "provider-reported-symbol" },
+                        "sectors": {
+                          "type": "array",
+                          "items": {
                             "type": "object",
                             "properties": {
-                              "et": { "type": "string" },
-                              "en": { "type": "string" }
-                            },
-                            "required": ["et", "en"],
-                            "additionalProperties": false
-                          },
-                          "symbols": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "symbol": { "type": "string" },
-                                "name": { "type": "string" },
-                                "currency": { "type": "string" },
-                                "price": { "type": ["number", "null"] },
-                                "changePct": { "type": ["number", "null"] },
-                                "marketCap": { "type": ["number", "null"] }
+                              "sector": { "type": "string" },
+                              "sectorId": { "type": "string" },
+                              "sectorNames": {
+                                "type": "object",
+                                "properties": {
+                                  "et": { "type": "string" },
+                                  "en": { "type": "string" }
+                                },
+                                "required": ["et", "en"],
+                                "additionalProperties": false
                               },
-                              "required": [
-                                "symbol",
-                                "name",
-                                "currency",
-                                "price",
-                                "changePct",
-                                "marketCap"
-                              ],
-                              "additionalProperties": false
-                            }
+                              "symbols": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "symbol": { "type": "string" },
+                                    "name": { "type": "string" },
+                                    "currency": { "type": "string" },
+                                    "price": { "type": ["number", "null"] },
+                                    "changePct": { "type": ["number", "null"] },
+                                    "marketCap": { "type": ["number", "null"] },
+                                    "isTop100": { "type": ["boolean", "null"] },
+                                    "live": { "type": "boolean" },
+                                    "delayed": { "type": "boolean" },
+                                    "observedAt": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        { "type": "null" }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "symbol",
+                                    "name",
+                                    "currency",
+                                    "price",
+                                    "changePct",
+                                    "marketCap",
+                                    "isTop100",
+                                    "live",
+                                    "delayed",
+                                    "observedAt"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "others": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "count": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "pricedCount": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "marketCap": { "type": ["number", "null"] },
+                                      "changePct": { "type": ["number", "null"] }
+                                    },
+                                    "required": ["count", "pricedCount", "marketCap", "changePct"],
+                                    "additionalProperties": false
+                                  },
+                                  { "type": "null" }
+                                ]
+                              }
+                            },
+                            "required": ["sector", "sectorId", "sectorNames", "symbols", "others"],
+                            "additionalProperties": false
                           }
                         },
-                        "required": ["sector", "sectorId", "sectorNames", "symbols"],
-                        "additionalProperties": false
-                      }
+                        "attribution": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": { "type": "string" },
+                              "url": { "type": "string" },
+                              "license": { "type": "string" }
+                            },
+                            "required": ["name", "url", "license"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "available": { "type": "boolean" },
+                        "reason": { "type": ["string", "null"] },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "stale": { "type": "boolean" }
+                      },
+                      "required": [
+                        "index",
+                        "name",
+                        "currency",
+                        "constituentsAsOf",
+                        "constituentsUpdatedAt",
+                        "constituentsStale",
+                        "constituentCount",
+                        "pricedCount",
+                        "marketCapCount",
+                        "top100Complete",
+                        "marketCapBasis",
+                        "sectors",
+                        "attribution",
+                        "available",
+                        "reason",
+                        "updatedAt",
+                        "stale"
+                      ],
+                      "additionalProperties": false
                     },
-                    "updatedAt": {
-                      "type": "string",
-                      "format": "date-time",
-                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                    },
-                    "stale": { "type": "boolean" }
-                  },
-                  "required": ["universe", "sectors", "updatedAt", "stale"],
-                  "additionalProperties": false
-                },
-                "example": {
-                  "universe": "baltic",
-                  "sectors": [],
-                  "updatedAt": "2026-12-04T05:30:00.000Z",
-                  "stale": false
-                }
-              },
-              "application/vnd.hommik.v2+json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "object",
-                  "properties": {
-                    "data": {
+                    {
                       "type": "object",
                       "properties": {
                         "universe": { "type": "string", "enum": ["baltic", "us", "eu"] },
@@ -264763,39 +264864,9 @@
                                     "symbol": { "type": "string" },
                                     "name": { "type": "string" },
                                     "currency": { "type": "string" },
-                                    "price": {
-                                      "anyOf": [
-                                        {
-                                          "type": "object",
-                                          "properties": {
-                                            "amount": { "type": "number" },
-                                            "currency": { "type": ["string", "null"] },
-                                            "unit": { "type": "string", "const": "quote" },
-                                            "incVat": { "type": "null", "const": null }
-                                          },
-                                          "required": ["amount", "currency", "unit", "incVat"],
-                                          "additionalProperties": false
-                                        },
-                                        { "type": "null" }
-                                      ]
-                                    },
+                                    "price": { "type": ["number", "null"] },
                                     "changePct": { "type": ["number", "null"] },
-                                    "marketCap": {
-                                      "anyOf": [
-                                        {
-                                          "type": "object",
-                                          "properties": {
-                                            "amount": { "type": "number" },
-                                            "currency": { "type": ["string", "null"] },
-                                            "unit": { "type": "string", "const": "currency" },
-                                            "incVat": { "type": "null", "const": null }
-                                          },
-                                          "required": ["amount", "currency", "unit", "incVat"],
-                                          "additionalProperties": false
-                                        },
-                                        { "type": "null" }
-                                      ]
-                                    }
+                                    "marketCap": { "type": ["number", "null"] }
                                   },
                                   "required": [
                                     "symbol",
@@ -264815,19 +264886,624 @@
                         },
                         "updatedAt": {
                           "type": "string",
-                          "allOf": [
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            },
-                            {
-                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-                            }
-                          ]
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
                         },
                         "stale": { "type": "boolean" }
                       },
                       "required": ["universe", "sectors", "updatedAt", "stale"],
                       "additionalProperties": false
+                    }
+                  ]
+                },
+                "example": {
+                  "index": "omxt",
+                  "name": "OMX Tallinn GI",
+                  "currency": "EUR",
+                  "constituentsAsOf": "2026-12-05",
+                  "constituentsUpdatedAt": "2026-12-05T08:01:46.026Z",
+                  "constituentsStale": false,
+                  "constituentCount": 18,
+                  "pricedCount": 18,
+                  "marketCapCount": 18,
+                  "top100Complete": false,
+                  "marketCapBasis": "provider-reported-symbol",
+                  "sectors": [
+                    {
+                      "sectorId": "other",
+                      "sectorNames": { "et": "Muu", "en": "Other" },
+                      "sector": "Muu",
+                      "symbols": [
+                        {
+                          "symbol": "ARC1T",
+                          "name": "Arco Vara",
+                          "currency": "EUR",
+                          "price": 10,
+                          "changePct": -0.5,
+                          "marketCap": 18000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "CPA1T",
+                          "name": "Coop Pank",
+                          "currency": "EUR",
+                          "price": 11,
+                          "changePct": -0.4,
+                          "marketCap": 17000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "HAE1T",
+                          "name": "Harju Elekter Group",
+                          "currency": "EUR",
+                          "price": 12,
+                          "changePct": -0.3,
+                          "marketCap": 16000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "HPR1T",
+                          "name": "Hepsor",
+                          "currency": "EUR",
+                          "price": 13,
+                          "changePct": -0.2,
+                          "marketCap": 15000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "INF1T",
+                          "name": "Infortar",
+                          "currency": "EUR",
+                          "price": 14,
+                          "changePct": -0.1,
+                          "marketCap": 14000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "LHV1T",
+                          "name": "LHV Group",
+                          "currency": "EUR",
+                          "price": 15,
+                          "changePct": 0,
+                          "marketCap": 13000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "LVN1T",
+                          "name": "Liven",
+                          "currency": "EUR",
+                          "price": 16,
+                          "changePct": 0.1,
+                          "marketCap": 12000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "MRK1T",
+                          "name": "Merko Ehitus",
+                          "currency": "EUR",
+                          "price": 17,
+                          "changePct": 0.2,
+                          "marketCap": 11000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "NCN1T",
+                          "name": "Nordecon",
+                          "currency": "EUR",
+                          "price": 18,
+                          "changePct": 0.3,
+                          "marketCap": 10000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "PKG1T",
+                          "name": "Pro Kapital Grupp",
+                          "currency": "EUR",
+                          "price": 19,
+                          "changePct": 0.4,
+                          "marketCap": 9000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "SFG1T",
+                          "name": "Silvano Fashion Group",
+                          "currency": "EUR",
+                          "price": 20,
+                          "changePct": 0.5,
+                          "marketCap": 8000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "TAL1T",
+                          "name": "Tallink Grupp",
+                          "currency": "EUR",
+                          "price": 21,
+                          "changePct": -0.5,
+                          "marketCap": 7000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "TKM1T",
+                          "name": "TKM Grupp",
+                          "currency": "EUR",
+                          "price": 22,
+                          "changePct": -0.4,
+                          "marketCap": 6000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "TSM1T",
+                          "name": "Tallinna Sadam",
+                          "currency": "EUR",
+                          "price": 23,
+                          "changePct": -0.3,
+                          "marketCap": 5000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "TVE1T",
+                          "name": "Tallinna Vesi",
+                          "currency": "EUR",
+                          "price": 24,
+                          "changePct": -0.2,
+                          "marketCap": 4000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "PRF1T",
+                          "name": "PRFoods",
+                          "currency": "EUR",
+                          "price": 25,
+                          "changePct": -0.1,
+                          "marketCap": 3000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "SKN1T",
+                          "name": "Nordic Fibreboard",
+                          "currency": "EUR",
+                          "price": 26,
+                          "changePct": 0,
+                          "marketCap": 2000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        },
+                        {
+                          "symbol": "TPD1T",
+                          "name": "Trigon Property Development",
+                          "currency": "EUR",
+                          "price": 27,
+                          "changePct": 0.1,
+                          "marketCap": 1000000000,
+                          "isTop100": false,
+                          "live": false,
+                          "delayed": true,
+                          "observedAt": "2026-12-05T08:00:00.000Z"
+                        }
+                      ],
+                      "others": null
+                    }
+                  ],
+                  "attribution": [
+                    {
+                      "name": "Nasdaq Baltic / Tallinn Main and Secondary shares",
+                      "url": "https://nasdaqbaltic.com/statistics/en/shares",
+                      "license": "Nasdaq terms; attributed factual reference only; no market-data redistribution licence"
+                    },
+                    {
+                      "name": "Nasdaq Baltic All-Share methodology",
+                      "url": "https://indexes.nasdaq.com/docs/Methodology_Baltic_All-Share.pdf",
+                      "license": "Nasdaq copyright; excludes investment vehicles; verified composition count18 against OMXTGI overview"
+                    }
+                  ],
+                  "available": true,
+                  "reason": null,
+                  "updatedAt": "2026-12-05T08:00:00.000Z",
+                  "stale": false
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index": { "type": "string", "enum": ["sp500", "eurostoxx50", "omxt"] },
+                            "name": { "type": "string" },
+                            "currency": { "type": "string", "enum": ["EUR", "USD"] },
+                            "constituentsAsOf": {
+                              "type": "string",
+                              "allOf": [
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                },
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                }
+                              ]
+                            },
+                            "constituentsUpdatedAt": {
+                              "type": "string",
+                              "allOf": [
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              ]
+                            },
+                            "constituentsStale": { "type": "boolean" },
+                            "constituentCount": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "pricedCount": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "marketCapCount": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "top100Complete": { "type": "boolean" },
+                            "marketCapBasis": {
+                              "type": "string",
+                              "const": "provider-reported-symbol"
+                            },
+                            "sectors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "sector": { "type": "string" },
+                                  "sectorId": { "type": "string" },
+                                  "sectorNames": {
+                                    "type": "object",
+                                    "properties": {
+                                      "et": { "type": "string" },
+                                      "en": { "type": "string" }
+                                    },
+                                    "required": ["et", "en"],
+                                    "additionalProperties": false
+                                  },
+                                  "symbols": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "symbol": { "type": "string" },
+                                        "name": { "type": "string" },
+                                        "currency": { "type": "string" },
+                                        "price": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "amount": { "type": "number" },
+                                                "currency": { "type": ["string", "null"] },
+                                                "unit": { "type": "string", "const": "quote" },
+                                                "incVat": { "type": "null", "const": null }
+                                              },
+                                              "required": ["amount", "currency", "unit", "incVat"],
+                                              "additionalProperties": false
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "changePct": { "type": ["number", "null"] },
+                                        "marketCap": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "amount": { "type": "number" },
+                                                "currency": { "type": ["string", "null"] },
+                                                "unit": { "type": "string", "const": "currency" },
+                                                "incVat": { "type": "null", "const": null }
+                                              },
+                                              "required": ["amount", "currency", "unit", "incVat"],
+                                              "additionalProperties": false
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "isTop100": { "type": ["boolean", "null"] },
+                                        "live": { "type": "boolean" },
+                                        "delayed": { "type": "boolean" },
+                                        "observedAt": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "allOf": [
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                {
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                }
+                                              ]
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "symbol",
+                                        "name",
+                                        "currency",
+                                        "price",
+                                        "changePct",
+                                        "marketCap",
+                                        "isTop100",
+                                        "live",
+                                        "delayed",
+                                        "observedAt"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "others": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "count": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "pricedCount": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "marketCap": {
+                                            "anyOf": [
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "amount": { "type": "number" },
+                                                  "currency": { "type": ["string", "null"] },
+                                                  "unit": { "type": "string", "const": "currency" },
+                                                  "incVat": { "type": "null", "const": null }
+                                                },
+                                                "required": [
+                                                  "amount",
+                                                  "currency",
+                                                  "unit",
+                                                  "incVat"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              { "type": "null" }
+                                            ]
+                                          },
+                                          "changePct": { "type": ["number", "null"] }
+                                        },
+                                        "required": [
+                                          "count",
+                                          "pricedCount",
+                                          "marketCap",
+                                          "changePct"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "sector",
+                                  "sectorId",
+                                  "sectorNames",
+                                  "symbols",
+                                  "others"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "attribution": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": { "type": "string" },
+                                  "url": { "type": "string" },
+                                  "license": { "type": "string" }
+                                },
+                                "required": ["name", "url", "license"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "available": { "type": "boolean" },
+                            "reason": { "type": ["string", "null"] },
+                            "updatedAt": {
+                              "type": "string",
+                              "allOf": [
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              ]
+                            },
+                            "stale": { "type": "boolean" }
+                          },
+                          "required": [
+                            "index",
+                            "name",
+                            "currency",
+                            "constituentsAsOf",
+                            "constituentsUpdatedAt",
+                            "constituentsStale",
+                            "constituentCount",
+                            "pricedCount",
+                            "marketCapCount",
+                            "top100Complete",
+                            "marketCapBasis",
+                            "sectors",
+                            "attribution",
+                            "available",
+                            "reason",
+                            "updatedAt",
+                            "stale"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "universe": { "type": "string", "enum": ["baltic", "us", "eu"] },
+                            "sectors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "sector": { "type": "string" },
+                                  "sectorId": { "type": "string" },
+                                  "sectorNames": {
+                                    "type": "object",
+                                    "properties": {
+                                      "et": { "type": "string" },
+                                      "en": { "type": "string" }
+                                    },
+                                    "required": ["et", "en"],
+                                    "additionalProperties": false
+                                  },
+                                  "symbols": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "symbol": { "type": "string" },
+                                        "name": { "type": "string" },
+                                        "currency": { "type": "string" },
+                                        "price": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "amount": { "type": "number" },
+                                                "currency": { "type": ["string", "null"] },
+                                                "unit": { "type": "string", "const": "quote" },
+                                                "incVat": { "type": "null", "const": null }
+                                              },
+                                              "required": ["amount", "currency", "unit", "incVat"],
+                                              "additionalProperties": false
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "changePct": { "type": ["number", "null"] },
+                                        "marketCap": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "amount": { "type": "number" },
+                                                "currency": { "type": ["string", "null"] },
+                                                "unit": { "type": "string", "const": "currency" },
+                                                "incVat": { "type": "null", "const": null }
+                                              },
+                                              "required": ["amount", "currency", "unit", "incVat"],
+                                              "additionalProperties": false
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "symbol",
+                                        "name",
+                                        "currency",
+                                        "price",
+                                        "changePct",
+                                        "marketCap"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["sector", "sectorId", "sectorNames", "symbols"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "allOf": [
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              ]
+                            },
+                            "stale": { "type": "boolean" }
+                          },
+                          "required": ["universe", "sectors", "updatedAt", "stale"],
+                          "additionalProperties": false
+                        }
+                      ]
                     },
                     "updatedAt": {
                       "type": "string",
@@ -264866,17 +265542,446 @@
                   "additionalProperties": false
                 },
                 "example": {
-                  "updatedAt": "2026-12-04T05:30:00.000Z",
+                  "data": {
+                    "index": "omxt",
+                    "name": "OMX Tallinn GI",
+                    "currency": "EUR",
+                    "constituentsAsOf": "2026-12-05",
+                    "constituentsUpdatedAt": "2026-12-05T08:01:46.026Z",
+                    "constituentsStale": false,
+                    "constituentCount": 18,
+                    "pricedCount": 18,
+                    "marketCapCount": 18,
+                    "top100Complete": false,
+                    "marketCapBasis": "provider-reported-symbol",
+                    "sectors": [
+                      {
+                        "sector": "Muu",
+                        "sectorId": "other",
+                        "sectorNames": { "et": "Muu", "en": "Other" },
+                        "symbols": [
+                          {
+                            "symbol": "ARC1T",
+                            "name": "Arco Vara",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 10,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.5,
+                            "marketCap": {
+                              "amount": 18000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "CPA1T",
+                            "name": "Coop Pank",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 11,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.4,
+                            "marketCap": {
+                              "amount": 17000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "HAE1T",
+                            "name": "Harju Elekter Group",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 12,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.3,
+                            "marketCap": {
+                              "amount": 16000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "HPR1T",
+                            "name": "Hepsor",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 13,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.2,
+                            "marketCap": {
+                              "amount": 15000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "INF1T",
+                            "name": "Infortar",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 14,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.1,
+                            "marketCap": {
+                              "amount": 14000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "LHV1T",
+                            "name": "LHV Group",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 15,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0,
+                            "marketCap": {
+                              "amount": 13000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "LVN1T",
+                            "name": "Liven",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 16,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0.1,
+                            "marketCap": {
+                              "amount": 12000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "MRK1T",
+                            "name": "Merko Ehitus",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 17,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0.2,
+                            "marketCap": {
+                              "amount": 11000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "NCN1T",
+                            "name": "Nordecon",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 18,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0.3,
+                            "marketCap": {
+                              "amount": 10000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "PKG1T",
+                            "name": "Pro Kapital Grupp",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 19,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0.4,
+                            "marketCap": {
+                              "amount": 9000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "SFG1T",
+                            "name": "Silvano Fashion Group",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 20,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0.5,
+                            "marketCap": {
+                              "amount": 8000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "TAL1T",
+                            "name": "Tallink Grupp",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 21,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.5,
+                            "marketCap": {
+                              "amount": 7000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "TKM1T",
+                            "name": "TKM Grupp",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 22,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.4,
+                            "marketCap": {
+                              "amount": 6000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "TSM1T",
+                            "name": "Tallinna Sadam",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 23,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.3,
+                            "marketCap": {
+                              "amount": 5000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "TVE1T",
+                            "name": "Tallinna Vesi",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 24,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.2,
+                            "marketCap": {
+                              "amount": 4000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "PRF1T",
+                            "name": "PRFoods",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 25,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": -0.1,
+                            "marketCap": {
+                              "amount": 3000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "SKN1T",
+                            "name": "Nordic Fibreboard",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 26,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0,
+                            "marketCap": {
+                              "amount": 2000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          },
+                          {
+                            "symbol": "TPD1T",
+                            "name": "Trigon Property Development",
+                            "currency": "EUR",
+                            "price": {
+                              "amount": 27,
+                              "currency": "EUR",
+                              "unit": "quote",
+                              "incVat": null
+                            },
+                            "changePct": 0.1,
+                            "marketCap": {
+                              "amount": 1000000000,
+                              "currency": "EUR",
+                              "unit": "currency",
+                              "incVat": null
+                            },
+                            "isTop100": false,
+                            "live": false,
+                            "delayed": true,
+                            "observedAt": "2026-12-05T08:00:00.000Z"
+                          }
+                        ],
+                        "others": null
+                      }
+                    ],
+                    "attribution": [
+                      {
+                        "name": "Nasdaq Baltic / Tallinn Main and Secondary shares",
+                        "url": "https://nasdaqbaltic.com/statistics/en/shares",
+                        "license": "Nasdaq terms; attributed factual reference only; no market-data redistribution licence"
+                      },
+                      {
+                        "name": "Nasdaq Baltic All-Share methodology",
+                        "url": "https://indexes.nasdaq.com/docs/Methodology_Baltic_All-Share.pdf",
+                        "license": "Nasdaq copyright; excludes investment vehicles; verified composition count18 against OMXTGI overview"
+                      }
+                    ],
+                    "available": true,
+                    "reason": null,
+                    "updatedAt": "2026-12-05T08:00:00.000Z",
+                    "stale": false
+                  },
+                  "updatedAt": "2026-12-05T08:00:00.000Z",
                   "stale": false,
                   "locale": "et",
                   "timezone": "Europe/Tallinn",
-                  "source": { "id": "hommik:markets", "type": "mock", "observedAt": null },
-                  "data": {
-                    "universe": "baltic",
-                    "sectors": [],
-                    "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
-                  }
+                  "source": { "id": "hommik:markets", "type": "mock", "observedAt": null }
                 }
               }
             },

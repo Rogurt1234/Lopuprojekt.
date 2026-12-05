@@ -754,7 +754,7 @@
       "reason": "Ordered, traced narration steps form one script."
     },
     "GET /markets/heatmap": {
-      "fields": ["sectors"],
+      "fields": ["sectors", "attribution"],
       "reason": "Sector/symbol values form a complete treemap snapshot."
     },
     "GET /markets/:symbol/candles": {
@@ -856,6 +856,10 @@
     "GET /signals/euribor": {
       "fields": ["rates"],
       "reason": "Exactly three tenors form a complete delayed-rate board."
+    },
+    "GET /transport/departures": {
+      "fields": ["stops", "departures"],
+      "reason": "A bounded board of up to ten stops or the legacy single-stop board forms one departure snapshot."
     }
   }
 }

@@ -1,5 +1,13 @@
 # Frontend build plan — API38 finalisation in progress
 
+Heatmap/map contract increment (handlers pending): select `index=sp500`,
+`eurostoxx50` and `omxt`. Render missing prices/caps as unavailable; S&P
+`isTop100:null` means the backend cannot yet determine a complete ranking.
+Once complete, show100 named tiles plus each sector's `others`; the full
+constituent list remains available. Keep reference and quote attribution.
+Low-zoom map aggregates are count **points**; `data.cell` is metadata and must
+not be drawn as a rectangle. Keep unavailable layers visible with their reason.
+
 Electricity/signal contract increment: `/electricity/now-summary`, `/electricity/month`,
 `/electricity/plan` and `/signals/euribor`, plus aligned macro history and EUR
 commodity history, now have handlers with136 passing focused checks. Live

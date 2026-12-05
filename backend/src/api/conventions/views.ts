@@ -49,6 +49,15 @@ const selection = z
 const nextCursor = z.string().min(1).max(512).nullable();
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+function responseBranches(schema: Record<string, unknown>): Record<string, unknown>[] {
+  return [
+    schema,
+    ...['anyOf', 'oneOf'].flatMap((key) => {
+      const branches = schema[key];
+      return Array.isArray(branches) ? branches.filter(object).flatMap(responseBranches) : [];
+    }),
+  ];
+}
 const expired = (): never => {
   throw new CursorInputError(
     'CURSOR_EXPIRED',
@@ -222,26 +231,36 @@ export function assertViewPolicies(endpoints: Endpoint[]) {
   for (const [operation, endpoint] of operations) {
     if (endpoint.method !== 'get') continue;
     const schema = z.toJSONSchema(endpoint.response!, { target: 'draft-2020-12' });
-    for (const [field, definition] of Object.entries(schema.properties ?? {})) {
-      if (!object(definition) || definition.type !== 'array') continue;
-      arrays++;
-      if (
-        nativeOperations.has(operation) ||
-        cataloguePolicy(operation) ||
-        historyPolicy(operation) ||
-        policies[operation]?.fields[field] ||
-        exclusions[operation]?.fields.includes(field)
-      )
-        continue;
-      throw new Error('Unclassified collection field: ' + operation + ' ' + field);
-    }
+    for (const branch of responseBranches(schema))
+      for (const [field, definition] of Object.entries(
+        object(branch.properties) ? branch.properties : {},
+      )) {
+        if (!object(definition) || definition.type !== 'array') continue;
+        arrays++;
+        if (
+          nativeOperations.has(operation) ||
+          cataloguePolicy(operation) ||
+          historyPolicy(operation) ||
+          policies[operation]?.fields[field] ||
+          exclusions[operation]?.fields.includes(field)
+        )
+          continue;
+        throw new Error('Unclassified collection field: ' + operation + ' ' + field);
+      }
   }
   for (const [operation, exception] of Object.entries(exclusions)) {
     const endpoint = operations.get(operation);
     if (!endpoint?.response) throw new Error('Obsolete collection exclusion: ' + operation);
     const schema = z.toJSONSchema(endpoint.response, { target: 'draft-2020-12' });
     for (const field of exception.fields)
-      if (!object(schema.properties?.[field]) || schema.properties[field]?.type !== 'array')
+      if (
+        !responseBranches(schema).some(
+          (branch) =>
+            object(branch.properties) &&
+            object(branch.properties[field]) &&
+            branch.properties[field].type === 'array',
+        )
+      )
         throw new Error('Obsolete excluded field: ' + operation + ' ' + field);
   }
   return {

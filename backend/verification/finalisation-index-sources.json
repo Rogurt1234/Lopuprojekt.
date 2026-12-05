@@ -1,0 +1,55 @@
+{
+  "observedAt": "2026-12-05T08:01:46.026Z",
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
+      "status": 200,
+      "bytes": 53594,
+      "sha256": "5307d7ebfe868913b59c53463993b4ce4544a9bd031cf9d4fe4f093d743c4995"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/EURO_STOXX_50",
+      "status": 200,
+      "bytes": 409852,
+      "sha256": "716ff2bc8ad648640ce1ad834f8e7af7108d362325362fbba2b0dcd23cb65543"
+    },
+    {
+      "url": "https://nasdaqbaltic.com/statistics/en/shares",
+      "status": 200,
+      "bytes": 217460,
+      "sha256": "cac6ee963e01fa53383d85cf87ea7efcca8ed90807f53b003e8378df4adcb6b7"
+    }
+  ],
+  "counts": {
+    "sp500": 503,
+    "eurostoxx50": 50,
+    "omxt": 18
+  },
+  "terms": [
+    {
+      "name": "DataHub / Wikipedia contributors",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
+      "license": "CC BY-SA 4.0; attribution and share-alike for the derived constituent list"
+    },
+    {
+      "name": "Wikipedia contributors / EURO STOXX 50",
+      "url": "https://en.wikipedia.org/wiki/EURO_STOXX_50",
+      "license": "CC BY-SA 4.0; attribution and share-alike for the derived constituent list"
+    },
+    {
+      "name": "Nasdaq Baltic / Tallinn Main and Secondary shares",
+      "url": "https://nasdaqbaltic.com/statistics/en/shares",
+      "license": "Nasdaq terms; attributed factual reference only; no market-data redistribution licence"
+    },
+    {
+      "name": "Nasdaq Baltic All-Share methodology",
+      "url": "https://indexes.nasdaq.com/docs/Methodology_Baltic_All-Share.pdf",
+      "license": "Nasdaq copyright; excludes investment vehicles; verified composition count18 against OMXTGI overview"
+    },
+    {
+      "name": "Nasdaq index eligibility",
+      "url": "https://nasdaqbaltic.com/market-information/about-indexes/",
+      "license": "Main/Secondary stocks; excludes investment vehicles and controlling stakes at least90%; update validates known composition and count, not ownership inference"
+    }
+  ]
+}

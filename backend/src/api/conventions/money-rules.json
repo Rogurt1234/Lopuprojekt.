@@ -2289,7 +2289,7 @@
     {
       "operation": "GET /markets/heatmap",
       "direction": "response",
-      "pointer": "/properties/sectors/items/properties/symbols/items/properties/price",
+      "pointer": "/anyOf/1/properties/sectors/items/properties/symbols/items/properties/price",
       "field": "price",
       "name": "price",
       "unit": "quote",
@@ -2300,7 +2300,7 @@
     {
       "operation": "GET /markets/heatmap",
       "direction": "response",
-      "pointer": "/properties/sectors/items/properties/symbols/items/properties/marketCap",
+      "pointer": "/anyOf/1/properties/sectors/items/properties/symbols/items/properties/marketCap",
       "field": "marketCap",
       "name": "marketCap",
       "unit": "currency",
@@ -4783,6 +4783,39 @@
       "unit": "quote",
       "factor": 1,
       "currency": "EUR",
+      "incVat": null
+    },
+    {
+      "operation": "GET /markets/heatmap",
+      "direction": "response",
+      "pointer": "/anyOf/0/properties/sectors/items/properties/symbols/items/properties/price",
+      "field": "price",
+      "name": "price",
+      "unit": "quote",
+      "factor": 1,
+      "currency": "ancestor:currency",
+      "incVat": null
+    },
+    {
+      "operation": "GET /markets/heatmap",
+      "direction": "response",
+      "pointer": "/anyOf/0/properties/sectors/items/properties/symbols/items/properties/marketCap",
+      "field": "marketCap",
+      "name": "marketCap",
+      "unit": "currency",
+      "factor": 1,
+      "currency": "ancestor:currency",
+      "incVat": null
+    },
+    {
+      "operation": "GET /markets/heatmap",
+      "direction": "response",
+      "pointer": "/anyOf/0/properties/sectors/items/properties/others/anyOf/0/properties/marketCap",
+      "field": "marketCap",
+      "name": "marketCap",
+      "unit": "currency",
+      "factor": 1,
+      "currency": "ancestor:currency",
       "incVat": null
     }
   ]

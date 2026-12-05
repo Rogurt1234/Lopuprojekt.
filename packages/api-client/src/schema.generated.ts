@@ -82369,6 +82369,8 @@ export interface operations {
   getApiV1MarketsHeatmap: {
     parameters: {
       query?: {
+        /** @example omxt */
+        index?: 'sp500' | 'eurostoxx50' | 'omxt';
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
         lang?: 'et' | 'en';
         language?: 'et' | 'en';
@@ -82427,66 +82429,194 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': {
-            sectors: {
-              sector: string;
-              sectorId: string;
-              sectorNames: {
-                en: string;
-                et: string;
-              };
-              symbols: {
-                changePct: number | null;
-                currency: string;
-                marketCap: number | null;
-                name: string;
-                price: number | null;
-                symbol: string;
-              }[];
-            }[];
-            stale: boolean;
-            /** @enum {string} */
-            universe: 'baltic' | 'us' | 'eu';
-            /** Format: date-time */
-            updatedAt: string;
-          };
-          'application/vnd.hommik.v2+json': {
-            data: {
-              sectors: {
-                sector: string;
-                sectorId: string;
-                sectorNames: {
-                  en: string;
-                  et: string;
-                };
-                symbols: {
-                  changePct: number | null;
-                  currency: string;
-                  marketCap: {
-                    amount: number;
-                    currency: string | null;
-                    /** @constant */
-                    incVat: null;
-                    /** @constant */
-                    unit: 'currency';
-                  } | null;
+          'application/json':
+            | {
+                attribution: {
+                  license: string;
                   name: string;
-                  price: {
-                    amount: number;
-                    currency: string | null;
-                    /** @constant */
-                    incVat: null;
-                    /** @constant */
-                    unit: 'quote';
-                  } | null;
-                  symbol: string;
+                  url: string;
                 }[];
-              }[];
-              stale: boolean;
-              /** @enum {string} */
-              universe: 'baltic' | 'us' | 'eu';
-              updatedAt: string & (unknown & unknown);
-            };
+                available: boolean;
+                constituentCount: number;
+                /** Format: date */
+                constituentsAsOf: string;
+                constituentsStale: boolean;
+                /** Format: date-time */
+                constituentsUpdatedAt: string;
+                /** @enum {string} */
+                currency: 'EUR' | 'USD';
+                /** @enum {string} */
+                index: 'sp500' | 'eurostoxx50' | 'omxt';
+                /** @constant */
+                marketCapBasis: 'provider-reported-symbol';
+                marketCapCount: number;
+                name: string;
+                pricedCount: number;
+                reason: string | null;
+                sectors: {
+                  others: {
+                    changePct: number | null;
+                    count: number;
+                    marketCap: number | null;
+                    pricedCount: number;
+                  } | null;
+                  sector: string;
+                  sectorId: string;
+                  sectorNames: {
+                    en: string;
+                    et: string;
+                  };
+                  symbols: {
+                    changePct: number | null;
+                    currency: string;
+                    delayed: boolean;
+                    isTop100: boolean | null;
+                    live: boolean;
+                    marketCap: number | null;
+                    name: string;
+                    observedAt: string | null;
+                    price: number | null;
+                    symbol: string;
+                  }[];
+                }[];
+                stale: boolean;
+                top100Complete: boolean;
+                /** Format: date-time */
+                updatedAt: string;
+              }
+            | {
+                sectors: {
+                  sector: string;
+                  sectorId: string;
+                  sectorNames: {
+                    en: string;
+                    et: string;
+                  };
+                  symbols: {
+                    changePct: number | null;
+                    currency: string;
+                    marketCap: number | null;
+                    name: string;
+                    price: number | null;
+                    symbol: string;
+                  }[];
+                }[];
+                stale: boolean;
+                /** @enum {string} */
+                universe: 'baltic' | 'us' | 'eu';
+                /** Format: date-time */
+                updatedAt: string;
+              };
+          'application/vnd.hommik.v2+json': {
+            data:
+              | {
+                  attribution: {
+                    license: string;
+                    name: string;
+                    url: string;
+                  }[];
+                  available: boolean;
+                  constituentCount: number;
+                  constituentsAsOf: string & (unknown & unknown);
+                  constituentsStale: boolean;
+                  constituentsUpdatedAt: string & (unknown & unknown);
+                  /** @enum {string} */
+                  currency: 'EUR' | 'USD';
+                  /** @enum {string} */
+                  index: 'sp500' | 'eurostoxx50' | 'omxt';
+                  /** @constant */
+                  marketCapBasis: 'provider-reported-symbol';
+                  marketCapCount: number;
+                  name: string;
+                  pricedCount: number;
+                  reason: string | null;
+                  sectors: {
+                    others: {
+                      changePct: number | null;
+                      count: number;
+                      marketCap: {
+                        amount: number;
+                        currency: string | null;
+                        /** @constant */
+                        incVat: null;
+                        /** @constant */
+                        unit: 'currency';
+                      } | null;
+                      pricedCount: number;
+                    } | null;
+                    sector: string;
+                    sectorId: string;
+                    sectorNames: {
+                      en: string;
+                      et: string;
+                    };
+                    symbols: {
+                      changePct: number | null;
+                      currency: string;
+                      delayed: boolean;
+                      isTop100: boolean | null;
+                      live: boolean;
+                      marketCap: {
+                        amount: number;
+                        currency: string | null;
+                        /** @constant */
+                        incVat: null;
+                        /** @constant */
+                        unit: 'currency';
+                      } | null;
+                      name: string;
+                      observedAt: (string & (unknown & unknown)) | null;
+                      price: {
+                        amount: number;
+                        currency: string | null;
+                        /** @constant */
+                        incVat: null;
+                        /** @constant */
+                        unit: 'quote';
+                      } | null;
+                      symbol: string;
+                    }[];
+                  }[];
+                  stale: boolean;
+                  top100Complete: boolean;
+                  updatedAt: string & (unknown & unknown);
+                }
+              | {
+                  sectors: {
+                    sector: string;
+                    sectorId: string;
+                    sectorNames: {
+                      en: string;
+                      et: string;
+                    };
+                    symbols: {
+                      changePct: number | null;
+                      currency: string;
+                      marketCap: {
+                        amount: number;
+                        currency: string | null;
+                        /** @constant */
+                        incVat: null;
+                        /** @constant */
+                        unit: 'currency';
+                      } | null;
+                      name: string;
+                      price: {
+                        amount: number;
+                        currency: string | null;
+                        /** @constant */
+                        incVat: null;
+                        /** @constant */
+                        unit: 'quote';
+                      } | null;
+                      symbol: string;
+                    }[];
+                  }[];
+                  stale: boolean;
+                  /** @enum {string} */
+                  universe: 'baltic' | 'us' | 'eu';
+                  updatedAt: string & (unknown & unknown);
+                };
             /** @enum {string} */
             locale: 'et' | 'en';
             source: {

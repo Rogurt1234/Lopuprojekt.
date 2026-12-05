@@ -1,5 +1,108 @@
 # Hommik API contract v38
 
+## Finalisation Part 2: index heatmaps and map aggregates
+
+Specified before implementation. `GET /markets/heatmap?index=sp500|eurostoxx50|omxt&language=et|en`
+returns the exact shape below. `language` defaults to the user's interface
+language. The legacy `universe=baltic|us|eu` branch is retained with its old
+response (also selected when neither selector is given); specifying both
+selectors is400. Neither branch includes the removed comparison endpoint.
+
+```ts
+type IndexSymbol = {
+  symbol: string;
+  name: string;
+  currency: string;
+  price: number | null;
+  changePct: number | null;
+  marketCap: number | null;
+  isTop100: boolean | null;
+  live: boolean;
+  delayed: boolean;
+  observedAt: ISO8601 | null;
+};
+type IndexHeatmap = {
+  index: "sp500" | "eurostoxx50" | "omxt";
+  name: string;
+  currency: "EUR" | "USD";
+  constituentsAsOf: "YYYY-MM-DD";
+  constituentsUpdatedAt: ISO8601;
+  constituentsStale: boolean;
+  constituentCount: number;
+  pricedCount: number;
+  marketCapCount: number;
+  top100Complete: boolean;
+  marketCapBasis: "provider-reported-symbol";
+  sectors: {
+    sector: string;
+    sectorId: string;
+    sectorNames: { et: string; en: string };
+    symbols: IndexSymbol[];
+    others: {
+      count: number;
+      pricedCount: number;
+      marketCap: number | null;
+      changePct: number | null;
+    } | null;
+  }[];
+  attribution: { name: string; url: string; license: string }[];
+  available: boolean;
+  reason: string | null;
+  updatedAt: ISO8601;
+  stale: boolean;
+};
+```
+
+All reference constituents remain present, including unavailable quotes. The
+S&P list has503 securities (multiple share classes), EURO STOXX50 has50 and
+the verified Tallinn snapshot has18. `isTop100` is null for S&P until **every**
+constituent has a known comparable USD cap; otherwise it marks exactly100
+largest caps. It is false for the other indices. `others` is S&P-only and
+counts the remaining securities in that sector, without removing them from
+`symbols`. If complete ranking is unavailable, `others` is null. Its change
+is weighted only by known positive caps with a known change; unpriced names
+are counted explicitly. Null never means zero. Provider caps are indicative
+per-symbol values, not official index weights; share classes may use issuer
+caps. `available` means at least one priced constituent; partial coverage is
+`reason:'PARTIAL_COVERAGE'`. Unconfigured/licence-restricted sources expose no
+old unapproved quote. `live` is true only with an explicit provider entitlement;
+public web snapshots are always `live:false,delayed:true`.
+
+Reference lists are stored in the database with an attributed, verified seed
+for a cold start, and checked by a monthly job. Price jobs use batch snapshots,
+one-minute cache during regular sessions and15-minute cache outside them.
+Provider quotas override freshness targets. HTTP reads never issue hundreds of
+per-symbol external requests. Cached real observations retain their timestamps
+and stale status. EU caps may remain null when no permitted source supplies
+them; no ADR cap or fabricated size is substituted.
+
+Sources verified5December2026: [DataHub S&P list](https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv)
+and [EURO STOXX50 composition](https://en.wikipedia.org/wiki/EURO_STOXX_50)
+(derived reference lists, CC BY-SA4.0, attribution/share-alike retained);
+[Nasdaq Tallinn shares](https://nasdaqbaltic.com/statistics/en/shares) and
+[All-Share methodology](https://indexes.nasdaq.com/docs/Methodology_Baltic_All-Share.pdf)
+(attributed factual snapshot; investment vehicles excluded, controlling
+ownership can also exclude a company). No subscription-only index weights are
+accessed. [Nasdaq screener](https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true)
+returns7333 rows in one call; Yahoo spark returned a three-symbol EU batch200.
+These web adapters retain personal/noncommercial restrictions and are disabled
+in licensed/commercial mode. Approved Twelve Data access retains its symbol,
+display-rights, retention and per-symbol-credit limits. Access to an endpoint
+does not grant redistribution rights. Missing rights/data remain explicit.
+
+For `GET /layers/:id?zoom=0..4`, each **aggregated point group** now has GeoJSON
+`geometry:{type:'Point',coordinates:[longitude,latitude]}` at the mean observed
+position, with existing feature metadata and
+`properties.data:{aggregate:true,count:number,dominantType:string,types:Record<string,number>,cell:[west,south,east,north]}`.
+`cell` is grouping metadata only; never render it as a square. Grid IDs and
+`rendering:{zoom,mode:'grid',cellSizeDegrees,pointCount}` remain compatible.
+Real cable/polygon/line geometry is preserved. At zoom≥5 individual features
+remain capped at5000. Missing-key layers remain listed with `available:false`
+and a short reason. Correct UTF-8 names are Läänemeri and Lähis-Ida.
+
+Examples: `curl -b cookies.txt 'http://localhost:3001/api/v1/markets/heatmap?index=sp500'`
+and `curl -b cookies.txt 'http://localhost:3001/api/v1/layers/ships?zoom=2'`.
+
 ## Finalisation Part 2: electricity and signals
 
 These additions are specified before their handlers. Every response uses the

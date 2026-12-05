@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
+import { indexHeatmapQuerySchema, indexHeatmapSchema } from './index-heatmap-types.js';
 import { articleSchema, countryTagsSchema, locationSchema } from './article.js';
 import { alertTriggeredSchema, collectionSchema } from './v4-types.js';
 import { deviceStreamSchemas } from './device-types.js';
@@ -156,31 +157,31 @@ export const v3Endpoints: Endpoint[] = [
   {
     method: 'get',
     path: '/markets/heatmap',
-    query: object({
-      universe: universe.optional(),
-      language: z.enum(['et', 'en']).optional(),
-    }),
-    response: object({
-      universe,
-      sectors: z.array(
-        object({
-          sector: text,
-          sectorId: text,
-          sectorNames: object({ et: text, en: text }),
-          symbols: z.array(
-            object({
-              symbol: text,
-              name: text,
-              currency: text,
-              price: nullable,
-              changePct: nullable,
-              marketCap: nullable,
-            }),
-          ),
-        }),
-      ),
-      ...meta,
-    }),
+    query: indexHeatmapQuerySchema,
+    response: z.union([
+      indexHeatmapSchema,
+      object({
+        universe,
+        sectors: z.array(
+          object({
+            sector: text,
+            sectorId: text,
+            sectorNames: object({ et: text, en: text }),
+            symbols: z.array(
+              object({
+                symbol: text,
+                name: text,
+                currency: text,
+                price: nullable,
+                changePct: nullable,
+                marketCap: nullable,
+              }),
+            ),
+          }),
+        ),
+        ...meta,
+      }),
+    ]),
   },
   {
     method: 'get',

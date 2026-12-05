@@ -1,6 +1,6 @@
 {
   "version": "38.0.0",
-  "schemaSha256": "4fb960526df50bb8fae17e4ff9f14d38d42bde30e2ec073c412cedf853b299b3",
+  "schemaSha256": "19dff913d5651fd7ab1948f3594ba724a96ebc96c3dbfe564d2a67a81558f2ee",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",

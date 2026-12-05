@@ -1,0 +1,240 @@
+{
+  "checkedAt": "2026-12-05T03:58:01.883Z",
+  "qualifiedApi": true,
+  "completeTask": false,
+  "remaining": [
+    "complete clean SQLite suite",
+    "complete PostgreSQL suite and setup-only follow-up"
+  ],
+  "version": "36.0.0",
+  "matrixSource": "2c09872 serving code; current response schemas identical, example-only change recorded",
+  "real": {
+    "passed": 406,
+    "failed": 0,
+    "complete": true,
+    "operations": 338
+  },
+  "scenarios": [
+    {
+      "scenario": "empty",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-empty.md"
+    },
+    {
+      "scenario": "stale",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-stale.md"
+    },
+    {
+      "scenario": "error-upstream",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-error-upstream.md"
+    },
+    {
+      "scenario": "error-not-configured",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-error-not-configured.md"
+    },
+    {
+      "scenario": "slow",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-slow.md"
+    },
+    {
+      "scenario": "breaking-news",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-breaking-news.md"
+    },
+    {
+      "scenario": "negative-prices",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-negative-prices.md"
+    },
+    {
+      "scenario": "no-tomorrow-prices",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.md"
+    },
+    {
+      "scenario": "offline-device",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-offline-device.md"
+    },
+    {
+      "scenario": "subscription-lapsed",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-subscription-lapsed.md"
+    },
+    {
+      "scenario": "night-mode",
+      "passed": 839,
+      "operations": 338,
+      "table": "verification/audit-mock-scenarios-1796440154561-night-mode.md"
+    }
+  ],
+  "checks": 9229,
+  "evidence": [
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-empty.json",
+      "sha256": "a88150da13e832bed1c521d53d95cfd821e2c80b9486c14c2d9e26b15bd23fff"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-empty.md",
+      "sha256": "5b0b4b0e7276b300d5d737b3ec0a9c09e98f3a156f1668c1f7b37deb007af0e3"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-empty.log",
+      "sha256": "5a2a2db7f455019d36405a2116d08b0f6ee148a4b4dbea31b6da6f6e5cfe326c"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-stale.json",
+      "sha256": "03e086d3b97d9d7132d3e5d0545216b3ccc6bda055f57588de2369170f373840"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-stale.md",
+      "sha256": "4d8f4ede516414c3a197e59eb768e61c7f667dbb3480bff14185d627d3ac8dc4"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-stale.log",
+      "sha256": "4e6d00c5fdce0bc75ae0b3b1ed5a47d1e2370e6dff56ca7ebcfdf5de00625062"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-upstream.json",
+      "sha256": "54600671146d1c7524a515afbb0db2b1af946a15129b86a018073e8ade0ad1b6"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-upstream.md",
+      "sha256": "0079dbd85d8ce63380d57d9939ffb55f2880b998c64a69fe638cb4683fd45e60"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-upstream.log",
+      "sha256": "24fcf38775f01e65b6990e489208dc507fb6e727386c3ea5af0ad5a00107f7ef"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-not-configured.json",
+      "sha256": "03077a137f351fdaf3ab7c52e28436fbf701e3750d3ada936abacb88b7717d20"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-not-configured.md",
+      "sha256": "e1ff558fdc05bb53bc5331ce968a5f7339486e63ce1889094070bc560753d7eb"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-not-configured.log",
+      "sha256": "1cea9fb53e071ccfc00aa451b813a417b8e38ce81cd1871534c0c2d25502f97e"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-slow.json",
+      "sha256": "a9a20200ecb18f39c411a20254327f3797e5a04a0c3b5f713bb94f0bfed0ce8f"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-slow.md",
+      "sha256": "526bc6b4d8abfcdf31bffcbc438e8bdf9e77281c46d0ae87a44d2d8dd322dfe2"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-slow.log",
+      "sha256": "8c20c71f47205d3db6925e5fa44cef5381618e701f7828cc27eae801b68511b8"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-breaking-news.json",
+      "sha256": "415167948930c38358604aa223099aaff8e8ebaeb52395da4d609b5e2b1deeb5"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-breaking-news.md",
+      "sha256": "5ed7251066f0d3ecaad11979810a5da2de6f833f73a28521c2ef7f910ba85784"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-breaking-news.log",
+      "sha256": "e825e3acd39685a4c80ee5efad33b5bf0a4cf27e5e459ec772432ca2e8096b18"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-negative-prices.json",
+      "sha256": "de1812dabef91ba86c2a33fd9333f84d4ae0e41df3fc59b4c68a7716b1ed5f68"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-negative-prices.md",
+      "sha256": "07d628ce5bf2f73a97be78dddf7edab318a193da64a82c504502932cc050bd1f"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-negative-prices.log",
+      "sha256": "f0650c6827c65a37fdd4c354ea00407a71c986237290c410b5bb0e9599b91f42"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.json",
+      "sha256": "bab680dbfeff9a87b62bd84cbedf9cf7bfb2104ff7117f8d4ec609705839bd22"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.md",
+      "sha256": "0855e126edb78e2991abae7a94a6b4e1555237741bd0e89955325663ea3e8eac"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.log",
+      "sha256": "9cee60d742ad440dd68e00ad164660dad95effe03c41163f0dec6b39cd58ff8a"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-offline-device.json",
+      "sha256": "6d251e2e15ee1903c80b24b62fd14051fac44e82c699187a61dd8a11dcddd102"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-offline-device.md",
+      "sha256": "f824ce240659f5b4cbe2d3e06d261da3d7b73d2d75d1fc92eb588d7ff2c6fae4"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-offline-device.log",
+      "sha256": "afa7d949aaffdaee2428c29975674093a03c495105318141d9988a0b916324e3"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-subscription-lapsed.json",
+      "sha256": "bc4c535b0edc9ed9947a5fb7c5d7a5b996186d52da86f97932e748b28348acf4"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-subscription-lapsed.md",
+      "sha256": "90237b4ae8dc8d7b26887837f0d76067ef588fcc881fc3fe6b511160d47e908a"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-subscription-lapsed.log",
+      "sha256": "52708ea2c168bce6c2487a72210fcbe8174ec9746d875aaba9db4331907cd299"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-night-mode.json",
+      "sha256": "1f55974712d9198a28d5b5953a3fde0fa53528b3d080616b7054d3586f273257"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-night-mode.md",
+      "sha256": "c08f2b14ea3f701d5e45f052e4d60a31f57cb36559a7929f0a3ac14dff1718c5"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-night-mode.log",
+      "sha256": "0d2255eb391ef453b82b3e8e705318bf8e8ed3ba3080a0c9f37a960bab1b2512"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-clean-real-accepted.json",
+      "sha256": "d1d7cc8039fdff39fc0655fe0667c79ac43da26f819db13e324874f44deec435"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-clean-real-accepted.md",
+      "sha256": "5726805b56049a0b1746ac23626aaf7802c8a368750a056a0ac9c0011958f293"
+    },
+    {
+      "path": "backend/verification/mock-scenarios-1796440154561.json",
+      "sha256": "d917636b49f30de5143395569a69b9f8f547a796cc6715b54048f53156b93347"
+    },
+    {
+      "path": "backend/verification/frontend-final-schema-continuity.json",
+      "sha256": "e53ae387289c2cab8cdbb9e0b0529c11c21dcdc42dbf264a1a8dfa1ac60797dc"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-rehearsal.json",
+      "sha256": "549addc0b3aa546166a55bf76a32a60aba96ed7fcb2ea7f49c2afcbb4a508b02"
+    }
+  ]
+}

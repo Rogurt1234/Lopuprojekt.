@@ -43,14 +43,20 @@ examples are identical. These facts and copied artifacts are recorded in
 [frontend-final-clean-rehearsal.json](verification/frontend-final-clean-rehearsal.json).
 The clean checkout is on the same Windows machine, not a second physical host.
 
+## API qualification
+
+The warm clean real audit passes **406/406**. The complete eleven-state actual
+HTTP matrix passes **9,229/9,229**, with all338 operations covered in every state.
+[All eleven tables and scope](FRONTEND_FINAL_API.md),
+[real table](verification/audit-frontend-final-clean-real-accepted.md),
+[hash-bound API evidence](verification/frontend-final-api-qualification.json).
+
 ## Pending final gates
 
-| Gate                          | Current state                                                    |
-| ----------------------------- | ---------------------------------------------------------------- |
-| Complete PostgreSQL           | Running on frozen1208133                                         |
-| Complete clean SQLite         | Running on1208133 plus two explicit temporary-parent setup lines |
-| All eleven actual HTTP states | Running; first seven states839/839 each                          |
-| Warm clean real audit         | Running after real ingestion; cold first402/406 retained         |
+| Gate                  | Current state                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Complete PostgreSQL   | Running on frozen1208133                                                                         |
+| Complete clean SQLite | Running on1208133 plus scoped complete-fixture hook budgets and two temporary-parent setup lines |
 
 The initial cold real audit had no RSS data because this rehearsal deliberately
 disabled jobs. Its two503 news rows and two downstream404 article writes were

@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-05T03:57:10.710Z",
+  "qualified": true,
+  "scenarios": [
+    {
+      "scenario": "empty",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-empty.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-empty.log"
+    },
+    {
+      "scenario": "stale",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-stale.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-stale.log"
+    },
+    {
+      "scenario": "error-upstream",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-error-upstream.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-error-upstream.log"
+    },
+    {
+      "scenario": "error-not-configured",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-error-not-configured.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-error-not-configured.log"
+    },
+    {
+      "scenario": "slow",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-slow.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-slow.log"
+    },
+    {
+      "scenario": "breaking-news",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-breaking-news.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-breaking-news.log"
+    },
+    {
+      "scenario": "negative-prices",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-negative-prices.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-negative-prices.log"
+    },
+    {
+      "scenario": "no-tomorrow-prices",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.log"
+    },
+    {
+      "scenario": "offline-device",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-offline-device.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-offline-device.log"
+    },
+    {
+      "scenario": "subscription-lapsed",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-subscription-lapsed.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-subscription-lapsed.log"
+    },
+    {
+      "scenario": "night-mode",
+      "exitCode": 0,
+      "complete": true,
+      "passed": 839,
+      "failed": 0,
+      "report": "verification/audit-mock-scenarios-1796440154561-night-mode.json",
+      "log": "verification/audit-mock-scenarios-1796440154561-night-mode.log"
+    }
+  ],
+  "expected": [
+    "empty",
+    "stale",
+    "error-upstream",
+    "error-not-configured",
+    "slow",
+    "breaking-news",
+    "negative-prices",
+    "no-tomorrow-prices",
+    "offline-device",
+    "subscription-lapsed",
+    "night-mode"
+  ]
+}

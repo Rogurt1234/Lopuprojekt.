@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T03:48:42.823Z",
+  "checkedAt": "2026-12-05T03:58:01.735Z",
   "setupRevision": "cd73e7dec8632dbaecd4a5338e6a63e2bd9d1773",
   "cleanTestRevision": "12081330038d3a5cb9848f63d68013ed5b767901",
   "frontend": {
@@ -17,7 +17,8 @@
   },
   "cleanTestSetupPatch": [
     "backend/tests/v21-narration.test.ts: create ignored temporary parent",
-    "backend/tests/v21-storage.test.ts: create ignored temporary parent"
+    "backend/tests/v21-storage.test.ts: create ignored temporary parent",
+    "27 remaining complete-fixture beforeAll callbacks explicitly allow 60000ms; assertions/global/per-test budgets unchanged"
   ],
   "gates": {
     "setup": "passed",
@@ -29,7 +30,10 @@
     "demoBrowser": "11/11",
     "productBrowser": "5/5",
     "baselineAudit": "404/404",
-    "fullDatabaseSuites": "pending"
+    "fullDatabaseSuites": "pending",
+    "warmRealAudit": "406/406",
+    "realIngestion": "1113 real articles; zero fixture articles",
+    "apiScenarios": "9229/9229 across eleven states"
   },
   "artifacts": [
     {

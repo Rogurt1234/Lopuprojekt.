@@ -1,0 +1,19 @@
+{
+  "contractFirstCommit": "e7fc0cf",
+  "focused": { "files": 6, "passed": 56, "failed": 0, "seconds": 73.36 },
+  "finalChecks": { "files": 2, "passed": 13, "failed": 0, "seconds": 34.8 },
+  "suitesOverlap": true,
+  "sdk": { "files": 16, "passed": 65, "failed": 0 },
+  "backendTypeScript": "pass",
+  "utf8": {
+    "files": 636,
+    "issues": 0,
+    "rootCause": "Historical double-encoded source literals fixed in f24e8b1, not the current HTTP or database encoding"
+  },
+  "constituents": { "sp500": 503, "eurostoxx50": 50, "omxt": 18 },
+  "limitations": [
+    "EU market caps require a permitted cached EUR issuer profile",
+    "No commercial redistribution permission is inferred from a working public endpoint",
+    "Full Part2 live audit follows the screen implementation"
+  ]
+}

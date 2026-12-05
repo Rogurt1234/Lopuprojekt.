@@ -14,12 +14,12 @@
     "marketCapBasis": "provider-reported-symbol",
     "sectors": [
       {
-        "sectorId": "other",
+        "sectorId": "real-estate",
         "sectorNames": {
-          "et": "Muu",
-          "en": "Other"
+          "et": "Kinnisvara",
+          "en": "Real Estate"
         },
-        "sector": "Muu",
+        "sector": "Kinnisvara",
         "symbols": [
           {
             "symbol": "ARC1T",
@@ -34,36 +34,71 @@
             "observedAt": "2026-12-05T08:00:00.000Z"
           },
           {
-            "symbol": "CPA1T",
-            "name": "Coop Pank",
-            "currency": "EUR",
-            "price": 11,
-            "changePct": -0.4,
-            "marketCap": 17000000000,
-            "isTop100": false,
-            "live": false,
-            "delayed": true,
-            "observedAt": "2026-12-05T08:00:00.000Z"
-          },
-          {
-            "symbol": "HAE1T",
-            "name": "Harju Elekter Group",
-            "currency": "EUR",
-            "price": 12,
-            "changePct": -0.3,
-            "marketCap": 16000000000,
-            "isTop100": false,
-            "live": false,
-            "delayed": true,
-            "observedAt": "2026-12-05T08:00:00.000Z"
-          },
-          {
             "symbol": "HPR1T",
             "name": "Hepsor",
             "currency": "EUR",
             "price": 13,
             "changePct": -0.2,
             "marketCap": 15000000000,
+            "isTop100": false,
+            "live": false,
+            "delayed": true,
+            "observedAt": "2026-12-05T08:00:00.000Z"
+          },
+          {
+            "symbol": "LVN1T",
+            "name": "Liven",
+            "currency": "EUR",
+            "price": 16,
+            "changePct": 0.1,
+            "marketCap": 12000000000,
+            "isTop100": false,
+            "live": false,
+            "delayed": true,
+            "observedAt": "2026-12-05T08:00:00.000Z"
+          },
+          {
+            "symbol": "PKG1T",
+            "name": "Pro Kapital Grupp",
+            "currency": "EUR",
+            "price": 19,
+            "changePct": 0.4,
+            "marketCap": 9000000000,
+            "isTop100": false,
+            "live": false,
+            "delayed": true,
+            "observedAt": "2026-12-05T08:00:00.000Z"
+          },
+          {
+            "symbol": "TPD1T",
+            "name": "Trigon Property Development",
+            "currency": "EUR",
+            "price": 27,
+            "changePct": 0.1,
+            "marketCap": 1000000000,
+            "isTop100": false,
+            "live": false,
+            "delayed": true,
+            "observedAt": "2026-12-05T08:00:00.000Z"
+          }
+        ],
+        "others": null
+      },
+      {
+        "sectorId": "financials",
+        "sectorNames": {
+          "et": "Finantssektor",
+          "en": "Financials"
+        },
+        "sector": "Finantssektor",
+        "symbols": [
+          {
+            "symbol": "CPA1T",
+            "name": "Coop Pank",
+            "currency": "EUR",
+            "price": 11,
+            "changePct": -0.4,
+            "marketCap": 17000000000,
             "isTop100": false,
             "live": false,
             "delayed": true,
@@ -92,14 +127,25 @@
             "live": false,
             "delayed": true,
             "observedAt": "2026-12-05T08:00:00.000Z"
-          },
+          }
+        ],
+        "others": null
+      },
+      {
+        "sectorId": "industrials",
+        "sectorNames": {
+          "et": "Tööstus",
+          "en": "Industrials"
+        },
+        "sector": "Tööstus",
+        "symbols": [
           {
-            "symbol": "LVN1T",
-            "name": "Liven",
+            "symbol": "HAE1T",
+            "name": "Harju Elekter Group",
             "currency": "EUR",
-            "price": 16,
-            "changePct": 0.1,
-            "marketCap": 12000000000,
+            "price": 12,
+            "changePct": -0.3,
+            "marketCap": 16000000000,
             "isTop100": false,
             "live": false,
             "delayed": true,
@@ -130,17 +176,28 @@
             "observedAt": "2026-12-05T08:00:00.000Z"
           },
           {
-            "symbol": "PKG1T",
-            "name": "Pro Kapital Grupp",
+            "symbol": "TSM1T",
+            "name": "Tallinna Sadam",
             "currency": "EUR",
-            "price": 19,
-            "changePct": 0.4,
-            "marketCap": 9000000000,
+            "price": 23,
+            "changePct": -0.3,
+            "marketCap": 5000000000,
             "isTop100": false,
             "live": false,
             "delayed": true,
             "observedAt": "2026-12-05T08:00:00.000Z"
-          },
+          }
+        ],
+        "others": null
+      },
+      {
+        "sectorId": "consumer-discretionary",
+        "sectorNames": {
+          "et": "Kestvuskaubad",
+          "en": "Consumer Discretionary"
+        },
+        "sector": "Kestvuskaubad",
+        "symbols": [
           {
             "symbol": "SFG1T",
             "name": "Silvano Fashion Group",
@@ -178,30 +235,6 @@
             "observedAt": "2026-12-05T08:00:00.000Z"
           },
           {
-            "symbol": "TSM1T",
-            "name": "Tallinna Sadam",
-            "currency": "EUR",
-            "price": 23,
-            "changePct": -0.3,
-            "marketCap": 5000000000,
-            "isTop100": false,
-            "live": false,
-            "delayed": true,
-            "observedAt": "2026-12-05T08:00:00.000Z"
-          },
-          {
-            "symbol": "TVE1T",
-            "name": "Tallinna Vesi",
-            "currency": "EUR",
-            "price": 24,
-            "changePct": -0.2,
-            "marketCap": 4000000000,
-            "isTop100": false,
-            "live": false,
-            "delayed": true,
-            "observedAt": "2026-12-05T08:00:00.000Z"
-          },
-          {
             "symbol": "PRF1T",
             "name": "PRFoods",
             "currency": "EUR",
@@ -224,14 +257,25 @@
             "live": false,
             "delayed": true,
             "observedAt": "2026-12-05T08:00:00.000Z"
-          },
+          }
+        ],
+        "others": null
+      },
+      {
+        "sectorId": "utilities",
+        "sectorNames": {
+          "et": "Kommunaalteenused",
+          "en": "Utilities"
+        },
+        "sector": "Kommunaalteenused",
+        "symbols": [
           {
-            "symbol": "TPD1T",
-            "name": "Trigon Property Development",
+            "symbol": "TVE1T",
+            "name": "Tallinna Vesi",
             "currency": "EUR",
-            "price": 27,
-            "changePct": 0.1,
-            "marketCap": 1000000000,
+            "price": 24,
+            "changePct": -0.2,
+            "marketCap": 4000000000,
             "isTop100": false,
             "live": false,
             "delayed": true,
@@ -273,11 +317,11 @@
       "marketCapBasis": "provider-reported-symbol",
       "sectors": [
         {
-          "sector": "Muu",
-          "sectorId": "other",
+          "sector": "Kinnisvara",
+          "sectorId": "real-estate",
           "sectorNames": {
-            "et": "Muu",
-            "en": "Other"
+            "et": "Kinnisvara",
+            "en": "Real Estate"
           },
           "symbols": [
             {
@@ -303,50 +347,6 @@
               "observedAt": "2026-12-05T08:00:00.000Z"
             },
             {
-              "symbol": "CPA1T",
-              "name": "Coop Pank",
-              "currency": "EUR",
-              "price": {
-                "amount": 11,
-                "currency": "EUR",
-                "unit": "quote",
-                "incVat": null
-              },
-              "changePct": -0.4,
-              "marketCap": {
-                "amount": 17000000000,
-                "currency": "EUR",
-                "unit": "currency",
-                "incVat": null
-              },
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
-              "symbol": "HAE1T",
-              "name": "Harju Elekter Group",
-              "currency": "EUR",
-              "price": {
-                "amount": 12,
-                "currency": "EUR",
-                "unit": "quote",
-                "incVat": null
-              },
-              "changePct": -0.3,
-              "marketCap": {
-                "amount": 16000000000,
-                "currency": "EUR",
-                "unit": "currency",
-                "incVat": null
-              },
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
               "symbol": "HPR1T",
               "name": "Hepsor",
               "currency": "EUR",
@@ -359,6 +359,105 @@
               "changePct": -0.2,
               "marketCap": {
                 "amount": 15000000000,
+                "currency": "EUR",
+                "unit": "currency",
+                "incVat": null
+              },
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            },
+            {
+              "symbol": "LVN1T",
+              "name": "Liven",
+              "currency": "EUR",
+              "price": {
+                "amount": 16,
+                "currency": "EUR",
+                "unit": "quote",
+                "incVat": null
+              },
+              "changePct": 0.1,
+              "marketCap": {
+                "amount": 12000000000,
+                "currency": "EUR",
+                "unit": "currency",
+                "incVat": null
+              },
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            },
+            {
+              "symbol": "PKG1T",
+              "name": "Pro Kapital Grupp",
+              "currency": "EUR",
+              "price": {
+                "amount": 19,
+                "currency": "EUR",
+                "unit": "quote",
+                "incVat": null
+              },
+              "changePct": 0.4,
+              "marketCap": {
+                "amount": 9000000000,
+                "currency": "EUR",
+                "unit": "currency",
+                "incVat": null
+              },
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            },
+            {
+              "symbol": "TPD1T",
+              "name": "Trigon Property Development",
+              "currency": "EUR",
+              "price": {
+                "amount": 27,
+                "currency": "EUR",
+                "unit": "quote",
+                "incVat": null
+              },
+              "changePct": 0.1,
+              "marketCap": {
+                "amount": 1000000000,
+                "currency": "EUR",
+                "unit": "currency",
+                "incVat": null
+              },
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            }
+          ],
+          "others": null
+        },
+        {
+          "sector": "Finantssektor",
+          "sectorId": "financials",
+          "sectorNames": {
+            "et": "Finantssektor",
+            "en": "Financials"
+          },
+          "symbols": [
+            {
+              "symbol": "CPA1T",
+              "name": "Coop Pank",
+              "currency": "EUR",
+              "price": {
+                "amount": 11,
+                "currency": "EUR",
+                "unit": "quote",
+                "incVat": null
+              },
+              "changePct": -0.4,
+              "marketCap": {
+                "amount": 17000000000,
                 "currency": "EUR",
                 "unit": "currency",
                 "incVat": null
@@ -411,20 +510,31 @@
               "live": false,
               "delayed": true,
               "observedAt": "2026-12-05T08:00:00.000Z"
-            },
+            }
+          ],
+          "others": null
+        },
+        {
+          "sector": "Tööstus",
+          "sectorId": "industrials",
+          "sectorNames": {
+            "et": "Tööstus",
+            "en": "Industrials"
+          },
+          "symbols": [
             {
-              "symbol": "LVN1T",
-              "name": "Liven",
+              "symbol": "HAE1T",
+              "name": "Harju Elekter Group",
               "currency": "EUR",
               "price": {
-                "amount": 16,
+                "amount": 12,
                 "currency": "EUR",
                 "unit": "quote",
                 "incVat": null
               },
-              "changePct": 0.1,
+              "changePct": -0.3,
               "marketCap": {
-                "amount": 12000000000,
+                "amount": 16000000000,
                 "currency": "EUR",
                 "unit": "currency",
                 "incVat": null
@@ -479,18 +589,18 @@
               "observedAt": "2026-12-05T08:00:00.000Z"
             },
             {
-              "symbol": "PKG1T",
-              "name": "Pro Kapital Grupp",
+              "symbol": "TSM1T",
+              "name": "Tallinna Sadam",
               "currency": "EUR",
               "price": {
-                "amount": 19,
+                "amount": 23,
                 "currency": "EUR",
                 "unit": "quote",
                 "incVat": null
               },
-              "changePct": 0.4,
+              "changePct": -0.3,
               "marketCap": {
-                "amount": 9000000000,
+                "amount": 5000000000,
                 "currency": "EUR",
                 "unit": "currency",
                 "incVat": null
@@ -499,7 +609,18 @@
               "live": false,
               "delayed": true,
               "observedAt": "2026-12-05T08:00:00.000Z"
-            },
+            }
+          ],
+          "others": null
+        },
+        {
+          "sector": "Kestvuskaubad",
+          "sectorId": "consumer-discretionary",
+          "sectorNames": {
+            "et": "Kestvuskaubad",
+            "en": "Consumer Discretionary"
+          },
+          "symbols": [
             {
               "symbol": "SFG1T",
               "name": "Silvano Fashion Group",
@@ -567,50 +688,6 @@
               "observedAt": "2026-12-05T08:00:00.000Z"
             },
             {
-              "symbol": "TSM1T",
-              "name": "Tallinna Sadam",
-              "currency": "EUR",
-              "price": {
-                "amount": 23,
-                "currency": "EUR",
-                "unit": "quote",
-                "incVat": null
-              },
-              "changePct": -0.3,
-              "marketCap": {
-                "amount": 5000000000,
-                "currency": "EUR",
-                "unit": "currency",
-                "incVat": null
-              },
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
-              "symbol": "TVE1T",
-              "name": "Tallinna Vesi",
-              "currency": "EUR",
-              "price": {
-                "amount": 24,
-                "currency": "EUR",
-                "unit": "quote",
-                "incVat": null
-              },
-              "changePct": -0.2,
-              "marketCap": {
-                "amount": 4000000000,
-                "currency": "EUR",
-                "unit": "currency",
-                "incVat": null
-              },
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
               "symbol": "PRF1T",
               "name": "PRFoods",
               "currency": "EUR",
@@ -653,20 +730,31 @@
               "live": false,
               "delayed": true,
               "observedAt": "2026-12-05T08:00:00.000Z"
-            },
+            }
+          ],
+          "others": null
+        },
+        {
+          "sector": "Kommunaalteenused",
+          "sectorId": "utilities",
+          "sectorNames": {
+            "et": "Kommunaalteenused",
+            "en": "Utilities"
+          },
+          "symbols": [
             {
-              "symbol": "TPD1T",
-              "name": "Trigon Property Development",
+              "symbol": "TVE1T",
+              "name": "Tallinna Vesi",
               "currency": "EUR",
               "price": {
-                "amount": 27,
+                "amount": 24,
                 "currency": "EUR",
                 "unit": "quote",
                 "incVat": null
               },
-              "changePct": 0.1,
+              "changePct": -0.2,
               "marketCap": {
-                "amount": 1000000000,
+                "amount": 4000000000,
                 "currency": "EUR",
                 "unit": "currency",
                 "incVat": null
@@ -7696,12 +7784,12 @@
       "marketCapBasis": "provider-reported-symbol",
       "sectors": [
         {
-          "sectorId": "other",
+          "sectorId": "real-estate",
           "sectorNames": {
-            "et": "Muu",
-            "en": "Other"
+            "et": "Kinnisvara",
+            "en": "Real Estate"
           },
-          "sector": "Muu",
+          "sector": "Kinnisvara",
           "symbols": [
             {
               "symbol": "ARC1T",
@@ -7716,36 +7804,71 @@
               "observedAt": "2026-12-05T08:00:00.000Z"
             },
             {
-              "symbol": "CPA1T",
-              "name": "Coop Pank",
-              "currency": "EUR",
-              "price": 11,
-              "changePct": -0.4,
-              "marketCap": 17000000000,
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
-              "symbol": "HAE1T",
-              "name": "Harju Elekter Group",
-              "currency": "EUR",
-              "price": 12,
-              "changePct": -0.3,
-              "marketCap": 16000000000,
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
               "symbol": "HPR1T",
               "name": "Hepsor",
               "currency": "EUR",
               "price": 13,
               "changePct": -0.2,
               "marketCap": 15000000000,
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            },
+            {
+              "symbol": "LVN1T",
+              "name": "Liven",
+              "currency": "EUR",
+              "price": 16,
+              "changePct": 0.1,
+              "marketCap": 12000000000,
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            },
+            {
+              "symbol": "PKG1T",
+              "name": "Pro Kapital Grupp",
+              "currency": "EUR",
+              "price": 19,
+              "changePct": 0.4,
+              "marketCap": 9000000000,
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            },
+            {
+              "symbol": "TPD1T",
+              "name": "Trigon Property Development",
+              "currency": "EUR",
+              "price": 27,
+              "changePct": 0.1,
+              "marketCap": 1000000000,
+              "isTop100": false,
+              "live": false,
+              "delayed": true,
+              "observedAt": "2026-12-05T08:00:00.000Z"
+            }
+          ],
+          "others": null
+        },
+        {
+          "sectorId": "financials",
+          "sectorNames": {
+            "et": "Finantssektor",
+            "en": "Financials"
+          },
+          "sector": "Finantssektor",
+          "symbols": [
+            {
+              "symbol": "CPA1T",
+              "name": "Coop Pank",
+              "currency": "EUR",
+              "price": 11,
+              "changePct": -0.4,
+              "marketCap": 17000000000,
               "isTop100": false,
               "live": false,
               "delayed": true,
@@ -7774,14 +7897,25 @@
               "live": false,
               "delayed": true,
               "observedAt": "2026-12-05T08:00:00.000Z"
-            },
+            }
+          ],
+          "others": null
+        },
+        {
+          "sectorId": "industrials",
+          "sectorNames": {
+            "et": "Tööstus",
+            "en": "Industrials"
+          },
+          "sector": "Tööstus",
+          "symbols": [
             {
-              "symbol": "LVN1T",
-              "name": "Liven",
+              "symbol": "HAE1T",
+              "name": "Harju Elekter Group",
               "currency": "EUR",
-              "price": 16,
-              "changePct": 0.1,
-              "marketCap": 12000000000,
+              "price": 12,
+              "changePct": -0.3,
+              "marketCap": 16000000000,
               "isTop100": false,
               "live": false,
               "delayed": true,
@@ -7812,17 +7946,28 @@
               "observedAt": "2026-12-05T08:00:00.000Z"
             },
             {
-              "symbol": "PKG1T",
-              "name": "Pro Kapital Grupp",
+              "symbol": "TSM1T",
+              "name": "Tallinna Sadam",
               "currency": "EUR",
-              "price": 19,
-              "changePct": 0.4,
-              "marketCap": 9000000000,
+              "price": 23,
+              "changePct": -0.3,
+              "marketCap": 5000000000,
               "isTop100": false,
               "live": false,
               "delayed": true,
               "observedAt": "2026-12-05T08:00:00.000Z"
-            },
+            }
+          ],
+          "others": null
+        },
+        {
+          "sectorId": "consumer-discretionary",
+          "sectorNames": {
+            "et": "Kestvuskaubad",
+            "en": "Consumer Discretionary"
+          },
+          "sector": "Kestvuskaubad",
+          "symbols": [
             {
               "symbol": "SFG1T",
               "name": "Silvano Fashion Group",
@@ -7860,30 +8005,6 @@
               "observedAt": "2026-12-05T08:00:00.000Z"
             },
             {
-              "symbol": "TSM1T",
-              "name": "Tallinna Sadam",
-              "currency": "EUR",
-              "price": 23,
-              "changePct": -0.3,
-              "marketCap": 5000000000,
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
-              "symbol": "TVE1T",
-              "name": "Tallinna Vesi",
-              "currency": "EUR",
-              "price": 24,
-              "changePct": -0.2,
-              "marketCap": 4000000000,
-              "isTop100": false,
-              "live": false,
-              "delayed": true,
-              "observedAt": "2026-12-05T08:00:00.000Z"
-            },
-            {
               "symbol": "PRF1T",
               "name": "PRFoods",
               "currency": "EUR",
@@ -7906,14 +8027,25 @@
               "live": false,
               "delayed": true,
               "observedAt": "2026-12-05T08:00:00.000Z"
-            },
+            }
+          ],
+          "others": null
+        },
+        {
+          "sectorId": "utilities",
+          "sectorNames": {
+            "et": "Kommunaalteenused",
+            "en": "Utilities"
+          },
+          "sector": "Kommunaalteenused",
+          "symbols": [
             {
-              "symbol": "TPD1T",
-              "name": "Trigon Property Development",
+              "symbol": "TVE1T",
+              "name": "Tallinna Vesi",
               "currency": "EUR",
-              "price": 27,
-              "changePct": 0.1,
-              "marketCap": 1000000000,
+              "price": 24,
+              "changePct": -0.2,
+              "marketCap": 4000000000,
               "isTop100": false,
               "live": false,
               "delayed": true,

@@ -1,5 +1,21 @@
 # Hommik data sources and reuse rights
 
+API38 index references contain503 S&P securities,50 EURO STOXX50 securities
+and18 OMX Tallinn shares. `backend/prisma/data/market-indices.json` retains
+source attribution and CC BY-SA4.0 obligations for derived DataHub/Wikipedia
+lists. Tallinn membership is a verified reference snapshot checked against
+Nasdaq regulated shares; listing changes require review rather than silently
+adding every new security. The monthly job retains the last valid list on a
+malformed/truncated response. Investment funds and First North are excluded.
+One Nasdaq screener call returned7333 US rows; Yahoo spark returned a valid
+three-symbol EU batch. These are personal/noncommercial web adapters, disabled
+in licensed mode. EU market caps remain null unless a permitted cached issuer
+profile supplies a comparable EUR cap. No ADR proxy or official index weight
+is invented. Approved Twelve Data batching counts each symbol against the
+configured credit interval and reuses symbol caches; limited entitlements
+therefore limit coverage/freshness. Source verification is recorded in
+`backend/verification/finalisation-index-sources.json`.
+
 API38 finalisation (5December2026) implements the Bank of Finland daily and
 long-history XML adapter for personal/noncommercial use, with24-hour-delayed
 Euribor3/6/12-month fixings. The long report returned200 with1522 dated periods;

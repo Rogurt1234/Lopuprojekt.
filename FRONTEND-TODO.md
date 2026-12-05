@@ -1,6 +1,6 @@
 # Frontend build plan — API38 finalisation in progress
 
-Heatmap/map contract increment (handlers pending): select `index=sp500`,
+Heatmap/map handlers are implemented (live activation pending): select `index=sp500`,
 `eurostoxx50` and `omxt`. Render missing prices/caps as unavailable; S&P
 `isTop100:null` means the backend cannot yet determine a complete ranking.
 Once complete, show100 named tiles plus each sector's `others`; the full

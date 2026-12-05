@@ -3367,109 +3367,109 @@
         {
           "symbol": "ARC1T",
           "name": "Arco Vara",
-          "sector": "REA",
+          "sector": "Real Estate",
           "currency": "EUR"
         },
         {
           "symbol": "CPA1T",
           "name": "Coop Pank",
-          "sector": "FIN",
+          "sector": "Financials",
           "currency": "EUR"
         },
         {
           "symbol": "HAE1T",
           "name": "Harju Elekter Group",
-          "sector": "IND",
+          "sector": "Industrials",
           "currency": "EUR"
         },
         {
           "symbol": "HPR1T",
           "name": "Hepsor",
-          "sector": "REA",
+          "sector": "Real Estate",
           "currency": "EUR"
         },
         {
           "symbol": "INF1T",
           "name": "Infortar",
-          "sector": "FIN",
+          "sector": "Financials",
           "currency": "EUR"
         },
         {
           "symbol": "LHV1T",
           "name": "LHV Group",
-          "sector": "FIN",
+          "sector": "Financials",
           "currency": "EUR"
         },
         {
           "symbol": "LVN1T",
           "name": "Liven",
-          "sector": "REA",
+          "sector": "Real Estate",
           "currency": "EUR"
         },
         {
           "symbol": "MRK1T",
           "name": "Merko Ehitus",
-          "sector": "IND",
+          "sector": "Industrials",
           "currency": "EUR"
         },
         {
           "symbol": "NCN1T",
           "name": "Nordecon",
-          "sector": "IND",
+          "sector": "Industrials",
           "currency": "EUR"
         },
         {
           "symbol": "PKG1T",
           "name": "Pro Kapital Grupp",
-          "sector": "REA",
+          "sector": "Real Estate",
           "currency": "EUR"
         },
         {
           "symbol": "SFG1T",
           "name": "Silvano Fashion Group",
-          "sector": "CON",
+          "sector": "Consumer Discretionary",
           "currency": "EUR"
         },
         {
           "symbol": "TAL1T",
           "name": "Tallink Grupp",
-          "sector": "CON",
+          "sector": "Consumer Discretionary",
           "currency": "EUR"
         },
         {
           "symbol": "TKM1T",
           "name": "TKM Grupp",
-          "sector": "CON",
+          "sector": "Consumer Discretionary",
           "currency": "EUR"
         },
         {
           "symbol": "TSM1T",
           "name": "Tallinna Sadam",
-          "sector": "IND",
+          "sector": "Industrials",
           "currency": "EUR"
         },
         {
           "symbol": "TVE1T",
           "name": "Tallinna Vesi",
-          "sector": "UTI",
+          "sector": "Utilities",
           "currency": "EUR"
         },
         {
           "symbol": "PRF1T",
           "name": "PRFoods",
-          "sector": "CON",
+          "sector": "Consumer Discretionary",
           "currency": "EUR"
         },
         {
           "symbol": "SKN1T",
           "name": "Nordic Fibreboard",
-          "sector": "CON",
+          "sector": "Consumer Discretionary",
           "currency": "EUR"
         },
         {
           "symbol": "TPD1T",
           "name": "Trigon Property Development",
-          "sector": "REA",
+          "sector": "Real Estate",
           "currency": "EUR"
         }
       ]

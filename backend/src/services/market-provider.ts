@@ -29,6 +29,7 @@ export interface MarketDataProvider {
   readonly id: string;
   readonly commercialDisplay: boolean;
   quote(instrument: Instrument): Promise<ProviderResult<ProviderQuote>>;
+  quotes?(instruments: Instrument[], ttlMs: number): Promise<void>;
   chart(
     instrument: Instrument,
     range: MarketRange,

@@ -277,4 +277,5 @@ export async function seed() {
   const year = new Date().getUTCFullYear();
   await seedHolidays(year);
   await seedHolidays(year + 1);
+  await (await import('../services/index-references.js')).seedIndexReferences();
 }

@@ -93,22 +93,27 @@ export function renderViewport(
       type: 'Feature' as const,
       id,
       geometry: {
-        type: 'Polygon' as const,
-        coordinates: [
-          [
-            [w, s],
-            [e, s],
-            [e, n],
-            [w, n],
-            [w, s],
-          ] as [number, number][],
-        ],
+        type: 'Point' as const,
+        coordinates: list.reduce<[number, number]>(
+          (sum, feature) => {
+            if (feature.geometry.type === 'Point') {
+              sum[0] += feature.geometry.coordinates[0] / list.length;
+              sum[1] += feature.geometry.coordinates[1] / list.length;
+            }
+            return sum;
+          },
+          [0, 0],
+        ),
       },
       properties: {
         ...lead.properties,
         id,
         title: `${list.length} · ${dominantType}`,
         startedAt: list.map((f) => f.properties.startedAt).sort()[0]!,
+        updatedAt: list
+          .map((f) => f.properties.updatedAt)
+          .sort()
+          .at(-1)!,
         data: {
           aggregate: true,
           count: list.length,

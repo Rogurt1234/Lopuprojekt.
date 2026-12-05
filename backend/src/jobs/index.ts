@@ -5,6 +5,8 @@ import { logger } from '../logger.js';
 import { refreshNews, precomputeNewsRankings } from '../services/news.js';
 import { getElectricity } from '../services/electricity.js';
 import { notifyElectricityPublication } from '../services/electricity-publication.js';
+import { refreshIndexHeatmaps } from '../services/index-heatmaps.js';
+import { refreshIndexReferences } from '../services/index-references.js';
 import { marketQuotes } from '../services/market-data.js';
 import { getCurrency } from '../services/currency.js';
 import { DEFAULT_WATCHLIST } from '../db/seed.js';
@@ -106,6 +108,8 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     ),
     report('currency', getCurrency, trigger),
     report('markets', refreshWatchlists, trigger),
+    report('index-heatmaps', refreshIndexHeatmaps, trigger),
+    report('index-constituents', refreshIndexReferences, trigger),
     report('cleanup', cleanup, trigger),
     report('market-retention', purgeLicensedMarketData, trigger),
     report('alert-rules', evaluateAlertRules, trigger),
@@ -162,6 +166,8 @@ export function startJobs() {
     ),
     schedule('0 */6 * * *', 'currency', getCurrency),
     schedule('*/5 * * * *', 'markets', refreshWatchlists),
+    schedule('* * * * *', 'index-heatmaps', refreshIndexHeatmaps),
+    schedule('10 4 1 * *', 'index-constituents', refreshIndexReferences),
     schedule('*/5 * * * *', 'market-retention', purgeLicensedMarketData),
     schedule('15 3 * * *', 'cleanup', cleanup),
     schedule('*/5 * * * *', 'alert-rules', evaluateAlertRules),

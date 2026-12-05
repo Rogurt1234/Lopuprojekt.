@@ -99,6 +99,7 @@ async function request(
   endpoint: string,
   instrument: Instrument,
   parameters: Record<string, string> = {},
+  credits = 1,
 ) {
   assertMarketEntitlement(instrument.symbol);
   const mic = (
@@ -130,7 +131,7 @@ async function request(
     if (nextAt - Date.now() > 2000)
       throw new AppError(429, 'MARKET_DEFERRED', 'Market provider rate budget is busy.');
     await delay(Math.max(0, nextAt - Date.now()));
-    nextAt = Date.now() + config.TWELVE_DATA_MIN_INTERVAL_MS;
+    nextAt = Date.now() + config.TWELVE_DATA_MIN_INTERVAL_MS * credits;
     const body = await fetchJson(
       url.toString(),
       {
@@ -189,6 +190,68 @@ async function boundedCache<T>(
 export class TwelveDataProvider implements MarketDataProvider {
   readonly id = 'twelvedata';
   readonly commercialDisplay = true;
+  async quotes(instruments: Instrument[], ttlMs: number) {
+    await (await import('./flags/index.js')).assertFeatureRule('integration.twelve-data');
+    for (const instrument of instruments) assertMarketEntitlement(instrument.symbol);
+    const stored = await db.apiCache.findMany({
+        where: {
+          key: { in: instruments.map((i) => licensedCacheKey('quote', i.symbol)) },
+          origin: 'real',
+        },
+      }),
+      byKey = new Map(stored.map((row) => [row.key, row]));
+    const candidates = instruments
+      .filter(
+        (i) =>
+          !byKey.has(licensedCacheKey('quote', i.symbol)) ||
+          byKey.get(licensedCacheKey('quote', i.symbol))!.expiresAt.getTime() <= Date.now(),
+      )
+      .sort(
+        (a, b) =>
+          (byKey.get(licensedCacheKey('quote', a.symbol))?.fetchedAt.getTime() ?? 0) -
+            (byKey.get(licensedCacheKey('quote', b.symbol))?.fetchedAt.getTime() ?? 0) ||
+          a.symbol.localeCompare(b.symbol),
+      );
+    const budget = Math.min(
+      120,
+      Math.max(1, Math.floor(60000 / config.TWELVE_DATA_MIN_INTERVAL_MS)),
+    );
+    const first = candidates[0];
+    if (!first) return;
+    const batch = candidates.filter((i) => i.exchange === first.exchange).slice(0, budget);
+    const providerSymbol = (i: Instrument) => i.symbol.replace(/\.(?:DE|AS|PA)$/, '');
+    const body = await request(
+      'quote',
+      first,
+      { symbol: batch.map(providerSymbol).join(',') },
+      batch.length,
+    );
+    const record = z.record(z.string(), z.unknown()).safeParse(body);
+    for (const instrument of batch) {
+      const raw = quoteSchema.safeParse(
+        batch.length === 1 ? body : record.success ? record.data[providerSymbol(instrument)] : null,
+      );
+      if (!raw.success) continue;
+      const value = raw.data;
+      await (
+        await import('./cache.js')
+      ).writeCache(
+        licensedCacheKey('quote', instrument.symbol),
+        {
+          symbol: instrument.symbol,
+          name: value.name,
+          exchange: instrument.exchange,
+          currency: value.currency,
+          price: value.close,
+          change: value.change ?? value.close - value.previous_close,
+          changePct: value.percent_change ?? (value.close / value.previous_close - 1) * 100,
+          sparkline: [],
+        },
+        Math.min(ttlMs, config.TWELVE_DATA_RETENTION_DAYS * 86400000),
+        'real',
+      );
+    }
+  }
   async quote(instrument: Instrument) {
     assertMarketEntitlement(instrument.symbol);
     return boundedCache<ProviderQuote>('quote', instrument.symbol, 300000, quoteData, async () => {

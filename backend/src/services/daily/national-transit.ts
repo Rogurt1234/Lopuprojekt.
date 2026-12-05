@@ -232,17 +232,24 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
 }
 async function pruneNationalDepartures(generation: string, before: Date) {
   for (;;) {
-    const rows = await db.transitDeparture.findMany({
+    const obsolete = await db.transitDeparture.findFirst({
       where: { generation: { not: generation }, createdAt: { lt: before } },
-      select: { id: true },
-      take: 2000,
+      select: { generation: true },
     });
-    if (!rows.length) return;
-    await databaseWrite(() =>
-      db.transitDeparture.deleteMany({ where: { id: { in: rows.map((row) => row.id) } } }),
-    );
-    if (rows.length < 2000) return;
-    await delay(0);
+    if (!obsolete) return;
+    for (;;) {
+      const rows = await db.transitDeparture.findMany({
+        where: { generation: obsolete.generation, createdAt: { lt: before } },
+        select: { id: true },
+        take: 2000,
+      });
+      if (!rows.length) break;
+      await databaseWrite(() =>
+        db.transitDeparture.deleteMany({ where: { id: { in: rows.map((row) => row.id) } } }),
+      );
+      if (rows.length < 2000) break;
+      await delay(0);
+    }
   }
 }
 export async function refreshNationalTransit(force = false) {

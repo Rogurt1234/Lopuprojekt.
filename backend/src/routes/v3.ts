@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { indexHeatmapQuerySchema } from '../api/index-heatmap-types.js';
+import { indexHeatmap } from '../services/index-heatmaps.js';
 import { z } from 'zod';
 import { AppError } from '../lib/errors.js';
 import { getPreferences } from '../services/preferences.js';
@@ -96,6 +98,16 @@ v3Router.get('/stream', async (req, res) => {
   await serveStream(req, res, symbols);
 });
 v3Router.get('/markets/heatmap', async (req, res) => {
+  const parsed = indexHeatmapQuerySchema.parse(req.query);
+  if (parsed.index) {
+    res.json(
+      await indexHeatmap(
+        parsed.index,
+        parsed.language ?? (await getPreferences(req.user?.id)).language,
+      ),
+    );
+    return;
+  }
   const { universe, language } = z
     .object({
       universe: z.enum(['baltic', 'us', 'eu']).default('baltic'),

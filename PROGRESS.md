@@ -2,12 +2,18 @@
 
 ## Active task: finalisation, Parts 1–3
 
-Index heatmap/map contract increment is specified before handlers: complete
+Index heatmap/map contract increment was committed before handlers (`e7fc0cf`): complete
 S&P503/EURO STOXX50/Tallinn18 references, partial quote/cap coverage, honest
 top100/sector-others semantics and Point aggregates at world zoom. Exact mock
 variants, monetary rules, OpenAPI and SDK are synced;77 contract checks pass.
 Reference lists are attributed; no subscription-only index data was accessed.
-Implementation and full Part2 qualification follow this contract commit.
+Implementation now passes56 focused checks/6 files, plus13 final checks/2 files
+(overlapping suites), including licensed batch reuse. SDK65 tests pass. The
+UTF-8 scan covers636 source/seed files with zero findings. Map aggregates are
+Point centroids with count/type metadata. Monthly reference checks, regular-
+session batch cache TTLs and quota-limited approved-provider batching are wired.
+Full Part2 qualification follows the one-screen endpoint. The running real
+server is still the transport build until the published timetable's cleanup ends.
 
 API38 electricity/signals implementation now passes136 checks across7 files,
 including new endpoint schemas, official-price fallback, per-user forecast flags,

@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-05T04:11:58.519Z",
+  "qualified": false,
+  "scope": "source continuity and completed non-SQLite gates only",
+  "sourceRevision": "11fc320451e990c8b5e9f7be6f886fa0684dea6b",
+  "source": {
+    "files": 880,
+    "sha256": "fa401510f511aeffb5f2c36ae82196ada12213c7ad14049aa513366ac8376389",
+    "mainCleanMismatches": []
+  },
+  "frontend": {
+    "files": 180,
+    "sha256": "c85f07d37cbaee9538a1bede380f73549c3c73622ed9db7ccf7b8306db11f14e",
+    "mismatches": []
+  },
+  "pending": [
+    "complete clean SQLite suite"
+  ]
+}

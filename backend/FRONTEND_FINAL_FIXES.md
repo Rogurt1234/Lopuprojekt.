@@ -1,8 +1,8 @@
 # Final-suite maintenance
 
-Final PostgreSQL passes9,845 tests with4 expected skips in1,291.32s on frozen 1208133. The four skips are the opt-in live test and three SQLite-only checks.
+Final PostgreSQL passes 9,845 tests with 4 expected skips in 1,291.32s on frozen 1208133. The four skips are the opt-in live test and three SQLite-only checks.
 The subsequent setup-only changes pass41/41 on PostgreSQL plus TypeScript.
-Clean SQLite's complete retry is still running; no whole-task completion yet.
+Clean SQLite now passes 9,847 tests with 2 expected skips in 1341.73s; the final gate is complete.
 
 A genuinely clean checkout also exposed two narration tests that assumed the
 ignored `.verification-tools` parent existed. Both now create it explicitly;
@@ -13,7 +13,7 @@ The clean features suite then exceeded its old30s full-fixture hook and passes
 16/16 with60s (38.74s of setup/test work). All27 remaining callbacks that load
 the complete fixture dataset now use the same explicit60s setup allowance.
 Global30s hooks, individual20s tests and response/performance assertions are
-unchanged. Structural comparison against1208133 proves all29 edited test files
+unchanged. Structural comparison against1208133 proves all 29 edited test files
 differ only in those allowances/two mkdir calls, and main/clean hashes match.
 The clean complete run uses exactly these files. Evidence includes
 frontend-final-test-setup-equivalence-main.json, its clean counterpart and
@@ -39,13 +39,13 @@ and decodes UTF-8 across chunks. A regression splits JSON and an accented
 character between chunks. Server and SDK streaming code are unchanged.
 SQLite28/28 and PostgreSQL28/28 pass. Second full-suite attempts were deliberately
 stopped unqualified before restarting on this correction. First SQLite ended
-with2 failed tests and25 hook skips, in addition to2 expected skips; none are
+with 2 failed tests and25 hook skips, in addition to2 expected skips; none are
 accepted as a passing gate.
 
 | Focused gate       | Result                                                       |
 | ------------------ | ------------------------------------------------------------ |
-| SQLite             | 352/352,8 files,112.98s                                      |
-| PostgreSQL         | 352/352,8 files,102.97s                                      |
+| SQLite             | 352/352, 8 files,112.98s                                     |
+| PostgreSQL         | 352/352, 8 files,102.97s                                     |
 | TypeScript         | pass                                                         |
 | OpenAPI continuity | Only examples changed; all non-example JSON hashes identical |
 | SDK regeneration   | 338 operations/hooks including1 stream                       |

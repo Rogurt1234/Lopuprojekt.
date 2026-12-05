@@ -1,6 +1,6 @@
 # API36 final HTTP qualification
 
-Real audit **406/406**; actual eleven-state matrix **9229/9229**. All338 operations are exercised in each state. Complete database suites remain a separate pending gate.
+Real audit **406/406**; actual eleven-state matrix **9229/9229**. All 338 operations are exercised in each state. Complete database qualification is recorded in [the final readiness report](FRONTEND_READY.md).
 
 | State                |  Checks | Selected operations | Full table                                                                       |
 | -------------------- | ------: | ------------------: | -------------------------------------------------------------------------------- |

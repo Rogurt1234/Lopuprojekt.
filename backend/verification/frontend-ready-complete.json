@@ -1,0 +1,371 @@
+{
+  "completedAt": "2026-12-05T04:19:33.297Z",
+  "qualified": true,
+  "complete": true,
+  "objective": "Frontend-ready backend and handoff",
+  "branch": "codex/frontend-ready",
+  "sourceRevision": "11fc320451e990c8b5e9f7be6f886fa0684dea6b",
+  "apiVersion": "36.0.0",
+  "source": {
+    "files": 880,
+    "sha256": "fa401510f511aeffb5f2c36ae82196ada12213c7ad14049aa513366ac8376389",
+    "mainCleanMismatches": []
+  },
+  "frontend": {
+    "files": 180,
+    "sha256": "c85f07d37cbaee9538a1bede380f73549c3c73622ed9db7ccf7b8306db11f14e",
+    "mismatches": [],
+    "editedByBackend": false
+  },
+  "gates": {
+    "sqlite": {
+      "passed": 9847,
+      "skipped": 2,
+      "files": "182 passed | 1 skipped (183)",
+      "seconds": 1341.73,
+      "log": "backend/verification/frontend-final-clean-full-sqlite-fifth.log"
+    },
+    "postgres": {
+      "passed": 9845,
+      "skipped": 4,
+      "files": "181 passed | 2 skipped (183)",
+      "seconds": 1291.32,
+      "log": "backend/verification/frontend-final-full-postgres-third.log",
+      "source": "frozen1208133; setup-only follow-up on final source",
+      "setup": {
+        "passed": 41,
+        "skipped": 0,
+        "files": "3 passed (3)",
+        "seconds": 42.38,
+        "log": "backend/verification/frontend-final-setup-postgres.log"
+      }
+    },
+    "realAudit": {
+      "passed": 406,
+      "failed": 0,
+      "operations": 338
+    },
+    "scenarioAudit": {
+      "passed": 9229,
+      "failed": 0,
+      "states": 11,
+      "operationsPerState": 338
+    },
+    "sdkTests": 65,
+    "deviceTests": 86,
+    "forecastTests": 19,
+    "operationsTests": 14,
+    "demoBrowserTests": 11,
+    "productBrowserTests": 5,
+    "locales": 6,
+    "localeKeys": 820,
+    "httpErrorCodes": 246
+  },
+  "expectedSkips": {
+    "sqlite": [
+      "opt-in live electricity",
+      "PostgreSQL commit-order race"
+    ],
+    "postgres": [
+      "opt-in live electricity",
+      "three SQLite-only recovery/lock/disconnect checks"
+    ]
+  },
+  "limitations": [
+    "Hosted CI needs the owner frontend integrated; not run",
+    "Local clean Windows checkout, not a second physical host",
+    "Browser flows/scenario proxies do not prove every UI page or physical Pi hardware",
+    "Provider credentials/licences and NOT_IMPLEMENTED products remain explicit capabilities",
+    "Forecast/model data limitations remain documented in FORECAST.md"
+  ],
+  "evidence": [
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-empty.json",
+      "sha256": "a88150da13e832bed1c521d53d95cfd821e2c80b9486c14c2d9e26b15bd23fff"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-empty.md",
+      "sha256": "5b0b4b0e7276b300d5d737b3ec0a9c09e98f3a156f1668c1f7b37deb007af0e3"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-empty.log",
+      "sha256": "5a2a2db7f455019d36405a2116d08b0f6ee148a4b4dbea31b6da6f6e5cfe326c"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-stale.json",
+      "sha256": "03e086d3b97d9d7132d3e5d0545216b3ccc6bda055f57588de2369170f373840"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-stale.md",
+      "sha256": "4d8f4ede516414c3a197e59eb768e61c7f667dbb3480bff14185d627d3ac8dc4"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-stale.log",
+      "sha256": "4e6d00c5fdce0bc75ae0b3b1ed5a47d1e2370e6dff56ca7ebcfdf5de00625062"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-upstream.json",
+      "sha256": "54600671146d1c7524a515afbb0db2b1af946a15129b86a018073e8ade0ad1b6"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-upstream.md",
+      "sha256": "0079dbd85d8ce63380d57d9939ffb55f2880b998c64a69fe638cb4683fd45e60"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-upstream.log",
+      "sha256": "24fcf38775f01e65b6990e489208dc507fb6e727386c3ea5af0ad5a00107f7ef"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-not-configured.json",
+      "sha256": "03077a137f351fdaf3ab7c52e28436fbf701e3750d3ada936abacb88b7717d20"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-not-configured.md",
+      "sha256": "e1ff558fdc05bb53bc5331ce968a5f7339486e63ce1889094070bc560753d7eb"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-error-not-configured.log",
+      "sha256": "1cea9fb53e071ccfc00aa451b813a417b8e38ce81cd1871534c0c2d25502f97e"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-slow.json",
+      "sha256": "a9a20200ecb18f39c411a20254327f3797e5a04a0c3b5f713bb94f0bfed0ce8f"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-slow.md",
+      "sha256": "526bc6b4d8abfcdf31bffcbc438e8bdf9e77281c46d0ae87a44d2d8dd322dfe2"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-slow.log",
+      "sha256": "8c20c71f47205d3db6925e5fa44cef5381618e701f7828cc27eae801b68511b8"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-breaking-news.json",
+      "sha256": "415167948930c38358604aa223099aaff8e8ebaeb52395da4d609b5e2b1deeb5"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-breaking-news.md",
+      "sha256": "5ed7251066f0d3ecaad11979810a5da2de6f833f73a28521c2ef7f910ba85784"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-breaking-news.log",
+      "sha256": "e825e3acd39685a4c80ee5efad33b5bf0a4cf27e5e459ec772432ca2e8096b18"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-negative-prices.json",
+      "sha256": "de1812dabef91ba86c2a33fd9333f84d4ae0e41df3fc59b4c68a7716b1ed5f68"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-negative-prices.md",
+      "sha256": "07d628ce5bf2f73a97be78dddf7edab318a193da64a82c504502932cc050bd1f"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-negative-prices.log",
+      "sha256": "f0650c6827c65a37fdd4c354ea00407a71c986237290c410b5bb0e9599b91f42"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.json",
+      "sha256": "bab680dbfeff9a87b62bd84cbedf9cf7bfb2104ff7117f8d4ec609705839bd22"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.md",
+      "sha256": "0855e126edb78e2991abae7a94a6b4e1555237741bd0e89955325663ea3e8eac"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-no-tomorrow-prices.log",
+      "sha256": "9cee60d742ad440dd68e00ad164660dad95effe03c41163f0dec6b39cd58ff8a"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-offline-device.json",
+      "sha256": "6d251e2e15ee1903c80b24b62fd14051fac44e82c699187a61dd8a11dcddd102"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-offline-device.md",
+      "sha256": "f824ce240659f5b4cbe2d3e06d261da3d7b73d2d75d1fc92eb588d7ff2c6fae4"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-offline-device.log",
+      "sha256": "afa7d949aaffdaee2428c29975674093a03c495105318141d9988a0b916324e3"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-subscription-lapsed.json",
+      "sha256": "bc4c535b0edc9ed9947a5fb7c5d7a5b996186d52da86f97932e748b28348acf4"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-subscription-lapsed.md",
+      "sha256": "90237b4ae8dc8d7b26887837f0d76067ef588fcc881fc3fe6b511160d47e908a"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-subscription-lapsed.log",
+      "sha256": "52708ea2c168bce6c2487a72210fcbe8174ec9746d875aaba9db4331907cd299"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-night-mode.json",
+      "sha256": "1f55974712d9198a28d5b5953a3fde0fa53528b3d080616b7054d3586f273257"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-night-mode.md",
+      "sha256": "c08f2b14ea3f701d5e45f052e4d60a31f57cb36559a7929f0a3ac14dff1718c5"
+    },
+    {
+      "path": "backend/verification/audit-mock-scenarios-1796440154561-night-mode.log",
+      "sha256": "0d2255eb391ef453b82b3e8e705318bf8e8ed3ba3080a0c9f37a960bab1b2512"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-clean-real-accepted.json",
+      "sha256": "d1d7cc8039fdff39fc0655fe0667c79ac43da26f819db13e324874f44deec435"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-clean-real-accepted.md",
+      "sha256": "5726805b56049a0b1746ac23626aaf7802c8a368750a056a0ac9c0011958f293"
+    },
+    {
+      "path": "backend/verification/mock-scenarios-1796440154561.json",
+      "sha256": "d917636b49f30de5143395569a69b9f8f547a796cc6715b54048f53156b93347"
+    },
+    {
+      "path": "backend/verification/frontend-final-schema-continuity.json",
+      "sha256": "e53ae387289c2cab8cdbb9e0b0529c11c21dcdc42dbf264a1a8dfa1ac60797dc"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-rehearsal.json",
+      "sha256": "549addc0b3aa546166a55bf76a32a60aba96ed7fcb2ea7f49c2afcbb4a508b02"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-full-sqlite-fifth.log",
+      "sha256": "7cd8c7b04cda6857bc73b88bec36090d6f6be530bc617f4349e90808dd55098b"
+    },
+    {
+      "path": "backend/verification/frontend-final-full-postgres-third.log",
+      "sha256": "72a7d5d6d8a53b46920d6d774059f4c132bdd1583e90bd8d85117f838250db85"
+    },
+    {
+      "path": "backend/verification/frontend-final-setup-postgres.log",
+      "sha256": "5335d6300de737c6e6a9b1f038adf54b81f03da87b647a9547a79c9f060eb108"
+    },
+    {
+      "path": "backend/verification/frontend-final-test-setup-equivalence-main.json",
+      "sha256": "4066c9ce7f19bde00876dec25dd9fba36d05bac7649804b79213092e44a1d7a0"
+    },
+    {
+      "path": "backend/verification/frontend-final-test-setup-equivalence-clean.json",
+      "sha256": "00818f49ba82989b26afe0f1d16cd35a2194ca8d5714391d9b5d488284e5bbf4"
+    },
+    {
+      "path": "backend/verification/frontend-final-test-source-match.json",
+      "sha256": "d8a11c039e79c0c2eedaa846a928ad5d41c5b5715920679c4e71d53cc220eeac"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-last-real.json",
+      "sha256": "15ec56098e4661e3c51a49b6862d845d1539de58221ab857178a2a2424429445"
+    },
+    {
+      "path": "backend/verification/audit-frontend-final-last-real.md",
+      "sha256": "2abdf0ad34f7549dbf76ab848b060a48bbd0ee0eda8959efbdd5c80e98328bfe"
+    },
+    {
+      "path": "backend/verification/frontend-final-last-real-audit.log",
+      "sha256": "acf5a33be4ce716159e52df8792b087a9681d8c408004944490f1f289aa0fae8"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-real-provenance.json",
+      "sha256": "339352bd1a7b21a6c78dc47ecc6c6dc388d085f8a1ffcce2788d2a516970282c"
+    },
+    {
+      "path": "backend/verification/frontend-final-main-smoke.json",
+      "sha256": "57e44e45c8a9db5060679231ca88772792b14a4c7d0c6a5c5c2084f317ff2f85"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-setup-second.log",
+      "sha256": "f6fcc0dc43e98235f3b4bdbe58d68cd2409162d8a2c1d7fdc881b332e56c3442"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-sdk-import-second.log",
+      "sha256": "2d5fac4acd123b588fe064102f920660f30d9601f48d538a91586b0750284961"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-frontend-build.log",
+      "sha256": "2b8009fb3d9df00020e9e210c0035db8238dc6cbe4a2e46cc5de6d6996b91470"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-doctor.json",
+      "sha256": "42053a514aee37de506abb611bcfdd90342ba852a27365137b3096ca8936e62d"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-dev-all.log",
+      "sha256": "b43dcf8bbc66c39aa736a0084c209f7ce5916743222168fe44241a3f7e7981c8"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-demo-seed.log",
+      "sha256": "f5f80af03cb32f45a3ab76f0d82d1d6a0b2b12d10a6c2e88440100d4c68c4bc3"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-demo-browser.log",
+      "sha256": "08b36fb1622d5a14103676940f1a4c031314dac27528e2b4c96445eb65d70d3d"
+    },
+    {
+      "path": "backend/verification/frontend-final-clean-product-browser.log",
+      "sha256": "a69fef9b88d60e59e6cf04c0703d30557aa8f99517495172e5f2b0647ac94874"
+    },
+    {
+      "path": "backend/verification/frontend-final-sdk-tests-second.log",
+      "sha256": "5d8a6d458667307222d3982fbd2c937687bec051cb0135b34e7ad7de3e66a2d9"
+    },
+    {
+      "path": "backend/verification/frontend-final-sdk-drift.log",
+      "sha256": "830e0b8080716fc66bcb40c0d8c3581f3d2f20543ab3ef8469bde554b4417467"
+    },
+    {
+      "path": "backend/verification/frontend-final-sdk-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/verification/frontend-final-contract-check.log",
+      "sha256": "06a50b176e87abfb144eab7764ab882bc847e23b75be633f655e3440985e6128"
+    },
+    {
+      "path": "backend/verification/frontend-final-localization.log",
+      "sha256": "6d2280bfc5f16903557468afc1ae242bcbc3cf978717e362fc423bc83a8b3dc4"
+    },
+    {
+      "path": "backend/verification/frontend-final-device-tests.log",
+      "sha256": "37400cac07806c937437cb93fd54d8b0e14301cd2312be472e603de0658b8e89"
+    },
+    {
+      "path": "backend/verification/frontend-final-device-static.log",
+      "sha256": "2599387a4e8d81cd2ec801ea55cfd9e61f645e92e57604a7d5b28e26cb482a76"
+    },
+    {
+      "path": "backend/verification/frontend-final-forecast-second.log",
+      "sha256": "dcf49b81af2e66e16c59fc6e96906089360202c303f2f68ae8d7990c10ebca60"
+    },
+    {
+      "path": "backend/verification/frontend-final-operations.log",
+      "sha256": "7bec5f8507f456054ffdb18147664bd983866c6a0368913824c9526c7a9bd987"
+    },
+    {
+      "path": "backend/verification/frontend-final-format-last.log",
+      "sha256": "7ac19ac5864f0e7078fc974db87c20fe258e59e826b280d3384cad2e61a58627"
+    },
+    {
+      "path": "backend/verification/frontend-final-setup-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "FRONTEND-TODO.md",
+      "sha256": "61c001a4edd3170103fdb4e5717eec82ca088cc3552f3f72420052b2881e5faf"
+    },
+    {
+      "path": "FRONTEND-HANDOFF.md",
+      "sha256": "3c6767a26cd83110373f15099a9dfd323bd8c1c8f480cce06513c1590c3e2c65"
+    },
+    {
+      "path": "backend/FRONTEND_READY.md",
+      "sha256": "23b47e51e4f47ad1285eaa1cd9ebe0622148863fdb032d4f01edc9e76326fc8a"
+    },
+    {
+      "path": "backend/FRONTEND_FINAL_FIXES.md",
+      "sha256": "b1c0934b0d4c8e554ddedcab13827139cbc226ce7c526825133df6e669ebf2fa"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-05T04:13:21.494Z",
+  "scope": "Read-only smoke of existing owner real API3001/frontend5173 after backend changes",
+  "rows": [
+    {
+      "name": "health",
+      "status": 200,
+      "milliseconds": 279,
+      "items": null,
+      "newest": null,
+      "stale": null,
+      "mode": "real",
+      "database": "ok",
+      "ready": "degraded",
+      "title": false,
+      "pass": true
+    },
+    {
+      "name": "ready",
+      "status": 200,
+      "milliseconds": 280,
+      "items": null,
+      "newest": null,
+      "stale": null,
+      "mode": null,
+      "database": null,
+      "ready": "ready",
+      "title": false,
+      "pass": true
+    },
+    {
+      "name": "cities",
+      "status": 200,
+      "milliseconds": 39,
+      "items": 15,
+      "newest": null,
+      "stale": null,
+      "mode": null,
+      "database": null,
+      "ready": null,
+      "title": false,
+      "pass": true
+    },
+    {
+      "name": "news",
+      "status": 200,
+      "milliseconds": 255,
+      "items": 1,
+      "newest": "2026-12-05T03:48:59.000Z",
+      "stale": false,
+      "mode": null,
+      "database": null,
+      "ready": null,
+      "title": false,
+      "pass": true
+    },
+    {
+      "name": "capabilities",
+      "status": 200,
+      "milliseconds": 44,
+      "items": 50,
+      "newest": null,
+      "stale": false,
+      "mode": null,
+      "database": null,
+      "ready": null,
+      "title": false,
+      "pass": true
+    },
+    {
+      "name": "frontend",
+      "status": 200,
+      "milliseconds": 33,
+      "items": null,
+      "newest": null,
+      "stale": null,
+      "mode": null,
+      "database": null,
+      "ready": null,
+      "title": true,
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

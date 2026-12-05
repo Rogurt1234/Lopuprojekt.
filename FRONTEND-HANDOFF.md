@@ -4,9 +4,11 @@ Backend ownership: `/backend`, `/device`, `/forecast`, `/integrations`, generate
 `/packages/api-client` and the API contract. UI ownership stays with Claude.
 [FRONTEND-TODO.md](FRONTEND-TODO.md) is the ordered page-by-page build plan.
 
-Final combined database suites and the API36 eleven-state matrix are still being
-qualified. [The readiness report](backend/FRONTEND_READY.md) separates accepted
-checks from pending gates. Earlier feature gates do not replace the final gate.
+Backend readiness is complete for API36. [The final report](backend/FRONTEND_READY.md)
+records full database suites, all eleven HTTP states, real audit and clean
+rehearsal results. [Machine evidence](backend/verification/frontend-ready-complete.json)
+contains source fingerprints and artifact hashes. Frontend and physical-device
+acceptance limits remain explicit below.
 
 ## Start from a clean checkout
 

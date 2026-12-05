@@ -1,4 +1,5 @@
 export function streamTopic(type: string) {
+  if (type === 'screen.updated') return 'screen';
   if (type === 'price.tick') return 'prices';
   if (type.startsWith('event.')) return 'news';
   if (type.startsWith('electricity.')) return 'electricity';

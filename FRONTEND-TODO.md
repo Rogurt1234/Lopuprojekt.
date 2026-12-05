@@ -1,13 +1,16 @@
 # Frontend build plan — API38 finalisation in progress
 
-The new `/screen?layout=desktop|portrait|landscape|mobile` contract is committed
-before its handler. Use its ten typed sections for the initial view, including
+The new `/screen?layout=desktop|portrait|landscape|mobile` handler and fixtures
+are implemented after the contract commit. Use its ten typed sections for the initial view, including
 news lead/headlines/events; remove the duplicate news request. Render section
 errors individually. On a cold snapshot, show the supplied header and loading
 states, then refetch on private `screen.updated`. Keep one stream with
 `topics=screen,prices,news,electricity,notifications,departures,vehicles` and
-the selected line/stop filters. Heatmap snapshots are compact; open the index
-endpoint for all constituents. Watch the implementation qualification below.
+the selected line/stop filters. Mount the stream once at the application root
+and distribute that connection; child modules subscribe to it. Heatmap snapshots
+are compact; open the index endpoint for all constituents. Focused screen,
+transport, replay and feed checks pass63 tests with one provider-specific skip;
+the complete Part2 qualification is pending.
 
 Heatmap/map handlers are implemented (live activation pending): select `index=sp500`,
 `eurostoxx50` and `omxt`. Render missing prices/caps as unavailable; S&P

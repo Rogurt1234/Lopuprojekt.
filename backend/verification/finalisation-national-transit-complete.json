@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-12-05T08:24:23.153Z",
+  "feed": {
+    "id": "national-gtfs",
+    "generation": "078d5a46-cb7a-4836-899b-7101ed5a341b",
+    "importedAt": 1796455300131,
+    "coverageFrom": 1796421600000,
+    "coverageTo": 1796680800000,
+    "stopCount": 18299,
+    "departureCount": 931216,
+    "origin": "real"
+  },
+  "job": {
+    "name": "national-transit",
+    "status": "success",
+    "startedAt": 1796458966100,
+    "finishedAt": 1796458966428,
+    "error": null
+  },
+  "departures": [
+    {
+      "generation": "078d5a46-cb7a-4836-899b-7101ed5a341b",
+      "count": 931216
+    }
+  ],
+  "trains": {
+    "count": 27
+  },
+  "shapes": {
+    "count": 4504
+  }
+}

@@ -21,7 +21,11 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
       generation: true,
       ownerId: true,
       owner: {
-        select: { disabledAt: true, preferences: { select: { document: true, language: true } } },
+        select: {
+          displayName: true,
+          disabledAt: true,
+          preferences: { select: { revision: true, document: true, language: true } },
+        },
       },
     },
   });
@@ -34,6 +38,8 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   res.locals.language = undefined;
   res.locals.formatDocument = row.owner?.preferences?.document;
   res.locals.formatLanguage = row.owner?.preferences?.language;
+  res.locals.preferencesRevision = row.owner?.preferences?.revision;
+  res.locals.ownerName = row.owner?.displayName;
   if (row.owner?.disabledAt)
     throw new AppError(403, 'ACCOUNT_DISABLED', 'The display owner account has been disabled.');
   const allowed =

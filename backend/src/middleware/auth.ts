@@ -41,7 +41,9 @@ export const authenticate: RequestHandler = async (req, res, next) => {
             emailVerified: true,
             disabledAt: true,
             createdAt: true,
-            preferences: { select: { language: true, document: true, adminModeEnabled: true } },
+            preferences: {
+              select: { revision: true, language: true, document: true, adminModeEnabled: true },
+            },
           },
         },
       },
@@ -49,6 +51,7 @@ export const authenticate: RequestHandler = async (req, res, next) => {
     if (session && session.expiresAt.getTime() > Date.now()) {
       res.locals.language = session.user.preferences?.language;
       res.locals.formatDocument = session.user.preferences?.document;
+      res.locals.preferencesRevision = session.user.preferences?.revision;
       if (session.user.disabledAt)
         throw new AppError(403, 'ACCOUNT_DISABLED', 'This account has been disabled.');
       req.user = {

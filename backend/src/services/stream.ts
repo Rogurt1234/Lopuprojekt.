@@ -139,6 +139,7 @@ export async function publishStream(
     [
       'alert.triggered',
       'notification.unread',
+      'screen.updated',
       'home.updated',
       'automation.updated',
       'household.updated',
@@ -267,7 +268,8 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
           (['device.paired', 'device.unpaired'].includes(message.type) &&
             message.deviceGeneration === (generation ?? -2) + 1)))) &&
     (message.recipientUserId === null ||
-      (message.recipientUserId === req.user?.id && Date.now() < expires)) &&
+      (message.recipientUserId === req.user?.id && Date.now() < expires) ||
+      (message.type === 'screen.updated' && message.recipientUserId === req.device?.ownerId)) &&
     (message.symbol === null || symbols.includes(message.symbol));
   const send = async (message: StreamMessage) => {
     if (closed || res.writableEnded || message.id <= lastSent || !allowed(message)) return;
@@ -515,6 +517,9 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
                   OR: [
                     { recipientUserId: null },
                     ...(req.user ? [{ recipientUserId: req.user.id }] : []),
+                    ...(req.device?.ownerId
+                      ? [{ recipientUserId: req.device.ownerId, type: 'screen.updated' }]
+                      : []),
                   ],
                 },
                 { OR: [{ symbol: null }, { symbol: { in: symbols } }] },

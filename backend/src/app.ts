@@ -4,6 +4,8 @@ import { dailyRouter } from './routes/daily.js';
 import { retiredRouter } from './routes/retired.js';
 import { transportRouter } from './routes/transport.js';
 import { energyDataRouter } from './routes/energy-data.js';
+import { screenRouter } from './routes/screen.js';
+import { invalidateScreenSnapshots } from './services/screen.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -128,6 +130,14 @@ export function createApp() {
     res.set('X-Request-ID', requestId);
     const start = Date.now();
     res.once('finish', () => {
+      if (
+        !['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
+        res.statusCode < 400 &&
+        /^\/api\/v1\/(me|onboarding|admin)(\/|$)/.test(req.originalUrl)
+      )
+        invalidateScreenSnapshots(
+          req.originalUrl.startsWith('/api/v1/admin/') ? undefined : req.user?.id,
+        );
       const labels = {
         method: req.method,
         route: String(res.locals.routeName ?? 'unmatched'),
@@ -357,6 +367,7 @@ export function createApp() {
   app.use('/api/v1/admin', adminStatusRouter);
   app.use('/api/v1', forecastRouter);
   app.use('/api/v1', energyDataRouter);
+  app.use('/api/v1', screenRouter);
   app.use('/api/v1', basemapRouter);
   app.use('/api/v1', homeRouter);
   app.use('/api/v1', householdRouter);

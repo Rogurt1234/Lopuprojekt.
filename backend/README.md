@@ -1,5 +1,13 @@
 # Hommik backend v38
 
+`GET /screen?layout=desktop|portrait|landscape|mobile` returns the one-screen
+snapshot for a session owner or paired display. All ten sections have explicit
+statuses; cold real reads return the available header while snapshots build
+asynchronously. A15-second job refreshes recently used snapshots. Subscribe
+once to `/stream?topics=screen,prices,news,electricity,notifications,departures,vehicles`
+and refetch on private `screen.updated` invalidations. Keep the stop/line filters
+on that same connection. No duplicate initial news request is needed.
+
 API38 finalisation adds `/electricity/now-summary`, `/electricity/month`,
 `/electricity/plan` and `/signals/euribor`; exact shapes and curl examples are in
 the root contract and `API_EXAMPLES.md`. Forecast reads return official prices

@@ -598,6 +598,10 @@ try {
   for (const path of [
     '/capabilities?pageSize=200',
     '/settings/schema',
+    '/screen?layout=desktop',
+    '/screen?layout=portrait',
+    '/screen?layout=landscape',
+    '/screen?layout=mobile',
     '/i18n/et',
     '/news/sources',
     '/cities',

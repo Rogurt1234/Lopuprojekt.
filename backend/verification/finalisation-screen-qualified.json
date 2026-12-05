@@ -1,0 +1,17 @@
+{
+  "contractFirstCommit": "399bdc3",
+  "tests": { "files": 6, "passed": 63, "skipped": 1, "failed": 0, "durationSeconds": 77.96 },
+  "log": "finalisation-screen-tests-accepted.log",
+  "backendTypeScript": "pass",
+  "productionBuild": "pass",
+  "sdk": { "files": 16, "passed": 65, "failed": 0 },
+  "scope": [
+    "All four layouts and ten typed sections",
+    "Owner notification/name isolation",
+    "Immediate preference and feature-rule changes",
+    "Paired display scope and unpairing",
+    "Private SSE invalidation replay and mandatory recipient",
+    "Bounded compact heatmaps and distinct news lead"
+  ],
+  "realAudit": "Running; complete Part2 qualification follows"
+}

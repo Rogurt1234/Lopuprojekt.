@@ -2,11 +2,16 @@
 
 ## Active task: finalisation, Parts 1–3
 
-The `/screen` contract is now written before implementation: ten typed sections,
+The `/screen` contract was committed before implementation (`399bdc3`): ten typed sections,
 four layout choices, compact complete index references, per-owner cache scope
 and a private `screen.updated` invalidation event. Native/canonical fixtures,
 OpenAPI and generated SDK are synced;33 contract/aggregate checks pass. The
-read handler, snapshot jobs and streaming invalidation are the next increment.
+read handler, snapshot jobs and private streaming invalidation now pass63 tests/
+6 files with one provider-specific skip. SDK65 tests pass; backend TypeScript
+and production build pass. The real server now runs the accumulated Part2
+implementation; a full real audit is running. National GTFS import completed
+successfully with931216 active departures and no old generation left behind.
+The full SQLite/PostgreSQL Part2 qualification follows this increment.
 
 Index heatmap/map contract increment was committed before handlers (`e7fc0cf`): complete
 S&P503/EURO STOXX50/Tallinn18 references, partial quote/cap coverage, honest

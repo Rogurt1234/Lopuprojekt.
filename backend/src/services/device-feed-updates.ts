@@ -30,6 +30,7 @@ export async function invalidateDeviceFeeds(
     | 'household',
   userId?: string,
 ) {
+  (await import('./screen.js')).invalidateScreenSnapshots(userId);
   const now = new Date(),
     key = revisionKey(userId),
     devices: Prisma.DeviceWhereInput = { ownerId: userId ?? { not: null } },

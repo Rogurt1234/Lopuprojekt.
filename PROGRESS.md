@@ -2,6 +2,25 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The isolated mock baseline now passes421/421 HTTP probes, complementing the real
+audit422/422. The SDK passes65 tests/16 files, device agent86, forecast19 and
+development tooling14. SQLite's full run completed10187 passing tests with one
+canonical-example mismatch and two explicit skips. That mismatch was the stale
+empty `/admin/feeds` example; the corrected complete canonical suite passes309.
+PostgreSQL's full run is still finishing and found the same example mismatch.
+Part1 will be rechecked from a frozen copy so later Part2 work cannot affect its
+source/schema while qualification runs.
+
+Part2 source verification has no active handlers yet:11 source endpoints return
+200, including503 S&P constituents,50 EURO STOXX50 entries and the current
+national/Tallinn transport feeds. Full Eurostat `prc_hicp_minr` supplies the
+history absent from the12-month shortcut; shared-period alignment is pending.
+Euribor's official24-hour-delayed source retains EMMI commercial-use limits.
+The real performance baseline records20 warmed samples for each of the ten
+slowest successful GET operations. Four currently exceed150ms p95: weather
+alerts277ms, forecast administration1566ms, dashboard191ms and OpenAPI507ms.
+These are baseline findings, not completed performance fixes.
+
 Read-concurrency increment: SQLite now enables WAL before startup readiness and
 uses four connections unless explicitly configured otherwise; writes retain
 their application queue. The real server previously had one connection, so a

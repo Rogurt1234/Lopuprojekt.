@@ -562,9 +562,9 @@ try {
     'GET',
     '/api/v1/demo/catalog',
     undefined,
-    mode === 'mock' && config.DEMO_MODE ? 401 : 404,
+    404,
     undefined,
-    'Demo previews require their explicit isolated runtime; real and ordinary mock servers do not expose them.',
+    'The temporary authenticated audit account has no private seeded demo snapshot; only explicit demo accounts can read theirs.',
   );
   for (const scenario of mode === 'real' ? ['empty', 'error-upstream', 'invalid'] : [])
     await call(

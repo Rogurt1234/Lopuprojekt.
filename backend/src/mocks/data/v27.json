@@ -7903,11 +7903,29 @@
       "data": {
         "updatedAt": "2026-12-04T05:30:00.000Z",
         "stale": false,
-        "items": [],
+        "items": [
+          {
+            "id": "err-ru",
+            "name": "ERR на русском",
+            "feedUrl": "https://rus.err.ee/rss",
+            "active": false,
+            "language": "ru",
+            "region": "ee",
+            "category": "world",
+            "lastAttemptAt": null,
+            "lastSuccessAt": null,
+            "lastError": null,
+            "lastErrorAt": null,
+            "newArticles24h": 0,
+            "newestArticleAt": null,
+            "upstreamNewestAt": null,
+            "lagging": false
+          }
+        ],
         "nextCursor": null,
         "selection": {
           "kind": "current-view",
-          "size": 0
+          "size": 1
         }
       }
     },

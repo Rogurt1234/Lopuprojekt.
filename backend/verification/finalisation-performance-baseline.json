@@ -1,0 +1,98 @@
+{
+  "measuredAt": "2026-12-05T06:24:44.530Z",
+  "mode": "real",
+  "concurrency": 1,
+  "scope": "20 warmed HTTP samples for each of the ten slowest successful GET operations in the Part1 real audit; existing production cache/provider policy, no request-limit override.",
+  "rows": [
+    {
+      "endpoint": "/api/v1/layers/weather-alerts",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 191,
+      "p95Ms": 277,
+      "maxMs": 282,
+      "warmupMs": 263
+    },
+    {
+      "endpoint": "/api/v1/admin/forecast",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 1290,
+      "p95Ms": 1566,
+      "maxMs": 1640,
+      "warmupMs": 2922
+    },
+    {
+      "endpoint": "/api/v1/markets/heatmap?universe=baltic",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 35,
+      "p95Ms": 42,
+      "maxMs": 50,
+      "warmupMs": 1300
+    },
+    {
+      "endpoint": "/api/v1/layers/disasters",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 106,
+      "p95Ms": 126,
+      "maxMs": 130,
+      "warmupMs": 110
+    },
+    {
+      "endpoint": "/api/v1/devices/:id/feed",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 61,
+      "p95Ms": 80,
+      "maxMs": 89,
+      "warmupMs": 1421
+    },
+    {
+      "endpoint": "/api/v1/dashboard",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 149,
+      "p95Ms": 191,
+      "maxMs": 221,
+      "warmupMs": 1540
+    },
+    {
+      "endpoint": "/api/v1/markets/heatmap?universe=us",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 20,
+      "p95Ms": 23,
+      "maxMs": 23,
+      "warmupMs": 20
+    },
+    {
+      "endpoint": "/api/v1/admin/data-quality",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 9,
+      "p95Ms": 12,
+      "maxMs": 17,
+      "warmupMs": 704
+    },
+    {
+      "endpoint": "/api/openapi.json",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 406,
+      "p95Ms": 507,
+      "maxMs": 510,
+      "warmupMs": 429
+    },
+    {
+      "endpoint": "/api/v1/markets/whatif?symbol=AAPL&amount=1000&date=2025-01-02",
+      "samples": 20,
+      "status": 200,
+      "p50Ms": 15,
+      "p95Ms": 16,
+      "maxMs": 18,
+      "warmupMs": 25
+    }
+  ]
+}

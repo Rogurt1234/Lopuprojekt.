@@ -1,0 +1,279 @@
+{
+  "checkedAt": "2026-12-05T06:18:31.021Z",
+  "purpose": "Read-only verification before finalisation Part2 implementation; no provider credentials or licensed numerical series retained.",
+  "sources": [
+    {
+      "id": "tallinn-gps",
+      "url": "https://transport.tallinn.ee/gps.txt",
+      "usage": "Public endpoint; explicit redistribution licence not established.",
+      "attribution": "Tallinn transport / originating operator",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/plain",
+      "contentLength": "4471",
+      "milliseconds": 94,
+      "bytes": 11830,
+      "sha256": "e58bf6fc2776efe4183755000a89f8dc1f8d35f47a6526653a717d91660d2a2a",
+      "records": 244
+    },
+    {
+      "id": "tallinn-gtfs",
+      "url": "https://transport.tallinn.ee/data/gtfs.zip",
+      "headersOnly": true,
+      "usage": "Public endpoint; explicit redistribution licence not established.",
+      "attribution": "Tallinn transport / originating operator",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "application/zip",
+      "contentLength": "2639938",
+      "milliseconds": 60
+    },
+    {
+      "id": "national-gtfs",
+      "url": "https://eu-gtfs.remix.com/estonia_unified_gtfs.zip",
+      "headersOnly": true,
+      "usage": "Freely available official ministry open transport data; acknowledge originating agency.",
+      "attribution": "Regionaal- ja Põllumajandusministeerium / peatus.ee",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "application/zip",
+      "contentLength": "49413600",
+      "milliseconds": 76
+    },
+    {
+      "id": "euribor-latest",
+      "url": "https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_today_xml_en",
+      "usage": "EMMI proprietary, 24-hour delay; commercial redistribution requires permission. Metadata only is retained by this probe.",
+      "attribution": "Bank of Finland / European Money Markets Institute",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/xml",
+      "contentLength": null,
+      "milliseconds": 189,
+      "bytes": 1439,
+      "sha256": "9624818f40928cb78f064d319e2ee0e75b479b494bc243db7c10d5a7cf272660",
+      "xml": true
+    },
+    {
+      "id": "euribor-history",
+      "url": "https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?output=xml&report=%2Ftilastot%2Fmarkkina-_ja_hallinnolliset_korot%2Feuribor_korot_xml_long_en",
+      "usage": "EMMI proprietary; commercial redistribution requires permission. Metadata only is retained.",
+      "attribution": "Bank of Finland / European Money Markets Institute",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/xml",
+      "contentLength": null,
+      "milliseconds": 1498,
+      "bytes": 686289,
+      "sha256": "4e49515e985200b7fe90e6b736ef2a4410361eb7ae0203f26a31af86391f8ff9",
+      "xml": true
+    },
+    {
+      "id": "eurostat-inflation",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&geo=EE&geo=EU27_2020&lastTimePeriod=26&coicop18=TOTAL&unit=RCH_A",
+      "usage": "Eurostat reuse with acknowledgement, subject to stated exceptions. ECOICOPv2 full monthly series; shortcut TEICP000 has only12months.",
+      "attribution": "Eurostat / European Commission",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "application/json",
+      "contentLength": null,
+      "milliseconds": 223,
+      "bytes": 5827,
+      "sha256": "47f497397585a35291da3c62b8eafcde6cf5103716f11dd065acc8ce34887bee",
+      "dimensions": [
+        "freq",
+        "unit",
+        "coicop18",
+        "geo",
+        "time"
+      ],
+      "sizes": [
+        1,
+        1,
+        1,
+        2,
+        26
+      ],
+      "geos": [
+        "EU27_2020",
+        "EE"
+      ],
+      "periods": 26,
+      "observations": 51
+    },
+    {
+      "id": "eurostat-unemployment",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/UNE_RT_M?format=JSON&lang=EN&geo=EE&geo=EU27_2020&lastTimePeriod=26&unit=PC_ACT&sex=T&age=TOTAL&s_adj=SA",
+      "usage": "Eurostat reuse with acknowledgement, subject to stated exceptions.",
+      "attribution": "Eurostat / European Commission",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "application/json",
+      "contentLength": null,
+      "milliseconds": 203,
+      "bytes": 4939,
+      "sha256": "37a062f770d14a9bf6749f3fac10c1fea5afb12625d383fae9c8cee24a5b6bc2",
+      "dimensions": [
+        "freq",
+        "s_adj",
+        "age",
+        "unit",
+        "sex",
+        "geo",
+        "time"
+      ],
+      "sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        26
+      ],
+      "geos": [
+        "EU27_2020",
+        "EE"
+      ],
+      "periods": 26,
+      "observations": 52
+    },
+    {
+      "id": "eurostat-gdp",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/NAMQ_10_GDP?format=JSON&lang=EN&geo=EE&geo=EU27_2020&lastTimePeriod=26&unit=CLV_PCH_PRE&na_item=B1GQ&s_adj=SCA",
+      "usage": "Eurostat reuse with acknowledgement, subject to stated exceptions.",
+      "attribution": "Eurostat / European Commission",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "application/json",
+      "contentLength": null,
+      "milliseconds": 203,
+      "bytes": 4444,
+      "sha256": "b4eb9b4750faa199b056f23dd9a9967b9ac3647488f1a3e82581ca21c4a2c727",
+      "dimensions": [
+        "freq",
+        "unit",
+        "s_adj",
+        "na_item",
+        "geo",
+        "time"
+      ],
+      "sizes": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        26
+      ],
+      "geos": [
+        "EU27_2020",
+        "EE"
+      ],
+      "periods": 26,
+      "observations": 52
+    },
+    {
+      "id": "sp500-constituents",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
+      "usage": "DataHub credits Wikipedia, CC BY-SA4.0; retain attribution and share-alike for derived constituent lists.",
+      "attribution": "Wikipedia List of S&P 500 companies / DataHub",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "contentLength": "16591",
+      "milliseconds": 47,
+      "bytes": 53594,
+      "sha256": "5307d7ebfe868913b59c53463993b4ce4544a9bd031cf9d4fe4f093d743c4995",
+      "records": 503
+    },
+    {
+      "id": "eurostoxx50-constituents",
+      "url": "https://en.wikipedia.org/wiki/EURO_STOXX_50",
+      "usage": "Wikipedia CC BY-SA4.0; retain attribution and share-alike for derived constituent lists.",
+      "attribution": "Wikipedia EURO STOXX50 contributors",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "contentLength": "49127",
+      "milliseconds": 214,
+      "bytes": 409852,
+      "sha256": "716ff2bc8ad648640ce1ad834f8e7af7108d362325362fbba2b0dcd23cb65543",
+      "tables": [
+        {
+          "headers": "Year Year endvalue Change,in points Change,in %",
+          "rows": 41
+        },
+        {
+          "headers": "TickerMain listingNameCorporate formRegisteredofficeSectorFounded",
+          "rows": 51
+        }
+      ]
+    },
+    {
+      "id": "nasdaq-tallinn-shares",
+      "url": "https://nasdaqbaltic.com/statistics/en/shares",
+      "usage": "Nasdaq terms apply; public display is not a blanket commercial redisplay licence.",
+      "attribution": "Nasdaq Baltic",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "contentLength": null,
+      "milliseconds": 79,
+      "bytes": 217327,
+      "sha256": "52a2232363294f1f752c3eb281547474f8f95625264a50a2f8aa0a557d69c77d",
+      "tables": [
+        {
+          "id": null,
+          "headers": "Company Ticker Last € +/- % Bid € Ask € Trades Volume Turnover € Close € IND. SECT. Home Market FS My",
+          "rows": 33
+        },
+        {
+          "id": null,
+          "headers": "Baltic Main List Total Trades Volume Turnover €",
+          "rows": 2
+        },
+        {
+          "id": null,
+          "headers": "Company Ticker Last € +/- % Bid € Ask € Trades Volume Turnover € Close € IND. SECT. Home Market FS My",
+          "rows": 18
+        },
+        {
+          "id": null,
+          "headers": "Baltic Secondary List Total Trades Volume Turnover €",
+          "rows": 2
+        },
+        {
+          "id": null,
+          "headers": "Baltic Regulated market Trades Volume Turnover €",
+          "rows": 2
+        },
+        {
+          "id": null,
+          "headers": "Company Ticker Last € +/- % Bid € Ask € Trades Volume Turnover € Close € IND. SECT. Home Market FS My",
+          "rows": 18
+        },
+        {
+          "id": null,
+          "headers": "First North Baltic Share List Total Trades Volume Turnover €",
+          "rows": 2
+        },
+        {
+          "id": null,
+          "headers": "Company Ticker Last € +/- % Bid € Ask € Trades Volume Turnover € Close € IND. SECT. Home Market FS My",
+          "rows": 2
+        },
+        {
+          "id": null,
+          "headers": "Baltic First North Foreign Shares trading list Total Trades Volume Turnover €",
+          "rows": 2
+        },
+        {
+          "id": null,
+          "headers": "Baltic Regulated market & First North (Baltic MTF) Trades Volume Turnover €",
+          "rows": 2
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## Active task — frontend readiness
 
+Contract35 fixture/dependency checkpoint: all9 image operations now have exact JSON/binary examples, future capability limits and a58-group export example. Ten isolated contract tests pass, including native/canonical parsing, actual PNG/WebP/AVIF hashes/dimensions, valid blurhashes, source exclusivity and bounded canonical base64. Installed pinned blurhash2.0.5 (MIT); its npm archive omits a license file, so the verified upstream notice is retained under backend/THIRD_PARTY_LICENSES. No ImageAsset model/migration or image route is active; API/OpenAPI remain34. Save this preparation, then implement storage/rendering/access with both-provider checks. Image service/client-errors/final gates/Phase4 remain open.
+
 API34 i18n is committed a9c19b6. Contract35 now specifies unified image bytes/metadata and owner/device private-asset APIs before implementation: bounded transforms/uploads/quotas, encrypted DB storage, opt-in display sharing, live session/generation URL fences and export schema20. Strict inactive image types are prepared; full self-authored binary/JSON fixtures come next, before routes or migrations. BlurHash2.0.5 was verified against npm/official API/MIT license. No new DB table, dependency or image endpoint is active yet; serving/OpenAPI remain34. Remaining client-errors/final gates/Phase4 still open.
 
 API34 backend/client build controllers exited0; all documented i18n increment gates are complete. Save this increment next, then contract35 images before any producer/schema migration. Final task gates remain pending.

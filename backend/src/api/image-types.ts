@@ -8,6 +8,27 @@ export const imageIdSchema = z
   .regex(/^[A-Za-z0-9_-]+$/);
 export const imageFormatSchema = z.enum(['webp', 'avif']);
 export const imageInputTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] as const;
+export const imageRequestLimit = (maxDecodedBytes: number) =>
+  Math.ceil(maxDecodedBytes / 3) * 4 + 4096;
+export const imageStorageCapacitySchema = z.discriminatedUnion('state', [
+  object({ state: z.literal('unavailable'), value: z.literal(0), unit: z.literal('bytes') }),
+  object({
+    state: z.literal('limited'),
+    value: z.number().int().positive(),
+    unit: z.literal('bytes'),
+  }),
+]);
+export const imageUploadLimitsSchema = object({
+  maxDecodedBytes: z.number().int().positive(),
+  maxRequestBytes: z.number().int().positive(),
+  maxImages: z.number().int().positive(),
+  contentTypes: z.tuple([
+    z.literal('image/jpeg'),
+    z.literal('image/png'),
+    z.literal('image/webp'),
+    z.literal('image/avif'),
+  ]),
+});
 export const imageTransformShape = {
   w: z.coerce.number().int().min(1).max(2560).optional(),
   h: z.coerce.number().int().min(1).max(2560).optional(),
@@ -63,7 +84,12 @@ export const imageUploadBodySchema = (maxDecodedBytes = 3145728) =>
       .string()
       .min(4)
       .max(Math.ceil(maxDecodedBytes / 3) * 4)
-      .regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/),
+      .regex(/^[A-Za-z0-9+/]*={0,2}$/)
+      .refine((value) => {
+        if (value.length % 4 || value.length > Math.ceil(maxDecodedBytes / 3) * 4) return false;
+        const bytes = Buffer.from(value, 'base64');
+        return bytes.length <= maxDecodedBytes && bytes.toString('base64') === value;
+      }, 'Canonical base64 within the upload limit is required.'),
     label: z.string().trim().max(100).default(''),
     sharedWithDevices: z.boolean().default(false),
   });

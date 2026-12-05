@@ -144,8 +144,10 @@ No error substitutes a placeholder into a real data path.
 
 Capabilities add images.storage (user) and images.display (paired display), with
 explicit missing-key reasons. limits.photoStorage reports limited/unavailable
-capacity for these assets; limits.imageUpload reports maxDecodedBytes,
-maxRequestBytes and maxImages. The existing photos capability continues to
+capacity as { state: "limited"|"unavailable", value: number, unit: "bytes" };
+unavailable has value0. limits.imageUpload is { maxDecodedBytes: number,
+maxRequestBytes: number, maxImages: number, contentTypes: ["image/jpeg",
+"image/png", "image/webp", "image/avif"] }. The existing photos capability continues to
 describe the separate unimplemented scheduled photo scene. Asset APIs can be
 used directly for image upload/gallery/display views. Existing scene enums and
 demo preview actions remain unchanged.

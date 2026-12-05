@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-05T02:01:06.504Z",
+  "name": "blurhash",
+  "version": "2.0.5",
+  "license": "MIT",
+  "unpackedBytes": 58793,
+  "api": "https://github.com/woltapp/blurhash/tree/master/TypeScript",
+  "licenseUrl": "https://github.com/woltapp/blurhash/blob/master/License.md",
+  "fixtureBlurhash": "LdI~Y-o#-=xFRQRkozxZ_NoKRif,"
+}

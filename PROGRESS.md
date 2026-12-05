@@ -2,6 +2,16 @@
 
 ## Active task: finalisation, Parts 1–3
 
+The completed frozen pass has10454 SQLite passes/5 legacy assertion failures/
+2 provider skips, and10448 PostgreSQL passes/6 failures/7 skips. Five failures
+are now cross-provider qualified cache/header/catalogue test updates. The sixth
+was the first PostgreSQL cold screen news section reporting unavailable;
+all other layouts and the isolated module passed. Its fixture now persists
+known-source preferences like registration, excludes unrelated test outlets,
+requires a non-null lead and records any underlying news error on failure.
+All10 screen cases pass on both providers; backend TypeScript passes. No
+production handler changed in this reconciliation. A clean full repeat follows.
+
 Remaining full-run legacy assertions have focused passing fixes: summary29
 checks per provider, coverage/official metadata31 per provider, and reviewed
 error catalogue8 per provider. Ordinary source/content GETs assert private

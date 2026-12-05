@@ -5,7 +5,9 @@ import { randomBytes } from 'node:crypto';
 import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { createApp } from '../src/app.js';
 import { db } from '../src/db/client.js';
-import { seed } from '../src/db/seed.js';
+import { seed, SOURCES } from '../src/db/seed.js';
+import { updatePreferences } from '../src/services/preferences.js';
+import * as newsService from '../src/services/news.js';
 import { loadFixtures } from '../src/mocks/fixtures.js';
 import { config } from '../src/config.js';
 import { screenSchema } from '../src/api/screen-types.js';
@@ -24,6 +26,18 @@ beforeAll(async () => {
   await loadFixtures();
   owner = String((await viewer(app).get('/api/v1/auth/me')).body.user.id);
   second = String((await other(app).get('/api/v1/auth/me')).body.user.id);
+  const sources = (
+    await db.newsSource.findMany({
+      where: {
+        id: { in: SOURCES.map((source) => source.id) },
+        active: true,
+        language: { in: ['et', 'en'] },
+      },
+      select: { id: true },
+      orderBy: { id: 'asc' },
+    })
+  ).map((source) => source.id);
+  for (const id of [owner, second]) await updatePreferences(id, { news: { sources } });
 }, 60000);
 afterEach(async () => {
   await refreshScreenSnapshots();
@@ -40,6 +54,7 @@ it('requires login for every layout', async () => {
 it.each(['desktop', 'portrait', 'landscape', 'mobile'])(
   'serves a complete typed %s snapshot with compact indices',
   async (layout) => {
+    const newsReads = vi.spyOn(newsService, 'getNews');
     const value = screenSchema.parse(
       (
         await viewer(app)
@@ -56,7 +71,23 @@ it.each(['desktop', 'portrait', 'landscape', 'mobile'])(
     expect(us.constituentCount).toBe(503);
     expect(us.sectors.flatMap((sector) => sector.symbols)).toHaveLength(100);
     const news = value.sections.news;
-    if (news.status !== 'ok' && news.status !== 'stale') throw new Error(JSON.stringify(news));
+    if (news.status !== 'ok' && news.status !== 'stale') {
+      const failures = await Promise.all(
+        newsReads.mock.results.map(async (result) => {
+          if (result.type !== 'return') return String(result.value);
+          try {
+            await result.value;
+            return null;
+          } catch (error) {
+            return error instanceof Error
+              ? { name: error.name, message: error.message }
+              : String(error);
+          }
+        }),
+      );
+      throw new Error(JSON.stringify({ section: news, failures }));
+    }
+    expect(news.data.lead).not.toBeNull();
     expect(news.data.headlines.length).toBeLessThanOrEqual(10);
     if (news.data.lead)
       expect(news.data.headlines.some((row) => row.id === news.data.lead!.id)).toBe(false);

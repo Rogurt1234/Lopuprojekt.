@@ -122,8 +122,9 @@ it('keeps alert SSE private during replay and live fanout, across reconnects', a
   const otherText = await through(await open(start.id, otherCookie), end.id);
   expect(otherText).not.toContain('Private keyword');
   expect(otherText).not.toContain('alert.triggered');
-  const anonymous = await through(await open(start.id), end.id);
-  expect(anonymous).not.toContain('Private keyword');
+  const anonymous = await open(start.id);
+  expect(anonymous.status).toBe(401);
+  expect(await anonymous.text()).not.toContain('Private keyword');
   const reconnected = await through(await open(privateFrame.id, cookie), end.id);
   expect(reconnected).not.toContain(`id: ${privateFrame.id}\n`);
   const live = await open(end.id, cookie);

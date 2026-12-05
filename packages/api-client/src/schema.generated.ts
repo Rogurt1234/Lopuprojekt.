@@ -21519,8 +21519,7 @@ export interface operations {
               feedUrl: string;
               id: string;
               lagging: boolean;
-              /** @enum {string} */
-              language: 'et' | 'en';
+              language: string;
               lastAttemptAt: string | null;
               lastError: string | null;
               lastErrorAt: string | null;
@@ -21570,8 +21569,7 @@ export interface operations {
                 feedUrl: string;
                 id: string;
                 lagging: boolean;
-                /** @enum {string} */
-                language: 'et' | 'en';
+                language: string;
                 lastAttemptAt: (string & (unknown & unknown)) | null;
                 lastError: string | null;
                 lastErrorAt: (string & (unknown & unknown)) | null;

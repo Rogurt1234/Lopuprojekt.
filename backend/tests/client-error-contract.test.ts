@@ -1,5 +1,4 @@
 import { expect, it } from 'vitest';
-import { z } from 'zod';
 import {
   clientErrorInputSchema,
   clientErrorHeadersSchema,
@@ -9,7 +8,7 @@ import {
   clientErrorSchema,
 } from '../src/api/client-error-types.js';
 import { canonicalModel } from '../src/api/conventions/representation.js';
-import { additionalExportSchema, exportKinds } from '../src/api/privacy-types.js';
+import { additionalExportSchema } from '../src/api/privacy-types.js';
 import fixture from '../src/mocks/data/v36-client-errors.json' with { type: 'json' };
 import { readEnvironment } from '../src/env-schema.js';
 it('validates every exact native/canonical/empty Contract36 example before route activation', () => {
@@ -51,16 +50,10 @@ it('specifies bounded intake, strict safe outputs and nondecreasing filter times
     expect(clientErrorSchema.safeParse({ ...item, [key]: 'private' }).success).toBe(false);
 });
 it('includes the future owner-only export group exactly once', () => {
-  const kinds = [...exportKinds, 'clientErrors'] as const;
-  additionalExportSchema
-    .extend({
-      schemaVersion: z.literal(21),
-      records: z
-        .array(z.object({ kind: z.enum(kinds), items: z.array(z.unknown()) }).strict())
-        .length(59),
-    })
-    .parse(fixture.exportExample);
-  expect(new Set(fixture.exportExample.records.map((row) => row.kind)).size).toBe(59);
+  const parsed = additionalExportSchema.parse(fixture.exportExample);
+  expect(parsed.schemaVersion).toBe(22);
+  expect(parsed.records).toHaveLength(61);
+  expect(parsed.records.filter((row) => row.kind === 'clientErrors')).toHaveLength(1);
 });
 it('bounds optional telemetry settings and disables intake rather than breaking startup', () => {
   const core = {

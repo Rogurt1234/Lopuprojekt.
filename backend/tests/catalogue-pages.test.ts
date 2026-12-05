@@ -168,7 +168,6 @@ for (const [initial, changed] of [
     { 'x-test-device': 'd', 'x-test-owner': 'a' },
     { 'x-test-device': 'd', 'x-test-owner': 'b' },
   ],
-  [{ Cookie: 'hommik_guest=private-a' }, { Cookie: 'hommik_guest=private-b' }],
 ] satisfies [Record<string, string>, Record<string, string>][])
   it('binds a cursor to authentication scope ' + JSON.stringify(changed), async () => {
     const { page } = fixture(),

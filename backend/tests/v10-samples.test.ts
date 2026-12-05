@@ -1,5 +1,5 @@
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
-import request from 'supertest';
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
 import { loadFixtures } from '../src/mocks/fixtures.js';
@@ -9,6 +9,7 @@ import { config } from '../src/config.js';
 const app = createApp(),
   mode = config.MOCK_MODE,
   network = vi.fn<typeof fetch>();
+const viewerRequest = authenticatedRequests();
 beforeAll(async () => {
   config.MOCK_MODE = true;
   vi.stubGlobal('fetch', network.mockRejectedValue(new Error('Samples must be cache only')));
@@ -48,7 +49,7 @@ it('finds every available public feature sample despite more than 100 newer unre
   expect(network).not.toHaveBeenCalled();
 });
 it('returns weather and currency in an enabled onboarding preview and respects disabled features', async () => {
-  const response = await request(app)
+  const response = await viewerRequest(app)
     .post('/api/v1/onboarding/preview')
     .send({ preferences: { features: { enabled: ['weather', 'currency'], hidden: [] } } })
     .expect(200);
@@ -56,7 +57,7 @@ it('returns weather and currency in an enabled onboarding preview and respects d
   expect(response.body.currency.base).toBe('EUR');
   expect(response.body.currency.rates.length).toBeGreaterThan(0);
   expect(response.body.news.items).toEqual([]);
-  const disabled = await request(app)
+  const disabled = await viewerRequest(app)
     .post('/api/v1/onboarding/preview')
     .send({ preferences: { features: { enabled: ['news'], hidden: [] } } })
     .expect(200);
@@ -68,7 +69,7 @@ it('bounds preview news reads without saving a ranking or ignoring draft suppres
   const articleRead = vi.spyOn(db.article, 'findMany');
   try {
     const before = await db.newsRanking.count();
-    const response = await request(app)
+    const response = await viewerRequest(app)
       .post('/api/v1/onboarding/preview')
       .send({
         preferences: {

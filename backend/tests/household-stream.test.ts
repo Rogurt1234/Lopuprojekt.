@@ -6,6 +6,8 @@ import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { createApp } from '../src/app.js';
 import { publishStream, closeStreams } from '../src/services/stream.js';
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
+const viewer = authenticatedRequests();
 const users = [randomUUID(), randomUUID()],
   tokens = [randomBytes(32).toString('hex'), randomBytes(32).toString('hex')];
 let server: Server,
@@ -67,7 +69,7 @@ async function replay(cursor: number, untilId: number, token?: string) {
       signal: controller.signal,
       headers: {
         'Last-Event-ID': String(cursor),
-        ...(token ? { Cookie: 'hommik_session=' + token } : {}),
+        Cookie: token ? 'hommik_session=' + token : viewer.cookie(),
       },
     });
     expect(response.status).toBe(200);

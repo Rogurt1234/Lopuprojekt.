@@ -367,7 +367,7 @@ export const endpoints: Endpoint[] = [
           name: text,
           feedUrl: text,
           active: z.boolean(),
-          language: z.enum(['et', 'en']),
+          language: z.string().regex(/^[a-z]{2,3}$/),
           region,
           category,
           lastAttemptAt: timestamp.nullable(),

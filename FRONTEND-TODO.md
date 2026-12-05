@@ -7,6 +7,9 @@ test/audit gates are still running. No frontend source has been edited.
 1. Add the login gate before data queries: 401 `AUTH_REQUIRED` leads to login or
    the static intro. `GET /public/intro?lang=et` needs no session and returns only
    three feature lines. Remove guest cookies/session merge inputs everywhere.
+   Image/audio URLs also require the session cookie or a paired-device bearer
+   token, in addition to any URL signature. Use credentialed requests (or a
+   credentialed fetch followed by a blob URL) for binary assets.
 2. Replace first-registration forms with `GET /onboarding/questions` and
    `PUT /onboarding/answers/:questionId`. Render the returned bilingual title,
    help, options/default and `visible` branch. Send the latest revision; on409

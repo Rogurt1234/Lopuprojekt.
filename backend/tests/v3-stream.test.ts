@@ -1,4 +1,5 @@
 import { beforeAll, afterAll, afterEach, describe, it, expect, vi } from 'vitest';
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { once } from 'node:events';
 import type { Server } from 'node:http';
 import WebSocket, { WebSocketServer } from 'ws';
@@ -13,6 +14,7 @@ import {
   trimStream,
 } from '../src/services/stream.js';
 import { LiveMarketService } from '../src/services/market-live.js';
+const viewerRequest = authenticatedRequests();
 let server: Server,
   base = '',
   mode = false;
@@ -20,7 +22,10 @@ const connections: AbortController[] = [];
 async function open(path: string, headers: Record<string, string> = {}) {
   const controller = new AbortController();
   connections.push(controller);
-  const response = await fetch(base + path, { headers, signal: controller.signal });
+  const response = await fetch(base + path, {
+    headers: { Cookie: viewerRequest.cookie(), ...headers },
+    signal: controller.signal,
+  });
   return response;
 }
 async function until(

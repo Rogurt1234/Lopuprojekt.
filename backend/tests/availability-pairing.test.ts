@@ -40,12 +40,8 @@ it('bootstraps an unpaired device without a user session and retains owner-claim
       headers: { Authorization: authorization },
       signal: controller.signal,
     });
-    expect(stream.status).toBe(200);
-    expect(stream.headers.get('content-type')).toContain('text/event-stream');
-    const reader = stream.body!.getReader();
-    const chunk = await reader.read();
-    expect(new TextDecoder().decode(chunk.value)).toContain(': connected');
-    await reader.cancel();
+    expect(stream.status).toBe(403);
+    expect(await stream.json()).toMatchObject({ error: { code: 'DEVICE_UNPAIRED' } });
   } finally {
     controller.abort();
     server.closeAllConnections();

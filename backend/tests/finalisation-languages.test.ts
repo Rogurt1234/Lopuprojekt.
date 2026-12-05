@@ -12,6 +12,8 @@ import { UI_LOCALES } from '../src/lib/ui-locale.js';
 import { interfaceBundle } from '../src/services/i18n.js';
 import { describeWeather } from '../src/services/weather.js';
 import { closeStreams } from '../src/services/stream.js';
+import { feedHealth } from '../src/services/feed-health.js';
+import { endpoints } from '../src/api/schemas.js';
 import { flushActivity } from '../src/services/activity-sketch.js';
 const app = createApp(),
   owner = request.agent(app).set('Origin', 'http://localhost:5173');
@@ -123,4 +125,29 @@ it('uses supported locale precedence and falls back safely for an unsupported Ac
     .set('Accept-Language', 'ru')
     .expect(401);
   expect(loggedOut.body.error).toEqual({ code: 'AUTH_REQUIRED', message: 'Palun logi sisse.' });
+});
+it('reports retained publisher languages in authenticated admin feed health', async () => {
+  const legacy = await db.newsSource.create({
+    data: {
+      id: 'language-legacy-' + randomUUID(),
+      name: 'Legacy publisher metadata',
+      feedUrl: 'https://example.invalid/legacy-language',
+      language: 'invalid legacy language',
+      active: false,
+    },
+  });
+  await db.user.update({ where: { id: userId }, data: { role: 'admin', emailVerified: true } });
+  try {
+    endpoints.find((e) => e.path === '/admin/feeds')!.response!.parse(await feedHealth());
+    const response = await owner.get('/api/v1/admin/feeds').expect(200);
+    expect(response.body.feeds).toContainEqual(
+      expect.objectContaining({ id: 'err-ru', language: 'ru', active: false }),
+    );
+    expect(response.body.feeds).toContainEqual(
+      expect.objectContaining({ id: legacy.id, language: 'und', active: false }),
+    );
+  } finally {
+    await db.newsSource.delete({ where: { id: legacy.id } });
+    await db.user.update({ where: { id: userId }, data: { role: 'user', emailVerified: false } });
+  }
 });

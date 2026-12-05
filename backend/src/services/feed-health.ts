@@ -66,7 +66,7 @@ export async function feedHealth() {
         name: source.name,
         feedUrl: source.feedUrl,
         active: source.active,
-        language: source.language,
+        language: /^[a-z]{2,3}$/.test(source.language) ? source.language : 'und',
         region: source.region,
         category: source.category,
         lastAttemptAt: latest?.startedAt.toISOString() ?? null,

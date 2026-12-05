@@ -47,7 +47,7 @@ it.each([
   { endsAt: raw.input.startsAt },
   { endsAt: '2027-01-30T00:00:00Z' },
   { key: 'unsafe/key' },
-  { title: { et: 'hello', en: 'hello' } },
+  { title: { et: 'hello' } },
   { subject: 'some-user' },
 ])('rejects invalid experiment definition %j', (change) => {
   expect(experimentInput.safeParse({ ...raw.input, ...change }).success).toBe(false);

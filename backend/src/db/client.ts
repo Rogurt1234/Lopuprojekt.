@@ -9,7 +9,15 @@ if (process.env.VITEST === 'true')
     DATABASE_URL: config.DATABASE_URL,
   });
 const databaseUrl = config.DATABASE_URL.startsWith('file:')
-  ? config.DATABASE_URL + (config.DATABASE_URL.includes('?') ? '&' : '?') + 'connection_limit=1'
+  ? (() => {
+      const separator = config.DATABASE_URL.indexOf('?'),
+        file = separator < 0 ? config.DATABASE_URL : config.DATABASE_URL.slice(0, separator),
+        parameters = new URLSearchParams(
+          separator < 0 ? '' : config.DATABASE_URL.slice(separator + 1),
+        );
+      if (!parameters.has('connection_limit')) parameters.set('connection_limit', '4');
+      return file + '?' + parameters.toString();
+    })()
   : (() => {
       const url = new URL(config.DATABASE_URL);
       if (!url.searchParams.has('connection_limit'))
@@ -21,6 +29,20 @@ const databaseUrl = config.DATABASE_URL.startsWith('file:')
 const createClient = () => new PrismaClient({ datasourceUrl: databaseUrl });
 export let db = createClient();
 let reconnect: Promise<void> | undefined;
+let preparation: Promise<void> | undefined;
+export function prepareSqliteDatabase(): Promise<void> {
+  if (!databaseUrl.startsWith('file:')) return Promise.resolve();
+  preparation ??= db.$queryRaw<{ journal_mode: string }[]>`PRAGMA journal_mode = WAL`
+    .then((rows) => {
+      if (rows[0]?.journal_mode.toLowerCase() !== 'wal')
+        throw new Error('SQLite WAL could not be enabled');
+    })
+    .catch((error) => {
+      preparation = undefined;
+      throw error;
+    });
+  return preparation;
+}
 
 export function disconnectedEngine(error: unknown) {
   if (!(error instanceof Error)) return false;

@@ -429,11 +429,11 @@ it('serves the documented fixture only in explicit mock mode with no outbound fe
   await get(fixture.summary.storyId).expect(404);
   expect(fetcher).not.toHaveBeenCalled();
 });
-it('localises new safe errors in Estonian, English and Russian', async () => {
+it('localises new safe errors in Estonian and English', async () => {
   const messages = [];
   for (const language of ['et', 'en'])
     messages.push(
       (await get('missing').set('Accept-Language', language).expect(404)).body.error.message,
     );
-  expect(new Set(messages).size).toBe(3);
+  expect(new Set(messages).size).toBe(2);
 });

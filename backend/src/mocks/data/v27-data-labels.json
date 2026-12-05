@@ -2405,9 +2405,6 @@
       "name_et": "Operaatori enda nimetus",
       "name_en": "An operator authored label"
     },
-    "locale": "fi",
-    "localized": {
-      "name": null
-    }
+    "locale": "fi"
   }
 }

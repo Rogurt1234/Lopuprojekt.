@@ -138,7 +138,7 @@ it('keeps preferences editable when unavailable and synchronizes canonical quiet
     .post(base + '/me/push-subscriptions')
     .send(input())
     .expect(503);
-  expect((await request(app).get(base + '/push/key')).body).toEqual({
+  expect((await user.get(base + '/push/key')).body).toEqual({
     enabled: false,
     publicKey: null,
   });
@@ -312,7 +312,7 @@ it('cancels read notices, opted-out categories, disabled accounts and feature ki
   expect(
     await db.pushDelivery.count({ where: { notification: { userId }, status: 'cancelled' } }),
   ).toBe(4);
-  expect((await request(app).get(base + '/push/key')).body).toEqual({
+  expect((await user.get(base + '/push/key')).body).toEqual({
     enabled: false,
     publicKey: null,
   });
@@ -420,8 +420,8 @@ it('exports only requester-owned safe metadata and cascades it on account erasur
   const notice = await storedTestNotice(userId, 'Export', 'Known text');
   await enqueuePush(notice.id, userId);
   const data = await additionalAccountData(userId);
-  expect(data.schemaVersion).toBe(21);
-  expect(data.records).toHaveLength(59);
+  expect(data.schemaVersion).toBe(22);
+  expect(data.records).toHaveLength(61);
   const groups = data.records.filter((row) =>
     ['pushSubscriptions', 'pushPreferences', 'pushDeliveries'].includes(row.kind),
   );

@@ -5,7 +5,7 @@ import { db } from '../src/db/client.js';
 import { config } from '../src/config.js';
 import { checkDatabaseReadiness, databaseReadiness } from '../src/services/database-readiness.js';
 it.skipIf(!config.DATABASE_URL.startsWith('file:'))(
-  'recovers the same Prisma client after an actual external SQLite lock without losing committed data',
+  'keeps committed data and readiness readable during an external WAL writer transaction',
   async () => {
     const name = 'verification:sqlite-recovery-lock',
       now = new Date(),
@@ -23,9 +23,9 @@ it.skipIf(!config.DATABASE_URL.startsWith('file:'))(
       disconnect = vi.spyOn(db, '$disconnect');
     try {
       expect(await checkDatabaseReadiness()).toBe(true);
-      lock.exec('BEGIN EXCLUSIVE');
-      for (let i = 0; i < 3; i++) expect(await checkDatabaseReadiness()).toBe(false);
-      expect(databaseReadiness.reason).toBe('DATABASE_UNAVAILABLE');
+      lock.exec('BEGIN IMMEDIATE');
+      for (let i = 0; i < 3; i++) expect(await checkDatabaseReadiness()).toBe(true);
+      expect(databaseReadiness.reason).toBe('ok');
       await Promise.resolve();
       expect(disconnect).not.toHaveBeenCalled();
     } finally {

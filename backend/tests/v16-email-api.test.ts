@@ -119,7 +119,7 @@ it('requires account/admin authorization and gives truthful SMTP availability', 
 it('synchronizes digest/alert consent in both directions without changing other preferences', async () => {
   await user
     .put(path + '/me/preferences')
-    .send({ language: 'ru', display: { theme: 'dark' } })
+    .send({ language: 'en', display: { theme: 'dark' } })
     .expect(200);
   const enabled = await user
     .put(path + '/me/email-settings')
@@ -127,7 +127,7 @@ it('synchronizes digest/alert consent in both directions without changing other 
     .expect(200);
   expect(enabled.body.categories).toMatchObject({ digest: true, alerts: true, invites: false });
   const p = await user.get(path + '/me/preferences').expect(200);
-  expect(p.body.language).toBe('ru');
+  expect(p.body.language).toBe('en');
   expect(p.body.digestEmailEnabled).toBe(true);
   expect(p.body.notifications.emailEnabled).toBe(true);
   await user
@@ -158,26 +158,22 @@ it('validates patches, cursor inputs, statuses and extra query/body keys', async
   await admin.get(path + '/admin/email/suppressions?limit=101').expect(400);
   await admin.delete(path + '/admin/email/suppressions/invalid').expect(400);
 });
-it('keeps GET unsubscribe read-only and accepts token-only JSON/form POSTs with unrelated cookies', async () => {
+it('keeps GET unsubscribe read-only and accepts authenticated signed-token JSON/form POSTs', async () => {
   await user
     .put(path + '/me/email-settings')
     .send({ categories: { alerts: true, weeklyRecap: true } })
     .expect(200);
   const token = unsubscribeToken(email, 'alerts'),
     url = path + '/email/unsubscribe?token=' + token;
-  const preview = await request(app).get(url).expect(200);
+  const preview = await user.get(url).expect(200);
   emailEndpoints[2]!.response!.parse(preview.body);
   expect(await db.emailSuppression.count({ where: { recipientHash: recipientHash(email) } })).toBe(
     0,
   );
-  const first = await request(app)
-    .post(url)
-    .set('Cookie', 'hommik_session=unrelated')
-    .set('Origin', 'https://mail-client.example')
-    .send({ confirm: true })
-    .expect(200);
+  await request(app).get(url).expect(401);
+  const first = await user.post(url).send({ confirm: true }).expect(200);
   emailEndpoints[3]!.response!.parse(first.body);
-  await request(app).post(url).type('form').send({ 'List-Unsubscribe': 'One-Click' }).expect(200);
+  await user.post(url).type('form').send({ 'List-Unsubscribe': 'One-Click' }).expect(200);
   expect(await db.emailSuppression.count({ where: { recipientHash: recipientHash(email) } })).toBe(
     1,
   );
@@ -185,10 +181,8 @@ it('keeps GET unsubscribe read-only and accepts token-only JSON/form POSTs with 
     alerts: false,
     weeklyRecap: true,
   });
-  await request(app)
-    .get(path + '/email/unsubscribe?token=' + 'x'.repeat(60))
-    .expect(400);
-  await request(app).post(url).send({ confirm: false }).expect(400);
+  await user.get(path + '/email/unsubscribe?token=' + 'x'.repeat(60)).expect(400);
+  await user.post(url).send({ confirm: false }).expect(400);
   await user
     .put(path + '/me/email-settings')
     .send({ categories: { alerts: true } })
@@ -206,7 +200,7 @@ it('renders all producers in the recipient language without persisting message t
     .expect(200);
   await user
     .put(path + '/me/preferences')
-    .send({ language: 'ru' })
+    .send({ language: 'en' })
     .expect(200);
   const bodies = [
     reset(),
@@ -227,7 +221,7 @@ it('renders all producers in the recipient language without persisting message t
     expect(await sendTemplateEmail({ to: email, userId, content })).toBe(true);
   expect(smtpProvider.send).toHaveBeenCalledTimes(6);
   for (const [message] of vi.mocked(smtpProvider.send).mock.calls) {
-    expect(message.html).toContain('lang="ru"');
+    expect(message.html).toContain('lang="en"');
     expect(message.headers['List-Unsubscribe-Post']).toBeUndefined();
   }
   const stored = JSON.stringify(await db.emailDelivery.findMany({ where: { userId } }));
@@ -240,8 +234,8 @@ it('renders all producers in the recipient language without persisting message t
   ])
     expect(stored).not.toContain(forbidden);
   const mine = await additionalAccountData(userId);
-  expect(mine.schemaVersion).toBe(21);
-  expect(mine.records).toHaveLength(59);
+  expect(mine.schemaVersion).toBe(22);
+  expect(mine.records).toHaveLength(61);
   expect(mine.records.find((x) => x.kind === 'emailDeliveries')!.items).toHaveLength(6);
   expect(
     (await additionalAccountData(otherId)).records.find((x) => x.kind === 'emailDeliveries')!.items,
@@ -261,7 +255,7 @@ const postBounce = (
   stamp = String(Math.floor(Date.now() / 1000)),
   signature = bounceSignature(stamp, body),
 ) =>
-  request(app)
+  admin
     .post(path + '/email/bounces')
     .set('X-Hommik-Timestamp', stamp)
     .set('X-Hommik-Signature', signature)

@@ -22,6 +22,7 @@ import {
   flushActivity,
 } from '../src/services/activity-sketch.js';
 import { closeStreams } from '../src/services/stream.js';
+import { lifecycle } from '../src/services/readiness.js';
 import { requireCurrentAdmin } from '../src/services/admin/common.js';
 import { auditSummary } from '../src/services/admin/snapshots.js';
 import { priceFinal } from '../src/services/energy.js';
@@ -101,6 +102,23 @@ it('authenticates native map and layer reads as well as canonical reads', async 
   for (const accept of ['application/json', 'application/vnd.hommik.v2+json']) {
     await user.get('/api/v1/layers').set('Accept', accept).expect(200);
     await user.get('/api/v1/map/style.json').set('Accept', accept).expect(200);
+  }
+});
+it('keeps the static intro available during database degradation without looking up stale cookies', async () => {
+  const ready = lifecycle.ready,
+    lookup = vi.spyOn(db.session, 'findUnique').mockRejectedValue(new Error('Database offline'));
+  lifecycle.ready = false;
+  try {
+    await request(app)
+      .get('/api/v1/public/intro')
+      .set('Cookie', 'hommik_session=' + 'a'.repeat(64))
+      .expect(200);
+    const denied = await request(app).get('/api/v1/cities').expect(401);
+    expect(denied.body.error.code).toBe('AUTH_REQUIRED');
+    expect(lookup).not.toHaveBeenCalled();
+  } finally {
+    lifecycle.ready = ready;
+    lookup.mockRestore();
   }
 });
 it('grants no privilege before verification, promotes once after verification and audits the role change', async () => {
@@ -319,6 +337,17 @@ it('allows paired device data access without granting any owner or admin authori
       .get('/api/v1' + path)
       .set('Authorization', 'Bearer ' + device.deviceToken)
       .expect(403);
+  for (const path of [
+    '/devices/unknown/home',
+    '/devices/unknown/feed',
+    '/devices/unknown/status',
+  ]) {
+    const response = await request(app)
+      .get('/api/v1' + path)
+      .set('Authorization', 'Bearer ' + device.deviceToken)
+      .expect(403);
+    expect(response.body.error.code).toBe('DEVICE_SCOPE_FORBIDDEN');
+  }
 });
 it('finishes once and rejects later questionnaire writes while keeping answers available', async () => {
   await user.post('/api/v1/onboarding/skip').send({}).expect(200);

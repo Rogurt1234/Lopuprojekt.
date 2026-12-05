@@ -77,11 +77,11 @@ it('requires a user session and returns only its private immutable snapshot', as
   expect(demoCatalogueSchema.parse(result.body).profile.userId).toBe(userId);
   expect(result.headers['cache-control']).toBe('private, no-store');
   const canonical = await agent
-    .get('/api/v1/demo/catalog?lang=fi')
+    .get('/api/v1/demo/catalog?lang=en')
     .set('Accept', CANONICAL_JSON)
     .expect(200);
   expect(canonicalModel(endpoint).schema.parse(canonical.body)).toMatchObject({
-    locale: 'fi',
+    locale: 'en',
     source: { type: 'mock' },
     data: { profile: { userId } },
   });

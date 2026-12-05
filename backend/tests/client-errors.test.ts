@@ -45,7 +45,7 @@ let owner = '',
   foreignDevice = '',
   unpaired = '',
   anonymousId = '';
-const send = (patch: object = {}, session = '') =>
+const send = (patch: object = {}, session = otherCookie) =>
   request(app)
     .post('/api/v1/client-errors')
     .set('Origin', origin)
@@ -120,7 +120,8 @@ afterAll(async () => {
   config.MOCK_MODE = original.mock;
   await db.$disconnect();
 });
-it('accepts anonymous reports while discarding secret text, URL details and filenames', async () => {
+it('requires login and accepts sanitized user reports without secret text, URLs or filenames', async () => {
+  await send({}, '').expect(401);
   const response = await send().expect(202),
     accepted = clientErrorAcceptedSchema.parse(response.body);
   anonymousId = accepted.reportId;
@@ -130,7 +131,7 @@ it('accepts anonymous reports while discarding secret text, URL details and file
     version,
     kind: 'render',
     errorName: 'TypeError',
-    userId: null,
+    userId: other,
     deviceId: null,
     frames: [{ assetHash: 'Ab12Cd34', line: 48, column: 12 }],
     origin: 'fixture',
@@ -175,7 +176,7 @@ it('uses only current cookie ownership for device attribution', async () => {
     deviceGeneration: 1,
   });
   await send({ deviceId: foreignDevice }, cookie).expect(404);
-  await send({ deviceId: device }).expect(403);
+  await send({ deviceId: device }, '').expect(401);
 });
 it('returns the typed canonical acknowledgement without echoing submitted private text', async () => {
   const result = await send().set('Accept', CANONICAL_JSON).expect(202);
@@ -345,7 +346,7 @@ it('enforces its bounded report store without evicting newer unrelated records',
     await db.clientError.deleteMany({ where: { id: { startsWith: prefix } } });
   }
 });
-it('rate-limits anonymous crash loops before the body reaches storage', async () => {
+it('rate-limits authenticated crash loops before the body reaches storage', async () => {
   const count = await db.clientError.count({ where: { version } });
   for (let i = 0; i < 10; i++) await send().expect(202);
   const limited = await send().expect(429);
@@ -365,11 +366,11 @@ it('publishes the disabling reason and preserves admin access when intake is off
   });
   await read().expect(200);
 });
-it('exports only owner-attributed sanitized reports and never retroactively attaches anonymous ones', async () => {
+it('exports only owner-attributed sanitized reports and excludes another account’s reports', async () => {
   const exported = await additionalAccountData(owner),
     group = exported.records.find((row) => row.kind === 'clientErrors')!;
-  expect(exported.schemaVersion).toBe(21);
-  expect(exported.records).toHaveLength(59);
+  expect(exported.schemaVersion).toBe(22);
+  expect(exported.records).toHaveLength(61);
   const items = clientErrorPageSchema.shape.items.parse(group.items);
   expect(items.length).toBeGreaterThan(0);
   expect(items.every((row) => row.userId === owner && row.id !== anonymousId)).toBe(true);

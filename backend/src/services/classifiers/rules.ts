@@ -33,7 +33,7 @@ export type ReviewedExample = ClassifierFeatures & {
 };
 export function classifierLanguage(value: string) {
   const language = value.trim().toLowerCase().split('-')[0];
-  return language === 'et' || language === 'en' ? language : null;
+  return language === 'et' || language === 'en' || language === 'ru' ? language : null;
 }
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 function tokens(text: string) {
@@ -71,7 +71,7 @@ export function learnRules(
 ): ClassifierPayload {
   const features = new Map<
     string,
-    { language: 'et' | 'en'; terms: string[]; labels: Map<string, Set<string>> }
+    { language: 'et' | 'en' | 'ru'; terms: string[]; labels: Map<string, Set<string>> }
   >();
   for (const row of rows) {
     const language = classifierLanguage(row.language);

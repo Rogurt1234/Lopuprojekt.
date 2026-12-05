@@ -231,7 +231,7 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
     ? await db.session.findUnique({ where: { id: req.sessionId }, select: { expiresAt: true } })
     : null;
   if (req.sessionId && (!session || +session.expiresAt <= Date.now()))
-    throw new AppError(401, 'SESSION_EXPIRED', 'Please sign in again.');
+    throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
   const expires = session ? +session.expiresAt : Infinity;
   const cursor =
     raw === undefined

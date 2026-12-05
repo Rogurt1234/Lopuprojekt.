@@ -960,7 +960,6 @@ try {
   await auditForecast({ call, responseFor });
   await auditAdmin({ call, responseFor, userId: ownedUsers[0]! });
   await auditFinalisation({ call, responseFor });
-  await auditV7({ call, responseFor, userId: ownedUsers[0]!, email });
   await call(
     'GET',
     '/api/openapi.json',
@@ -1015,6 +1014,8 @@ try {
     await call('GET', '/api/v1' + path, undefined, 200, responseFor('get', contract!));
   const resume = await auditStream();
   await auditStream(resume ?? '0');
+  // This includes password reset and account erasure, so run it after authenticated reads.
+  await auditV7({ call, responseFor, userId: ownedUsers[0]!, email });
   await call('POST', '/api/v1/auth/logout', undefined, 204);
   const missing = endpoints.filter(
     (endpoint) =>
@@ -1055,9 +1056,14 @@ try {
   }
   auditComplete = true;
 } finally {
-  if (ownedUsers.length) {
-    await db.newsRanking.deleteMany({ where: { userId: { in: ownedUsers } } });
-    await db.user.deleteMany({ where: { id: { in: ownedUsers } } });
+  const owned = await db.user.findMany({
+    where: { OR: [{ id: { in: ownedUsers } }, { email }] },
+    select: { id: true },
+  });
+  const ownedIds = owned.map((user) => user.id);
+  if (ownedIds.length) {
+    await db.newsRanking.deleteMany({ where: { userId: { in: ownedIds } } });
+    await db.user.deleteMany({ where: { id: { in: ownedIds } } });
   }
   await mkdir('verification', { recursive: true });
   if (!auditComplete)

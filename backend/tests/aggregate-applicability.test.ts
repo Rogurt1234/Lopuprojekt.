@@ -51,7 +51,6 @@ it('preserves a real capital-weather observation even if profile metadata lacks 
     code: 0,
     description_et: 'Selge',
     description_en: 'Clear',
-    description_ru: 'Clear',
     description: 'Clear',
     source: 'example',
     observedAt: input.updatedAt,

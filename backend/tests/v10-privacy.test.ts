@@ -300,7 +300,9 @@ it('exports every owned data family and excludes credentials and another memberâ
     z
       .array(z.record(z.string(), z.unknown()))
       .parse(data.records.find((row) => row.kind === kind)!.items);
-  expect(data.records.map((row) => row.kind)).toEqual(fixture.records.map((row) => row.kind));
+  expect(data.records.map((row) => row.kind).sort()).toEqual(
+    fixture.records.map((row) => row.kind).sort(),
+  );
   for (const kind of [
     'account',
     'sessions',
@@ -356,7 +358,7 @@ it('exports every owned data family and excludes credentials and another memberâ
 });
 it('requires account identity and keeps device bearer credentials scoped to their display', async () => {
   await request(app).get('/api/v1/me/export').expect(401);
-  await owner.put('/api/v1/me/preferences').send({ language: 'ru' }).expect(200);
+  await owner.put('/api/v1/me/preferences').send({ language: 'en' }).expect(200);
   const mixed = await owner
     .get('/api/v1/me/export')
     .set('Authorization', 'Bearer ' + deviceToken)

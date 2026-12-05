@@ -1,5 +1,13 @@
 import { expect, it, vi } from 'vitest';
 import request from 'supertest';
+import type { RequestHandler } from 'express';
+vi.mock('../src/middleware/auth.js', async (original) => ({
+  ...(await original<typeof import('../src/middleware/auth.js')>()),
+  authenticate: ((req, _res, next) => {
+    req.user = { id: 'routing-viewer', email: 'routing@example.invalid', displayName: 'Routing' };
+    next();
+  }) satisfies RequestHandler,
+}));
 vi.mock('../src/db/client.js', () => ({
   db: {
     city: { findMany: async () => [{ id: 'tallinn', name: 'Tallinn', lat: 59.437, lon: 24.7536 }] },
@@ -20,7 +28,10 @@ import { z } from 'zod';
 for (const fixture of fixtures.cases)
   for (const accept of ['application/json', CANONICAL_JSON])
     it('rejects undocumented case alias ' + fixture.path + ' ' + accept, async () => {
-      const response = await request(createApp()).get(fixture.path).set('Accept', accept);
+      const response = await request(createApp())
+        .get(fixture.path)
+        .set('Accept', accept)
+        .set('Cookie', 'hommik_session=' + 'a'.repeat(64));
       expect(response.status).toBe(fixture.status);
       expect(response.body.error.code).toBe(fixture.body.error.code);
     });

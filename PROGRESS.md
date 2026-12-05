@@ -2,6 +2,36 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Read-concurrency increment: SQLite now enables WAL before startup readiness and
+uses four connections unless explicitly configured otherwise; writes retain
+their application queue. The real server previously had one connection, so a
+long ingestion write could also prevent authentication/readiness reads. Recovery
+no longer disconnects a merely slow engine. A real external-writer regression,
+concurrent-read test, account checks and native-engine recovery checks pass
+(24 tests/five files). The rebuilt real API registered a temporary account in
+416 ms, returned cities in15 ms and layers in12 ms with jobs enabled. Longer
+ingestion observation is still required; an idle restart alone is not proof.
+An independent process also held a real SQLite write transaction while the
+running API successfully served authenticated cities/layers and health reads;
+`backend/verification/finalisation-real-read-concurrency.json` records timings.
+
+The fourth real audit exercised every operation:403/422 probes passed. Its final
+19 denials were caused by the audit erasing its own account before its remaining
+reads. Account erasure is now last, and the fifth real audit passes422/422 probes
+across all353 contract operations (`backend/verification/audit-finalisation-part1-fifth.md`). Failed audit
+registrations are cleaned up by their exact generated email as well as captured
+IDs. Feed-health schemas now preserve disabled publisher-language metadata and
+normalise malformed legacy tags to `und`.
+
+The initial full suites were discovery runs: SQLite10129 passed/59 failed with
+one stream-test cleanup rejection; PostgreSQL10123 passed/62 failed. Several
+dependencies changed during those runs, so neither qualifies the current source.
+Updated tests retain authentication, private replay, signed asset, ownership,
+consent and export checks. A focused20-file run passed281/287; its remaining
+53-test/two-file subset now passes after correcting obsolete representation
+expectations and invalid overlength test source IDs. Fresh full SQLite and
+PostgreSQL runs remain the Part1 completion gate. Parts2–3 are not complete.
+
 The bilingual/authentication increment removes GuestSession storage and all
 retired interface languages from serving schemas, copy, fixtures and the SDK.
 Estonian/English each have829 complete keys. Russian source rows are disabled

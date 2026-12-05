@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { db } from '../src/db/client.js';
+import { seed } from '../src/db/seed.js';
 import { config } from '../src/config.js';
 import { createApp } from '../src/app.js';
 import { endpoints } from '../src/api/schemas.js';
@@ -23,7 +24,7 @@ import fixture from '../src/mocks/data/v27-projection-reads.json' with { type: '
 const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
-  prefix = 'projection-read-' + randomUUID(),
+  prefix = 'projection-' + randomUUID(),
   originalMode = config.MOCK_MODE,
   originalEnvironment = config.NODE_ENV,
   observedAt = new Date(Date.now() - 60000),
@@ -35,6 +36,7 @@ let activeSourceIds: string[] = [];
 
 beforeAll(async () => {
   config.MOCK_MODE = true;
+  await seed();
   for (const mockMode of [false, true]) {
     config.MOCK_MODE = mockMode;
     for (const kind of ['stories', 'events'] as const)
@@ -147,8 +149,8 @@ it('reads stored stories and events in both formats without waiting for or chang
       const response = await viewerRequest(app)
         .get('/api/v1' + route)
         .set('Accept', accept)
-        .timeout({ deadline: 2000 })
-        .expect(200);
+        .timeout({ deadline: 2000 });
+      expect(response.status, response.text).toBe(200);
       expect(response.body.stale).toBe(true);
       const data = accept === CANONICAL_JSON ? response.body.data : response.body;
       const items = data.items ?? data.stories ?? data.events;

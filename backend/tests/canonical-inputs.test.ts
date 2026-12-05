@@ -167,7 +167,7 @@ it('runs the media bridge before the original handler and leaves legacy JSON unc
 });
 for (const fixture of fixtures.rejections)
   it(
-    'rejects unsupported canonical media without invoking a handler: ' + fixture.locale,
+    'rejects invalid representation input before invoking a handler: ' + fixture.locale,
     async () => {
       let called = false;
       const response = await request(
@@ -179,8 +179,13 @@ for (const fixture of fixtures.rejections)
         .set('Accept', CANONICAL_JSON)
         .set('Content-Type', CANONICAL_JSON)
         .send({ email: 'demo@hommik.test', password: 'Example password' });
-      expect(response.status, response.text).toBe(415);
-      expect(response.body).toEqual(fixture.body);
+      if (['et', 'en'].includes(fixture.locale)) {
+        expect(response.status, response.text).toBe(415);
+        expect(response.body).toEqual(fixture.body);
+      } else {
+        expect(response.status, response.text).toBe(400);
+        expect(response.body.error.code).toBe('VALIDATION_ERROR');
+      }
       expect(called).toBe(false);
     },
   );

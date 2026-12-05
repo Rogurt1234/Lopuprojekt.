@@ -14,6 +14,8 @@ import {
   deliverBroadcasts,
 } from '../src/services/admin/broadcasts.js';
 import { closeStreams, publishStream } from '../src/services/stream.js';
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
+const viewer = authenticatedRequests();
 
 let server: Server,
   base = '',
@@ -21,7 +23,7 @@ let server: Server,
   deviceId = '',
   token = '';
 const prefix = 'v11-stream-' + randomUUID();
-const text = (value: string) => ({ et: value, en: value, ru: value });
+const text = (value: string) => ({ et: value, en: value });
 const marker = () => ({
   area: 'ee',
   date: new Date().toISOString().slice(0, 10),
@@ -67,7 +69,7 @@ async function replay(cursor: number, through: number, credential?: string) {
     const response = await fetch(base + '/api/v1/stream', {
       headers: {
         'Last-Event-ID': String(cursor),
-        ...(credential ? { Authorization: 'Bearer ' + credential } : {}),
+        ...(credential ? { Authorization: 'Bearer ' + credential } : { Cookie: viewer.cookie() }),
       },
       signal: AbortSignal.any([abort.signal, AbortSignal.timeout(6000)]),
     });

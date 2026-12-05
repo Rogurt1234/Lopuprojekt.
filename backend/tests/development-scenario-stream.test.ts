@@ -107,7 +107,7 @@ async function open(query: string, headers: Record<string, string> = {}) {
   const controller = new AbortController();
   controllers.push(controller);
   const response = await fetch(base + '/api/v1/stream?' + query, {
-    headers,
+    headers: { Cookie: users[0]!.cookie, ...headers },
     signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]),
   });
   return response;

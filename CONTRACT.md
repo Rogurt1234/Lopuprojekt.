@@ -14,9 +14,19 @@ returns 401 `AUTH_REQUIRED`. Public operations are `/health*`, `/auth/*`, device
 registration/pairing-code, device-authenticated unpaired status, `/s/:code` and
 `/public/intro`. Docs/OpenAPI contain no live data. Removed operations in later
 sections retain their documented 410 after authentication.
+The static intro remains available while database readiness is degraded. Requests
+without any session/device credential receive `AUTH_REQUIRED` before data readiness.
 
 Unpaired devices may perform pairing/status/heartbeat/update bootstrap operations;
 data catalogues and live-data streams return403 `DEVICE_UNPAIRED` until pairing.
+Bearer devices can access only their own `/devices/:id/*` scope; another device's
+path returns403 `DEVICE_SCOPE_FORBIDDEN` before resource lookup.
+
+Publisher metadata is distinct from interface selection. `/admin/feeds`,
+`/news/sources` and `/catalog/news` retain ISO language codes matching
+`^[a-z]{2,3}$`, including disabled Russian publisher rows. This does not enable
+Russian interface copy, narration or default feed selection.
+Malformed legacy feed language metadata is reported as `und` (undetermined).
 
 The legacy GuestSession table is removed after the verified reset. Obsolete
 `GUEST_SESSION_INVALID` and `UNAUTHORIZED` codes are removed from the current

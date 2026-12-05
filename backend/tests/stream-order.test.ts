@@ -1,4 +1,6 @@
 import { beforeAll, afterAll, it, expect } from 'vitest';
+import { authenticatedRequests } from './helpers/authenticated-requests.js';
+import { seed } from '../src/db/seed.js';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { AddressInfo } from 'node:net';
 import { createApp } from '../src/app.js';
@@ -11,6 +13,7 @@ import {
   streamClientCount,
 } from '../src/services/stream.js';
 import { appendMessage, STREAM_COMMIT_LOCK } from '../src/services/stream-write.js';
+const viewerRequest = authenticatedRequests();
 const server = createApp().listen(0, '127.0.0.1');
 let base = '',
   stop: () => Promise<void>;
@@ -24,6 +27,7 @@ const payload = () => ({
 });
 const data = () => ({ type: 'electricity.published', payload: payload(), origin: 'real' });
 beforeAll(async () => {
+  await seed();
   if (!server.listening) await new Promise<void>((resolve) => server.once('listening', resolve));
   base = 'http://127.0.0.1:' + (server.address() as AddressInfo).port;
   stop = await startStreamBroker();
@@ -39,6 +43,7 @@ it('delivers an earlier remote row before a newer local publish without losing e
   const abort = new AbortController();
   try {
     const response = await fetch(base + '/api/v1/stream', {
+        headers: { Cookie: viewerRequest.cookie() },
         signal: AbortSignal.any([abort.signal, AbortSignal.timeout(5000)]),
       }),
       reader = response.body!.getReader();
@@ -65,13 +70,20 @@ it('does not make the first viewer drain an idle historical backlog before recei
   const abort = new AbortController();
   try {
     const response = await fetch(base + '/api/v1/stream', {
+        headers: { Cookie: viewerRequest.cookie() },
         signal: AbortSignal.any([abort.signal, AbortSignal.timeout(1500)]),
       }),
       reader = response.body!.getReader();
     await reader.read();
     const message = await publishStream('electricity.published', payload());
-    const result = await reader.read();
-    expect(new TextDecoder().decode(result.value)).toContain(`id: ${message.id}\n`);
+    let text = '';
+    while (!text.includes(`id: ${message.id}\n`)) {
+      const result = await reader.read();
+      if (result.done) throw new Error('Stream ended before the new live message');
+      text += new TextDecoder().decode(result.value);
+    }
+    expect(text).toContain(`id: ${message.id}\n`);
+    expect(text).not.toContain('id: ' + (message.id - 5000) + '\n');
   } finally {
     abort.abort();
   }

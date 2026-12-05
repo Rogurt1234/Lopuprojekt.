@@ -114,10 +114,11 @@ it('preserves Estonian characters, supports Russian letters and selects translat
   expect(
     english.body.groups.countries.items.find((row: { iso2: string }) => row.iso2 === 'FI').name,
   ).toBe('Finland');
-  const russian = await owner.get('/api/v1/search').query({ q: 'FI', language: 'ru' }).expect(200);
+  await owner.get('/api/v1/search').query({ q: 'FI', language: 'ru' }).expect(400);
+  const estonian = await owner.get('/api/v1/search').query({ q: 'FI', language: 'et' }).expect(200);
   expect(
-    russian.body.groups.countries.items.find((row: { iso2: string }) => row.iso2 === 'FI').name,
-  ).toBe('Финляндия');
+    estonian.body.groups.countries.items.find((row: { iso2: string }) => row.iso2 === 'FI').name,
+  ).toBe('Soome');
 });
 it('uses inclusive Tallinn dates across the 25-hour DST day and applies source before exact/fuzzy matching', async () => {
   const dates = [

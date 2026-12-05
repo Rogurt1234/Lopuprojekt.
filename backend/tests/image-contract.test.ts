@@ -19,7 +19,7 @@ import {
 } from '../src/api/image-types.js';
 import { canonicalModel } from '../src/api/conventions/representation.js';
 import { capabilitiesSchema } from '../src/api/capability-types.js';
-import { additionalExportSchema, exportKinds } from '../src/api/privacy-types.js';
+import { additionalExportSchema } from '../src/api/privacy-types.js';
 import fixture from '../src/mocks/data/v35-images.json' with { type: 'json' };
 
 const responses: Record<string, z.ZodType> = {
@@ -57,23 +57,10 @@ it('covers every new operation and validates empty collections, capacities and e
       }),
     })
     .parse(fixture.capabilities);
-  const kinds = [...exportKinds, 'imageAssets'] as const;
-  additionalExportSchema
-    .extend({
-      schemaVersion: z.literal(20),
-      records: z
-        .array(
-          z
-            .object({
-              kind: z.enum(kinds),
-              items: z.array(z.unknown()),
-            })
-            .strict(),
-        )
-        .length(58),
-    })
-    .parse(fixture.exportExample);
-  expect(new Set(fixture.exportExample.records.map((row) => row.kind)).size).toBe(58);
+  const parsed = additionalExportSchema.parse(fixture.exportExample);
+  expect(parsed.schemaVersion).toBe(22);
+  expect(parsed.records).toHaveLength(61);
+  expect(parsed.records.filter((row) => row.kind === 'imageAssets')).toHaveLength(1);
   expect(imageRequestLimit(3145728)).toBe(4198400);
 });
 it('has self-authored valid binary fixtures matching their recorded metadata and placeholders', async () => {

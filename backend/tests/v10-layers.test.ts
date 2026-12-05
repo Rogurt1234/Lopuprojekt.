@@ -77,12 +77,15 @@ it('returns missing-key and permission reasons directly in the public layer cata
     const response = await viewerRequest(app).get('/api/v1/layers').expect(200);
     const layers = response.body.layers as {
       id: string;
-      name_ru: string;
+      name_et: string;
+      name_en: string;
       available: boolean;
       unavailableReasons: unknown[];
     }[];
     expect(layers).toHaveLength(11);
-    expect(layers.every((layer) => layer.name_ru.length > 0)).toBe(true);
+    expect(layers.every((layer) => layer.name_et.length > 0 && layer.name_en.length > 0)).toBe(
+      true,
+    );
     expect(layers.find((layer) => layer.id === 'ships')).toMatchObject({
       available: false,
       unavailableReasons: [fixture.missingKeyReason],

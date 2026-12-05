@@ -113,7 +113,7 @@ export const classifierHistoryQuery = o({
 });
 export const classifierRetrain = o({ mode: z.enum(['evaluate', 'train']).default('evaluate') });
 export const classifierRule = o({
-  language: z.enum(['et', 'en']),
+  language: z.enum(['et', 'en', 'ru']),
   terms: z
     .array(z.string().regex(/^[\p{L}\p{M}]{2,40}$/u))
     .min(2)

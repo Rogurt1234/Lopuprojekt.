@@ -108,12 +108,11 @@ it('drops nonconsenting authenticated batches without retaining a ledger or coun
   expect(await db.analyticsCounter.count()).toBe(0);
   expect(await db.analyticsBatch.count()).toBe(0);
 });
-it('counts explicit anonymous opt-in without storing identities or raw event history', async () => {
+it('counts authenticated opt-in without storing identities or raw event history', async () => {
+  await saveAnalyticsSettings({ userId }, true);
   const input = batch();
-  const response = await viewerRequest(app)
-    .post('/api/v1/analytics/events')
-    .send(input)
-    .expect(202);
+  await request(app).post('/api/v1/analytics/events').send(input).expect(401);
+  const response = await user.post('/api/v1/analytics/events').send(input).expect(202);
   expect(response.body).toMatchObject({
     accepted: 1,
     ignored: 0,
@@ -323,8 +322,8 @@ it('exports only requester consent and erases that preference without linking ac
   await saveAnalyticsSettings({ userId }, true);
   await collectAnalytics(batch(), { userId });
   const exported = await additionalAccountData(userId);
-  expect(exported.schemaVersion).toBe(21);
-  expect(exported.records).toHaveLength(59);
+  expect(exported.schemaVersion).toBe(22);
+  expect(exported.records).toHaveLength(61);
   const own = exported.records.find((row) => row.kind === 'analyticsConsent')!.items;
   expect(own).toHaveLength(1);
   expect(Object.keys(own[0] as object).sort()).toEqual(['enabled', 'updatedAt']);

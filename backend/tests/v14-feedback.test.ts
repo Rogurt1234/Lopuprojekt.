@@ -428,11 +428,11 @@ it('checks enabled account state again inside report creation', async () => {
     await db.user.update({ where: { id: otherId }, data: { disabledAt: null } });
   }
 });
-it('exports57 requester-only groups without RSS snapshots or request keys', async () => {
+it('exports61 requester-only groups without RSS snapshots or request keys', async () => {
   const mine = await additionalAccountData(userId),
     theirs = await additionalAccountData(otherId);
-  expect(mine.schemaVersion).toBe(21);
-  expect(mine.records).toHaveLength(59);
+  expect(mine.schemaVersion).toBe(22);
+  expect(mine.records).toHaveLength(61);
   const examples = mine.records.find((row) => row.kind === 'classifierExamples')!.items;
   expect(examples.length).toBeGreaterThan(0);
   expect(theirs.records.find((row) => row.kind === 'classifierExamples')!.items).toEqual([]);

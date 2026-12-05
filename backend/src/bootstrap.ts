@@ -1,5 +1,5 @@
 import { createApp } from './app.js';
-import { db } from './db/client.js';
+import { db, prepareSqliteDatabase } from './db/client.js';
 import { config } from './config.js';
 import { logger } from './logger.js';
 import { startJobs } from './jobs/index.js';
@@ -22,6 +22,7 @@ import { seedMapReference } from './db/v4-seed.js';
 import { startMapJobs } from './jobs/maps.js';
 import { checkDatabaseReadiness, databaseReadiness } from './services/database-readiness.js';
 import { capabilities } from './services/capabilities.js';
+import { flushActivity } from './services/activity-sketch.js';
 
 assertMockLauncher();
 const disabled = capabilities().filter((feature) => feature.missing.length);
@@ -60,6 +61,7 @@ async function initialize() {
   if (checking || closing) return;
   checking = true;
   try {
+    if (!initialized) await prepareSqliteDatabase();
     const databaseOk = await checkDatabaseReadiness();
     if (initialized) {
       lifecycle.ready = databaseOk;
@@ -177,6 +179,7 @@ async function shutdown() {
     drainJobs(),
     new Promise<void>((resolve) => server.close(() => resolve())),
   ]);
+  await flushActivity();
   await db.$disconnect();
   clearTimeout(timer);
   process.exit(0);

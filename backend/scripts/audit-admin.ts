@@ -354,7 +354,6 @@ export async function auditAdmin({
           text: {
             et: 'Ajutise auditseadme test.',
             en: 'Temporary audit device test.',
-            ru: 'Проверка временного тестового устройства.',
           },
           expiresAt,
         },

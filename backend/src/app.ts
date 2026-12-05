@@ -77,6 +77,7 @@ import {
 
 function boundedAuthentication(handler: RequestHandler): RequestHandler {
   return (req, res, next) => {
+    if (req.path === '/public/intro') return next();
     if (!requestContext.getStore()?.deadlineAt) return handler(req, res, next);
     return fastData(() =>
       Promise.resolve(
@@ -244,9 +245,12 @@ export function createApp() {
     },
     protectOrigin,
     (req, res, next) => {
+      const session = (req.cookies as Record<string, unknown> | undefined)?.hommik_session;
+      if (!publicDataPath(req.path) && !session && !req.get('authorization'))
+        throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
       if (
         !lifecycle.ready &&
-        !['/layers', '/health'].includes(req.path) &&
+        !['/layers', '/health', '/public/intro'].includes(req.path) &&
         !req.path.startsWith('/map/')
       ) {
         res.status(503).json({

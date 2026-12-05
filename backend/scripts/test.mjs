@@ -27,6 +27,7 @@ try {
     ['--test', 'scripts/test-environment.test.mjs'],
     ['scripts/database.mjs', 'generate'],
     ['scripts/database.mjs', 'migrate'],
+    ['--import', 'tsx', 'scripts/prepare-database.ts'],
     ['node_modules/vitest/vitest.mjs', 'run', ...process.argv.slice(2)],
   ]) {
     const result = spawnSync(process.execPath, args, { stdio: 'inherit', env });

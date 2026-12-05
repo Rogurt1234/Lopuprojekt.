@@ -263655,7 +263655,7 @@
                           "name": { "type": "string" },
                           "feedUrl": { "type": "string" },
                           "active": { "type": "boolean" },
-                          "language": { "type": "string", "enum": ["et", "en"] },
+                          "language": { "type": "string", "pattern": "^[a-z]{2,3}$" },
                           "region": { "type": "string", "enum": ["ee", "world"] },
                           "category": {
                             "type": "string",
@@ -263771,7 +263771,29 @@
                   "required": ["feeds", "updatedAt", "stale"],
                   "additionalProperties": false
                 },
-                "example": { "feeds": [], "updatedAt": "2026-12-04T05:30:00.000Z", "stale": false }
+                "example": {
+                  "feeds": [
+                    {
+                      "id": "err-ru",
+                      "name": "ERR на русском",
+                      "feedUrl": "https://rus.err.ee/rss",
+                      "active": false,
+                      "language": "ru",
+                      "region": "ee",
+                      "category": "world",
+                      "lastAttemptAt": null,
+                      "lastSuccessAt": null,
+                      "lastError": null,
+                      "lastErrorAt": null,
+                      "newArticles24h": 0,
+                      "newestArticleAt": null,
+                      "upstreamNewestAt": null,
+                      "lagging": false
+                    }
+                  ],
+                  "updatedAt": "2026-12-04T05:30:00.000Z",
+                  "stale": false
+                }
               },
               "application/vnd.hommik.v2+json": {
                 "schema": {
@@ -263802,7 +263824,7 @@
                               "name": { "type": "string" },
                               "feedUrl": { "type": "string" },
                               "active": { "type": "boolean" },
-                              "language": { "type": "string", "enum": ["et", "en"] },
+                              "language": { "type": "string", "pattern": "^[a-z]{2,3}$" },
                               "region": { "type": "string", "enum": ["ee", "world"] },
                               "category": {
                                 "type": "string",

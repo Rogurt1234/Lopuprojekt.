@@ -136,19 +136,20 @@ it('normalizes, encrypts and lists a private owner asset with storage totals', a
 it('issues owner-session-bound links, returns real binary bytes and pins transforms', async () => {
   const id = z.string().parse((await upload().expect(201)).body.image.id);
   const info = imageInfoSchema.parse((await link(id).expect(200)).body);
-  const bytes = await get(local(info.image.url), '')
+  await get(local(info.image.url), '').expect(401);
+  const bytes = await get(local(info.image.url))
     .expect(200)
     .expect('Content-Type', /image\/webp/);
   expect(bytes.headers['cache-control']).toBe('private, no-store');
   expect(Buffer.isBuffer(bytes.body)).toBe(true);
-  await get(local(info.image.url) + '&w=32', '').expect(400);
+  await get(local(info.image.url) + '&w=32').expect(400);
   const changed = new URL(info.image.url);
   changed.searchParams.set('w', '32');
-  await get(local(changed.href), '').expect(403);
+  await get(local(changed.href)).expect(403);
   const metadata = new URL(info.image.url);
   metadata.pathname += '/info';
   expect(
-    imageInfoSchema.parse((await get(local(metadata.href), '').expect(200)).body).image.private,
+    imageInfoSchema.parse((await get(local(metadata.href)).expect(200)).body).image.private,
   ).toBe(true);
 });
 it('isolates owners and requires explicit display sharing', async () => {
@@ -170,14 +171,14 @@ it('fences signed display links on unshare, generation changes and deletion', as
       .set('Authorization', 'Bearer ' + deviceToken)
       .send({ w: 64 });
   const first = imageInfoSchema.parse((await issue().expect(200)).body);
-  await get(local(first.image.url), '').expect(200);
+  await get(local(first.image.url)).expect(200);
   await request(app)
     .patch(`/api/v1/me/images/${id}`)
     .set('Cookie', cookie)
     .set('Origin', origin)
     .send({ sharedWithDevices: false })
     .expect(200);
-  await get(local(first.image.url), '').expect(403);
+  await get(local(first.image.url)).expect(403);
   await request(app)
     .patch(`/api/v1/me/images/${id}`)
     .set('Cookie', cookie)
@@ -185,23 +186,23 @@ it('fences signed display links on unshare, generation changes and deletion', as
     .send({ sharedWithDevices: true })
     .expect(200);
   const second = imageInfoSchema.parse((await issue().expect(200)).body);
-  await get(local(first.image.url), '').expect(403);
+  await get(local(first.image.url)).expect(403);
   await db.device.update({ where: { id: device }, data: { generation: { increment: 1 } } });
-  await get(local(second.image.url), '').expect(403);
+  await get(local(second.image.url)).expect(403);
   const third = imageInfoSchema.parse((await link(id).expect(200)).body);
   await request(app)
     .delete(`/api/v1/me/images/${id}`)
     .set('Cookie', cookie)
     .set('Origin', origin)
     .expect(204);
-  await get(local(third.image.url), '').expect(403);
+  await get(local(third.image.url)).expect(403);
 });
 it('invalidates owner links at real-time expiry even under a simulated clock', async () => {
   const id = z.string().parse((await upload().expect(201)).body.image.id),
     info = imageInfoSchema.parse((await link(id).expect(200)).body);
   const expires = Date.parse(info.image.expiresAt!);
   vi.spyOn(Date, 'now').mockReturnValue(expires + 1);
-  await get(local(info.image.url), '').expect(403);
+  await get(local(info.image.url)).expect(403);
 });
 it('rechecks sharing after image processing before sending any bytes', async () => {
   const id = z.string().parse((await upload('Race', true).expect(201)).body.image.id);
@@ -214,7 +215,7 @@ it('rechecks sharing after image processing before sending any bytes', async () 
     await db.imageAsset.update({ where: { id }, data: { sharedWithDevices: false } });
     return result;
   });
-  await get(local(info.image.url), '').expect(403);
+  await get(local(info.image.url)).expect(403);
 });
 it('serializes competing uploads at the owner quota boundary', async () => {
   const before = await db.imageAsset.count({ where: { ownerId: owner } });
@@ -258,8 +259,8 @@ it('binds signed list cursors to owner/session and uses stable keysets', async (
 it('exports only the current owner normalized image bytes and metadata', async () => {
   const data = await additionalExport(owner),
     group = data.records.find((row) => row.kind === 'imageAssets')!;
-  expect(data.schemaVersion).toBe(21);
-  expect(data.records).toHaveLength(59);
+  expect(data.schemaVersion).toBe(22);
+  expect(data.records).toHaveLength(61);
   expect(group.items.length).toBeGreaterThan(0);
   const text = JSON.stringify(group);
   expect(text).toContain('contentBase64');
@@ -285,5 +286,6 @@ it('invalidates owner links on logout', async () => {
   const id = z.string().parse((await upload().expect(201)).body.image.id),
     info = imageInfoSchema.parse((await link(id).expect(200)).body);
   await post('/auth/logout', {}).expect(204);
-  await get(local(info.image.url), '').expect(403);
+  await get(local(info.image.url)).expect(401);
+  await get(local(info.image.url), strangerCookie).expect(403);
 });

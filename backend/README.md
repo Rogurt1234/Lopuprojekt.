@@ -8,6 +8,13 @@ accounts gain the audited admin role; admin-mode off retains the role and denies
 admin operations with ADMIN_MODE_OFF. The current portable export is22/61 groups.
 See Contract37 and FRONTEND-TODO for the questionnaire, address consent and stats.
 
+SQLite starts in WAL mode with four pooled connections, so reads can use the
+last committed snapshot while ingestion writes. The shared writer queue still
+serializes mutations; an explicit `connection_limit` in DATABASE_URL is respected.
+Use SQLite's backup API or `VACUUM INTO` when backing up a running database so
+committed WAL transactions are included. PostgreSQL keeps its existing pool.
+See [SQLite concurrency](https://www.sqlite.org/wal.html) for the storage model.
+
 Frontend reporting API36 accepts rate-limited `POST /client-errors` and exposes
 sanitized reports to site administrators at `GET /admin/client-errors`. Only route
 templates, build version, known error names, bounded asset hashes/positions and

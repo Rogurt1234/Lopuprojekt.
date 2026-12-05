@@ -67,7 +67,7 @@ afterAll(async () => {
   await db.$disconnect();
 });
 describe('public API contract', () => {
-  it('GET /dashboard returns guest defaults', async () => {
+  it('GET /dashboard returns a new account’s defaults', async () => {
     const response = await viewerRequest(app).get('/api/v1/dashboard').expect(200);
     z.object({
       layout: z.array(z.string()),
@@ -89,7 +89,9 @@ describe('public API contract', () => {
       .strict()
       .parse(response.body);
     expect(response.body.city.id).toBe('tallinn');
-    expect(response.body.sources).toHaveLength(SOURCES.length);
+    expect(response.body.sources).toHaveLength(
+      SOURCES.filter((source) => source.language !== 'ru').length,
+    );
   });
   it('GET /news/sources returns the configured sources with literal authority markers', async () => {
     const response = await viewerRequest(app).get('/api/v1/news/sources').expect(200);
@@ -107,11 +109,11 @@ describe('public API contract', () => {
             })
             .strict(),
         )
-        .length(SOURCES.length),
+        .length(SOURCES.filter((source) => source.language !== 'ru').length),
     })
       .strict()
       .parse(response.body);
-    for (const source of SOURCES) {
+    for (const source of SOURCES.filter((source) => source.language !== 'ru')) {
       const actual = response.body.sources.find((row: { id: string }) => row.id === source.id);
       if ('official' in source && source.official) expect(actual.official).toBe(true);
       else expect(actual).not.toHaveProperty('official');

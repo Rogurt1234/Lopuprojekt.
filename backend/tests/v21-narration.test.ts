@@ -194,7 +194,7 @@ it('validates every JSON/binary fixture, including genuine audio bytes', () => {
 });
 it('defaults to license-required plus usable browser fallback with no hosted call', async () => {
   const synth = synthesis(),
-    r = await request(app).get(endpoint).expect(200);
+    r = await viewerRequest(app).get(endpoint).expect(200);
   narrationResponse.parse(r.body);
   expect(r.body).toMatchObject({
     available: false,
@@ -208,7 +208,7 @@ it('defaults to license-required plus usable browser fallback with no hosted cal
 });
 it('validates queries/body, protects digest/device routes and rejects missing events', async () => {
   await viewerRequest(app).get('/api/v1/events/missing/briefing/audio?lang=et').expect(404);
-  await request(app).get(endpoint.replace('lang=et', 'lang=en')).expect(400);
+  await viewerRequest(app).get(endpoint.replace('lang=et', 'lang=en')).expect(400);
   await request(app).get('/api/v1/me/digest/today/audio?lang=et').expect(401);
   await request(app)
     .post('/api/v1/devices/' + deviceId + '/narration')
@@ -225,14 +225,14 @@ it('validates queries/body, protects digest/device routes and rejects missing ev
 it('durably queues, records a successful job, caches and serves a validated WAV', async () => {
   const synth = synthesis();
   await approved();
-  const pending = await request(app).get(endpoint).expect(200);
+  const pending = await viewerRequest(app).get(endpoint).expect(200);
   expect(pending.body.reason).toBe('AUDIO_PENDING');
   await drainJobs();
-  const done = await request(app).get(endpoint).expect(200);
+  const done = await viewerRequest(app).get(endpoint).expect(200);
   narrationResponse.parse(done.body);
   expect(done.body.available).toBe(true);
   expect(synth).toHaveBeenCalledTimes(1);
-  const response = await request(app).get(done.body.audio.url).expect(200);
+  const response = await viewerRequest(app).get(done.body.audio.url).expect(200);
   expect(response.headers['content-type']).toMatch(/^audio\/wav/);
   expect(Number(response.headers['content-length'])).toBe(response.body.length);
   expect(response.headers['cache-control']).toBe('no-store');
@@ -294,7 +294,7 @@ it.each(['data.narration', 'integration.tartunlp-tts'])(
       audio: null,
       reason: 'FEATURE_DISABLED',
     });
-    await request(app).get(value.audio!.url).expect(503);
+    await viewerRequest(app).get(value.audio!.url).expect(503);
   },
 );
 it('browser fallback can be disabled independently', async () => {
@@ -306,7 +306,7 @@ it('browser fallback can be disabled independently', async () => {
 });
 it('blocks news text and all assets under the news kill switch', async () => {
   await disabled('data.news');
-  await request(app).get(endpoint).expect(503);
+  await viewerRequest(app).get(endpoint).expect(503);
 });
 it('retains real stale audio after an upstream failure and reports stale on binary reads', async () => {
   const synth = synthesis(),
@@ -322,7 +322,7 @@ it('retains real stale audio after an upstream failure and reports stale on bina
   expect(await getNarration('event', storyId)).toMatchObject({ available: true, stale: true });
   await drainJobs();
   expect(await getNarration('event', storyId)).toMatchObject({ available: true, stale: true });
-  const response = await request(app).get(value.audio!.url).expect(200);
+  const response = await viewerRequest(app).get(value.audio!.url).expect(200);
   expect(response.headers['x-hommik-stale']).toBe('true');
 });
 it('reports a storage-full failure with browser fallback and bounded retry', async () => {
@@ -357,8 +357,8 @@ it('invalidates changed/hidden source content before metadata or binary playback
   await db.storyCuration.create({
     data: { storyId, actorId: userId, mode: 'hide', expiresAt: new Date(Date.now() + 60000) },
   });
-  await request(app).get(value.audio!.url).expect(404);
-  await request(app).get(endpoint).expect(404);
+  await viewerRequest(app).get(value.audio!.url).expect(404);
+  await viewerRequest(app).get(endpoint).expect(404);
 });
 it('regenerates a missing file instead of offering a dead fresh-cache URL', async () => {
   const synth = synthesis(),

@@ -13,6 +13,7 @@ import { serveBasemapArchive } from '../src/routes/basemap.js';
 import { errorHandler } from '../src/lib/errors.js';
 import { basemapInfoSchema, basemapStyleSchema } from '../src/api/basemap.js';
 import metadata from '../assets/basemap.json' with { type: 'json' };
+import { listLayers } from '../src/services/maps/layers.js';
 const viewerRequest = authenticatedRequests();
 
 const app = createApp();
@@ -21,21 +22,23 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
-it('serves all eleven static layer definitions with a dead DB and stale account cookie', async () => {
+it('retains static definitions internally while rejecting unauthenticated layer reads during degradation', async () => {
   lifecycle.ready = false;
   vi.spyOn(db.dataSourceState, 'findMany').mockRejectedValue(new Error('offline'));
   const auth = vi.spyOn(db.session, 'findUnique');
-  const result = await request(app)
+  await request(app)
     .get('/api/v1/layers')
     .set('Cookie', 'hommik_session=' + 'a'.repeat(64))
-    .expect(200);
-  expect(result.body.layers).toHaveLength(11);
+    .expect(401);
+  await request(app).get('/api/v1/layers').expect(401);
+  const result = await listLayers();
+  expect(result.layers).toHaveLength(11);
   expect(
-    result.body.layers.every(
+    result.layers.every(
       (row: { available: boolean; reason: string | null }) => !row.available && row.reason,
     ),
   ).toBe(true);
-  expect(auth).not.toHaveBeenCalled();
+  expect(auth).toHaveBeenCalledTimes(1);
   await viewerRequest(app).get('/api/v1/news').expect(503);
 });
 it('serves style, tiles and archive with no DB or external network dependency', async () => {

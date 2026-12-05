@@ -117,8 +117,8 @@ describe('operations, schema documentation and monitoring', () => {
     config.API_RATE_LIMIT = 1;
     const limited = createApp();
     config.API_RATE_LIMIT = originalIp;
-    await request(limited).get('/api/v1/cities').expect(200);
-    await request(limited).get('/api/v1/cities').expect(429);
+    await request(limited).get('/api/v1/public/intro').expect(200);
+    await request(limited).get('/api/v1/public/intro').expect(429);
     config.USER_RATE_LIMIT = 2;
     const userLimited = createApp();
     config.USER_RATE_LIMIT = originalUser;

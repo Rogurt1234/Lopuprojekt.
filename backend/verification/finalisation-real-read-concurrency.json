@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-05T06:10:37.831Z",
+  "externalWriterHeld": true,
+  "results": [
+    {
+      "path": "/api/v1/cities",
+      "status": 200,
+      "milliseconds": 9
+    },
+    {
+      "path": "/api/v1/layers",
+      "status": 200,
+      "milliseconds": 11
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "milliseconds": 217
+    }
+  ]
+}

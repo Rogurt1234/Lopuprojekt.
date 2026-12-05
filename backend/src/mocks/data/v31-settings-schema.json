@@ -1,0 +1,270 @@
+{
+  "version": 31,
+  "operation": "GET /settings/schema",
+  "request": {
+    "scope": "all"
+  },
+  "response": {
+    "schemaVersion": 1,
+    "sections": [
+      {
+        "id": "location",
+        "scope": "user",
+        "title": {
+          "et": "Asukoht",
+          "en": "Location",
+          "ru": "Местоположение",
+          "lv": "Atrašanās vieta",
+          "lt": "Vieta",
+          "fi": "Sijainti"
+        },
+        "help": {
+          "et": "Vali kodulinn ja ajavöönd.",
+          "en": "Choose your home city and time zone.",
+          "ru": "Выберите домашний город и часовой пояс.",
+          "lv": "Izvēlieties mājas pilsētu un laika joslu.",
+          "lt": "Pasirinkite namų miestą ir laiko juostą.",
+          "fi": "Valitse kotikaupunki ja aikavyöhyke."
+        },
+        "capability": null,
+        "read": {
+          "method": "GET",
+          "path": "/api/v1/me/preferences",
+          "operationId": "getApiV1MePreferences"
+        },
+        "write": {
+          "method": "PUT",
+          "path": "/api/v1/me/preferences",
+          "operationId": "putApiV1MePreferences"
+        },
+        "fields": [
+          {
+            "nullable": false,
+            "allowedValues": null,
+            "minimum": null,
+            "maximum": null,
+            "maxLength": null,
+            "maxItems": null,
+            "pattern": null,
+            "unit": null,
+            "capability": null,
+            "sensitive": false,
+            "dependsOn": [],
+            "options": {
+              "path": "/api/v1/cities",
+              "operationId": "getApiV1Cities",
+              "valueField": "id",
+              "labelField": "name"
+            },
+            "path": "location.cityId",
+            "label": {
+              "et": "Linn",
+              "en": "City",
+              "ru": "Город",
+              "lv": "Pilsēta",
+              "lt": "Miestas",
+              "fi": "Kaupunki"
+            },
+            "help": {
+              "et": "Ilma ja kohaliku info vaikimisi linn.",
+              "en": "Default city for weather and local information.",
+              "ru": "Город по умолчанию для погоды и местной информации.",
+              "lv": "Noklusējuma pilsēta laikapstākļiem un vietējai informācijai.",
+              "lt": "Numatytasis miestas orams ir vietinei informacijai.",
+              "fi": "Sään ja paikallisten tietojen oletuskaupunki."
+            },
+            "type": "string",
+            "default": "tallinn",
+            "inputSchema": {
+              "type": "string"
+            }
+          },
+          {
+            "nullable": false,
+            "allowedValues": null,
+            "minimum": null,
+            "maximum": null,
+            "maxLength": null,
+            "maxItems": null,
+            "pattern": null,
+            "unit": null,
+            "capability": null,
+            "sensitive": false,
+            "dependsOn": [],
+            "options": null,
+            "path": "location.timezone",
+            "label": {
+              "et": "Ajavöönd",
+              "en": "Time zone",
+              "ru": "Часовой пояс",
+              "lv": "Laika josla",
+              "lt": "Laiko juosta",
+              "fi": "Aikavyöhyke"
+            },
+            "help": {
+              "et": "Päeva alguse ja vaiksete tundide ajavöönd.",
+              "en": "Time zone for day boundaries and quiet hours.",
+              "ru": "Часовой пояс для начала суток и тихих часов.",
+              "lv": "Laika josla dienas robežām un klusajām stundām.",
+              "lt": "Laiko juosta dienos riboms ir tylos laikui.",
+              "fi": "Vuorokauden rajojen ja hiljaisten tuntien aikavyöhyke."
+            },
+            "type": "string",
+            "default": "Europe/Tallinn",
+            "inputSchema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      {
+        "id": "energy",
+        "scope": "user",
+        "title": {
+          "et": "Elekter",
+          "en": "Electricity",
+          "ru": "Электричество",
+          "lv": "Elektrība",
+          "lt": "Elektra",
+          "fi": "Sähkö"
+        },
+        "help": {
+          "et": "Sisesta oma elektrilepingu andmed.",
+          "en": "Enter your electricity contract details.",
+          "ru": "Введите данные своего договора на электричество.",
+          "lv": "Ievadiet elektrības līguma datus.",
+          "lt": "Įveskite elektros sutarties duomenis.",
+          "fi": "Anna sähkösopimuksesi tiedot."
+        },
+        "capability": "data.electricity",
+        "read": {
+          "method": "GET",
+          "path": "/api/v1/me/preferences",
+          "operationId": "getApiV1MePreferences"
+        },
+        "write": {
+          "method": "PUT",
+          "path": "/api/v1/me/preferences",
+          "operationId": "putApiV1MePreferences"
+        },
+        "fields": [
+          {
+            "nullable": false,
+            "allowedValues": null,
+            "minimum": -100,
+            "maximum": 100,
+            "maxLength": null,
+            "maxItems": null,
+            "pattern": null,
+            "unit": "c/kWh (ex VAT)",
+            "capability": "data.electricity",
+            "sensitive": false,
+            "dependsOn": [],
+            "options": null,
+            "path": "energy.sellerMarginCentsKwh",
+            "label": {
+              "et": "Müüja marginaal",
+              "en": "Seller margin",
+              "ru": "Наценка продавца",
+              "lv": "Pārdevēja uzcenojums",
+              "lt": "Tiekėjo antkainis",
+              "fi": "Myyjän marginaali"
+            },
+            "help": {
+              "et": "Müüja juurdehindlus sentides kWh kohta ilma käibemaksuta.",
+              "en": "Seller margin in cents per kWh excluding VAT.",
+              "ru": "Наценка продавца в центах за кВт⋅ч без НДС.",
+              "lv": "Pārdevēja uzcenojums centos par kWh bez PVN.",
+              "lt": "Tiekėjo antkainis centais už kWh be PVM.",
+              "fi": "Myyjän marginaali sentteinä kilowattitunnilta ilman arvonlisäveroa."
+            },
+            "type": "number",
+            "default": 0,
+            "inputSchema": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          }
+        ]
+      },
+      {
+        "id": "display",
+        "scope": "user",
+        "title": {
+          "et": "Kuva",
+          "en": "Display",
+          "ru": "Экран",
+          "lv": "Displejs",
+          "lt": "Ekranas",
+          "fi": "Näyttö"
+        },
+        "help": {
+          "et": "Vali kasutajaliidese keel.",
+          "en": "Choose the interface language.",
+          "ru": "Выберите язык интерфейса.",
+          "lv": "Izvēlieties saskarnes valodu.",
+          "lt": "Pasirinkite sąsajos kalbą.",
+          "fi": "Valitse käyttöliittymän kieli."
+        },
+        "capability": null,
+        "read": {
+          "method": "GET",
+          "path": "/api/v1/me/preferences",
+          "operationId": "getApiV1MePreferences"
+        },
+        "write": {
+          "method": "PUT",
+          "path": "/api/v1/me/preferences",
+          "operationId": "putApiV1MePreferences"
+        },
+        "fields": [
+          {
+            "nullable": false,
+            "allowedValues": ["et", "en", "ru"],
+            "minimum": null,
+            "maximum": null,
+            "maxLength": null,
+            "maxItems": null,
+            "pattern": null,
+            "unit": null,
+            "capability": null,
+            "sensitive": false,
+            "dependsOn": [],
+            "options": null,
+            "path": "display.language",
+            "label": {
+              "et": "Keel",
+              "en": "Language",
+              "ru": "Язык",
+              "lv": "Valoda",
+              "lt": "Kalba",
+              "fi": "Kieli"
+            },
+            "help": {
+              "et": "Vali kasutajaliidese keel.",
+              "en": "Choose the interface language.",
+              "ru": "Выберите язык интерфейса.",
+              "lv": "Izvēlieties saskarnes valodu.",
+              "lt": "Pasirinkite sąsajos kalbą.",
+              "fi": "Valitse käyttöliittymän kieli."
+            },
+            "type": "string",
+            "default": "et",
+            "inputSchema": {
+              "type": "string",
+              "enum": ["et", "en", "ru"]
+            }
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-05T00:00:00.000Z",
+    "stale": false,
+    "source": {
+      "id": "hommik:settings-schema",
+      "type": "mock",
+      "observedAt": "2026-12-05T00:00:00.000Z"
+    }
+  }
+}

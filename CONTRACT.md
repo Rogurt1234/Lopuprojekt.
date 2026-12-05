@@ -1,4 +1,98 @@
-# Hommik API contract v30
+# Hommik API contract v31
+
+## Settings metadata (specified before implementation)
+
+`GET /api/v1/settings/schema?scope=all|user|device` is public. The default scope is
+`all`. It describes supported cloud settings and their defaults; it never returns
+the current account/device's values. Read those from the declared read operation
+and use `/capabilities` for the current actor's actual availability. Metadata does
+not authorize a write, select a device, grant consent or execute a command.
+
+The exact response schema is `settingsCatalogueSchema` in
+`backend/src/api/settings-schema-types.ts`; exact representative JSON is in
+`backend/src/mocks/data/v31-settings-schema.json`. All keys below are required,
+including nullable keys. Objects reject unknown keys, except JSON Schema nodes
+and JSON values. `Text6 = { et, en, ru, lv, lt, fi }`, each a nonempty string.
+
+```ts
+type SettingsCatalogue = {
+  schemaVersion: 1;
+  sections: {
+    id: string;
+    scope: "user" | "device";
+    title: Text6;
+    help: Text6;
+    capability: string | null;
+    read: { method: "GET"; path: string; operationId: string };
+    write: {
+      method: "PUT" | "PATCH" | "POST";
+      path: string;
+      operationId: string;
+    };
+    fields: {
+      path: string;
+      label: Text6;
+      help: Text6;
+      type: "string" | "number" | "integer" | "boolean" | "array" | "object";
+      nullable: boolean;
+      default: JsonValue;
+      allowedValues: JsonValue[] | null;
+      minimum: number | null;
+      maximum: number | null;
+      maxLength: number | null;
+      maxItems: number | null;
+      pattern: string | null;
+      unit: string | null;
+      capability: string | null;
+      sensitive: boolean;
+      dependsOn: { path: string; equals: JsonValue }[];
+      options: {
+        path: string;
+        operationId: string;
+        valueField: string;
+        labelField: string;
+      } | null;
+      inputSchema: JsonObject;
+    }[];
+  }[];
+  updatedAt: string;
+  stale: boolean;
+  source: {
+    id: "hommik:settings-schema";
+    type: "derived" | "mock";
+    observedAt: string | null;
+  };
+};
+```
+
+Paths in read/write/options are `/api/v1/...` templates with `{id}` for an owned
+device. A field path is relative to that write body, using dots for nested
+objects. Arrays/objects carry their complete input JSON Schema in `inputSchema`;
+the UI must preserve unedited siblings when replacing an array. This is metadata,
+not a replacement for server validation of dates, catalogue ids, relationships,
+consent, permissions, revision/generation fences or cross-field constraints.
+`sensitive:true` requires a deliberate UI action; defaults are never consent.
+
+The catalogue covers the nine canonical preference sections, reading-history
+privacy, email categories, push categories/quiet hours, analytics consent,
+forecast notices and owned-device display/analytics settings. Read-only fields
+(versions, revisions, availability, timestamps, account ids) and duplicate legacy
+preference aliases are omitted. Energy defaults remain Elektrilevi/Võrk2,
+25A/three-phase, spot, zero seller margin and VAT shown. Dynamic options point to
+the existing authoritative catalogues; no provider values are invented. The
+persisted preference language enum remains `et|en|ru` even though all metadata help
+has six translations. A separate contract change is required to expand storage.
+
+Metadata caches for five minutes, with a matching last successful catalogue
+allowed for up to24h as `stale:true` after a database/catalogue read failure. With
+no valid catalogue, return503 `UPSTREAM_UNAVAILABLE`; never fill missing real
+defaults with fixture data. Responses support the existing canonical media type
+and GET-only development clock/scenarios. Unsupported scenario combinations keep
+ordinary results; `empty` clears sections, `stale` marks freshness, configured
+error states return their documented503, and `slow` delays three seconds.
+Mock mode uses the same schema/default producers over its explicit seeded DB.
+This specification precedes registration/implementation; the unchanged running
+Phase2 API continues reporting OpenAPI30 until the numbered increment activates.
 
 ## Mock contract audit (specified before implementation)
 

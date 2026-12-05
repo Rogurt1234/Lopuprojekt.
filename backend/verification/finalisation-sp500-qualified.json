@@ -1,0 +1,12 @@
+{
+  "contractFirstCommit": "3521cfb",
+  "tests": { "files": 4, "passed": 31, "failed": 0, "durationSeconds": 30.37 },
+  "log": "finalisation-sp500-tests.log",
+  "backendTypeScript": "pass",
+  "realSourceReport": "finalisation-real-index-coverage.json",
+  "sourcePublicationDate": "2026-12-03",
+  "sp500": { "constituents": 503, "priced": 503, "caps": 503, "completeTop100": true },
+  "omxt": { "constituents": 18, "priced": 18, "caps": 18 },
+  "eurostoxx50": { "constituents": 50, "priced": 50, "caps": 2, "missingCapsRemainNull": true },
+  "note": "Real source refresh verified against the application database; HTTP activation follows the next build. No holdings weights or positions substitute for issuer caps."
+}

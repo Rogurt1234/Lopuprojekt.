@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-05T08:41:11.747Z",
+  "mode": "real",
+  "source": "verified reference plus real cached upstream observations, never fixtures",
+  "rows": [
+    {
+      "index": "sp500",
+      "constituents": 503,
+      "priced": 503,
+      "caps": 503,
+      "top100Complete": true,
+      "asOf": "2026-12-03",
+      "available": true,
+      "reason": null,
+      "stale": false,
+      "updatedAt": "2026-12-05T08:41:10.797Z"
+    },
+    {
+      "index": "eurostoxx50",
+      "constituents": 50,
+      "priced": 50,
+      "caps": 2,
+      "top100Complete": false,
+      "asOf": "2026-12-05",
+      "available": true,
+      "reason": "PARTIAL_COVERAGE",
+      "stale": false,
+      "updatedAt": "2026-12-04T16:29:41.000Z"
+    },
+    {
+      "index": "omxt",
+      "constituents": 18,
+      "priced": 18,
+      "caps": 18,
+      "top100Complete": false,
+      "asOf": "2026-12-05",
+      "available": true,
+      "reason": null,
+      "stale": false,
+      "updatedAt": "2026-12-05T08:41:09.799Z"
+    }
+  ]
+}

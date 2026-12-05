@@ -7,6 +7,12 @@ published SPY workbook (3December holdings,503 USD equity rows) replaces stale
 AES/TECH entries with SN/RKT; fund positions/weights are not retained or used
 as issuer caps. A verified Nasdaq BF.B issuer summary can supply the one missing
 cap. Exact updated reference/mock snapshots and OpenAPI/SDK precede the adapter.
+The adapter now passes31 checks across4 files. A real-source refresh returns
+503/503 priced S&P securities and503/503 caps, enabling a complete top100 and
+sector-others. Tallinn has18/18 prices/caps. EURO STOXX has50/50 prices but only
+2 cached permitted EUR caps; the remaining caps stay null with explicit partial
+coverage. An anonymous Yahoo session probe returned429 and was abandoned; no
+rate-limit circumvention or speculative cap proxy was added.
 
 Part2 real audit now passes438/438 and the isolated mock baseline437/437.
 The only first-audit failure was stop search: client-side distinct over931216

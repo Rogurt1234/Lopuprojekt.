@@ -5,7 +5,8 @@ import reference from '../../prisma/data/market-indices.json' with { type: 'json
 import { config } from '../config.js';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
-import { fetchText } from '../lib/http.js';
+import { fetchText, fetchBytes } from '../lib/http.js';
+import { parseSpyReference, SPY_HOLDINGS_URL } from './index-workbook.js';
 import { cached } from './cache.js';
 import type { MarketIndex } from '../api/index-heatmap-types.js';
 export const indexReferenceSchema = z.object({
@@ -37,7 +38,7 @@ const sectorCodes: Record<string, string> = {
   ENE: 'Energy',
   REA: 'Real Estate',
 };
-const key = (id: MarketIndex) => 'index-reference:v38:' + id;
+const key = (id: MarketIndex) => 'index-reference:v38b:' + id;
 export function validateIndexReference(value: unknown, id: MarketIndex) {
   const result = indexReferenceSchema.parse(value),
     rows = result.constituents;
@@ -166,7 +167,13 @@ export async function refreshIndexReferences() {
       key(id),
       31 * 86400000,
       (input) => validateIndexReference(input, id),
-      async () => parseIndexComposition(id, await fetchText(url), previous),
+      async () =>
+        id === 'sp500'
+          ? validateIndexReference(
+              parseSpyReference(await fetchBytes(SPY_HOLDINGS_URL), previous),
+              id,
+            )
+          : parseIndexComposition(id, await fetchText(url), previous),
       { strictOrigin: true },
     );
   }

@@ -1,5 +1,21 @@
 # Hommik data sources and reuse rights
 
+API38 S&P correction: the DataHub endpoint returned200 yet retained AES/TECH
+after the current quote feed stopped listing them. The public State Street
+SPY workbook returned200 (54522bytes), with3December2026 holdings and503 USD
+equity rows after excluding cash/derivatives. The reference now includes SN/RKT
+and reports the workbook's publication date. This is a tracking-fund holdings
+cross-check, not an official licensed index file. Fund weights, positions and
+shares held are never used as issuer caps. Attribution and State Street terms
+are retained. Nasdaq's public BF.B issuer summary supplies the missing cap,
+with at most three supplemental requests and a six-hour cache. A real refresh
+has503 priced/capped S&P securities and18 priced/capped Tallinn shares. All50
+EURO STOXX prices are available;48 EUR caps remain unavailable without an
+appropriate source. A Yahoo anonymous-session probe returned429 and was
+abandoned. The iShares supposed CSV returned HTML and was rejected. Evidence:
+`backend/verification/finalisation-sp500-reference-source.json` and
+`backend/verification/finalisation-real-index-coverage.json`.
+
 API38 index references contain503 S&P securities,50 EURO STOXX50 securities
 and18 OMX Tallinn shares. `backend/prisma/data/market-indices.json` retains
 source attribution and CC BY-SA4.0 obligations for derived DataHub/Wikipedia

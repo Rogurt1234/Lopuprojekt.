@@ -72,6 +72,16 @@ export function parseNasdaqIndexQuotes(value: unknown): IndexObservation[] {
     }))
     .filter((row) => row.price !== null && row.price > 0);
 }
+export function parseNasdaqIndexCap(value: unknown) {
+  const raw = z
+      .object({
+        data: z.object({ summaryData: z.record(z.string(), z.object({ value: z.string() })) }),
+      })
+      .parse(value),
+    cap = numeric(raw.data.summaryData.MarketCap?.value);
+  if (cap === null || cap <= 0) throw new Error('INDEX_CAP_UNAVAILABLE');
+  return cap;
+}
 export function parseSparkIndexQuotes(value: unknown): IndexObservation[] {
   const raw = z
     .object({
@@ -166,7 +176,45 @@ export async function indexObservations(reference: IndexReference) {
         ),
       { strictOrigin: true },
     );
-    return result.data.map((row) => ({ ...row, stale: row.stale || result.stale }));
+    const observations = result.data.map((row) => ({ ...row, stale: row.stale || result.stale }));
+    const bySymbol = new Map(observations.map((row) => [row.symbol, row]));
+    const missing = reference.constituents
+      .filter((row) => !(bySymbol.get(row.symbol)?.marketCap! > 0))
+      .slice(0, 3);
+    await Promise.all(
+      missing.map(async (row) => {
+        try {
+          const cap = await cached(
+            'index-cap:nasdaq:v38b:' + row.symbol,
+            21600000,
+            z.number().positive().parse,
+            () =>
+              fetchJson(
+                'https://api.nasdaq.com/api/quote/' +
+                  encodeURIComponent(row.symbol) +
+                  '/summary?assetclass=stocks',
+              ).then(parseNasdaqIndexCap),
+            { strictOrigin: true },
+          );
+          const quote = bySymbol.get(row.symbol);
+          if (quote) {
+            quote.marketCap = cap.data;
+            quote.stale ||= cap.stale;
+          } else
+            observations.push({
+              symbol: row.symbol,
+              price: null,
+              changePct: null,
+              marketCap: cap.data,
+              observedAt: cap.updatedAt,
+              stale: cap.stale,
+            });
+        } catch {
+          /* Missing supplemental data remains explicit in the coverage counts. */
+        }
+      }),
+    );
+    return observations;
   }
   if (reference.id === 'omxt') {
     const [prices, caps] = await Promise.all([

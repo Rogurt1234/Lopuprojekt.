@@ -15,7 +15,7 @@ import { marketPolicyId, marketEntitlementError, licensedMarketMode } from './ma
 import { assertFeatureRule } from './flags/index.js';
 import { recordSource } from './maps/sources.js';
 const indices = ['sp500', 'eurostoxx50', 'omxt'] as const;
-const key = (id: MarketIndex) => 'index-heatmap:v38:' + marketPolicyId() + ':' + id;
+const key = (id: MarketIndex) => 'index-heatmap:v38b:' + marketPolicyId() + ':' + id;
 const refreshAfter = new Map<string, number>();
 export function buildIndexHeatmap(
   reference: IndexReference,

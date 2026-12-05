@@ -20,6 +20,12 @@ constituent list remains available. Keep reference and quote attribution.
 Low-zoom map aggregates are count **points**; `data.cell` is metadata and must
 not be drawn as a rectangle. Keep unavailable layers visible with their reason.
 
+The corrected real S&P snapshot now has503 prices/caps and complete top100
+tiles; Tallinn has18 prices/caps. EURO STOXX has50 prices but partial cap
+coverage. Show unknown-cap securities explicitly; do not invent their sizes or
+silently omit them. Retain the source publication date and holdings cross-check
+attribution for the S&P reference.
+
 Electricity/signal contract increment: `/electricity/now-summary`, `/electricity/month`,
 `/electricity/plan` and `/signals/euribor`, plus aligned macro history and EUR
 commodity history, now have handlers with136 passing focused checks. Live

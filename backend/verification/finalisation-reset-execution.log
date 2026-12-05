@@ -1,0 +1,726 @@
+ACCOUNT RESET: all accounts and personal descendants; shared content retained.
+┌─────────┬───────────────────────────────────────┬─────────────┐
+│ (index) │ table                                 │ deleteCount │
+├─────────┼───────────────────────────────────────┼─────────────┤
+│ 0       │ 'EmailPreference'                     │ 0           │
+│ 1       │ 'EmailBounceReceipt'                  │ 0           │
+│ 2       │ 'EmailDelivery'                       │ 0           │
+│ 3       │ 'EmailSuppression'                    │ 0           │
+│ 4       │ 'ForecastSettings'                    │ 0           │
+│ 5       │ 'ForecastNoticeState'                 │ 0           │
+│ 6       │ 'HouseholdMember'                     │ 0           │
+│ 7       │ 'HouseholdDevice'                     │ 0           │
+│ 8       │ 'HouseholdInvite'                     │ 0           │
+│ 9       │ 'SharedItem'                          │ 0           │
+│ 10      │ 'SharedList'                          │ 0           │
+│ 11      │ 'HouseholdNote'                       │ 0           │
+│ 12      │ 'NotificationDelivery'                │ 0           │
+│ 13      │ 'PushDelivery'                        │ 0           │
+│ 14      │ 'Notification'                        │ 0           │
+│ 15      │ 'HouseholdNotice'                     │ 0           │
+│ 16      │ 'HouseholdReminder'                   │ 0           │
+│ 17      │ 'CalendarSnapshot'                    │ 0           │
+│ 18      │ 'CalendarMutation'                    │ 0           │
+│ 19      │ 'CalendarConnection'                  │ 0           │
+│ 20      │ 'ParcelBookmark'                      │ 0           │
+│ 21      │ 'Household'                           │ 0           │
+│ 22      │ 'CalendarOAuthState'                  │ 0           │
+│ 23      │ 'HomeEntity'                          │ 0           │
+│ 24      │ 'HomeAction'                          │ 0           │
+│ 25      │ 'AutomationPlan'                      │ 0           │
+│ 26      │ 'AutomationAction'                    │ 0           │
+│ 27      │ 'AutomationEnergyDay'                 │ 0           │
+│ 28      │ 'AutomationRuntimeDay'                │ 0           │
+│ 29      │ 'AutomationRule'                      │ 0           │
+│ 30      │ 'HomeIntegration'                     │ 0           │
+│ 31      │ 'ImageAsset'                          │ 0           │
+│ 32      │ 'Session'                             │ 0           │
+│ 33      │ 'Preferences'                         │ 0           │
+│ 34      │ 'AccountToken'                        │ 0           │
+│ 35      │ 'ClientError'                         │ 0           │
+│ 36      │ 'InterestWeight'                      │ 0           │
+│ 37      │ 'PriceAlert'                          │ 0           │
+│ 38      │ 'PushSubscription'                    │ 0           │
+│ 39      │ 'PushPreference'                      │ 0           │
+│ 40      │ 'Holding'                             │ 0           │
+│ 41      │ 'FavoriteStop'                        │ 0           │
+│ 42      │ 'Digest'                              │ 0           │
+│ 43      │ 'ReadingHistory'                      │ 0           │
+│ 44      │ 'OrganizationMember'                  │ 0           │
+│ 45      │ 'AdminAudit'                          │ 2206        │
+│ 46      │ 'AdminJobRequest'                     │ 63          │
+│ 47      │ 'AdminBroadcastRecipient'             │ 0           │
+│ 48      │ 'AdminBroadcast'                      │ 0           │
+│ 49      │ 'StoryCuration'                       │ 0           │
+│ 50      │ 'ClassifierModelExample'              │ 0           │
+│ 51      │ 'ClassifierExample'                   │ 0           │
+│ 52      │ 'FeedbackReport'                      │ 0           │
+│ 53      │ 'DeviceLogRequest'                    │ 0           │
+│ 54      │ 'DeviceLogConsent'                    │ 0           │
+│ 55      │ 'SavedArticle'                        │ 0           │
+│ 56      │ 'NewsFilter'                          │ 0           │
+│ 57      │ 'AlertRuleMatch'                      │ 0           │
+│ 58      │ 'AlertRule'                           │ 0           │
+│ 59      │ 'AnalyticsConsent'                    │ 0           │
+│ 60      │ 'User'                                │ 0           │
+│ 61      │ 'GuestSession'                        │ 72          │
+│ 62      │ 'OrganizationDevice'                  │ 0           │
+│ 63      │ 'Organization'                        │ 0           │
+│ 64      │ 'PairingCode'                         │ 0           │
+│ 65      │ 'DevicePlan'                          │ 0           │
+│ 66      │ 'DeviceAction'                        │ 0           │
+│ 67      │ 'DeviceEngagement'                    │ 0           │
+│ 68      │ 'DeviceShown'                         │ 0           │
+│ 69      │ 'ShortLink'                           │ 0           │
+│ 70      │ 'ReleaseAcknowledgement'              │ 0           │
+│ 71      │ 'NewsRanking'                         │ 80          │
+│ 72      │ 'AnalyticsBatch'                      │ 0           │
+│ 73      │ 'AnalyticsCounter'                    │ 0           │
+│ 74      │ 'ExperimentLedger'                    │ 0           │
+│ 75      │ 'ExperimentCounter'                   │ 0           │
+│ 76      │ 'FeatureFlag (personal scope/author)' │ 0           │
+│ 77      │ 'StreamMessage (private)'             │ 209         │
+│ 78      │ 'ApiCache (private prefixes)'         │ 11          │
+└─────────┴───────────────────────────────────────┴─────────────┘
+Devices remain registered but are unpaired, cleared and generation-revoked.
+{
+  "reset": "complete",
+  "before": [
+    {
+      "table": "EmailPreference",
+      "deleteCount": 0
+    },
+    {
+      "table": "EmailBounceReceipt",
+      "deleteCount": 0
+    },
+    {
+      "table": "EmailDelivery",
+      "deleteCount": 0
+    },
+    {
+      "table": "EmailSuppression",
+      "deleteCount": 0
+    },
+    {
+      "table": "ForecastSettings",
+      "deleteCount": 0
+    },
+    {
+      "table": "ForecastNoticeState",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdMember",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdDevice",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdInvite",
+      "deleteCount": 0
+    },
+    {
+      "table": "SharedItem",
+      "deleteCount": 0
+    },
+    {
+      "table": "SharedList",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdNote",
+      "deleteCount": 0
+    },
+    {
+      "table": "NotificationDelivery",
+      "deleteCount": 0
+    },
+    {
+      "table": "PushDelivery",
+      "deleteCount": 0
+    },
+    {
+      "table": "Notification",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdNotice",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdReminder",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarSnapshot",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarMutation",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarConnection",
+      "deleteCount": 0
+    },
+    {
+      "table": "ParcelBookmark",
+      "deleteCount": 0
+    },
+    {
+      "table": "Household",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarOAuthState",
+      "deleteCount": 0
+    },
+    {
+      "table": "HomeEntity",
+      "deleteCount": 0
+    },
+    {
+      "table": "HomeAction",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationPlan",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationAction",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationEnergyDay",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationRuntimeDay",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationRule",
+      "deleteCount": 0
+    },
+    {
+      "table": "HomeIntegration",
+      "deleteCount": 0
+    },
+    {
+      "table": "ImageAsset",
+      "deleteCount": 0
+    },
+    {
+      "table": "Session",
+      "deleteCount": 0
+    },
+    {
+      "table": "Preferences",
+      "deleteCount": 0
+    },
+    {
+      "table": "AccountToken",
+      "deleteCount": 0
+    },
+    {
+      "table": "ClientError",
+      "deleteCount": 0
+    },
+    {
+      "table": "InterestWeight",
+      "deleteCount": 0
+    },
+    {
+      "table": "PriceAlert",
+      "deleteCount": 0
+    },
+    {
+      "table": "PushSubscription",
+      "deleteCount": 0
+    },
+    {
+      "table": "PushPreference",
+      "deleteCount": 0
+    },
+    {
+      "table": "Holding",
+      "deleteCount": 0
+    },
+    {
+      "table": "FavoriteStop",
+      "deleteCount": 0
+    },
+    {
+      "table": "Digest",
+      "deleteCount": 0
+    },
+    {
+      "table": "ReadingHistory",
+      "deleteCount": 0
+    },
+    {
+      "table": "OrganizationMember",
+      "deleteCount": 0
+    },
+    {
+      "table": "AdminAudit",
+      "deleteCount": 2206
+    },
+    {
+      "table": "AdminJobRequest",
+      "deleteCount": 63
+    },
+    {
+      "table": "AdminBroadcastRecipient",
+      "deleteCount": 0
+    },
+    {
+      "table": "AdminBroadcast",
+      "deleteCount": 0
+    },
+    {
+      "table": "StoryCuration",
+      "deleteCount": 0
+    },
+    {
+      "table": "ClassifierModelExample",
+      "deleteCount": 0
+    },
+    {
+      "table": "ClassifierExample",
+      "deleteCount": 0
+    },
+    {
+      "table": "FeedbackReport",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceLogRequest",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceLogConsent",
+      "deleteCount": 0
+    },
+    {
+      "table": "SavedArticle",
+      "deleteCount": 0
+    },
+    {
+      "table": "NewsFilter",
+      "deleteCount": 0
+    },
+    {
+      "table": "AlertRuleMatch",
+      "deleteCount": 0
+    },
+    {
+      "table": "AlertRule",
+      "deleteCount": 0
+    },
+    {
+      "table": "AnalyticsConsent",
+      "deleteCount": 0
+    },
+    {
+      "table": "User",
+      "deleteCount": 0
+    },
+    {
+      "table": "GuestSession",
+      "deleteCount": 72
+    },
+    {
+      "table": "OrganizationDevice",
+      "deleteCount": 0
+    },
+    {
+      "table": "Organization",
+      "deleteCount": 0
+    },
+    {
+      "table": "PairingCode",
+      "deleteCount": 0
+    },
+    {
+      "table": "DevicePlan",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceAction",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceEngagement",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceShown",
+      "deleteCount": 0
+    },
+    {
+      "table": "ShortLink",
+      "deleteCount": 0
+    },
+    {
+      "table": "ReleaseAcknowledgement",
+      "deleteCount": 0
+    },
+    {
+      "table": "NewsRanking",
+      "deleteCount": 80
+    },
+    {
+      "table": "AnalyticsBatch",
+      "deleteCount": 0
+    },
+    {
+      "table": "AnalyticsCounter",
+      "deleteCount": 0
+    },
+    {
+      "table": "ExperimentLedger",
+      "deleteCount": 0
+    },
+    {
+      "table": "ExperimentCounter",
+      "deleteCount": 0
+    },
+    {
+      "table": "FeatureFlag (personal scope/author)",
+      "deleteCount": 0
+    },
+    {
+      "table": "StreamMessage (private)",
+      "deleteCount": 209
+    },
+    {
+      "table": "ApiCache (private prefixes)",
+      "deleteCount": 11
+    }
+  ],
+  "after": [
+    {
+      "table": "EmailPreference",
+      "deleteCount": 0
+    },
+    {
+      "table": "EmailBounceReceipt",
+      "deleteCount": 0
+    },
+    {
+      "table": "EmailDelivery",
+      "deleteCount": 0
+    },
+    {
+      "table": "EmailSuppression",
+      "deleteCount": 0
+    },
+    {
+      "table": "ForecastSettings",
+      "deleteCount": 0
+    },
+    {
+      "table": "ForecastNoticeState",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdMember",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdDevice",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdInvite",
+      "deleteCount": 0
+    },
+    {
+      "table": "SharedItem",
+      "deleteCount": 0
+    },
+    {
+      "table": "SharedList",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdNote",
+      "deleteCount": 0
+    },
+    {
+      "table": "NotificationDelivery",
+      "deleteCount": 0
+    },
+    {
+      "table": "PushDelivery",
+      "deleteCount": 0
+    },
+    {
+      "table": "Notification",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdNotice",
+      "deleteCount": 0
+    },
+    {
+      "table": "HouseholdReminder",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarSnapshot",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarMutation",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarConnection",
+      "deleteCount": 0
+    },
+    {
+      "table": "ParcelBookmark",
+      "deleteCount": 0
+    },
+    {
+      "table": "Household",
+      "deleteCount": 0
+    },
+    {
+      "table": "CalendarOAuthState",
+      "deleteCount": 0
+    },
+    {
+      "table": "HomeEntity",
+      "deleteCount": 0
+    },
+    {
+      "table": "HomeAction",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationPlan",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationAction",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationEnergyDay",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationRuntimeDay",
+      "deleteCount": 0
+    },
+    {
+      "table": "AutomationRule",
+      "deleteCount": 0
+    },
+    {
+      "table": "HomeIntegration",
+      "deleteCount": 0
+    },
+    {
+      "table": "ImageAsset",
+      "deleteCount": 0
+    },
+    {
+      "table": "Session",
+      "deleteCount": 0
+    },
+    {
+      "table": "Preferences",
+      "deleteCount": 0
+    },
+    {
+      "table": "AccountToken",
+      "deleteCount": 0
+    },
+    {
+      "table": "ClientError",
+      "deleteCount": 0
+    },
+    {
+      "table": "InterestWeight",
+      "deleteCount": 0
+    },
+    {
+      "table": "PriceAlert",
+      "deleteCount": 0
+    },
+    {
+      "table": "PushSubscription",
+      "deleteCount": 0
+    },
+    {
+      "table": "PushPreference",
+      "deleteCount": 0
+    },
+    {
+      "table": "Holding",
+      "deleteCount": 0
+    },
+    {
+      "table": "FavoriteStop",
+      "deleteCount": 0
+    },
+    {
+      "table": "Digest",
+      "deleteCount": 0
+    },
+    {
+      "table": "ReadingHistory",
+      "deleteCount": 0
+    },
+    {
+      "table": "OrganizationMember",
+      "deleteCount": 0
+    },
+    {
+      "table": "AdminAudit",
+      "deleteCount": 0
+    },
+    {
+      "table": "AdminJobRequest",
+      "deleteCount": 0
+    },
+    {
+      "table": "AdminBroadcastRecipient",
+      "deleteCount": 0
+    },
+    {
+      "table": "AdminBroadcast",
+      "deleteCount": 0
+    },
+    {
+      "table": "StoryCuration",
+      "deleteCount": 0
+    },
+    {
+      "table": "ClassifierModelExample",
+      "deleteCount": 0
+    },
+    {
+      "table": "ClassifierExample",
+      "deleteCount": 0
+    },
+    {
+      "table": "FeedbackReport",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceLogRequest",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceLogConsent",
+      "deleteCount": 0
+    },
+    {
+      "table": "SavedArticle",
+      "deleteCount": 0
+    },
+    {
+      "table": "NewsFilter",
+      "deleteCount": 0
+    },
+    {
+      "table": "AlertRuleMatch",
+      "deleteCount": 0
+    },
+    {
+      "table": "AlertRule",
+      "deleteCount": 0
+    },
+    {
+      "table": "AnalyticsConsent",
+      "deleteCount": 0
+    },
+    {
+      "table": "User",
+      "deleteCount": 0
+    },
+    {
+      "table": "GuestSession",
+      "deleteCount": 0
+    },
+    {
+      "table": "OrganizationDevice",
+      "deleteCount": 0
+    },
+    {
+      "table": "Organization",
+      "deleteCount": 0
+    },
+    {
+      "table": "PairingCode",
+      "deleteCount": 0
+    },
+    {
+      "table": "DevicePlan",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceAction",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceEngagement",
+      "deleteCount": 0
+    },
+    {
+      "table": "DeviceShown",
+      "deleteCount": 0
+    },
+    {
+      "table": "ShortLink",
+      "deleteCount": 0
+    },
+    {
+      "table": "ReleaseAcknowledgement",
+      "deleteCount": 0
+    },
+    {
+      "table": "NewsRanking",
+      "deleteCount": 0
+    },
+    {
+      "table": "AnalyticsBatch",
+      "deleteCount": 0
+    },
+    {
+      "table": "AnalyticsCounter",
+      "deleteCount": 0
+    },
+    {
+      "table": "ExperimentLedger",
+      "deleteCount": 0
+    },
+    {
+      "table": "ExperimentCounter",
+      "deleteCount": 0
+    },
+    {
+      "table": "FeatureFlag (personal scope/author)",
+      "deleteCount": 0
+    },
+    {
+      "table": "StreamMessage (private)",
+      "deleteCount": 0
+    },
+    {
+      "table": "ApiCache (private prefixes)",
+      "deleteCount": 0
+    }
+  ],
+  "devices": 3,
+  "sharedArticles": 5211
+}

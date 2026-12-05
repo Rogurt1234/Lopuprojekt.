@@ -1,5 +1,31 @@
 # Autonomous night run
 
+## Active task: finalisation, Parts 1–3
+
+Reset increment complete after the verified restore. The schema-derived reset
+script defaults to a printed dry-run plan, requires `--execute`, and refuses
+production without its explicit override. A regression test caught and fixed an
+over-broad stream deletion before execution; the passing test preserves public
+messages/shared weather cache and revokes private device generations. Real reset
+execution exited 0: all personal deletion counts are zero, three physical device
+registrations survive unpaired, and all 5,211 articles remain. Logs:
+`backend/verification/finalisation-reset-{dry-run,tests-second,execution}.log`.
+Account/login/admin/questionnaire changes and Parts 2–3 are still pending.
+
+Part 1 is active. The real development API was paused before taking
+`backups/pre-reset-2026-12-05T04-27-00-491Z/database.sqlite` (1,284,091,904 bytes).
+An independent restore passed SQLite integrity checking, identical SHA-256
+`d8830ac4364972ae993a458eda674f9cee25ce1c530f932adaf7453f9b82d877`
+and matching counts for all 144 tables. The backup also privately preserves the
+environment needed for encrypted data. Manifest:
+`backend/verification/finalisation-pre-reset-backup.json`.
+The configured real database has zero users, 72 guest sessions, three registered
+devices and 5,211 articles. No staging database is configured. The isolated demo
+database and owner frontend remain untouched. Account-reset implementation,
+contract-first account/questionnaire changes, data changes, performance work and
+the required end-of-part audit/full tests remain pending. Earlier completion
+entries below concern the previous frontend-readiness task.
+
 ## Current task: frontend readiness complete
 
 Phases 0–4 are complete on codex/frontend-ready. Clean SQLite 9,847 + 2 expected skips (1341.73s), full PostgreSQL 9,845 + 4 expected skips (1291.32s), PostgreSQL setup follow-up 41, actual HTTP matrix 9,229/9,229 across 11 states/all 338 operations, and final real audit 406/406 pass. SDK 65, device 86, forecast 19 + Ruff, operations 14, clean demo browser 11 and product/agent 5 pass. Setup, SDK import, frontend build, doctor, types/format,338-operation/21-event coverage and 820-key six-language checks pass. Main real API/frontend smoke 6/6 passes.

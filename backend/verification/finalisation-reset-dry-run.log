@@ -1,0 +1,87 @@
+ACCOUNT RESET: all accounts and personal descendants; shared content retained.
+┌─────────┬───────────────────────────────────────┬─────────────┐
+│ (index) │ table                                 │ deleteCount │
+├─────────┼───────────────────────────────────────┼─────────────┤
+│ 0       │ 'EmailPreference'                     │ 0           │
+│ 1       │ 'EmailBounceReceipt'                  │ 0           │
+│ 2       │ 'EmailDelivery'                       │ 0           │
+│ 3       │ 'EmailSuppression'                    │ 0           │
+│ 4       │ 'ForecastSettings'                    │ 0           │
+│ 5       │ 'ForecastNoticeState'                 │ 0           │
+│ 6       │ 'HouseholdMember'                     │ 0           │
+│ 7       │ 'HouseholdDevice'                     │ 0           │
+│ 8       │ 'HouseholdInvite'                     │ 0           │
+│ 9       │ 'SharedItem'                          │ 0           │
+│ 10      │ 'SharedList'                          │ 0           │
+│ 11      │ 'HouseholdNote'                       │ 0           │
+│ 12      │ 'NotificationDelivery'                │ 0           │
+│ 13      │ 'PushDelivery'                        │ 0           │
+│ 14      │ 'Notification'                        │ 0           │
+│ 15      │ 'HouseholdNotice'                     │ 0           │
+│ 16      │ 'HouseholdReminder'                   │ 0           │
+│ 17      │ 'CalendarSnapshot'                    │ 0           │
+│ 18      │ 'CalendarMutation'                    │ 0           │
+│ 19      │ 'CalendarConnection'                  │ 0           │
+│ 20      │ 'ParcelBookmark'                      │ 0           │
+│ 21      │ 'Household'                           │ 0           │
+│ 22      │ 'CalendarOAuthState'                  │ 0           │
+│ 23      │ 'HomeEntity'                          │ 0           │
+│ 24      │ 'HomeAction'                          │ 0           │
+│ 25      │ 'AutomationPlan'                      │ 0           │
+│ 26      │ 'AutomationAction'                    │ 0           │
+│ 27      │ 'AutomationEnergyDay'                 │ 0           │
+│ 28      │ 'AutomationRuntimeDay'                │ 0           │
+│ 29      │ 'AutomationRule'                      │ 0           │
+│ 30      │ 'HomeIntegration'                     │ 0           │
+│ 31      │ 'ImageAsset'                          │ 0           │
+│ 32      │ 'Session'                             │ 0           │
+│ 33      │ 'Preferences'                         │ 0           │
+│ 34      │ 'StreamMessage'                       │ 2576        │
+│ 35      │ 'AccountToken'                        │ 0           │
+│ 36      │ 'ClientError'                         │ 0           │
+│ 37      │ 'InterestWeight'                      │ 0           │
+│ 38      │ 'PriceAlert'                          │ 0           │
+│ 39      │ 'PushSubscription'                    │ 0           │
+│ 40      │ 'PushPreference'                      │ 0           │
+│ 41      │ 'Holding'                             │ 0           │
+│ 42      │ 'FavoriteStop'                        │ 0           │
+│ 43      │ 'Digest'                              │ 0           │
+│ 44      │ 'ReadingHistory'                      │ 0           │
+│ 45      │ 'OrganizationMember'                  │ 0           │
+│ 46      │ 'AdminAudit'                          │ 2206        │
+│ 47      │ 'AdminJobRequest'                     │ 63          │
+│ 48      │ 'AdminBroadcastRecipient'             │ 0           │
+│ 49      │ 'AdminBroadcast'                      │ 0           │
+│ 50      │ 'StoryCuration'                       │ 0           │
+│ 51      │ 'ClassifierModelExample'              │ 0           │
+│ 52      │ 'ClassifierExample'                   │ 0           │
+│ 53      │ 'FeedbackReport'                      │ 0           │
+│ 54      │ 'DeviceLogRequest'                    │ 0           │
+│ 55      │ 'DeviceLogConsent'                    │ 0           │
+│ 56      │ 'SavedArticle'                        │ 0           │
+│ 57      │ 'NewsFilter'                          │ 0           │
+│ 58      │ 'AlertRuleMatch'                      │ 0           │
+│ 59      │ 'AlertRule'                           │ 0           │
+│ 60      │ 'AnalyticsConsent'                    │ 0           │
+│ 61      │ 'User'                                │ 0           │
+│ 62      │ 'GuestSession'                        │ 72          │
+│ 63      │ 'OrganizationDevice'                  │ 0           │
+│ 64      │ 'Organization'                        │ 0           │
+│ 65      │ 'PairingCode'                         │ 0           │
+│ 66      │ 'DevicePlan'                          │ 0           │
+│ 67      │ 'DeviceAction'                        │ 0           │
+│ 68      │ 'DeviceEngagement'                    │ 0           │
+│ 69      │ 'DeviceShown'                         │ 0           │
+│ 70      │ 'ShortLink'                           │ 0           │
+│ 71      │ 'ReleaseAcknowledgement'              │ 0           │
+│ 72      │ 'NewsRanking'                         │ 80          │
+│ 73      │ 'AnalyticsBatch'                      │ 0           │
+│ 74      │ 'AnalyticsCounter'                    │ 0           │
+│ 75      │ 'ExperimentLedger'                    │ 0           │
+│ 76      │ 'ExperimentCounter'                   │ 0           │
+│ 77      │ 'FeatureFlag (personal scope/author)' │ 0           │
+│ 78      │ 'StreamMessage (private)'             │ 209         │
+│ 79      │ 'ApiCache (private prefixes)'         │ 11          │
+└─────────┴───────────────────────────────────────┴─────────────┘
+Devices remain registered but are unpaired, cleared and generation-revoked.
+Dry run. Back up and verify restore before --execute.

@@ -1,0 +1,14 @@
+{
+  "backup": "C:\\Users\\radev\\OneDrive\\vsc projects\\project\\backups\\pre-reset-2026-12-05T04-27-00-491Z",
+  "bytes": 1284091904,
+  "sha256": "d8830ac4364972ae993a458eda674f9cee25ce1c530f932adaf7453f9b82d877",
+  "restore": {
+    "passed": true,
+    "integrity": "ok",
+    "identicalBytes": true,
+    "allTableCountsMatch": true,
+    "tables": 144
+  },
+  "users": 0,
+  "articles": 5211
+}

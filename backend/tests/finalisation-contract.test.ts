@@ -25,7 +25,7 @@ it('provides complete strict native/canonical fixtures and OpenAPI before handle
         );
   }
   const doc = openApiDocument();
-  expect(doc.info.version).toBe('37.0.0');
+  expect(doc.info.version).toBe('38.0.0');
   for (const endpoint of endpoints) {
     if (publicDataPath(endpoint.path)) continue;
     const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}');

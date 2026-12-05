@@ -2,6 +2,22 @@
 
 ## Active task: finalisation, Parts 1–3
 
+Part2 full frozen qualification exposed12 outdated fixture/assertion failures on
+each provider (10416 SQLite and10411 PostgreSQL tests passed). The affected
+four files are corrected without removing coverage: API38,830 translated keys,
+six aggregates/45 sections, and independent pagination now exercises an active
+household view instead of the removed ferry endpoint. All39 checks pass on
+both SQLite and PostgreSQL. Final full qualification will include these fixes.
+
+Part3 implementation passes50 focused checks/10 files: negotiated UTF-8
+Brotli/gzip, conditional GETs, owner-scoped snapshots, authorization and
+settings invalidation, SQLite recovery/readiness and electricity calculations.
+Readiness hashes are reused only while file metadata is unchanged; every probe
+still checks pending migrations. Heatmaps/news already have precompute jobs;
+the now-summary now shares short-lived calculations and a minute job warms
+recent energy configurations. Running-server profiling and500-client testing
+are next. No final performance claim is made yet.
+
 Part3 HTTP delivery/read-snapshot behavior is now documented before handlers:
 negotiated Brotli/gzip, authenticated conditional GET/304, private/no-store
 policies,60-second keep-alive and15-second context-scoped serialized snapshots.

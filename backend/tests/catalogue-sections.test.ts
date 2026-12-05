@@ -116,7 +116,7 @@ it('preserves original JSON sample shapes', async () => {
   expect(response.body.sections.baltic.data.data.real[0].timestamp).toBeTypeOf('number');
 });
 it('covers every actual sectioned aggregate and rejects unclassified additions', () => {
-  expect(assertAggregatePolicies(endpoints)).toEqual({ operations: 5, sections: 35 });
+  expect(assertAggregatePolicies(endpoints)).toEqual({ operations: 6, sections: 45 });
   expect(() =>
     assertAggregatePolicies([
       ...endpoints,

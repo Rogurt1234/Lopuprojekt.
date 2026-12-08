@@ -6898,6 +6898,55 @@ export type GetApiV1MeCalendarsConnectionsV2Response = Awaited<
   ReturnType<typeof getApiV1MeCalendarsConnectionsV2>
 >;
 
+export type GetApiV1MeClockSettingsRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1MeClockSettings']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1MeClockSettings(
+  client: HommikClient,
+  options: GetApiV1MeClockSettingsRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/clock-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeClockSettings', method: 'get', path: '/api/v1/me/clock-settings' },
+    options.signal,
+  );
+}
+export type GetApiV1MeClockSettingsResponse = Awaited<ReturnType<typeof getApiV1MeClockSettings>>;
+
+export type GetApiV1MeClockSettingsV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeClockSettings']>>,
+  'parseAs'
+>;
+export function getApiV1MeClockSettingsV2(
+  client: HommikClient,
+  options: GetApiV1MeClockSettingsV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/clock-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeClockSettingsV2',
+      method: 'get',
+      path: '/api/v1/me/clock-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeClockSettingsV2Response = Awaited<
+  ReturnType<typeof getApiV1MeClockSettingsV2>
+>;
+
 export type GetApiV1MeDevicesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeDevices']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -9733,6 +9782,42 @@ export function getApiV1Stream(client: HommikClient, options: GetApiV1StreamRequ
   );
 }
 export type GetApiV1StreamResponse = Awaited<ReturnType<typeof getApiV1Stream>>;
+
+export type GetApiV1TimeRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1Time']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1Time(client: HommikClient, options: GetApiV1TimeRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/time', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1Time', method: 'get', path: '/api/v1/time' },
+    options.signal,
+  );
+}
+export type GetApiV1TimeResponse = Awaited<ReturnType<typeof getApiV1Time>>;
+
+export type GetApiV1TimeV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1Time']>>,
+  'parseAs'
+>;
+export function getApiV1TimeV2(client: HommikClient, options: GetApiV1TimeV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/time', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1TimeV2', method: 'get', path: '/api/v1/time', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1TimeV2Response = Awaited<ReturnType<typeof getApiV1TimeV2>>;
 
 export type GetApiV1TimelineSummaryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1TimelineSummary']>>, 'parseAs'>,
@@ -16547,6 +16632,55 @@ export function putApiV1MeAnalyticsSettingsV2(
 }
 export type PutApiV1MeAnalyticsSettingsV2Response = Awaited<
   ReturnType<typeof putApiV1MeAnalyticsSettingsV2>
+>;
+
+export type PutApiV1MeClockSettingsRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['putApiV1MeClockSettings']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function putApiV1MeClockSettings(
+  client: HommikClient,
+  options: PutApiV1MeClockSettingsRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.PUT('/api/v1/me/clock-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'putApiV1MeClockSettings', method: 'put', path: '/api/v1/me/clock-settings' },
+    options.signal,
+  );
+}
+export type PutApiV1MeClockSettingsResponse = Awaited<ReturnType<typeof putApiV1MeClockSettings>>;
+
+export type PutApiV1MeClockSettingsV2Request = Omit<
+  FetchOptions<WireOperation<operations['putApiV1MeClockSettings']>>,
+  'parseAs'
+>;
+export function putApiV1MeClockSettingsV2(
+  client: HommikClient,
+  options: PutApiV1MeClockSettingsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/me/clock-settings', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1MeClockSettingsV2',
+      method: 'put',
+      path: '/api/v1/me/clock-settings',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1MeClockSettingsV2Response = Awaited<
+  ReturnType<typeof putApiV1MeClockSettingsV2>
 >;
 
 export type PutApiV1MeEmailSettingsRequest = LegacyRequest<

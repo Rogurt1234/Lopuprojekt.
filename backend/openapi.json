@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "41.0.0" },
+  "info": { "title": "Hommik API", "version": "42.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -9077,7 +9077,148 @@
                                       "additionalProperties": false
                                     },
                                     "language": { "type": "string", "enum": ["et", "en"] },
-                                    "namedays": { "type": "array", "items": { "type": "string" } }
+                                    "namedays": { "type": "array", "items": { "type": "string" } },
+                                    "clock": {
+                                      "type": "object",
+                                      "properties": {
+                                        "timezone": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 100,
+                                          "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                                        },
+                                        "date": {
+                                          "type": "string",
+                                          "format": "date",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                        },
+                                        "dateEt": { "type": "string" },
+                                        "namedays": {
+                                          "type": "array",
+                                          "items": { "type": "string" }
+                                        },
+                                        "isoWeek": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 53
+                                        },
+                                        "isoWeekYear": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "sunrise": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "format": "date-time",
+                                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "sunset": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "format": "date-time",
+                                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "holiday": { "type": ["string", "null"] },
+                                        "nextCalendarEvent": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "title": { "type": "string" },
+                                                "from": {
+                                                  "type": "string",
+                                                  "format": "date-time",
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                "to": {
+                                                  "type": "string",
+                                                  "format": "date-time",
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                },
+                                                "status": {
+                                                  "type": "string",
+                                                  "enum": ["upcoming", "ongoing"]
+                                                },
+                                                "minutes": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "required": [
+                                                "title",
+                                                "from",
+                                                "to",
+                                                "status",
+                                                "minutes"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "settings": {
+                                          "type": "object",
+                                          "properties": {
+                                            "style": {
+                                              "type": "string",
+                                              "enum": ["splitflap", "digital", "analog"]
+                                            },
+                                            "showSeconds": { "type": "boolean" },
+                                            "showWeekNumber": { "type": "boolean" },
+                                            "showDate": { "type": "boolean" },
+                                            "hourFormat": {
+                                              "type": "string",
+                                              "enum": ["24h", "12h"]
+                                            },
+                                            "secondaryTimezones": {
+                                              "maxItems": 2,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 100,
+                                                "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                                              }
+                                            },
+                                            "nightClockOnly": { "type": "boolean" }
+                                          },
+                                          "required": [
+                                            "style",
+                                            "showSeconds",
+                                            "showWeekNumber",
+                                            "showDate",
+                                            "hourFormat",
+                                            "secondaryTimezones",
+                                            "nightClockOnly"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "timezone",
+                                        "date",
+                                        "dateEt",
+                                        "namedays",
+                                        "isoWeek",
+                                        "isoWeekYear",
+                                        "sunrise",
+                                        "sunset",
+                                        "holiday",
+                                        "nextCalendarEvent",
+                                        "settings"
+                                      ],
+                                      "additionalProperties": false
+                                    }
                                   },
                                   "required": [
                                     "date",
@@ -16496,6 +16637,187 @@
                                         "namedays": {
                                           "type": "array",
                                           "items": { "type": "string" }
+                                        },
+                                        "clock": {
+                                          "type": "object",
+                                          "properties": {
+                                            "timezone": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 100,
+                                              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                                            },
+                                            "date": {
+                                              "allOf": [
+                                                { "type": "string" },
+                                                {
+                                                  "type": "string",
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                                },
+                                                {
+                                                  "type": "string",
+                                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                                }
+                                              ]
+                                            },
+                                            "dateEt": { "type": "string" },
+                                            "namedays": {
+                                              "type": "array",
+                                              "items": { "type": "string" }
+                                            },
+                                            "isoWeek": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 53
+                                            },
+                                            "isoWeekYear": {
+                                              "type": "integer",
+                                              "minimum": -9007199254740991,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "sunrise": {
+                                              "anyOf": [
+                                                {
+                                                  "allOf": [
+                                                    { "type": "string" },
+                                                    {
+                                                      "type": "string",
+                                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                    },
+                                                    {
+                                                      "type": "string",
+                                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                    }
+                                                  ]
+                                                },
+                                                { "type": "null" }
+                                              ]
+                                            },
+                                            "sunset": {
+                                              "anyOf": [
+                                                {
+                                                  "allOf": [
+                                                    { "type": "string" },
+                                                    {
+                                                      "type": "string",
+                                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                    },
+                                                    {
+                                                      "type": "string",
+                                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                    }
+                                                  ]
+                                                },
+                                                { "type": "null" }
+                                              ]
+                                            },
+                                            "holiday": { "type": ["string", "null"] },
+                                            "nextCalendarEvent": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "title": { "type": "string" },
+                                                    "from": {
+                                                      "allOf": [
+                                                        { "type": "string" },
+                                                        {
+                                                          "type": "string",
+                                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                        },
+                                                        {
+                                                          "type": "string",
+                                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                        }
+                                                      ]
+                                                    },
+                                                    "to": {
+                                                      "allOf": [
+                                                        { "type": "string" },
+                                                        {
+                                                          "type": "string",
+                                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                        },
+                                                        {
+                                                          "type": "string",
+                                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                                        }
+                                                      ]
+                                                    },
+                                                    "status": {
+                                                      "type": "string",
+                                                      "enum": ["upcoming", "ongoing"]
+                                                    },
+                                                    "minutes": {
+                                                      "type": "integer",
+                                                      "minimum": 0,
+                                                      "maximum": 9007199254740991
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "title",
+                                                    "from",
+                                                    "to",
+                                                    "status",
+                                                    "minutes"
+                                                  ],
+                                                  "additionalProperties": false
+                                                },
+                                                { "type": "null" }
+                                              ]
+                                            },
+                                            "settings": {
+                                              "type": "object",
+                                              "properties": {
+                                                "style": {
+                                                  "type": "string",
+                                                  "enum": ["splitflap", "digital", "analog"]
+                                                },
+                                                "showSeconds": { "type": "boolean" },
+                                                "showWeekNumber": { "type": "boolean" },
+                                                "showDate": { "type": "boolean" },
+                                                "hourFormat": {
+                                                  "type": "string",
+                                                  "enum": ["24h", "12h"]
+                                                },
+                                                "secondaryTimezones": {
+                                                  "maxItems": 2,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 100,
+                                                    "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                                                  }
+                                                },
+                                                "nightClockOnly": { "type": "boolean" }
+                                              },
+                                              "required": [
+                                                "style",
+                                                "showSeconds",
+                                                "showWeekNumber",
+                                                "showDate",
+                                                "hourFormat",
+                                                "secondaryTimezones",
+                                                "nightClockOnly"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "timezone",
+                                            "date",
+                                            "dateEt",
+                                            "namedays",
+                                            "isoWeek",
+                                            "isoWeekYear",
+                                            "sunrise",
+                                            "sunset",
+                                            "holiday",
+                                            "nextCalendarEvent",
+                                            "settings"
+                                          ],
+                                          "additionalProperties": false
                                         }
                                       },
                                       "required": [
@@ -27372,6 +27694,11 @@
               }
             },
             "headers": {
+              "X-Server-Time-Ms": {
+                "description": "Current server UTC epoch milliseconds.",
+                "schema": { "type": "integer", "minimum": 0 },
+                "example": 1796749200000
+              },
               "Cache-Control": {
                 "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
                 "schema": { "type": "string" }
@@ -118304,6 +118631,17 @@
                                     { "type": "string", "maxLength": 1000 },
                                     { "type": "null" }
                                   ]
+                                },
+                                "timeSynced": { "type": "boolean" },
+                                "clockOffsetMs": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -118440,7 +118778,8 @@
                             "updatedAt"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "clockNeedsAttention": { "type": "boolean" }
                       },
                       "required": [
                         "id",
@@ -118668,6 +119007,17 @@
                                         { "type": "string", "maxLength": 1000 },
                                         { "type": "null" }
                                       ]
+                                    },
+                                    "timeSynced": { "type": "boolean" },
+                                    "clockOffsetMs": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        { "type": "null" }
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -118843,7 +119193,8 @@
                                 "updatedAt"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "clockNeedsAttention": { "type": "boolean" }
                           },
                           "required": [
                             "id",
@@ -205890,6 +206241,17 @@
                                     { "type": "string", "maxLength": 1000 },
                                     { "type": "null" }
                                   ]
+                                },
+                                "timeSynced": { "type": "boolean" },
+                                "clockOffsetMs": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -206026,7 +206388,8 @@
                             "updatedAt"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "clockNeedsAttention": { "type": "boolean" }
                       },
                       "required": [
                         "id",
@@ -206181,6 +206544,17 @@
                                     "lastError": {
                                       "anyOf": [
                                         { "type": "string", "maxLength": 1000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "timeSynced": { "type": "boolean" },
+                                    "clockOffsetMs": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
                                         { "type": "null" }
                                       ]
                                     }
@@ -206358,7 +206732,8 @@
                                 "updatedAt"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "clockNeedsAttention": { "type": "boolean" }
                           },
                           "required": [
                             "id",
@@ -211412,6 +211787,17 @@
                                     { "type": "string", "maxLength": 1000 },
                                     { "type": "null" }
                                   ]
+                                },
+                                "timeSynced": { "type": "boolean" },
+                                "clockOffsetMs": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -211548,7 +211934,8 @@
                             "updatedAt"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "clockNeedsAttention": { "type": "boolean" }
                       },
                       "required": [
                         "id",
@@ -212059,6 +212446,17 @@
                                         { "type": "string", "maxLength": 1000 },
                                         { "type": "null" }
                                       ]
+                                    },
+                                    "timeSynced": { "type": "boolean" },
+                                    "clockOffsetMs": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        { "type": "null" }
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -212234,7 +212632,8 @@
                                 "updatedAt"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "clockNeedsAttention": { "type": "boolean" }
                           },
                           "required": [
                             "id",
@@ -213575,6 +213974,17 @@
                                     { "type": "string", "maxLength": 1000 },
                                     { "type": "null" }
                                   ]
+                                },
+                                "timeSynced": { "type": "boolean" },
+                                "clockOffsetMs": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -213711,7 +214121,8 @@
                             "updatedAt"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "clockNeedsAttention": { "type": "boolean" }
                       },
                       "required": [
                         "id",
@@ -213891,6 +214302,17 @@
                                         { "type": "string", "maxLength": 1000 },
                                         { "type": "null" }
                                       ]
+                                    },
+                                    "timeSynced": { "type": "boolean" },
+                                    "clockOffsetMs": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        { "type": "null" }
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -214066,7 +214488,8 @@
                                 "updatedAt"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "clockNeedsAttention": { "type": "boolean" }
                           },
                           "required": [
                             "id",
@@ -217149,6 +217572,1671 @@
         }
       }
     },
+    "/api/v1/time": {
+      "get": {
+        "summary": "GET /time",
+        "tags": ["time"],
+        "parameters": [
+          {
+            "name": "X-Hommik-Now",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "maxLength": 40,
+              "allOf": [
+                {
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                { "pattern": "^(?:20\\d{2}|2100)-" }
+              ]
+            },
+            "example": "2026-12-24T07:30:00+02:00",
+            "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
+          },
+          {
+            "name": "timezone",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": "Europe/Tallinn",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn"
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation."
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "serverTime": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "unixMs": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "utcOffsetMinutes": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "isDst": { "type": "boolean" },
+                    "nextDstChange": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        { "type": "null" }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "serverTime",
+                    "unixMs",
+                    "timezone",
+                    "utcOffsetMinutes",
+                    "isDst",
+                    "nextDstChange"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "serverTime": "2026-12-08T17:00:00.000Z",
+                  "unixMs": 1796749200000,
+                  "timezone": "Europe/Tallinn",
+                  "utcOffsetMinutes": 120,
+                  "isDst": false,
+                  "nextDstChange": "2027-03-28T01:00:00.000Z"
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "serverTime": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "unixMs": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "timezone": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                        },
+                        "utcOffsetMinutes": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "isDst": { "type": "boolean" },
+                        "nextDstChange": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "allOf": [
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              ]
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "serverTime",
+                        "unixMs",
+                        "timezone",
+                        "utcOffsetMinutes",
+                        "isDst",
+                        "nextDstChange"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "serverTime": "2026-12-08T17:00:00.000Z",
+                    "unixMs": 1796749200000,
+                    "timezone": "Europe/Tallinn",
+                    "utcOffsetMinutes": 120,
+                    "isDst": false,
+                    "nextDstChange": "2027-03-28T01:00:00.000Z"
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
+                "schema": { "type": "string" }
+              },
+              "ETag": {
+                "description": "Validator for the finite representation; If-None-Match may return304 after normal access checks.",
+                "schema": { "type": "string" }
+              },
+              "Content-Encoding": {
+                "description": "Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions.",
+                "schema": { "type": "string", "enum": ["br", "gzip"] }
+              },
+              "X-Hommik-Cache": {
+                "description": "Optional backend read-snapshot diagnostic.",
+                "schema": { "type": "string", "enum": ["HIT", "MISS"] }
+              },
+              "X-Hommik-Now": {
+                "description": "Normalized accepted mock business clock; absent in real mode, production or without the header.",
+                "schema": { "type": "string", "format": "date-time" }
+              },
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
+            }
+          },
+          "304": {
+            "description": "Not modified. Reuse the retained representation; authentication/scope checks still apply.",
+            "headers": {
+              "ETag": { "schema": { "type": "string" } },
+              "Cache-Control": { "schema": { "type": "string" } }
+            },
+            "x-hommik-example": { "status": 304, "body": null }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiV1Time",
+        "x-hommik-development": {
+          "operation": "GET /api/v1/time",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "The time synchronization probe always returns the real server clock."
+        }
+      }
+    },
+    "/api/v1/me/clock-settings": {
+      "get": {
+        "summary": "GET /me/clock-settings",
+        "tags": ["me"],
+        "parameters": [
+          {
+            "name": "X-Hommik-Now",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "maxLength": 40,
+              "allOf": [
+                {
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                { "pattern": "^(?:20\\d{2}|2100)-" }
+              ]
+            },
+            "example": "2026-12-24T07:30:00+02:00",
+            "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation."
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "X-Hommik-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": [
+                "empty",
+                "stale",
+                "error-upstream",
+                "error-not-configured",
+                "slow",
+                "breaking-news",
+                "negative-prices",
+                "no-tomorrow-prices",
+                "offline-device",
+                "subscription-lapsed",
+                "night-mode"
+              ]
+            },
+            "description": "Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative."
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "style": { "type": "string", "enum": ["splitflap", "digital", "analog"] },
+                    "showSeconds": { "type": "boolean" },
+                    "showWeekNumber": { "type": "boolean" },
+                    "showDate": { "type": "boolean" },
+                    "hourFormat": { "type": "string", "enum": ["24h", "12h"] },
+                    "secondaryTimezones": {
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                      }
+                    },
+                    "nightClockOnly": { "type": "boolean" }
+                  },
+                  "required": [
+                    "style",
+                    "showSeconds",
+                    "showWeekNumber",
+                    "showDate",
+                    "hourFormat",
+                    "secondaryTimezones",
+                    "nightClockOnly"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "style": "splitflap",
+                  "showSeconds": false,
+                  "showWeekNumber": true,
+                  "showDate": true,
+                  "hourFormat": "24h",
+                  "secondaryTimezones": ["Europe/London"],
+                  "nightClockOnly": true
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "style": { "type": "string", "enum": ["splitflap", "digital", "analog"] },
+                        "showSeconds": { "type": "boolean" },
+                        "showWeekNumber": { "type": "boolean" },
+                        "showDate": { "type": "boolean" },
+                        "hourFormat": { "type": "string", "enum": ["24h", "12h"] },
+                        "secondaryTimezones": {
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100,
+                            "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                          }
+                        },
+                        "nightClockOnly": { "type": "boolean" }
+                      },
+                      "required": [
+                        "style",
+                        "showSeconds",
+                        "showWeekNumber",
+                        "showDate",
+                        "hourFormat",
+                        "secondaryTimezones",
+                        "nightClockOnly"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "style": "splitflap",
+                    "showSeconds": false,
+                    "showWeekNumber": true,
+                    "showDate": true,
+                    "hourFormat": "24h",
+                    "secondaryTimezones": ["Europe/London"],
+                    "nightClockOnly": true
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
+                "schema": { "type": "string" }
+              },
+              "ETag": {
+                "description": "Validator for the finite representation; If-None-Match may return304 after normal access checks.",
+                "schema": { "type": "string" }
+              },
+              "Content-Encoding": {
+                "description": "Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions.",
+                "schema": { "type": "string", "enum": ["br", "gzip"] }
+              },
+              "X-Hommik-Cache": {
+                "description": "Optional backend read-snapshot diagnostic.",
+                "schema": { "type": "string", "enum": ["HIT", "MISS"] }
+              },
+              "X-Hommik-Now": {
+                "description": "Normalized accepted mock business clock; absent in real mode, production or without the header.",
+                "schema": { "type": "string", "format": "date-time" }
+              },
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" },
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified. Reuse the retained representation; authentication/scope checks still apply.",
+            "headers": {
+              "ETag": { "schema": { "type": "string" } },
+              "Cache-Control": { "schema": { "type": "string" } },
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            },
+            "x-hommik-example": { "status": 304, "body": null }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          }
+        },
+        "operationId": "getApiV1MeClockSettings",
+        "x-hommik-development": {
+          "operation": "GET /api/v1/me/clock-settings",
+          "scenarios": ["slow"],
+          "emptyFields": [],
+          "unchangedReason": null
+        }
+      },
+      "put": {
+        "summary": "PUT /me/clock-settings",
+        "tags": ["me"],
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "style": { "type": "string", "enum": ["splitflap", "digital", "analog"] },
+                  "showSeconds": { "type": "boolean" },
+                  "showWeekNumber": { "type": "boolean" },
+                  "showDate": { "type": "boolean" },
+                  "hourFormat": { "type": "string", "enum": ["24h", "12h"] },
+                  "secondaryTimezones": {
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    }
+                  },
+                  "nightClockOnly": { "type": "boolean" }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "style": "splitflap",
+                "showSeconds": false,
+                "showWeekNumber": true,
+                "showDate": true,
+                "hourFormat": "24h",
+                "secondaryTimezones": ["Europe/London"],
+                "nightClockOnly": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "style": { "type": "string", "enum": ["splitflap", "digital", "analog"] },
+                    "showSeconds": { "type": "boolean" },
+                    "showWeekNumber": { "type": "boolean" },
+                    "showDate": { "type": "boolean" },
+                    "hourFormat": { "type": "string", "enum": ["24h", "12h"] },
+                    "secondaryTimezones": {
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                      }
+                    },
+                    "nightClockOnly": { "type": "boolean" }
+                  },
+                  "required": [
+                    "style",
+                    "showSeconds",
+                    "showWeekNumber",
+                    "showDate",
+                    "hourFormat",
+                    "secondaryTimezones",
+                    "nightClockOnly"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "style": "splitflap",
+                  "showSeconds": false,
+                  "showWeekNumber": true,
+                  "showDate": true,
+                  "hourFormat": "24h",
+                  "secondaryTimezones": ["Europe/London"],
+                  "nightClockOnly": true
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "style": { "type": "string", "enum": ["splitflap", "digital", "analog"] },
+                        "showSeconds": { "type": "boolean" },
+                        "showWeekNumber": { "type": "boolean" },
+                        "showDate": { "type": "boolean" },
+                        "hourFormat": { "type": "string", "enum": ["24h", "12h"] },
+                        "secondaryTimezones": {
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100,
+                            "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                          }
+                        },
+                        "nightClockOnly": { "type": "boolean" }
+                      },
+                      "required": [
+                        "style",
+                        "showSeconds",
+                        "showWeekNumber",
+                        "showDate",
+                        "hourFormat",
+                        "secondaryTimezones",
+                        "nightClockOnly"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "style": "splitflap",
+                    "showSeconds": false,
+                    "showWeekNumber": true,
+                    "showDate": true,
+                    "hourFormat": "24h",
+                    "secondaryTimezones": ["Europe/London"],
+                    "nightClockOnly": true
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "putApiV1MeClockSettings",
+        "x-hommik-development": {
+          "operation": "PUT /api/v1/me/clock-settings",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "Edits are saved to the authenticated account."
+        }
+      }
+    },
     "/api/v1/devices/register": {
       "post": {
         "summary": "POST /devices/register",
@@ -218008,6 +220096,17 @@
                                     { "type": "string", "maxLength": 1000 },
                                     { "type": "null" }
                                   ]
+                                },
+                                "timeSynced": { "type": "boolean" },
+                                "clockOffsetMs": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -218144,7 +220243,8 @@
                             "updatedAt"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "clockNeedsAttention": { "type": "boolean" }
                       },
                       "required": [
                         "id",
@@ -218299,6 +220399,17 @@
                                     "lastError": {
                                       "anyOf": [
                                         { "type": "string", "maxLength": 1000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "timeSynced": { "type": "boolean" },
+                                    "clockOffsetMs": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
                                         { "type": "null" }
                                       ]
                                     }
@@ -218476,7 +220587,8 @@
                                 "updatedAt"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "clockNeedsAttention": { "type": "boolean" }
                           },
                           "required": [
                             "id",
@@ -218957,6 +221069,17 @@
                                     { "type": "string", "maxLength": 1000 },
                                     { "type": "null" }
                                   ]
+                                },
+                                "timeSynced": { "type": "boolean" },
+                                "clockOffsetMs": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -219093,7 +221216,8 @@
                             "updatedAt"
                           ],
                           "additionalProperties": false
-                        }
+                        },
+                        "clockNeedsAttention": { "type": "boolean" }
                       },
                       "required": [
                         "id",
@@ -219262,6 +221386,17 @@
                                     "lastError": {
                                       "anyOf": [
                                         { "type": "string", "maxLength": 1000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "timeSynced": { "type": "boolean" },
+                                    "clockOffsetMs": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
                                         { "type": "null" }
                                       ]
                                     }
@@ -219439,7 +221574,8 @@
                                 "updatedAt"
                               ],
                               "additionalProperties": false
-                            }
+                            },
+                            "clockNeedsAttention": { "type": "boolean" }
                           },
                           "required": [
                             "id",
@@ -220302,6 +222438,17 @@
                                       { "type": "string", "maxLength": 1000 },
                                       { "type": "null" }
                                     ]
+                                  },
+                                  "timeSynced": { "type": "boolean" },
+                                  "clockOffsetMs": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      { "type": "null" }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -220449,7 +222596,8 @@
                               "updatedAt"
                             ],
                             "additionalProperties": false
-                          }
+                          },
+                          "clockNeedsAttention": { "type": "boolean" }
                         },
                         "required": [
                           "id",
@@ -220596,6 +222744,17 @@
                                       "lastError": {
                                         "anyOf": [
                                           { "type": "string", "maxLength": 1000 },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "timeSynced": { "type": "boolean" },
+                                      "clockOffsetMs": {
+                                        "anyOf": [
+                                          {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
                                           { "type": "null" }
                                         ]
                                       }
@@ -220779,7 +222938,8 @@
                                   "updatedAt"
                                 ],
                                 "additionalProperties": false
-                              }
+                              },
+                              "clockNeedsAttention": { "type": "boolean" }
                             },
                             "required": [
                               "id",
@@ -226401,6 +228561,138 @@
                       "type": "string",
                       "format": "date-time",
                       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "clock": {
+                      "type": "object",
+                      "properties": {
+                        "timezone": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                        },
+                        "date": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "dateEt": { "type": "string" },
+                        "namedays": { "type": "array", "items": { "type": "string" } },
+                        "isoWeek": { "type": "integer", "minimum": 1, "maximum": 53 },
+                        "isoWeekYear": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "sunrise": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "sunset": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "holiday": { "type": ["string", "null"] },
+                        "nextCalendarEvent": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "title": { "type": "string" },
+                                "from": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                "status": { "type": "string", "enum": ["upcoming", "ongoing"] },
+                                "minutes": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": ["title", "from", "to", "status", "minutes"],
+                              "additionalProperties": false
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "settings": {
+                          "type": "object",
+                          "properties": {
+                            "style": {
+                              "type": "string",
+                              "enum": ["splitflap", "digital", "analog"]
+                            },
+                            "showSeconds": { "type": "boolean" },
+                            "showWeekNumber": { "type": "boolean" },
+                            "showDate": { "type": "boolean" },
+                            "hourFormat": { "type": "string", "enum": ["24h", "12h"] },
+                            "secondaryTimezones": {
+                              "maxItems": 2,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100,
+                                "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                              }
+                            },
+                            "nightClockOnly": { "type": "boolean" }
+                          },
+                          "required": [
+                            "style",
+                            "showSeconds",
+                            "showWeekNumber",
+                            "showDate",
+                            "hourFormat",
+                            "secondaryTimezones",
+                            "nightClockOnly"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "timezone",
+                        "date",
+                        "dateEt",
+                        "namedays",
+                        "isoWeek",
+                        "isoWeekYear",
+                        "sunrise",
+                        "sunset",
+                        "holiday",
+                        "nextCalendarEvent",
+                        "settings"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "clockCorrectionMs": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        { "type": "null" }
+                      ]
                     },
                     "available": { "type": "boolean" },
                     "updatedAt": {
@@ -234902,6 +237194,178 @@
                             }
                           ]
                         },
+                        "clock": {
+                          "type": "object",
+                          "properties": {
+                            "timezone": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100,
+                              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                            },
+                            "date": {
+                              "allOf": [
+                                { "type": "string" },
+                                {
+                                  "type": "string",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                },
+                                {
+                                  "type": "string",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                }
+                              ]
+                            },
+                            "dateEt": { "type": "string" },
+                            "namedays": { "type": "array", "items": { "type": "string" } },
+                            "isoWeek": { "type": "integer", "minimum": 1, "maximum": 53 },
+                            "isoWeekYear": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "sunrise": {
+                              "anyOf": [
+                                {
+                                  "allOf": [
+                                    { "type": "string" },
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  ]
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "sunset": {
+                              "anyOf": [
+                                {
+                                  "allOf": [
+                                    { "type": "string" },
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  ]
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "holiday": { "type": ["string", "null"] },
+                            "nextCalendarEvent": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": { "type": "string" },
+                                    "from": {
+                                      "allOf": [
+                                        { "type": "string" },
+                                        {
+                                          "type": "string",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        {
+                                          "type": "string",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        }
+                                      ]
+                                    },
+                                    "to": {
+                                      "allOf": [
+                                        { "type": "string" },
+                                        {
+                                          "type": "string",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        },
+                                        {
+                                          "type": "string",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                        }
+                                      ]
+                                    },
+                                    "status": { "type": "string", "enum": ["upcoming", "ongoing"] },
+                                    "minutes": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": ["title", "from", "to", "status", "minutes"],
+                                  "additionalProperties": false
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "settings": {
+                              "type": "object",
+                              "properties": {
+                                "style": {
+                                  "type": "string",
+                                  "enum": ["splitflap", "digital", "analog"]
+                                },
+                                "showSeconds": { "type": "boolean" },
+                                "showWeekNumber": { "type": "boolean" },
+                                "showDate": { "type": "boolean" },
+                                "hourFormat": { "type": "string", "enum": ["24h", "12h"] },
+                                "secondaryTimezones": {
+                                  "maxItems": 2,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100,
+                                    "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                                  }
+                                },
+                                "nightClockOnly": { "type": "boolean" }
+                              },
+                              "required": [
+                                "style",
+                                "showSeconds",
+                                "showWeekNumber",
+                                "showDate",
+                                "hourFormat",
+                                "secondaryTimezones",
+                                "nightClockOnly"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "timezone",
+                            "date",
+                            "dateEt",
+                            "namedays",
+                            "isoWeek",
+                            "isoWeekYear",
+                            "sunrise",
+                            "sunset",
+                            "holiday",
+                            "nextCalendarEvent",
+                            "settings"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "clockCorrectionMs": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            { "type": "null" }
+                          ]
+                        },
                         "available": { "type": "boolean" },
                         "updatedAt": {
                           "allOf": [
@@ -235012,6 +237476,11 @@
               }
             },
             "headers": {
+              "X-Server-Time-Ms": {
+                "description": "Current server UTC epoch milliseconds.",
+                "schema": { "type": "integer", "minimum": 0 },
+                "example": 1796749200000
+              },
               "Cache-Control": {
                 "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
                 "schema": { "type": "string" }
@@ -236024,6 +238493,17 @@
                   },
                   "lastError": {
                     "anyOf": [{ "type": "string", "maxLength": 1000 }, { "type": "null" }]
+                  },
+                  "timeSynced": { "type": "boolean" },
+                  "clockOffsetMs": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      { "type": "null" }
+                    ]
                   }
                 },
                 "required": [
@@ -236241,6 +238721,11 @@
               }
             },
             "headers": {
+              "X-Server-Time-Ms": {
+                "description": "Current server UTC epoch milliseconds.",
+                "schema": { "type": "integer", "minimum": 0 },
+                "example": 1796749200000
+              },
               "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
             }
           },
@@ -236655,6 +239140,17 @@
                                       { "type": "string", "maxLength": 1000 },
                                       { "type": "null" }
                                     ]
+                                  },
+                                  "timeSynced": { "type": "boolean" },
+                                  "clockOffsetMs": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      { "type": "null" }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -236802,7 +239298,8 @@
                               "updatedAt"
                             ],
                             "additionalProperties": false
-                          }
+                          },
+                          "clockNeedsAttention": { "type": "boolean" }
                         },
                         "required": [
                           "id",
@@ -236952,6 +239449,17 @@
                                       "lastError": {
                                         "anyOf": [
                                           { "type": "string", "maxLength": 1000 },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "timeSynced": { "type": "boolean" },
+                                      "clockOffsetMs": {
+                                        "anyOf": [
+                                          {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
                                           { "type": "null" }
                                         ]
                                       }
@@ -237135,7 +239643,8 @@
                                   "updatedAt"
                                 ],
                                 "additionalProperties": false
-                              }
+                              },
+                              "clockNeedsAttention": { "type": "boolean" }
                             },
                             "required": [
                               "id",

@@ -58,6 +58,7 @@ import { v7Endpoints } from './v7-schemas.js';
 import { phoneSetupEndpoints } from './phone-setup.js';
 import { remoteEndpoints } from './remote-display.js';
 import { displayCommandEndpoints } from './display-commands.js';
+import { clockEndpoints } from './clock.js';
 import { v8Operations } from './v8-operations.js';
 import { homeEndpoints } from './v8-home.js';
 import { householdEndpoints } from './v8-household.js';
@@ -369,6 +370,7 @@ export const endpoints: Endpoint[] = [
   ...phoneSetupEndpoints,
   ...remoteEndpoints,
   ...displayCommandEndpoints,
+  ...clockEndpoints,
   ...v7Endpoints,
   ...v6Endpoints,
   ...v5Endpoints,

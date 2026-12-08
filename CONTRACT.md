@@ -1,5 +1,19 @@
 # Hommik API contract v38
 
+## Clock (v42)
+
+| Method and path | Request | Success |
+|---|---|---|
+| GET `/time` | Optional `timezone` IANA name, default `Europe/Tallinn` | `{ serverTime: ISO8601, unixMs: integer, timezone, utcOffsetMinutes: integer, isDst: boolean, nextDstChange: ISO8601|null }` |
+| GET `/me/clock-settings` | Signed-in account | `ClockSettings` |
+| PUT `/me/clock-settings` | Signed-in account, partial `ClockSettings` | `ClockSettings` |
+
+`ClockSettings = { style: "splitflap"|"digital"|"analog", showSeconds: boolean, showWeekNumber: boolean, showDate: boolean, hourFormat: "24h"|"12h", secondaryTimezones: string[], nightClockOnly: boolean }`. The default is split-flap, 24-hour time, date and ISO week shown, seconds hidden, no secondary zones and ordinary night mode. At most two distinct IANA secondary timezones are accepted. A 12-hour setting requires English.
+
+`GET /screen`, `GET /devices/:id/feed` and `POST /devices/:id/heartbeat` include `X-Server-Time-Ms` with real UTC epoch milliseconds. The heartbeat accepts optional `timeSynced: boolean` and `clockOffsetMs: integer|null`. Positive offset means the device is ahead of the server. Admin device records include `clockNeedsAttention: true` when the last measured absolute error exceeds 30 seconds. The feed includes `clockCorrectionMs`, the negative of that offset for flagged devices and `null` otherwise. It is a display correction.
+
+The screen header and device feed carry `clock: { timezone, date: YYYY-MM-DD, dateEt, namedays: string[], isoWeek: integer, isoWeekYear: integer, sunrise: ISO8601|null, sunset: ISO8601|null, holiday: string|null, nextCalendarEvent: { title, from, to, status: "upcoming"|"ongoing", minutes: integer }|null, settings: ClockSettings }`. These are additive fields for older display builds. The Pi sets its local `timeSynced` status after checking its time service. The wall clock stays hidden until that flag is true. [Clock examples](backend/src/mocks/data/v42-clock.json).
+
 ## Phone setup on the Pi
 
 ### Display commands and rotation trial (v41)

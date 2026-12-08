@@ -15,6 +15,7 @@ import screenFixture from '../mocks/data/v38-screen.json' with { type: 'json' };
 import phoneSetupFixture from '../mocks/data/v39-phone-setup.json' with { type: 'json' };
 import remoteFixture from '../mocks/data/v40-remote-display.json' with { type: 'json' };
 import commandFixture from '../mocks/data/v41-display-commands.json' with { type: 'json' };
+import clockFixture from '../mocks/data/v42-clock.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -26,6 +27,9 @@ export const apiExamples: {
   ...fixture,
   responses: {
     ...fixture.responses,
+    'GET /time': clockFixture.time,
+    'GET /me/clock-settings': clockFixture.settings,
+    'PUT /me/clock-settings': clockFixture.settings,
     'POST /devices/:id/setup-session': phoneSetupFixture.session,
     'GET /setup/:token': phoneSetupFixture.available,
     'POST /setup/by-code': phoneSetupFixture.available,
@@ -77,6 +81,8 @@ export const apiExamples: {
   },
   requests: {
     ...fixture.requests,
+    'GET /time': { query: { timezone: clockFixture.time.timezone } },
+    'PUT /me/clock-settings': { body: clockFixture.settings },
     'POST /devices/:id/setup-session': { body: phoneSetupFixture.issue },
     'GET /setup/:token': { params: { token: 'FEU-HuzmiTHI6pqJYoqArw' } },
     'POST /setup/by-code': { body: { shortCode: phoneSetupFixture.session.shortCode } },

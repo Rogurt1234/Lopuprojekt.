@@ -633,6 +633,10 @@
     }
   },
   "excluded": {
+    "GET /me/clock-settings": {
+      "fields": ["secondaryTimezones"],
+      "reason": "The clock has at most two secondary timezones."
+    },
     "GET /remote/:deviceId": {
       "fields": ["nowShowing", "attention"],
       "reason": "The remote snapshot contains at most five recent scenes and ten attention items."

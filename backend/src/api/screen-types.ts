@@ -9,6 +9,7 @@ import { weatherDataSchema } from '../services/weather.js';
 import { quoteSchema } from '../services/markets.js';
 import { transportDeparturesSchema } from './transport-types.js';
 import { serverErrorCodeSchema } from './conventions/error-catalog.js';
+import { clockContext } from './clock.js';
 export const screenLayoutSchema = z.enum(['desktop', 'portrait', 'landscape', 'mobile']);
 export const screenQuerySchema = o({ layout: screenLayoutSchema.default('desktop') });
 const meta = { updatedAt: t, stale: z.boolean() },
@@ -31,6 +32,7 @@ export const screenHeaderSchema = o({
   city,
   language: z.enum(['et', 'en']),
   namedays: z.array(s),
+  clock: clockContext.optional(),
 });
 export const screenWeatherSchema = o({
   city,

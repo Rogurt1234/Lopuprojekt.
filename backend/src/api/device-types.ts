@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
+import { clockContext } from './clock.js';
 export const sceneTypes = [
   'news',
   'weather',
@@ -87,6 +88,8 @@ export const deviceHealthSchema = o({
   wifiSignalDbm: z.number().min(-150).max(0).nullable(),
   currentScene: z.string().max(200).nullable(),
   lastError: z.string().max(1000).nullable(),
+  timeSynced: z.boolean().optional(),
+  clockOffsetMs: z.number().int().safe().nullable().optional(),
 });
 export const deviceSchema = o({
   id: z.string(),
@@ -99,6 +102,7 @@ export const deviceSchema = o({
   offline: z.boolean(),
   health: deviceHealthSchema.nullable(),
   displaySettings: displaySettingsSchema,
+  clockNeedsAttention: z.boolean().optional(),
 });
 const sceneData = new Map<string, z.ZodType>();
 export const configureSceneSchemas = (schemas: Record<string, z.ZodType>) => {
@@ -155,6 +159,8 @@ export const deviceFeedSchema = o({
   generatedAt: t,
   validUntil: t,
   ownerLeaseExpiresAt: t,
+  clock: clockContext.optional(),
+  clockCorrectionMs: z.number().int().safe().nullable().optional(),
   available: z.boolean(),
   updatedAt: t,
   stale: z.boolean(),

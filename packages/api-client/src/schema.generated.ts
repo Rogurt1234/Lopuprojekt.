@@ -3657,6 +3657,24 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/me/clock-settings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /me/clock-settings */
+    get: operations['getApiV1MeClockSettings'];
+    /** PUT /me/clock-settings */
+    put: operations['putApiV1MeClockSettings'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/me/devices': {
     parameters: {
       query?: never;
@@ -5308,6 +5326,23 @@ export interface paths {
     };
     /** GET /stream */
     get: operations['getApiV1Stream'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/time': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /time */
+    get: operations['getApiV1Time'];
     put?: never;
     post?: never;
     delete?: never;
@@ -14720,6 +14755,7 @@ export interface operations {
         content: {
           'application/json': {
             devices: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -14776,11 +14812,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -14801,6 +14839,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               items: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -14855,11 +14894,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -15265,6 +15306,7 @@ export interface operations {
         content: {
           'application/json': {
             device: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -15321,11 +15363,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -15357,6 +15401,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               device: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -15411,11 +15456,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -52520,11 +52567,50 @@ export interface operations {
             | 'offline-device'
             | 'subscription-lapsed'
             | 'night-mode';
+          /**
+           * @description Current server UTC epoch milliseconds.
+           * @example 1796749200000
+           */
+          'X-Server-Time-Ms'?: number;
           [name: string]: unknown;
         };
         content: {
           'application/json': {
             available: boolean;
+            clock?: {
+              /** Format: date */
+              date: string;
+              dateEt: string;
+              holiday: string | null;
+              isoWeek: number;
+              isoWeekYear: number;
+              namedays: string[];
+              nextCalendarEvent: {
+                /** Format: date-time */
+                from: string;
+                minutes: number;
+                /** @enum {string} */
+                status: 'upcoming' | 'ongoing';
+                title: string;
+                /** Format: date-time */
+                to: string;
+              } | null;
+              settings: {
+                /** @enum {string} */
+                hourFormat: '24h' | '12h';
+                nightClockOnly: boolean;
+                secondaryTimezones: string[];
+                showDate: boolean;
+                showSeconds: boolean;
+                showWeekNumber: boolean;
+                /** @enum {string} */
+                style: 'splitflap' | 'digital' | 'analog';
+              };
+              sunrise: string | null;
+              sunset: string | null;
+              timezone: string;
+            };
+            clockCorrectionMs?: number | null;
             deviceId: string;
             displaySettings: {
               burnInProtection: boolean;
@@ -53695,6 +53781,37 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               available: boolean;
+              clock?: {
+                date: string;
+                dateEt: string;
+                holiday: string | null;
+                isoWeek: number;
+                isoWeekYear: number;
+                namedays: string[];
+                nextCalendarEvent: {
+                  from: string;
+                  minutes: number;
+                  /** @enum {string} */
+                  status: 'upcoming' | 'ongoing';
+                  title: string;
+                  to: string;
+                } | null;
+                settings: {
+                  /** @enum {string} */
+                  hourFormat: '24h' | '12h';
+                  nightClockOnly: boolean;
+                  secondaryTimezones: string[];
+                  showDate: boolean;
+                  showSeconds: boolean;
+                  showWeekNumber: boolean;
+                  /** @enum {string} */
+                  style: 'splitflap' | 'digital' | 'analog';
+                };
+                sunrise: string | null;
+                sunset: string | null;
+                timezone: string;
+              };
+              clockCorrectionMs?: number | null;
               deviceId: string;
               displaySettings: {
                 burnInProtection: boolean;
@@ -56909,11 +57026,13 @@ export interface operations {
         'application/json': {
           agentVersion?: string;
           appVersion: string;
+          clockOffsetMs?: number | null;
           cpuTempC: number | null;
           currentScene: string | null;
           freeDiskBytes: number | null;
           lastError: string | null;
           osVersion: string;
+          timeSynced?: boolean;
           uptimeSec: number;
           wifiSignalDbm: number | null;
         };
@@ -56925,6 +57044,11 @@ export interface operations {
         headers: {
           /** @example Accept, Accept-Language */
           Vary?: string;
+          /**
+           * @description Current server UTC epoch milliseconds.
+           * @example 1796749200000
+           */
+          'X-Server-Time-Ms'?: number;
           [name: string]: unknown;
         };
         content: {
@@ -62600,6 +62724,7 @@ export interface operations {
         content: {
           'application/json': {
             device: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -62656,11 +62781,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -62680,6 +62807,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               device: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -62734,11 +62862,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -64052,6 +64182,7 @@ export interface operations {
         content: {
           'application/json': {
             device: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -64108,11 +64239,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -64128,6 +64261,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               device: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -64182,11 +64316,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -99049,6 +99185,612 @@ export interface operations {
       };
     };
   };
+  getApiV1MeClockSettings: {
+    parameters: {
+      query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+        /** @description Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative. */
+        'X-Hommik-Scenario'?:
+          | 'empty'
+          | 'stale'
+          | 'error-upstream'
+          | 'error-not-configured'
+          | 'slow'
+          | 'breaking-news'
+          | 'negative-prices'
+          | 'no-tomorrow-prices'
+          | 'offline-device'
+          | 'subscription-lapsed'
+          | 'night-mode';
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            hourFormat: '24h' | '12h';
+            nightClockOnly: boolean;
+            secondaryTimezones: string[];
+            showDate: boolean;
+            showSeconds: boolean;
+            showWeekNumber: boolean;
+            /** @enum {string} */
+            style: 'splitflap' | 'digital' | 'analog';
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              /** @enum {string} */
+              hourFormat: '24h' | '12h';
+              nightClockOnly: boolean;
+              secondaryTimezones: string[];
+              showDate: boolean;
+              showSeconds: boolean;
+              showWeekNumber: boolean;
+              /** @enum {string} */
+              style: 'splitflap' | 'digital' | 'analog';
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          /** @description Accepted development selection; conditional applicability is declared by x-hommik-development. */
+          'X-Hommik-Scenario'?:
+            | 'empty'
+            | 'stale'
+            | 'error-upstream'
+            | 'error-not-configured'
+            | 'slow'
+            | 'breaking-news'
+            | 'negative-prices'
+            | 'no-tomorrow-prices'
+            | 'offline-device'
+            | 'subscription-lapsed'
+            | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  putApiV1MeClockSettings: {
+    parameters: {
+      query?: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          hourFormat?: '24h' | '12h';
+          nightClockOnly?: boolean;
+          secondaryTimezones?: string[];
+          showDate?: boolean;
+          showSeconds?: boolean;
+          showWeekNumber?: boolean;
+          /** @enum {string} */
+          style?: 'splitflap' | 'digital' | 'analog';
+        };
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @enum {string} */
+            hourFormat: '24h' | '12h';
+            nightClockOnly: boolean;
+            secondaryTimezones: string[];
+            showDate: boolean;
+            showSeconds: boolean;
+            showWeekNumber: boolean;
+            /** @enum {string} */
+            style: 'splitflap' | 'digital' | 'analog';
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              /** @enum {string} */
+              hourFormat: '24h' | '12h';
+              nightClockOnly: boolean;
+              secondaryTimezones: string[];
+              showDate: boolean;
+              showSeconds: boolean;
+              showWeekNumber: boolean;
+              /** @enum {string} */
+              style: 'splitflap' | 'digital' | 'analog';
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
   getApiV1MeDevices: {
     parameters: {
       query?: {
@@ -99124,6 +99866,7 @@ export interface operations {
         content: {
           'application/json': {
             devices: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -99180,11 +99923,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -99204,6 +99949,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               items: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -99258,11 +100004,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -99673,6 +100421,7 @@ export interface operations {
         content: {
           'application/json': {
             device: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -99729,11 +100478,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -99845,6 +100596,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               device: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -99899,11 +100651,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -100575,6 +101329,7 @@ export interface operations {
         content: {
           'application/json': {
             device: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -100631,11 +101386,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -100660,6 +101417,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               device: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -100714,11 +101472,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -141619,6 +142379,11 @@ export interface operations {
             | 'offline-device'
             | 'subscription-lapsed'
             | 'night-mode';
+          /**
+           * @description Current server UTC epoch milliseconds.
+           * @example 1796749200000
+           */
+          'X-Server-Time-Ms'?: number;
           [name: string]: unknown;
         };
         content: {
@@ -142360,6 +143125,39 @@ export interface operations {
                         lat: number;
                         lon: number;
                         name: string;
+                      };
+                      clock?: {
+                        /** Format: date */
+                        date: string;
+                        dateEt: string;
+                        holiday: string | null;
+                        isoWeek: number;
+                        isoWeekYear: number;
+                        namedays: string[];
+                        nextCalendarEvent: {
+                          /** Format: date-time */
+                          from: string;
+                          minutes: number;
+                          /** @enum {string} */
+                          status: 'upcoming' | 'ongoing';
+                          title: string;
+                          /** Format: date-time */
+                          to: string;
+                        } | null;
+                        settings: {
+                          /** @enum {string} */
+                          hourFormat: '24h' | '12h';
+                          nightClockOnly: boolean;
+                          secondaryTimezones: string[];
+                          showDate: boolean;
+                          showSeconds: boolean;
+                          showWeekNumber: boolean;
+                          /** @enum {string} */
+                          style: 'splitflap' | 'digital' | 'analog';
+                        };
+                        sunrise: string | null;
+                        sunset: string | null;
+                        timezone: string;
                       };
                       /** Format: date */
                       date: string;
@@ -145889,6 +146687,36 @@ export interface operations {
                           lat: number;
                           lon: number;
                           name: string;
+                        };
+                        clock?: {
+                          date: string;
+                          dateEt: string;
+                          holiday: string | null;
+                          isoWeek: number;
+                          isoWeekYear: number;
+                          namedays: string[];
+                          nextCalendarEvent: {
+                            from: string;
+                            minutes: number;
+                            /** @enum {string} */
+                            status: 'upcoming' | 'ongoing';
+                            title: string;
+                            to: string;
+                          } | null;
+                          settings: {
+                            /** @enum {string} */
+                            hourFormat: '24h' | '12h';
+                            nightClockOnly: boolean;
+                            secondaryTimezones: string[];
+                            showDate: boolean;
+                            showSeconds: boolean;
+                            showWeekNumber: boolean;
+                            /** @enum {string} */
+                            style: 'splitflap' | 'digital' | 'analog';
+                          };
+                          sunrise: string | null;
+                          sunset: string | null;
+                          timezone: string;
                         };
                         date: string;
                         displayName: string;
@@ -151127,6 +151955,7 @@ export interface operations {
         content: {
           'application/json': {
             device: {
+              clockNeedsAttention?: boolean;
               /** Format: date-time */
               createdAt: string;
               displaySettings: {
@@ -151183,11 +152012,13 @@ export interface operations {
               health: {
                 agentVersion?: string;
                 appVersion: string;
+                clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
+                timeSynced?: boolean;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -151203,6 +152034,7 @@ export interface operations {
           'application/vnd.hommik.v2+json': {
             data: {
               device: {
+                clockNeedsAttention?: boolean;
                 createdAt: string & (unknown & unknown);
                 displaySettings: {
                   burnInProtection: boolean;
@@ -151257,11 +152089,13 @@ export interface operations {
                 health: {
                   agentVersion?: string;
                   appVersion: string;
+                  clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
+                  timeSynced?: boolean;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -153697,6 +154531,215 @@ export interface operations {
             | 'offline-device'
             | 'subscription-lapsed'
             | 'night-mode';
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1Time: {
+    parameters: {
+      query: {
+        /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
+        lang?: 'et' | 'en';
+        /** @example Europe/Tallinn */
+        timezone: string;
+        /**
+         * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
+         * @example Europe/Tallinn
+         */
+        tz?: string;
+      };
+      header?: {
+        /** @description Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation. */
+        'If-None-Match'?: string;
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @example Accept, Accept-Language */
+          Vary?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            isDst: boolean;
+            nextDstChange: string | null;
+            /** Format: date-time */
+            serverTime: string;
+            timezone: string;
+            unixMs: number;
+            utcOffsetMinutes: number;
+          };
+          'application/vnd.hommik.v2+json': {
+            data: {
+              isDst: boolean;
+              nextDstChange: (string & (unknown & unknown)) | null;
+              serverTime: string & (unknown & unknown);
+              timezone: string;
+              unixMs: number;
+              utcOffsetMinutes: number;
+            };
+            /** @enum {string} */
+            locale: 'et' | 'en';
+            source: {
+              id: string;
+              observedAt: string | null;
+              /** @enum {string} */
+              type: 'derived' | 'mock';
+            };
+            stale: boolean;
+            timezone: string;
+            /** Format: date-time */
+            updatedAt: string;
+          };
+        };
+      };
+      /** @description Not modified. Reuse the retained representation; authentication/scope checks still apply. */
+      304: {
+        headers: {
+          'Cache-Control'?: string;
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
           [name: string]: unknown;
         };
         content: {

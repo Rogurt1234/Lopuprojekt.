@@ -146,6 +146,18 @@ export function createOpenApiDocument(
       responses: Record<string, unknown>;
     };
     if (endpoint.admin) operation.description = 'Requires an administrator session.';
+    if (['/screen', '/devices/:id/feed', '/devices/:id/heartbeat'].includes(endpoint.path)) {
+      operation.responses['200'] = {
+        ...(operation.responses['200'] as object),
+        headers: {
+          'X-Server-Time-Ms': {
+            description: 'Current server UTC epoch milliseconds.',
+            schema: { type: 'integer', minimum: 0 },
+            example: 1796749200000,
+          },
+        },
+      };
+    }
     if (endpoint.path === '/capabilities') {
       const success = operation.responses['200'] as object;
       operation.responses['200'] = {
@@ -366,7 +378,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '41.0.0' },
+    info: { title: 'Hommik API', version: '42.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

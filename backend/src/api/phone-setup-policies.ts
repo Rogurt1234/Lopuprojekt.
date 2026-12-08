@@ -37,3 +37,24 @@ export const remoteDisplayPolicies = [
     unchangedReason: 'Remote credentials, permissions and mutations use real session state.',
   })),
 ];
+
+export const clockPolicies = [
+  {
+    operation: 'GET /api/v1/time',
+    scenarios: [],
+    emptyFields: [],
+    unchangedReason: 'The time synchronization probe always returns the real server clock.',
+  },
+  {
+    operation: 'GET /api/v1/me/clock-settings',
+    scenarios: ['slow'],
+    emptyFields: [],
+    unchangedReason: null,
+  },
+  {
+    operation: 'PUT /api/v1/me/clock-settings',
+    scenarios: [],
+    emptyFields: [],
+    unchangedReason: 'Edits are saved to the authenticated account.',
+  },
+];

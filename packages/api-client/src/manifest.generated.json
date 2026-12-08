@@ -1,6 +1,6 @@
 {
-  "version": "41.0.0",
-  "schemaSha256": "f0ef7431cb45010e0bcf82efaef8dde4e673cc4393bdebe957c75b9c45b3bd25",
+  "version": "42.0.0",
+  "schemaSha256": "14c796af57245a443ac6bf9d637ac5f87935d0dee31f37662092cd4be4f08c04",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1417,6 +1417,15 @@
       "canonicalHook": "useGetApiV1MeCalendarsConnectionsV2"
     },
     {
+      "id": "getApiV1MeClockSettings",
+      "method": "get",
+      "path": "/api/v1/me/clock-settings",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeClockSettings",
+      "canonicalHook": "useGetApiV1MeClockSettingsV2"
+    },
+    {
       "id": "getApiV1MeDevices",
       "method": "get",
       "path": "/api/v1/me/devices",
@@ -1995,6 +2004,15 @@
       "required": false,
       "representation": "stream",
       "hook": "useGetApiV1Stream"
+    },
+    {
+      "id": "getApiV1Time",
+      "method": "get",
+      "path": "/api/v1/time",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1Time",
+      "canonicalHook": "useGetApiV1TimeV2"
     },
     {
       "id": "getApiV1TimelineSummary",
@@ -3224,6 +3242,15 @@
       "representation": "application/json",
       "hook": "usePutApiV1MeAnalyticsSettings",
       "canonicalHook": "usePutApiV1MeAnalyticsSettingsV2"
+    },
+    {
+      "id": "putApiV1MeClockSettings",
+      "method": "put",
+      "path": "/api/v1/me/clock-settings",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1MeClockSettings",
+      "canonicalHook": "usePutApiV1MeClockSettingsV2"
     },
     {
       "id": "putApiV1MeEmailSettings",

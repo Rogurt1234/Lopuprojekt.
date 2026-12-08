@@ -9163,6 +9163,74 @@ export function useGetApiV1MeCalendarsConnectionsV2<
   });
 }
 
+export function useGetApiV1MeClockSettings<Selected = api.GetApiV1MeClockSettingsResponse>(
+  request: api.GetApiV1MeClockSettingsRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeClockSettingsResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/clock-settings'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeClockSettings',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeClockSettings(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/me/clock-settings',
+      operationId: 'getApiV1MeClockSettings',
+    },
+  });
+}
+
+export function useGetApiV1MeClockSettingsV2<Selected = api.GetApiV1MeClockSettingsV2Response>(
+  request: api.GetApiV1MeClockSettingsV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeClockSettingsV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/clock-settings'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeClockSettingsV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeClockSettingsV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/me/clock-settings',
+      operationId: 'getApiV1MeClockSettingsV2',
+    },
+  });
+}
+
 export function useGetApiV1MeDevices<Selected = api.GetApiV1MeDevicesResponse>(
   request: api.GetApiV1MeDevicesRequest | typeof skipToken = {},
   options?: Omit<
@@ -13047,6 +13115,57 @@ export function useGetApiV1SignalsMacroV2<Selected = api.GetApiV1SignalsMacroV2R
 }
 
 export { useStream as useGetApiV1Stream } from './react-stream.js';
+
+export function useGetApiV1Time<Selected = api.GetApiV1TimeResponse>(
+  request: api.GetApiV1TimeRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1TimeResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/time'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1Time', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1Time(client, { ...request, signal: requestSignal(signal, request.signal) }),
+    meta: { hommik: true, path: '/api/v1/time', operationId: 'getApiV1Time' },
+  });
+}
+
+export function useGetApiV1TimeV2<Selected = api.GetApiV1TimeV2Response>(
+  request: api.GetApiV1TimeV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1TimeV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/time'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1TimeV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1TimeV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/time', operationId: 'getApiV1TimeV2' },
+  });
+}
 
 export function useGetApiV1TimelineSummary<Selected = api.GetApiV1TimelineSummaryResponse>(
   request: api.GetApiV1TimelineSummaryRequest | typeof skipToken = {},
@@ -20048,6 +20167,56 @@ export function usePutApiV1MeAnalyticsSettingsV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeAnalyticsSettingsV2'],
     mutationFn: (request) => api.putApiV1MeAnalyticsSettingsV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MeClockSettings(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeClockSettingsResponse,
+      HommikApiError,
+      api.PutApiV1MeClockSettingsRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeClockSettings'],
+    mutationFn: (request) => api.putApiV1MeClockSettings(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MeClockSettingsV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeClockSettingsV2Response,
+      HommikApiError,
+      api.PutApiV1MeClockSettingsV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeClockSettingsV2'],
+    mutationFn: (request) => api.putApiV1MeClockSettingsV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

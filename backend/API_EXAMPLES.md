@@ -1406,6 +1406,24 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST
 curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/api/v1/devices/ID/rotation/TRIAL_ID/ack'
 ```
 
+## GET /api/v1/time
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/time'
+```
+
+## GET /api/v1/me/clock-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/clock-settings'
+```
+
+## PUT /api/v1/me/clock-settings
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/me/clock-settings'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

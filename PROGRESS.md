@@ -31,6 +31,13 @@ includes the phone binding, credential exchange, QR whitelist and overlap,
 factory-reset confirmation and rotation API tests. Nineteen related agent tests
 passed. The device syntax checker accepted 79 files.
 
+Part 2 adds the public time probe, clock settings, the screen and feed clock
+context, Pi synchronization and drift reporting, and server-time headers. The
+core run passed 289 tests across 22 files in 88.58 seconds while the related
+screen suite was running independently. Fourteen related agent tests passed.
+The screen tests now explicitly enable markets because the workspace's new
+account defaults leave that panel off.
+
 ## Finalisation completed: Parts 1–3
 
 Final frozen source `3336bc9` passes the complete suites: SQLite10459 passed/

@@ -284,6 +284,7 @@ export class Backend extends EventEmitter {
     };
     const transient =
       scoped ||
+      target.pathname === "/api/v1/time" ||
       /\/devices\/[^/]+\/(?:remote-qr|now-showing)(?:\?|$)/.test(route) ||
       /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$)|analytics-settings(?:\?|$)|experiments(?:\/|\?|$)|releases(?:\/|\?|$))/.test(
         route,
@@ -364,6 +365,7 @@ export class Backend extends EventEmitter {
             ?.trim()
             .toLowerCase(),
           responseGeneration = response.headers.get("x-hommik-generation"),
+          serverTime = response.headers.get("x-server-time-ms"),
           replyHeaders = scoped
             ? {
                 "Content-Type":
@@ -380,6 +382,7 @@ export class Backend extends EventEmitter {
                   : {}),
               }
             : {};
+        if (/^\d{1,15}$/.test(serverTime ?? "")) replyHeaders["X-Server-Time-Ms"] = serverTime;
         let payload;
         try {
           payload = await responseJson(response);

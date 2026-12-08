@@ -5,7 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { authenticatedRequests } from './helpers/authenticated-requests.js';
 import { createApp } from '../src/app.js';
 import { db } from '../src/db/client.js';
-import { seed, SOURCES } from '../src/db/seed.js';
+import { DEFAULT_LAYOUT, seed, SOURCES } from '../src/db/seed.js';
 import { updatePreferences } from '../src/services/preferences.js';
 import * as newsService from '../src/services/news.js';
 import { loadFixtures } from '../src/mocks/fixtures.js';
@@ -37,7 +37,11 @@ beforeAll(async () => {
       orderBy: { id: 'asc' },
     })
   ).map((source) => source.id);
-  for (const id of [owner, second]) await updatePreferences(id, { news: { sources } });
+  for (const id of [owner, second])
+    await updatePreferences(id, {
+      news: { sources },
+      features: { enabled: [...new Set([...DEFAULT_LAYOUT, 'markets'])] },
+    });
 }, 60000);
 afterEach(async () => {
   await refreshScreenSnapshots();
@@ -55,15 +59,13 @@ it.each(['desktop', 'portrait', 'landscape', 'mobile'])(
   'serves a complete typed %s snapshot with compact indices',
   async (layout) => {
     const newsReads = vi.spyOn(newsService, 'getNews');
-    const value = screenSchema.parse(
-      (
-        await viewer(app)
-          .get('/api/v1/screen?layout=' + layout)
-          .expect(200)
-      ).body,
-    );
+    const response = await viewer(app).get('/api/v1/screen?layout=' + layout).expect(200);
+    expect(Number(response.headers['x-server-time-ms'])).toBeGreaterThan(0);
+    const value = screenSchema.parse(response.body);
     expect(value.layout).toBe(layout);
-    expect(value.sections.header.status).toBe('ok');
+    expect(value.sections.header).toMatchObject({
+      status: 'ok', data: { clock: { timezone: 'Europe/Tallinn', settings: { style: 'splitflap' } } },
+    });
     const maps = value.sections.heatmaps;
     if (maps.status !== 'ok' && maps.status !== 'stale') throw new Error(JSON.stringify(maps));
     expect(maps.data.items).toHaveLength(3);

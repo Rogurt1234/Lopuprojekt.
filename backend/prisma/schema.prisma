@@ -102,6 +102,7 @@ model FetchFailure {
 model User {
   deviceClaims DeviceClaimAudit[]
   deviceCommands DeviceAction[]
+  clockSetting UserClockSetting?
   questionnaire Questionnaire?
   loan LoanSettings?
   id           String   @id @default(cuid())
@@ -709,6 +710,12 @@ model Preferences {
   revision Int @default(0)
   user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
   city      City @relation(fields: [cityId], references: [id])
+}
+
+model UserClockSetting {
+  userId String @id
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  settings Json
 }
 
 model Article {

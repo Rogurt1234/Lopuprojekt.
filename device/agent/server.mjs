@@ -96,7 +96,11 @@ export async function createAgent(
           });
       }
       if (route === "/local/status" && req.method === "GET")
-        return json(res, 200, backend.status(await updater.status()));
+        return json(res, 200, {
+          ...backend.status(await updater.status()),
+          timeSynced: controller.timeSynced,
+          clockOffsetMs: controller.clockOffsetMs,
+        });
       if (route === "/local/setup/state" && req.method === "GET")
         return json(res, 200, provisioning.snapshot);
       if (route === "/local/setup/events" && req.method === "GET")
@@ -226,7 +230,7 @@ export async function createAgent(
                 pathIn,
               )) ||
             (req.method === "GET" &&
-              /^\/(weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[a-f0-9]{64}\.webp|narration\/audio\/[a-f0-9]{64}|stream)$/.test(
+              /^\/(time|screen|weather|electricity(?:\/window)?|markets|currency|nameday|calendar\/today|layers(?:\/[a-z-]+)?|presets|media\/[a-f0-9]{64}\.webp|narration\/audio\/[a-f0-9]{64}|stream)$/.test(
                 pathIn,
               ));
         if (!permitted)

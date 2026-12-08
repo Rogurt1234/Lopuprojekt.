@@ -43,6 +43,7 @@ import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { authenticateDevice } from './middleware/device.js';
 import { phoneSetupRouter } from './routes/phone-setup.js';
 import { remoteDisplayRouter } from './routes/remote-display.js';
+import { clockSettingsRouter, timeRouter } from './routes/clock.js';
 import swaggerUi from 'swagger-ui-express';
 import { contractMiddleware, openApiDocument, healthSchema } from './api/schemas.js';
 import { healthStatus } from './services/monitoring.js';
@@ -200,6 +201,7 @@ export function createApp() {
         'Cache-Control',
         'Content-Encoding',
         'X-Hommik-Cache',
+        'X-Server-Time-Ms',
       ],
     }),
   );
@@ -280,6 +282,8 @@ export function createApp() {
           ? 'no-store'
           : 'private, max-age=0, must-revalidate',
       );
+      if (req.path === '/screen' || /^\/devices\/[^/]+\/(?:feed|heartbeat)$/.test(req.path))
+        res.set('X-Server-Time-Ms', String(Date.now()));
       next();
     },
     protectOrigin,
@@ -289,7 +293,7 @@ export function createApp() {
         throw new AppError(401, 'AUTH_REQUIRED', 'Please sign in.');
       if (
         !lifecycle.ready &&
-        !['/layers', '/health', '/public/intro'].includes(req.path) &&
+        !['/layers', '/health', '/public/intro', '/time'].includes(req.path) &&
         !req.path.startsWith('/map/')
       ) {
         res.status(503).json({
@@ -400,6 +404,8 @@ export function createApp() {
   app.use('/api/v1', householdRouter);
   app.use('/api/v1', phoneSetupRouter);
   app.use('/api/v1', remoteDisplayRouter);
+  app.use('/api/v1', clockSettingsRouter);
+  app.use('/api/v1', timeRouter);
   app.use('/api/v1', v7Router);
   app.use('/api/v1', v6Router);
   app.use('/api/v1', v5Router);

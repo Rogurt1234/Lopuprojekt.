@@ -9,6 +9,7 @@ import { clearDirectory, readJson } from "./storage.mjs";
 import { deviceInfo, heartbeatHealth } from "./hardware.mjs";
 import { run } from "./commands.mjs";
 import { requestSetup, setupMetadata } from "./cloud-setup.mjs";
+import { measureClockOffset, systemTimeSynced } from "./clock.mjs";
 import { Diagnostics } from "./diagnostics.mjs";
 export class Controller {
   constructor(
@@ -51,6 +52,8 @@ export class Controller {
     this.metadata = null;
     this.actions = new Map();
     this.rotationTrial = null;
+    this.timeSynced = false;
+    this.clockOffsetMs = null;
     backend.on("settings", (settings) => {
       void this.applySettings(settings).catch(() => {});
     });
@@ -437,17 +440,21 @@ export class Controller {
       await this.syncClaimLink();
       if (this.clock() - this.lastHeartbeat >= 60000) {
         this.lastHeartbeat = this.clock();
+        const [health, timeSynced] = await Promise.all([
+          heartbeatHealth(this.config, this.state.value, this.run),
+          systemTimeSynced(this.run),
+        ]);
+        if (timeSynced && !this.timeSynced) this.clockOffsetMs = null;
+        this.timeSynced = timeSynced;
+        const sentAt = this.clock();
         const result = await this.backend.json(
           `/api/v1/devices/${this.state.value.deviceId}/heartbeat`,
           {
             method: "POST",
-            body: await heartbeatHealth(
-              this.config,
-              this.state.value,
-              this.run,
-            ),
+            body: { ...health, timeSynced, clockOffsetMs: this.clockOffsetMs },
           },
         );
+        this.clockOffsetMs = measureClockOffset(sentAt, this.clock(), result.serverTime);
         if (!result.paired) {
           this.provisioning.setPaired(false);
           await this.backend.cache.purge();

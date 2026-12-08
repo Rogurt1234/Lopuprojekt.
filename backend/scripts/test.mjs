@@ -15,6 +15,7 @@ const core = [
   'electricity.test.ts',
   'electricity-data.test.ts',
   'development-clock.test.ts',
+  'wall-clock.test.ts',
   'finalisation-accounts.test.ts',
   'finalisation-languages.test.ts',
   'reset-accounts.test.ts',

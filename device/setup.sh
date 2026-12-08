@@ -96,6 +96,7 @@ EOF
 node "$SCRIPT_DIR/scripts/initial-rotation.mjs" "$DATA_DIR/home/.config/labwc"
 chown -R hommik:hommik "$DATA_DIR/home"
 ln -sfn /usr/share/zoneinfo/Europe/Tallinn /etc/localtime
+timedatectl set-ntp true || printf '%s\n' 'Enable a time synchronization service before deploying the display.' >&2
 systemctl enable getty@tty1.service hommik-guard.service hommik-maintenance.service hommik-identity.service hommik-boot-track.service hommik-boot-stable.timer hommik-seal-root.service NetworkManager.service
 systemctl set-default multi-user.target
 systemctl disable display-manager.service 2>/dev/null || true

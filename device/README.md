@@ -65,6 +65,13 @@ The phone can rename a display, edit its playlist and rotate it independently. `
 
 ## Local configuration and API
 
+The agent reports `timeSynced` and `clockOffsetMs` through the authenticated
+`/local/status` object. The display waits for synchronization before showing
+the clock. With an RTC battery the initial clock can start closer to the
+network time. The agent checks systemd and falls back to chrony tracking.
+[timedatectl reference](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html)
+[chrony tracking reference](https://chrony-project.org/doc/latest/chronyc.html#tracking)
+
 `/var/lib/hommik/config.json` holds backendUrl, updateHosts, displayOutput, touchDevice, timezone, wifiInterface and the frontend directory. It contains no account password. Production backend/update URLs require HTTPS. A development exception allows explicit insecure loopback origins only. The update host allowlist must also be configured on the backend using DEVICE_RELEASE_HOSTS. The full request/response definitions are in [CONTRACT.md](../CONTRACT.md), including Wi-Fi, brightness, rotation, reset, heartbeat and OTA routes.
 
 NetworkManager credentials stay on the Pi. Connections use argument arrays and a short-lived 0600 passwd-file; passwords are absent from process arguments and logs. NetworkManager's persistent profiles are bind-mounted from the data partition, so Wi-Fi survives a reboot with overlay root. [nmcli activation and password files](https://networkmanager.dev/docs/api/latest/nmcli.html#connection).

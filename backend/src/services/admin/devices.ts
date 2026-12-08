@@ -7,15 +7,18 @@ import { deviceHealthSchema } from '../../api/device-types.js';
 import { resourceId } from '../../api/admin-types.js';
 import { AppError } from '../../lib/errors.js';
 import { metadata, pageRows } from './common.js';
+import { clockCorrection } from '../../lib/wall-clock.js';
 
 export function administrativeDevice(row: Device, actorId: string) {
   const dto = deviceDto({ ...row, health: null });
   const health = deviceHealthSchema.safeParse(row.health);
-  if (health.success)
+  if (health.success) {
     dto.health =
       row.ownerId === actorId
         ? health.data
         : { ...health.data, currentScene: null, lastError: null };
+    dto.clockNeedsAttention = clockCorrection(health.data.clockOffsetMs) !== null;
+  }
   return dto;
 }
 export function diagnosticAvailability(row: Device, ownerDisabled = false) {

@@ -3,6 +3,7 @@ import { db } from '../db/client.js';
 import { AppError } from '../lib/errors.js';
 import { screenQuerySchema } from '../api/screen-types.js';
 import { getScreen } from '../services/screen.js';
+import { buildClockContext } from '../services/wall-clock.js';
 export const screenRouter = Router({ caseSensitive: true });
 screenRouter.get('/screen', async (req, res) => {
   const { layout } = screenQuerySchema.parse(req.query),
@@ -20,14 +21,32 @@ screenRouter.get('/screen', async (req, res) => {
     deviceId: req.device?.id,
     generation: req.device?.generation,
   });
+  const current = req.device ? await db.device.findUnique({ where: { id: req.device.id } }) : null;
   if (req.device) {
-    const current = await db.device.findUnique({
-      where: { id: req.device.id },
-      select: { ownerId: true, generation: true },
-    });
     if (!current || current.ownerId !== ownerId || current.generation !== req.device.generation)
       throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
   }
+  const header = value.sections.header;
+  const clock =
+    header.status === 'ok' || header.status === 'stale'
+      ? await buildClockContext(ownerId, current ?? undefined)
+      : null;
+  if (
+    req.device &&
+    !(await db.device.count({
+      where: { id: req.device.id, ownerId, generation: req.device.generation },
+    }))
+  )
+    throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
   res.set('Cache-Control', 'private, no-cache');
-  res.json(value);
+  res.set('X-Server-Time-Ms', String(Date.now())).json({
+    ...value,
+    sections: {
+      ...value.sections,
+      header:
+        clock && (header.status === 'ok' || header.status === 'stale')
+          ? { ...header, data: { ...header.data, clock } }
+          : header,
+    },
+  });
 });

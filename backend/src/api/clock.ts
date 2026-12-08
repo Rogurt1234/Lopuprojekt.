@@ -18,13 +18,21 @@ export const clockSettings = o({
   showWeekNumber: z.boolean(),
   showDate: z.boolean(),
   hourFormat: z.enum(['24h', '12h']),
-  secondaryTimezones: z.array(timezoneSchema).max(2).refine((value) => new Set(value).size === value.length),
+  secondaryTimezones: z
+    .array(timezoneSchema)
+    .max(2)
+    .refine((value) => new Set(value).size === value.length),
   nightClockOnly: z.boolean(),
 });
 export const clockSettingsPatch = clockSettings.partial();
 export const defaultClockSettings = clockSettings.parse({
-  style: 'splitflap', showSeconds: false, showWeekNumber: true, showDate: true,
-  hourFormat: '24h', secondaryTimezones: [], nightClockOnly: false,
+  style: 'splitflap',
+  showSeconds: false,
+  showWeekNumber: true,
+  showDate: true,
+  hourFormat: '24h',
+  secondaryTimezones: [],
+  nightClockOnly: false,
 });
 export const clockContext = o({
   timezone: timezoneSchema,
@@ -38,7 +46,8 @@ export const clockContext = o({
   holiday: z.string().nullable(),
   nextCalendarEvent: o({
     title: z.string(),
-    from: time, to: time,
+    from: time,
+    to: time,
     status: z.enum(['upcoming', 'ongoing']),
     minutes: z.number().int().nonnegative(),
   }).nullable(),
@@ -47,5 +56,11 @@ export const clockContext = o({
 export const clockEndpoints: Endpoint[] = [
   { method: 'get', path: '/time', query: timeQuery, response: serverTimeResponse },
   { method: 'get', path: '/me/clock-settings', auth: true, response: clockSettings },
-  { method: 'put', path: '/me/clock-settings', auth: true, body: clockSettingsPatch, response: clockSettings },
+  {
+    method: 'put',
+    path: '/me/clock-settings',
+    auth: true,
+    body: clockSettingsPatch,
+    response: clockSettings,
+  },
 ];

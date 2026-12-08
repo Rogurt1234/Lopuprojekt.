@@ -106,7 +106,8 @@ export const apiExamples: {
     'GET /screen': { ...screenFixture.response, rotation: [] },
     'GET /devices/:id/feed': {
       ...fixture.responses['GET /devices/:id/feed'], feedVersion: scenesFixture.feedVersion,
-      performanceMode: 'full', cacheBudgetMb: 500, scenes: [scenesFixture.newsScene],
+      performanceMode: 'full', cacheBudgetMb: 500, displayOptions: { theme: 'system', heatmaps: { baltic: true, us: true, eu: true } },
+      scenes: [scenesFixture.newsScene],
     },
     'GET /admin/stats/storage': storageFixture,
     'GET /markets/heatmap': indexFixture.response,

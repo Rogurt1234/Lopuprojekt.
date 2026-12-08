@@ -53961,6 +53961,15 @@ export interface operations {
               sceneOrder: string[];
             };
             deviceId: string;
+            displayOptions?: {
+              heatmaps: {
+                baltic: boolean;
+                eu: boolean;
+                us: boolean;
+              };
+              /** @enum {string} */
+              theme: 'light' | 'dark' | 'system';
+            };
             displaySettings: {
               burnInProtection: boolean;
               dayBrightness: number;
@@ -55388,6 +55397,15 @@ export interface operations {
                 sceneOrder: string[];
               };
               deviceId: string;
+              displayOptions?: {
+                heatmaps: {
+                  baltic: boolean;
+                  eu: boolean;
+                  us: boolean;
+                };
+                /** @enum {string} */
+                theme: 'light' | 'dark' | 'system';
+              };
               displaySettings: {
                 burnInProtection: boolean;
                 dayBrightness: number;

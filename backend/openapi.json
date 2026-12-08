@@ -246239,6 +246239,24 @@
                     },
                     "performanceMode": { "type": "string", "enum": ["full", "lite"] },
                     "cacheBudgetMb": { "type": "number", "const": 500 },
+                    "displayOptions": {
+                      "type": "object",
+                      "properties": {
+                        "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+                        "heatmaps": {
+                          "type": "object",
+                          "properties": {
+                            "baltic": { "type": "boolean" },
+                            "us": { "type": "boolean" },
+                            "eu": { "type": "boolean" }
+                          },
+                          "required": ["baltic", "us", "eu"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["theme", "heatmaps"],
+                      "additionalProperties": false
+                    },
                     "scenes": {
                       "type": "array",
                       "items": {
@@ -250463,7 +250481,11 @@
                   "stale": false,
                   "feedVersion": "3574d381-997f-4594-b3bc-adec81ba71d9",
                   "performanceMode": "full",
-                  "cacheBudgetMb": 500
+                  "cacheBudgetMb": 500,
+                  "displayOptions": {
+                    "theme": "system",
+                    "heatmaps": { "baltic": true, "us": true, "eu": true }
+                  }
                 }
               },
               "application/vnd.hommik.v2+json": {
@@ -250520,6 +250542,24 @@
                         },
                         "performanceMode": { "type": "string", "enum": ["full", "lite"] },
                         "cacheBudgetMb": { "type": "number", "const": 500 },
+                        "displayOptions": {
+                          "type": "object",
+                          "properties": {
+                            "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+                            "heatmaps": {
+                              "type": "object",
+                              "properties": {
+                                "baltic": { "type": "boolean" },
+                                "us": { "type": "boolean" },
+                                "eu": { "type": "boolean" }
+                              },
+                              "required": ["baltic", "us", "eu"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["theme", "heatmaps"],
+                          "additionalProperties": false
+                        },
                         "scenes": {
                           "type": "array",
                           "items": {

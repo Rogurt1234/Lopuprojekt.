@@ -162,6 +162,10 @@ export const deviceFeedSchema = o({
   delta: feedDelta.optional(),
   performanceMode: z.enum(['full', 'lite']).optional(),
   cacheBudgetMb: z.literal(500).optional(),
+  displayOptions: o({
+    theme: z.enum(['light', 'dark', 'system']),
+    heatmaps: o({ baltic: z.boolean(), us: z.boolean(), eu: z.boolean() }),
+  }).optional(),
   scenes: z.array(sceneSchema),
   displaySettings: displaySettingsSchema,
   generatedAt: t,

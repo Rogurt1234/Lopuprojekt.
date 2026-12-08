@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
 import { clockContext } from './clock.js';
 import { displayAgenda } from './calendar-types.js';
+import { displaySceneMeta, feedDelta, feedVersion, frameMetrics } from './display-scenes.js';
 export const sceneTypes = [
   'news',
   'weather',
@@ -91,6 +92,7 @@ export const deviceHealthSchema = o({
   lastError: z.string().max(1000).nullable(),
   timeSynced: z.boolean().optional(),
   clockOffsetMs: z.number().int().safe().nullable().optional(),
+  ...frameMetrics,
 });
 export const deviceSchema = o({
   id: z.string(),
@@ -122,10 +124,11 @@ export const newsSceneDataSchema = o({
   sourceName: z.string(),
   time: t,
   imageUrl: z.url().nullable(),
-  shortUrl: z.url(),
+  shortUrl: z.url().optional(),
   importance: z.number().min(0).max(100),
 });
 const sceneBase = o({
+  ...displaySceneMeta.partial().shape,
   id: z.string(),
   type: sceneTypeSchema,
   durationSec: z.number(),
@@ -155,6 +158,9 @@ export const deviceFeedSchema = o({
   deviceId: z.string(),
   generation: z.number(),
   planId: z.string(),
+  feedVersion: feedVersion.optional(),
+  delta: feedDelta.optional(),
+  performanceMode: z.enum(['full', 'lite']).optional(),
   scenes: z.array(sceneSchema),
   displaySettings: displaySettingsSchema,
   generatedAt: t,
@@ -212,6 +218,7 @@ export const engagementSchema = o({
     .max(100),
 });
 export const deviceStreamSchemas = {
+  'feed.updated': o({ feedVersion }),
   'device.feed.updated': o({
     deviceId: z.string(),
     generation: z.number().int().nonnegative(),

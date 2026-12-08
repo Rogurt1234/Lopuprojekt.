@@ -633,6 +633,7 @@
     }
   },
   "excluded": {
+    "GET /screen": { "fields": ["rotation"], "reason": "Rotation refers to bounded screen scenes." },
     "GET /onboarding/drafts/:id/preview": { "fields": ["agenda", "news"], "reason": "A preview contains five entries per scene." },
     "GET /onboarding/drafts/:id/geo/search": { "fields": ["addresses", "places", "stops"], "reason": "Each lookup group is limited to ten matches." },
     "GET /onboarding/drafts/:id/transport/favourites": { "fields": ["favourites"], "reason": "The ordered list contains at most 25 favourites." },

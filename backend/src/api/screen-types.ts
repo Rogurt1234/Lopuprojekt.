@@ -10,6 +10,7 @@ import { quoteSchema } from '../services/markets.js';
 import { transportDeparturesSchema } from './transport-types.js';
 import { serverErrorCodeSchema } from './conventions/error-catalog.js';
 import { clockContext } from './clock.js';
+import { screenRotationItem } from './display-scenes.js';
 export const screenLayoutSchema = z.enum(['desktop', 'portrait', 'landscape', 'mobile']);
 export const screenQuerySchema = o({ layout: screenLayoutSchema.default('desktop') });
 const meta = { updatedAt: t, stale: z.boolean() },
@@ -69,6 +70,7 @@ export const screenSchema = o({
   layout: screenLayoutSchema,
   generatedAt: t,
   refreshAfterSeconds: n.int().positive(),
+  rotation: z.array(screenRotationItem).max(16).optional(),
   sections: o({
     header: section(screenHeaderSchema),
     news: section(

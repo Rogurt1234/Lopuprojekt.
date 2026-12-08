@@ -146,6 +146,10 @@ export function createOpenApiDocument(
       responses: Record<string, unknown>;
     };
     if (endpoint.admin) operation.description = 'Requires an administrator session.';
+    if (endpoint.path === '/devices/:id/feed') {
+      parameters.push({ name: 'If-None-Match', in: 'header', required: false, schema: { type: 'string' } });
+      operation.responses['304'] = { description: 'This representation has not changed.' };
+    }
     if (endpoint.path.startsWith('/onboarding/drafts/:id/')) {
       const livePreview = endpoint.path.endsWith('/preview');
       parameters.push({

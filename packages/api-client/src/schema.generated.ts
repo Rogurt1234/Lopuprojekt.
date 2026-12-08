@@ -2365,6 +2365,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/display/image/{key}/{variant}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /display/image/:key/:variant */
+    get: operations['getApiV1DisplayImageByKeyByVariant'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/display/map/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** GET /display/map/:id */
+    get: operations['getApiV1DisplayMapById'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/electricity': {
     parameters: {
       query?: never;
@@ -7010,6 +7044,10 @@ export interface components {
       stale: false;
       /** Format: date-time */
       updatedAt: string;
+    };
+    StreamEvent_feed_updated: {
+      /** Format: uuid */
+      feedVersion: string;
     };
     StreamEvent_home_updated: {
       entities: {
@@ -15225,10 +15263,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -15307,10 +15347,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -15776,10 +15818,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -15869,10 +15913,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -53323,6 +53369,7 @@ export interface operations {
       query?: {
         /** @description Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language. */
         lang?: 'et' | 'en';
+        since?: string;
         /**
          * @description IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.
          * @example Europe/Tallinn
@@ -53451,6 +53498,12 @@ export interface operations {
               timezone: string;
             };
             clockCorrectionMs?: number | null;
+            delta?: {
+              /** Format: uuid */
+              fromVersion: string;
+              removedSceneIds: string[];
+              sceneOrder: string[];
+            };
             deviceId: string;
             displaySettings: {
               burnInProtection: boolean;
@@ -53503,11 +53556,15 @@ export interface operations {
               /** Format: date-time */
               updatedAt: string;
             };
+            /** Format: uuid */
+            feedVersion?: string;
             /** Format: date-time */
             generatedAt: string;
             generation: number;
             /** Format: date-time */
             ownerLeaseExpiresAt: string;
+            /** @enum {string} */
+            performanceMode?: 'full' | 'lite';
             planId: string;
             scenes: (
               | {
@@ -53520,7 +53577,7 @@ export interface operations {
                     imageUrl: string | null;
                     importance: number;
                     /** Format: uri */
-                    shortUrl: string;
+                    shortUrl?: string;
                     source: string;
                     sourceName: string;
                     storyId: string | null;
@@ -53533,10 +53590,28 @@ export interface operations {
                     time: string;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'news';
                 }
@@ -53614,10 +53689,28 @@ export interface operations {
                     updatedAt: string;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'weather';
                 }
@@ -53756,10 +53849,28 @@ export interface operations {
                     vatRate: number;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'electricity';
                 }
@@ -53795,10 +53906,28 @@ export interface operations {
                     warnings: string[];
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'electricity-week';
                 }
@@ -53822,10 +53951,28 @@ export interface operations {
                     updatedAt: string;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'markets';
                 }
@@ -53904,10 +54051,28 @@ export interface operations {
                     updatedAt: string;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'world-event';
                 }
@@ -53991,10 +54156,28 @@ export interface operations {
                     } | null;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'baltic';
                 }
@@ -54032,10 +54215,28 @@ export interface operations {
                     }[];
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'transport';
                 }
@@ -54065,10 +54266,28 @@ export interface operations {
                     updatedAt: string;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'calendar';
                 }
@@ -54485,10 +54704,28 @@ export interface operations {
                     updatedAt: string;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'digest';
                 }
@@ -54604,10 +54841,28 @@ export interface operations {
                     } | null;
                   };
                   durationSec: number;
+                  dwellMs?: number;
                   /** Format: date-time */
                   expiresAt: string;
                   id: string;
+                  /** @enum {string} */
+                  imageQuality?: 'good' | 'low' | 'none';
+                  images?: {
+                    blurhash: string;
+                    bytes: number;
+                    dominantColor: string;
+                    /** @enum {string} */
+                    format: 'avif' | 'webp';
+                    height: number;
+                    /** Format: uri */
+                    url: string;
+                    width: number;
+                  }[];
                   majorUpdate: boolean;
+                  phoneUrl?: string | null;
+                  /** @enum {string} */
+                  textLength?: 'short' | 'medium' | 'long';
+                  transitionGroup?: string;
                   /** @constant */
                   type: 'signals';
                 }
@@ -54669,6 +54924,11 @@ export interface operations {
                 timezone: string;
               };
               clockCorrectionMs?: number | null;
+              delta?: {
+                fromVersion: string;
+                removedSceneIds: string[];
+                sceneOrder: string[];
+              };
               deviceId: string;
               displaySettings: {
                 burnInProtection: boolean;
@@ -54720,9 +54980,12 @@ export interface operations {
                 };
                 updatedAt: string;
               };
+              feedVersion?: string;
               generatedAt: string;
               generation: number;
               ownerLeaseExpiresAt: string;
+              /** @enum {string} */
+              performanceMode?: 'full' | 'lite';
               planId: string;
               scenes: (
                 | {
@@ -54734,7 +54997,7 @@ export interface operations {
                       imageUrl: string | null;
                       importance: number;
                       /** Format: uri */
-                      shortUrl: string;
+                      shortUrl?: string;
                       source: string;
                       sourceName: string;
                       storyId: string | null;
@@ -54746,9 +55009,27 @@ export interface operations {
                       time: string;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'news';
                   }
@@ -54827,9 +55108,27 @@ export interface operations {
                       updatedAt: string;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'weather';
                   }
@@ -55339,9 +55638,27 @@ export interface operations {
                       vatRate: number;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'electricity';
                   }
@@ -55409,9 +55726,27 @@ export interface operations {
                       warnings: string[];
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'electricity-week';
                   }
@@ -55454,9 +55789,27 @@ export interface operations {
                       updatedAt: string;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'markets';
                   }
@@ -55531,9 +55884,27 @@ export interface operations {
                       updatedAt: string;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'world-event';
                   }
@@ -55615,9 +55986,27 @@ export interface operations {
                       } | null;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'baltic';
                   }
@@ -55651,9 +56040,27 @@ export interface operations {
                       }[];
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'transport';
                   }
@@ -55678,9 +56085,27 @@ export interface operations {
                       updatedAt: string;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'calendar';
                   }
@@ -56982,9 +57407,27 @@ export interface operations {
                       updatedAt: string;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'digest';
                   }
@@ -57114,9 +57557,27 @@ export interface operations {
                       } | null;
                     };
                     durationSec: number;
+                    dwellMs?: number;
                     expiresAt: string;
                     id: string;
+                    /** @enum {string} */
+                    imageQuality?: 'good' | 'low' | 'none';
+                    images?: {
+                      blurhash: string;
+                      bytes: number;
+                      dominantColor: string;
+                      /** @enum {string} */
+                      format: 'avif' | 'webp';
+                      height: number;
+                      /** Format: uri */
+                      url: string;
+                      width: number;
+                    }[];
                     majorUpdate: boolean;
+                    phoneUrl?: string | null;
+                    /** @enum {string} */
+                    textLength?: 'short' | 'medium' | 'long';
+                    transitionGroup?: string;
                     /** @constant */
                     type: 'signals';
                   }
@@ -57886,10 +58347,12 @@ export interface operations {
           clockOffsetMs?: number | null;
           cpuTempC: number | null;
           currentScene: string | null;
+          droppedFramePercent?: number | null;
           freeDiskBytes: number | null;
           lastError: string | null;
           osVersion: string;
           timeSynced?: boolean;
+          transitionFrameP95Ms?: number | null;
           uptimeSec: number;
           wifiSignalDbm: number | null;
         };
@@ -63641,10 +64104,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -63722,10 +64187,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -65099,10 +65566,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -65176,10 +65645,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -65570,6 +66041,327 @@ export interface operations {
             /** Format: date-time */
             updatedAt: string;
           };
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1DisplayImageByKeyByVariant: {
+    parameters: {
+      query?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
+      path: {
+        /** @example 2ca41fe2d08f3c7d816b73c4fa6b0eca6f8cb23a94e717bc3f308bbccb5e5efa */
+        key: string;
+        /** @example 720x1280.webp */
+        variant: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Binary data */
+      200: {
+        headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'image/avif': string;
+          'image/webp': string;
+        };
+      };
+      /** @description Validation error */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Authentication required */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body too large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Request body media type is not supported */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Rate limited */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Internal error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream request failed */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Upstream unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+      /** @description Error; inspect the documented error code before retrying */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+          'application/vnd.hommik.v2+json': components['schemas']['CanonicalError'];
+        };
+      };
+    };
+  };
+  getApiV1DisplayMapById: {
+    parameters: {
+      query?: never;
+      header?: {
+        /**
+         * @description Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date.
+         * @example 2026-12-24T07:30:00+02:00
+         */
+        'X-Hommik-Now'?: string & (unknown & unknown);
+      };
+      path: {
+        /** @example example-event */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Binary data */
+      200: {
+        headers: {
+          /** @description Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions. */
+          'Cache-Control'?: string;
+          /** @description Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions. */
+          'Content-Encoding'?: 'br' | 'gzip';
+          /** @description Validator for the finite representation; If-None-Match may return304 after normal access checks. */
+          ETag?: string;
+          /** @description Optional backend read-snapshot diagnostic. */
+          'X-Hommik-Cache'?: 'HIT' | 'MISS';
+          /** @description Normalized accepted mock business clock; absent in real mode, production or without the header. */
+          'X-Hommik-Now'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
         };
       };
       /** @description Validation error */
@@ -104039,10 +104831,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -104120,10 +104914,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -104594,10 +105390,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -104767,10 +105565,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -105502,10 +106302,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -105588,10 +106390,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;
@@ -150811,6 +151615,29 @@ export interface operations {
             /** @enum {string} */
             layout: 'desktop' | 'portrait' | 'landscape' | 'mobile';
             refreshAfterSeconds: number;
+            rotation?: {
+              dwellMs: number;
+              id: string;
+              /** @enum {string} */
+              imageQuality: 'good' | 'low' | 'none';
+              images: {
+                blurhash: string;
+                bytes: number;
+                dominantColor: string;
+                /** @enum {string} */
+                format: 'avif' | 'webp';
+                height: number;
+                /** Format: uri */
+                url: string;
+                width: number;
+              }[];
+              phoneUrl: string | null;
+              /** @enum {string} */
+              textLength: 'short' | 'medium' | 'long';
+              transitionGroup: string;
+              /** @enum {string} */
+              type: 'news' | 'world-event';
+            }[];
             sections: {
               departures:
                 | {
@@ -154110,6 +154937,29 @@ export interface operations {
               /** @enum {string} */
               layout: 'desktop' | 'portrait' | 'landscape' | 'mobile';
               refreshAfterSeconds: number;
+              rotation?: {
+                dwellMs: number;
+                id: string;
+                /** @enum {string} */
+                imageQuality: 'good' | 'low' | 'none';
+                images: {
+                  blurhash: string;
+                  bytes: number;
+                  dominantColor: string;
+                  /** @enum {string} */
+                  format: 'avif' | 'webp';
+                  height: number;
+                  /** Format: uri */
+                  url: string;
+                  width: number;
+                }[];
+                phoneUrl: string | null;
+                /** @enum {string} */
+                textLength: 'short' | 'medium' | 'long';
+                transitionGroup: string;
+                /** @enum {string} */
+                type: 'news' | 'world-event';
+              }[];
               sections: {
                 departures:
                   | {
@@ -160453,10 +161303,12 @@ export interface operations {
                 clockOffsetMs?: number | null;
                 cpuTempC: number | null;
                 currentScene: string | null;
+                droppedFramePercent?: number | null;
                 freeDiskBytes: number | null;
                 lastError: string | null;
                 osVersion: string;
                 timeSynced?: boolean;
+                transitionFrameP95Ms?: number | null;
                 uptimeSec: number;
                 wifiSignalDbm: number | null;
               } | null;
@@ -160530,10 +161382,12 @@ export interface operations {
                   clockOffsetMs?: number | null;
                   cpuTempC: number | null;
                   currentScene: string | null;
+                  droppedFramePercent?: number | null;
                   freeDiskBytes: number | null;
                   lastError: string | null;
                   osVersion: string;
                   timeSynced?: boolean;
+                  transitionFrameP95Ms?: number | null;
                   uptimeSec: number;
                   wifiSignalDbm: number | null;
                 } | null;

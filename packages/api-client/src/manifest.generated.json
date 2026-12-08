@@ -1,6 +1,6 @@
 {
   "version": "44.0.0",
-  "schemaSha256": "0fc19c43cb87d5cd525f9cd93debeb0ba96a5f384277d3754143a6a374939952",
+  "schemaSha256": "5dc6f0e990eb73af2fc11e53fddcd9733ffbd34f491206f2b896b974157bcb23",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -959,6 +959,22 @@
       "representation": "application/json",
       "hook": "useGetApiV1DevicesByIdUpdate",
       "canonicalHook": "useGetApiV1DevicesByIdUpdateV2"
+    },
+    {
+      "id": "getApiV1DisplayImageByKeyByVariant",
+      "method": "get",
+      "path": "/api/v1/display/image/{key}/{variant}",
+      "required": true,
+      "representation": "binary",
+      "hook": "useGetApiV1DisplayImageByKeyByVariant"
+    },
+    {
+      "id": "getApiV1DisplayMapById",
+      "method": "get",
+      "path": "/api/v1/display/map/{id}",
+      "required": true,
+      "representation": "binary",
+      "hook": "useGetApiV1DisplayMapById"
     },
     {
       "id": "getApiV1Electricity",

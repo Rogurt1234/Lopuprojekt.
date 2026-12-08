@@ -5971,6 +5971,72 @@ export function useGetApiV1DevicesByIdUpdateV2<Selected = api.GetApiV1DevicesByI
   });
 }
 
+export function useGetApiV1DisplayImageByKeyByVariant<
+  Selected = api.GetApiV1DisplayImageByKeyByVariantResponse,
+>(
+  request: api.GetApiV1DisplayImageByKeyByVariantRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DisplayImageByKeyByVariantResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/display/image/{key}/{variant}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1DisplayImageByKeyByVariant',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DisplayImageByKeyByVariant(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/display/image/{key}/{variant}',
+      operationId: 'getApiV1DisplayImageByKeyByVariant',
+    },
+  });
+}
+
+export function useGetApiV1DisplayMapById<Selected = api.GetApiV1DisplayMapByIdResponse>(
+  request: api.GetApiV1DisplayMapByIdRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DisplayMapByIdResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/display/map/{id}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1DisplayMapById',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DisplayMapById(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/display/map/{id}', operationId: 'getApiV1DisplayMapById' },
+  });
+}
+
 export function useGetApiV1Electricity<Selected = api.GetApiV1ElectricityResponse>(
   request: api.GetApiV1ElectricityRequest | typeof skipToken = {},
   options?: Omit<

@@ -1,5 +1,20 @@
 # Hommik API contract v38
 
+## Display transitions and incremental delivery (v46)
+
+`GET /devices/:id/feed` adds `feedVersion` (the plan UUID), `performanceMode` (`full` or `lite`), and the scene fields below. The response has an ETag and accepts `If-None-Match`. `?since=<feedVersion>` for a known plan of the same display and ownership generation returns the normal feed envelope with `scenes` reduced to additions and changes, and `delta: { fromVersion, removedSceneIds, sceneOrder }`. Apply it to that version and order by `sceneOrder`. A missing or unknown base returns a full response without `delta`. `feed.updated` over the authenticated display stream is `{ feedVersion }`.
+
+Each new scene carries `{ dwellMs, images, imageQuality, textLength, transitionGroup, phoneUrl }`. `dwellMs` is 10,000–20,000, adjusted by reading time and the per-device speed. `images` contains `{ url, format: "avif"|"webp", width, height, bytes, dominantColor, blurhash }` per supported size (720×1280, 1080×1920, 1280×800 and 1920×1080). Variants are at most 150,000 bytes. `imageQuality` is `good|low|none`, `textLength` is `short|medium|long`, `transitionGroup` is a scene group string and `phoneUrl` is an absolute URL or null. Use the scene boundary for content updates. News data no longer generates per-scene short links. `shortUrl` remains readable in existing stored plans.
+
+`GET /screen` adds `rotation`, an array of `{ id, type, ...sceneFields }` referring to the existing news and map event entries. `POST /devices/:id/heartbeat` accepts optional `transitionFrameP95Ms` (0–10,000 ms) and `droppedFramePercent` (0–100), both nullable. Device health in the admin API carries those samples. Auto performance goes to `lite` if the weighted daily dropped-frame average exceeds 5%. Explicit owner settings win.
+
+| Request | Input | Success |
+| --- | --- | --- |
+| GET `/display/map/:id` | Existing event ID, authenticated account or paired display | `image/png`, cached raster world map with an event marker |
+| GET `/display/image/:key/:variant` | SHA-256 key and `<width>x<height>.<avif|webp>`, authenticated account or paired display | `image/avif` or `image/webp` |
+
+Only ingestion prepares publisher images. Missing and low-quality images have an empty `images` array. Use the text layout for them. The world raster uses public-domain Natural Earth boundaries. [Display fixtures](backend/src/mocks/data/v46-display-scenes.json) [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
+
 ## Interactive registration and linked wall previews (v45)
 
 Drafts use a UUID `id` and random 64-hex `X-Hommik-Draft-Token`. Send the credential in the header. Draft endpoints return `Cache-Control: no-store`; an expired, consumed, mismatched or unknown draft returns `404 DRAFT_NOT_FOUND`. Drafts expire 24 hours after creation and only authorize preview operations.

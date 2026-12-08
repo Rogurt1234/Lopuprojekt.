@@ -1586,6 +1586,18 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 curl -i -X GET 'http://localhost:3001/api/v1/admin/onboarding/funnel'
 ```
 
+## GET /api/v1/display/map/:id
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/display/map/ID'
+```
+
+## GET /api/v1/display/image/:key/:variant
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/display/image/WEBP_SHA256/VARIANT'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

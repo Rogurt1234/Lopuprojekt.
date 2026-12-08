@@ -3,6 +3,7 @@ import type { Endpoint } from './schemas.js';
 import { strict as o, timestamp as t } from './v4-types.js';
 import { ownerDisplayPatch } from './remote-display.js';
 import { rotationTrial } from './display-commands.js';
+import { feedQuery } from './display-scenes.js';
 import {
   deviceSchema,
   screenSchema,
@@ -85,7 +86,7 @@ export const v7Endpoints: Endpoint[] = [
     body: z.record(s, z.unknown()),
     response: displaySettingsSchema,
   },
-  { method: 'get', path: '/devices/:id/feed', response: deviceFeedSchema },
+  { method: 'get', path: '/devices/:id/feed', query: feedQuery, response: deviceFeedSchema },
   {
     method: 'post',
     path: '/devices/:id/events',

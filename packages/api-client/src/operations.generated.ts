@@ -4560,6 +4560,54 @@ export type GetApiV1DevicesByIdUpdateV2Response = Awaited<
   ReturnType<typeof getApiV1DevicesByIdUpdateV2>
 >;
 
+export type GetApiV1DisplayImageByKeyByVariantRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1DisplayImageByKeyByVariant']>>, 'parseAs'>,
+  never
+>;
+export function getApiV1DisplayImageByKeyByVariant(
+  client: HommikClient,
+  options: GetApiV1DisplayImageByKeyByVariantRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/display/image/{key}/{variant}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'arrayBuffer',
+      }),
+    {
+      id: 'getApiV1DisplayImageByKeyByVariant',
+      method: 'get',
+      path: '/api/v1/display/image/{key}/{variant}',
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DisplayImageByKeyByVariantResponse = Awaited<
+  ReturnType<typeof getApiV1DisplayImageByKeyByVariant>
+>;
+
+export type GetApiV1DisplayMapByIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1DisplayMapById']>>, 'parseAs'>,
+  never
+>;
+export function getApiV1DisplayMapById(
+  client: HommikClient,
+  options: GetApiV1DisplayMapByIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/display/map/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'arrayBuffer',
+      }),
+    { id: 'getApiV1DisplayMapById', method: 'get', path: '/api/v1/display/map/{id}' },
+    options.signal,
+  );
+}
+export type GetApiV1DisplayMapByIdResponse = Awaited<ReturnType<typeof getApiV1DisplayMapById>>;
+
 export type GetApiV1ElectricityRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1Electricity']>>, 'parseAs'>,
   'lang' | 'tz'

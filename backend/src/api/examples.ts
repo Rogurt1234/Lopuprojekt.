@@ -19,6 +19,7 @@ import clockFixture from '../mocks/data/v42-clock.json' with { type: 'json' };
 import calendarFixture from '../mocks/data/v43-calendars.json' with { type: 'json' };
 import stopFixture from '../mocks/data/v44-stop-picker.json' with { type: 'json' };
 import draftsFixture from '../mocks/data/v45-registration-drafts.json' with { type: 'json' };
+import scenesFixture from '../mocks/data/v46-display-scenes.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -101,7 +102,11 @@ export const apiExamples: {
     'GET /me/devices/:id/commands/:actionId': { action: commandFixture.timedOut },
     'POST /me/devices/:id/rotation/:trialId/confirm': { confirmed: true },
     'POST /devices/:id/rotation/:trialId/ack': { expiresAt: commandFixture.rotation.trial.expiresAt },
-    'GET /screen': screenFixture.response,
+    'GET /screen': { ...screenFixture.response, rotation: [] },
+    'GET /devices/:id/feed': {
+      ...fixture.responses['GET /devices/:id/feed'], feedVersion: scenesFixture.feedVersion,
+      performanceMode: 'full', scenes: [scenesFixture.newsScene],
+    },
     'GET /markets/heatmap': indexFixture.response,
     ...Object.fromEntries(
       Object.entries(dataFixture.operations).map(([key, row]) => [key, row.response]),
@@ -126,6 +131,9 @@ export const apiExamples: {
   },
   requests: {
     ...fixture.requests,
+    'GET /devices/:id/feed': { query: {} },
+    'GET /display/map/:id': { params: { id: scenesFixture.mapId } },
+    'GET /display/image/:key/:variant': { params: { key: scenesFixture.key, variant: scenesFixture.variant } },
     'POST /onboarding/drafts': { body: {} },
     'POST /setup/draft': { body: {} },
     'PUT /onboarding/drafts/:id/steps/:step': { params: { id: draftsFixture.created.draftId, step: 'location' }, body: draftsFixture.step },
@@ -189,6 +197,7 @@ export const apiExamples: {
   },
   events: {
     ...fixture.events, ...transportFixture.events, 'screen.updated': screenFixture.event,
+    'feed.updated': { feedVersion: scenesFixture.feedVersion },
     'setup.opened': phoneSetupFixture.opened, 'setup.progress': phoneSetupFixture.progress,
     'profile.changed': remoteFixture.event,
     'device.rotation.trial': commandFixture.rotation,

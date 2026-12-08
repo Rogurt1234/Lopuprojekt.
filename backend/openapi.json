@@ -2119,6 +2119,19 @@
         "required": ["layer", "collection", "reset", "updatedAt", "stale"],
         "additionalProperties": false
       },
+      "StreamEvent_feed_updated": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "feedVersion": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": ["feedVersion"],
+        "additionalProperties": false
+      },
       "StreamEvent_device_feed_updated": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -9073,6 +9086,69 @@
                       "type": "integer",
                       "exclusiveMinimum": 0,
                       "maximum": 9007199254740991
+                    },
+                    "rotation": {
+                      "maxItems": 16,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                          "images": {
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": { "type": "string", "format": "uri" },
+                                "format": { "type": "string", "enum": ["avif", "webp"] },
+                                "width": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "height": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                "dominantColor": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+                                "blurhash": { "type": "string", "minLength": 6, "maxLength": 100 }
+                              },
+                              "required": [
+                                "url",
+                                "format",
+                                "width",
+                                "height",
+                                "bytes",
+                                "dominantColor",
+                                "blurhash"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                          "textLength": { "type": "string", "enum": ["short", "medium", "long"] },
+                          "transitionGroup": { "type": "string", "minLength": 1, "maxLength": 30 },
+                          "phoneUrl": {
+                            "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                          },
+                          "id": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,160}$" },
+                          "type": { "type": "string", "enum": ["news", "world-event"] }
+                        },
+                        "required": [
+                          "dwellMs",
+                          "images",
+                          "imageQuality",
+                          "textLength",
+                          "transitionGroup",
+                          "phoneUrl",
+                          "id",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      }
                     },
                     "sections": {
                       "type": "object",
@@ -16600,7 +16676,8 @@
                     "notifications": { "status": "ok", "data": { "unreadCount": 2 } }
                   },
                   "updatedAt": "2026-12-05T08:00:00.000Z",
-                  "stale": false
+                  "stale": false,
+                  "rotation": []
                 }
               },
               "application/vnd.hommik.v2+json": {
@@ -16632,6 +16709,83 @@
                           "type": "integer",
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991
+                        },
+                        "rotation": {
+                          "maxItems": 16,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
+                              "id": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,160}$" },
+                              "type": { "type": "string", "enum": ["news", "world-event"] }
+                            },
+                            "required": [
+                              "dwellMs",
+                              "images",
+                              "imageQuality",
+                              "textLength",
+                              "transitionGroup",
+                              "phoneUrl",
+                              "id",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
                         },
                         "sections": {
                           "type": "object",
@@ -118689,6 +118843,18 @@
                                     },
                                     { "type": "null" }
                                   ]
+                                },
+                                "transitionFrameP95Ms": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 10000 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "droppedFramePercent": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 100 },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -119063,6 +119229,18 @@
                                           "minimum": -9007199254740991,
                                           "maximum": 9007199254740991
                                         },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "transitionFrameP95Ms": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 10000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "droppedFramePercent": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 100 },
                                         { "type": "null" }
                                       ]
                                     }
@@ -206447,6 +206625,18 @@
                                     },
                                     { "type": "null" }
                                   ]
+                                },
+                                "transitionFrameP95Ms": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 10000 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "droppedFramePercent": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 100 },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -206750,6 +206940,18 @@
                                           "minimum": -9007199254740991,
                                           "maximum": 9007199254740991
                                         },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "transitionFrameP95Ms": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 10000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "droppedFramePercent": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 100 },
                                         { "type": "null" }
                                       ]
                                     }
@@ -211993,6 +212195,18 @@
                                     },
                                     { "type": "null" }
                                   ]
+                                },
+                                "transitionFrameP95Ms": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 10000 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "droppedFramePercent": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 100 },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -212650,6 +212864,18 @@
                                           "minimum": -9007199254740991,
                                           "maximum": 9007199254740991
                                         },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "transitionFrameP95Ms": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 10000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "droppedFramePercent": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 100 },
                                         { "type": "null" }
                                       ]
                                     }
@@ -214183,6 +214409,18 @@
                                     },
                                     { "type": "null" }
                                   ]
+                                },
+                                "transitionFrameP95Ms": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 10000 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "droppedFramePercent": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 100 },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -214509,6 +214747,18 @@
                                           "minimum": -9007199254740991,
                                           "maximum": 9007199254740991
                                         },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "transitionFrameP95Ms": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 10000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "droppedFramePercent": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 100 },
                                         { "type": "null" }
                                       ]
                                     }
@@ -230134,7 +230384,6 @@
             "x-hommik-representation": "canonical"
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "requestBody": {
           "required": true,
           "content": {
@@ -230871,7 +231120,6 @@
             "x-hommik-representation": "canonical"
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "requestBody": {
           "required": true,
           "content": {
@@ -231471,7 +231719,6 @@
             "description": "Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative."
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "responses": {
           "200": {
             "description": "Success",
@@ -233432,7 +233679,6 @@
             "description": "Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative."
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "responses": {
           "200": {
             "description": "Success",
@@ -234381,7 +234627,6 @@
             "description": "Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative."
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "responses": {
           "200": {
             "description": "Success",
@@ -235198,7 +235443,6 @@
             "description": "Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative."
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "responses": {
           "200": {
             "description": "Success",
@@ -235915,7 +236159,6 @@
             "x-hommik-representation": "canonical"
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "requestBody": {
           "required": true,
           "content": {
@@ -236342,7 +236585,6 @@
             "x-hommik-representation": "canonical"
           }
         ],
-        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
         "requestBody": {
           "required": true,
           "content": {
@@ -238308,6 +238550,575 @@
         }
       }
     },
+    "/api/v1/display/map/{id}": {
+      "get": {
+        "summary": "GET /display/map/:id",
+        "tags": ["display"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,160}$" },
+            "example": "example-event"
+          },
+          {
+            "name": "X-Hommik-Now",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "maxLength": 40,
+              "allOf": [
+                {
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                { "pattern": "^(?:20\\d{2}|2100)-" }
+              ]
+            },
+            "example": "2026-12-24T07:30:00+02:00",
+            "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
+          }
+        ],
+        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
+        "responses": {
+          "200": {
+            "description": "Binary data",
+            "content": {
+              "image/png": {
+                "schema": { "type": "string", "format": "binary" },
+                "examples": {
+                  "response": {
+                    "summary": "Binary response; replace path parameters and authenticate when required.",
+                    "externalValue": "/api/v1/display/map/{id}"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
+                "schema": { "type": "string" }
+              },
+              "ETag": {
+                "description": "Validator for the finite representation; If-None-Match may return304 after normal access checks.",
+                "schema": { "type": "string" }
+              },
+              "Content-Encoding": {
+                "description": "Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions.",
+                "schema": { "type": "string", "enum": ["br", "gzip"] }
+              },
+              "X-Hommik-Cache": {
+                "description": "Optional backend read-snapshot diagnostic.",
+                "schema": { "type": "string", "enum": ["HIT", "MISS"] }
+              },
+              "X-Hommik-Now": {
+                "description": "Normalized accepted mock business clock; absent in real mode, production or without the header.",
+                "schema": { "type": "string", "format": "date-time" }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiV1DisplayMapById",
+        "x-hommik-development": {
+          "operation": "GET /api/v1/display/map/{id}",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "Display media represents the requested cached asset."
+        }
+      }
+    },
+    "/api/v1/display/image/{key}/{variant}": {
+      "get": {
+        "summary": "GET /display/image/:key/:variant",
+        "tags": ["display"],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "example": "2ca41fe2d08f3c7d816b73c4fa6b0eca6f8cb23a94e717bc3f308bbccb5e5efa"
+          },
+          {
+            "name": "variant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(720x1280|1080x1920|1280x800|1920x1080)\\.(avif|webp)$"
+            },
+            "example": "720x1280.webp"
+          },
+          {
+            "name": "X-Hommik-Now",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "maxLength": 40,
+              "allOf": [
+                {
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                { "pattern": "^(?:20\\d{2}|2100)-" }
+              ]
+            },
+            "example": "2026-12-24T07:30:00+02:00",
+            "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
+          }
+        ],
+        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
+        "responses": {
+          "200": {
+            "description": "Binary data",
+            "content": {
+              "image/webp": {
+                "schema": { "type": "string", "format": "binary" },
+                "examples": {
+                  "response": {
+                    "summary": "Binary response; replace path parameters and authenticate when required.",
+                    "externalValue": "/api/v1/display/image/{key}/{variant}"
+                  }
+                }
+              },
+              "image/avif": {
+                "schema": { "type": "string", "format": "binary" },
+                "examples": {
+                  "response": {
+                    "summary": "Binary response; replace path parameters and authenticate when required.",
+                    "externalValue": "/api/v1/display/image/{key}/{variant}"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
+                "schema": { "type": "string" }
+              },
+              "ETag": {
+                "description": "Validator for the finite representation; If-None-Match may return304 after normal access checks.",
+                "schema": { "type": "string" }
+              },
+              "Content-Encoding": {
+                "description": "Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions.",
+                "schema": { "type": "string", "enum": ["br", "gzip"] }
+              },
+              "X-Hommik-Cache": {
+                "description": "Optional backend read-snapshot diagnostic.",
+                "schema": { "type": "string", "enum": ["HIT", "MISS"] }
+              },
+              "X-Hommik-Now": {
+                "description": "Normalized accepted mock business clock; absent in real mode, production or without the header.",
+                "schema": { "type": "string", "format": "date-time" }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiV1DisplayImageByKeyByVariant",
+        "x-hommik-development": {
+          "operation": "GET /api/v1/display/image/{key}/{variant}",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "Display media represents the requested cached asset."
+        }
+      }
+    },
     "/api/v1/devices/register": {
       "post": {
         "summary": "POST /devices/register",
@@ -239178,6 +239989,18 @@
                                     },
                                     { "type": "null" }
                                   ]
+                                },
+                                "transitionFrameP95Ms": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 10000 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "droppedFramePercent": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 100 },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -239481,6 +240304,18 @@
                                           "minimum": -9007199254740991,
                                           "maximum": 9007199254740991
                                         },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "transitionFrameP95Ms": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 10000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "droppedFramePercent": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 100 },
                                         { "type": "null" }
                                       ]
                                     }
@@ -240151,6 +240986,18 @@
                                     },
                                     { "type": "null" }
                                   ]
+                                },
+                                "transitionFrameP95Ms": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 10000 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "droppedFramePercent": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 0, "maximum": 100 },
+                                    { "type": "null" }
+                                  ]
                                 }
                               },
                               "required": [
@@ -240468,6 +241315,18 @@
                                           "minimum": -9007199254740991,
                                           "maximum": 9007199254740991
                                         },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "transitionFrameP95Ms": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 10000 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "droppedFramePercent": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 0, "maximum": 100 },
                                         { "type": "null" }
                                       ]
                                     }
@@ -241520,6 +242379,18 @@
                                       },
                                       { "type": "null" }
                                     ]
+                                  },
+                                  "transitionFrameP95Ms": {
+                                    "anyOf": [
+                                      { "type": "number", "minimum": 0, "maximum": 10000 },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "droppedFramePercent": {
+                                    "anyOf": [
+                                      { "type": "number", "minimum": 0, "maximum": 100 },
+                                      { "type": "null" }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -241826,6 +242697,18 @@
                                             "minimum": -9007199254740991,
                                             "maximum": 9007199254740991
                                           },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "transitionFrameP95Ms": {
+                                        "anyOf": [
+                                          { "type": "number", "minimum": 0, "maximum": 10000 },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "droppedFramePercent": {
+                                        "anyOf": [
+                                          { "type": "number", "minimum": 0, "maximum": 100 },
                                           { "type": "null" }
                                         ]
                                       }
@@ -244224,6 +245107,22 @@
             "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
           },
           {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
             "name": "If-None-Match",
             "in": "header",
             "required": false,
@@ -244294,6 +245193,32 @@
                     "deviceId": { "type": "string" },
                     "generation": { "type": "number" },
                     "planId": { "type": "string" },
+                    "feedVersion": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "delta": {
+                      "type": "object",
+                      "properties": {
+                        "fromVersion": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "removedSceneIds": {
+                          "type": "array",
+                          "items": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,160}$" }
+                        },
+                        "sceneOrder": {
+                          "type": "array",
+                          "items": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,160}$" }
+                        }
+                      },
+                      "required": ["fromVersion", "removedSceneIds", "sceneOrder"],
+                      "additionalProperties": false
+                    },
+                    "performanceMode": { "type": "string", "enum": ["full", "lite"] },
                     "scenes": {
                       "type": "array",
                       "items": {
@@ -244301,6 +245226,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "news" },
                               "durationSec": { "type": "number" },
@@ -244363,7 +245343,6 @@
                                   "sourceName",
                                   "time",
                                   "imageUrl",
-                                  "shortUrl",
                                   "importance"
                                 ],
                                 "additionalProperties": false
@@ -244384,6 +245363,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "weather" },
                               "durationSec": { "type": "number" },
@@ -244628,6 +245662,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "electricity" },
                               "durationSec": { "type": "number" },
@@ -245041,6 +246130,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "electricity-week" },
                               "durationSec": { "type": "number" },
@@ -245152,6 +246296,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "markets" },
                               "durationSec": { "type": "number" },
@@ -245226,6 +246425,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "world-event" },
                               "durationSec": { "type": "number" },
@@ -245453,6 +246707,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "baltic" },
                               "durationSec": { "type": "number" },
@@ -245747,6 +247056,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "transport" },
                               "durationSec": { "type": "number" },
@@ -245867,6 +247231,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "calendar" },
                               "durationSec": { "type": "number" },
@@ -245957,6 +247376,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "digest" },
                               "durationSec": { "type": "number" },
@@ -247120,6 +248594,61 @@
                           {
                             "type": "object",
                             "properties": {
+                              "dwellMs": { "type": "integer", "minimum": 10000, "maximum": 20000 },
+                              "images": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": { "type": "string", "format": "uri" },
+                                    "format": { "type": "string", "enum": ["avif", "webp"] },
+                                    "width": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "height": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "bytes": { "type": "integer", "minimum": 1, "maximum": 150000 },
+                                    "dominantColor": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-f]{6}$"
+                                    },
+                                    "blurhash": {
+                                      "type": "string",
+                                      "minLength": 6,
+                                      "maxLength": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "url",
+                                    "format",
+                                    "width",
+                                    "height",
+                                    "bytes",
+                                    "dominantColor",
+                                    "blurhash"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "imageQuality": { "type": "string", "enum": ["good", "low", "none"] },
+                              "textLength": {
+                                "type": "string",
+                                "enum": ["short", "medium", "long"]
+                              },
+                              "transitionGroup": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30
+                              },
+                              "phoneUrl": {
+                                "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+                              },
                               "id": { "type": "string" },
                               "type": { "type": "string", "const": "signals" },
                               "durationSec": { "type": "number" },
@@ -247851,7 +249380,40 @@
                   "deviceId": "example",
                   "generation": 0,
                   "planId": "example",
-                  "scenes": [],
+                  "scenes": [
+                    {
+                      "id": "example-news-scene",
+                      "type": "news",
+                      "durationSec": 13,
+                      "createdAt": "2026-12-08T17:00:00.000Z",
+                      "expiresAt": "2026-12-08T17:30:00.000Z",
+                      "majorUpdate": false,
+                      "articleIds": ["example-article"],
+                      "data": {
+                        "articleId": "example-article",
+                        "storyId": null,
+                        "headline": "Tartu linn avas talvise uisuväljaku",
+                        "summary": "Raekoja platsil saab uisutada igal õhtul.",
+                        "summarySentences": [
+                          {
+                            "text": "Raekoja platsil saab uisutada igal õhtul.",
+                            "articleId": "example-article"
+                          }
+                        ],
+                        "source": "err-et",
+                        "sourceName": "ERR",
+                        "time": "2026-12-08T16:30:00.000Z",
+                        "imageUrl": null,
+                        "importance": 42
+                      },
+                      "dwellMs": 12750,
+                      "images": [],
+                      "imageQuality": "none",
+                      "textLength": "medium",
+                      "transitionGroup": "news",
+                      "phoneUrl": "https://hommik.example/news/example"
+                    }
+                  ],
                   "displaySettings": {
                     "orientation": "portrait",
                     "rotationDegrees": 0,
@@ -247878,7 +249440,9 @@
                   "ownerLeaseExpiresAt": "2026-12-04T05:30:00.000Z",
                   "available": false,
                   "updatedAt": "2026-12-04T05:30:00.000Z",
-                  "stale": false
+                  "stale": false,
+                  "feedVersion": "3574d381-997f-4594-b3bc-adec81ba71d9",
+                  "performanceMode": "full"
                 }
               },
               "application/vnd.hommik.v2+json": {
@@ -247892,6 +249456,48 @@
                         "deviceId": { "type": "string" },
                         "generation": { "type": "number" },
                         "planId": { "type": "string" },
+                        "feedVersion": {
+                          "allOf": [
+                            { "type": "string" },
+                            {
+                              "type": "string",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            }
+                          ]
+                        },
+                        "delta": {
+                          "type": "object",
+                          "properties": {
+                            "fromVersion": {
+                              "allOf": [
+                                { "type": "string" },
+                                {
+                                  "type": "string",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                {
+                                  "type": "string",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                }
+                              ]
+                            },
+                            "removedSceneIds": {
+                              "type": "array",
+                              "items": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,160}$" }
+                            },
+                            "sceneOrder": {
+                              "type": "array",
+                              "items": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,160}$" }
+                            }
+                          },
+                          "required": ["fromVersion", "removedSceneIds", "sceneOrder"],
+                          "additionalProperties": false
+                        },
+                        "performanceMode": { "type": "string", "enum": ["full", "lite"] },
                         "scenes": {
                           "type": "array",
                           "items": {
@@ -247899,6 +249505,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "news" },
                                   "durationSec": { "type": "number" },
@@ -247989,7 +249664,6 @@
                                       "sourceName",
                                       "time",
                                       "imageUrl",
-                                      "shortUrl",
                                       "importance"
                                     ],
                                     "additionalProperties": false
@@ -248010,6 +249684,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "weather" },
                                   "durationSec": { "type": "number" },
@@ -248374,6 +250117,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "electricity" },
                                   "durationSec": { "type": "number" },
@@ -249727,6 +251539,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "electricity-week" },
                                   "durationSec": { "type": "number" },
@@ -249930,6 +251811,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "markets" },
                                   "durationSec": { "type": "number" },
@@ -250063,6 +252013,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "world-event" },
                                   "durationSec": { "type": "number" },
@@ -250348,6 +252367,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "baltic" },
                                   "durationSec": { "type": "number" },
@@ -250732,6 +252820,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "transport" },
                                   "durationSec": { "type": "number" },
@@ -250897,6 +253054,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "calendar" },
                                   "durationSec": { "type": "number" },
@@ -251035,6 +253261,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "digest" },
                                   "durationSec": { "type": "number" },
@@ -255560,6 +257855,75 @@
                               {
                                 "type": "object",
                                 "properties": {
+                                  "dwellMs": {
+                                    "type": "integer",
+                                    "minimum": 10000,
+                                    "maximum": 20000
+                                  },
+                                  "images": {
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": { "type": "string", "format": "uri" },
+                                        "format": { "type": "string", "enum": ["avif", "webp"] },
+                                        "width": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "bytes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 150000
+                                        },
+                                        "dominantColor": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-f]{6}$"
+                                        },
+                                        "blurhash": {
+                                          "type": "string",
+                                          "minLength": 6,
+                                          "maxLength": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "url",
+                                        "format",
+                                        "width",
+                                        "height",
+                                        "bytes",
+                                        "dominantColor",
+                                        "blurhash"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "imageQuality": {
+                                    "type": "string",
+                                    "enum": ["good", "low", "none"]
+                                  },
+                                  "textLength": {
+                                    "type": "string",
+                                    "enum": ["short", "medium", "long"]
+                                  },
+                                  "transitionGroup": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 30
+                                  },
+                                  "phoneUrl": {
+                                    "anyOf": [
+                                      { "type": "string", "format": "uri" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "id": { "type": "string" },
                                   "type": { "type": "string", "const": "signals" },
                                   "durationSec": { "type": "number" },
@@ -257717,6 +260081,18 @@
                       },
                       { "type": "null" }
                     ]
+                  },
+                  "transitionFrameP95Ms": {
+                    "anyOf": [
+                      { "type": "number", "minimum": 0, "maximum": 10000 },
+                      { "type": "null" }
+                    ]
+                  },
+                  "droppedFramePercent": {
+                    "anyOf": [
+                      { "type": "number", "minimum": 0, "maximum": 100 },
+                      { "type": "null" }
+                    ]
                   }
                 },
                 "required": [
@@ -258364,6 +260740,18 @@
                                       },
                                       { "type": "null" }
                                     ]
+                                  },
+                                  "transitionFrameP95Ms": {
+                                    "anyOf": [
+                                      { "type": "number", "minimum": 0, "maximum": 10000 },
+                                      { "type": "null" }
+                                    ]
+                                  },
+                                  "droppedFramePercent": {
+                                    "anyOf": [
+                                      { "type": "number", "minimum": 0, "maximum": 100 },
+                                      { "type": "null" }
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -258673,6 +261061,18 @@
                                             "minimum": -9007199254740991,
                                             "maximum": 9007199254740991
                                           },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "transitionFrameP95Ms": {
+                                        "anyOf": [
+                                          { "type": "number", "minimum": 0, "maximum": 10000 },
+                                          { "type": "null" }
+                                        ]
+                                      },
+                                      "droppedFramePercent": {
+                                        "anyOf": [
+                                          { "type": "number", "minimum": 0, "maximum": 100 },
                                           { "type": "null" }
                                         ]
                                       }
@@ -389517,6 +391917,12 @@
           "stale": false
         },
         "delivery": "volatile",
+        "audience": "public"
+      },
+      "feed.updated": {
+        "payload": { "$ref": "#/components/schemas/StreamEvent_feed_updated" },
+        "example": { "feedVersion": "3574d381-997f-4594-b3bc-adec81ba71d9" },
+        "delivery": "durable",
         "audience": "public"
       },
       "device.feed.updated": {

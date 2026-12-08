@@ -69,6 +69,7 @@ import { agendaSchema } from './calendar-types.js';
 import { managedCalendarEndpoints } from './managed-calendars.js';
 import { stopPickerEndpoints } from './stop-picker.js';
 import { draftTokenSchema, registrationDraftEndpoints } from './registration-drafts.js';
+import { displaySceneEndpoints } from './display-scenes.js';
 import {
   searchGroup,
   searchInstrumentSchema,
@@ -377,6 +378,7 @@ export const endpoints: Endpoint[] = [
   ...managedCalendarEndpoints,
   ...stopPickerEndpoints,
   ...registrationDraftEndpoints,
+  ...displaySceneEndpoints,
   ...v7Endpoints,
   ...v6Endpoints,
   ...v5Endpoints,

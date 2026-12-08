@@ -7,7 +7,7 @@ import { readEnvironment } from '../src/env-schema.js';
 import { writeSpeechFile, cleanupSpeechFiles } from '../src/services/narration/store.js';
 vi.mock('node:fs/promises', async (importOriginal) => {
   const actual = await importOriginal<typeof import('node:fs/promises')>();
-  return { ...actual, open: vi.fn(actual.open) };
+  return { ...actual, open: vi.fn(actual.open), statfs: vi.fn(actual.statfs) };
 });
 const previous = { NARRATION_DIR: config.NARRATION_DIR, MOCK_MODE: config.MOCK_MODE },
   wav = await fs.readFile(new URL('../src/mocks/data/audio/v21-example.wav', import.meta.url));
@@ -30,10 +30,11 @@ afterAll(async () => {
   await fs.rm(directory, { recursive: true, force: true });
 });
 it('removes partial temporary bytes when a write runs out of disk space', async () => {
-  const nativeOpen = (await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises'))
-    .open;
+  const native = await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises');
+  const stats = await native.statfs(directory);
+  vi.spyOn(fs, 'statfs').mockResolvedValue({ ...stats, bavail: Math.ceil(1024 ** 3 / stats.bsize) });
   vi.spyOn(fs, 'open').mockImplementation(async (...args) => {
-    const handle = await nativeOpen(...args);
+    const handle = await native.open(...args);
     if (String(args[0]).endsWith('.tmp'))
       vi.spyOn(handle, 'writeFile').mockImplementationOnce(async () => {
         await handle.write(Buffer.alloc(1024));

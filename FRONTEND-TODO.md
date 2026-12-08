@@ -19,6 +19,7 @@
 - Test a Pi 5 with 2 GB and the slim build on a 1 GB board. Check iPhone and Android captive prompts, Wi-Fi security and bands, Ethernet, router replacement, power cycling, setup expiry, two-phone binding, corner QR readability and rotation. See [the device checklist](device/README.md).
 - For Google Calendar OAuth, create the Google Cloud project, configure the consent screen and redirect origin, publish the privacy policy, verify the domain, add test users and submit the verification request before enabling public access.
 - Provision the verified Estonia PMTiles archive at `ESTONIA_BASEMAP_PATH` on the deployment or rebuild it using the command in [PROGRESS.md](PROGRESS.md). Enable scheduled jobs for media preparation and daily storage samples.
+- Commit or merge the frontend source for a clean CI checkout before enabling the product UI browser suite there. The backend CI already runs its browser-to-agent smoke test.
 
 Backend contracts, exact real/mock shapes, OpenAPI and the generated client are
 synced. Use the generated manifest for operation names. The ordered finalisation

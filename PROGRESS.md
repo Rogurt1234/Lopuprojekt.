@@ -7,8 +7,8 @@ Part 0 moved the workspace code and test harness to PostgreSQL, preserved the
 archived baseline and critical regression inventory are in TESTING.md. The final
 core command passed 279 tests in 64.92 seconds. The PostgreSQL browser/agent smoke
 passed in 2.2 seconds, another 41 focused migration, SSE and fixture-isolation
-tests passed, and backend TypeScript passed. The full tier timing will be measured
-at the end. Docker was unavailable locally, so verification used PostgreSQL 17
+tests passed, and backend TypeScript passed. The final full tier is recorded
+below. Docker was unavailable locally, so verification used PostgreSQL 17
 on loopback.
 
 The legacy development database remains intact. It contains an account and
@@ -80,6 +80,34 @@ morning ordering and reads legacy story links. The screen and image regression
 suite passed 19 tests. The corrected core run passed 294 tests across 23 files
 in 98.68 seconds alongside other verification work. Thirteen related agent
 tests passed. The final core run will measure the budget on its own.
+
+Part 7 adds storage sampling, weekly size comparisons, the publisher-media
+LRU and feed payload limits. The feed carries one scene cycle and a 500 MB
+cache budget. The first demo budget test measured 296,004 compressed bytes
+because a plan repeated large scenes. The compact cycle passed all four
+gzip budgets. The final core command passed 294 tests in 78.26 seconds
+including isolated database cleanup. It skips the nightly traffic benchmark.
+The agent suite passed 92 tests. Node checked 81 agent and support files, and
+Bash parsed every device shell script. All nine setup and five QR simulations
+passed on loopback.
+
+The final `npm run test:full` passed 2,700 tests across 210 files and the
+browser-to-agent smoke. Two checks were skipped by design. The runner finished
+in 550.86 seconds with database setup and cleanup included. Contract v47,
+generated client drift and TypeScript checks passed. See [TESTING.md](TESTING.md)
+for the baseline comparison and retained regression coverage.
+
+| Populated demo response | Gzip bytes | Budget in bytes |
+| --- | ---: | ---: |
+| `/screen` | 16,257 | 80,000 |
+| Device feed | 15,337 | 60,000 |
+| `/me/agenda` | 1,733 | 20,000 |
+| `/remote/:deviceId` | 996 | 40,000 |
+
+The browser smoke exercises the agent shell and its feed on loopback against an
+isolated PostgreSQL database. The product UI remains with its owner. Physical
+Pi and phone acceptance, the live Google consent flow and the SQLite data
+cutover still require their respective hardware, project and disk space.
 
 ## Finalisation completed: Parts 1–3
 

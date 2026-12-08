@@ -7,8 +7,8 @@ with an existing local PostgreSQL service, set `TEST_DATABASE_URL` or
 
 | Tier                      | Before                                                                 | After                                          | Budget                        |
 | ------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------- |
-| Core, `npm test`          | Default ran every file                                                 | 279 passed in 64.92 s                          | 90 s                          |
-| Full, `npm run test:full` | 10,461 cases per provider, 1,363.78 s SQLite and 1,459.10 s PostgreSQL | End-of-task measurement pending                | 600 s including browser smoke |
+| Core, `npm test`          | Default ran every file                                                 | 294 passed, 1 nightly check skipped, 78.26 s    | 90 s                          |
+| Full, `npm run test:full` | 10,461 cases per provider, 1,363.78 s SQLite and 1,459.10 s PostgreSQL | 2,700 passed, 2 skipped, 1 browser smoke passed, 550.86 s | 600 s including browser smoke |
 | Slow, `npm run test:slow` | Exhaustive scenarios ran on every push                                 | Nightly only, except when explicitly requested | Recorded separately           |
 
 The runner migrates one template database once. Each worker uses a clone for
@@ -33,11 +33,11 @@ line-coverage report for these modules.
 | Behavior                                                     | Before                                                                      | After                                                                                                               |
 | ------------------------------------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Final electricity price, negative spot, fees/VAT, time bands | Electricity, v5, pricing and clock fixtures                                 | Same fixture assertions, with electricity and device price integration in core                                      |
-| Tallinn DST and clock                                        | Development clock and electricity window tests on two providers             | Same DST and timestamp assertions on PostgreSQL                                                                     |
+| Tallinn DST and clock                                        | Development clock and electricity window tests on two providers             | Spring and autumn DST, ISO weeks, timestamp headers and Pi drift probes on PostgreSQL                                |
 | Auth, verified admin, admin mode, reset                      | Finalisation accounts, languages, reset and API tests                       | Same assertions, protected account cases in core                                                                    |
-| Calendar SSRF, encryption, recurrences and privacy           | Calendar provider, ICS and household tests                                  | Same tests run against PostgreSQL, external HTTP mocked                                                             |
+| Calendar SSRF, encryption, recurrences and privacy           | Calendar provider, ICS and household tests                                  | Retained provider tests plus recurrence, reconnect, draft encryption and wall privacy checks                         |
 | Migrations, search and read recovery                         | SQLite recovery/index and PostgreSQL migration/search tests                 | All PostgreSQL migration files retained byte for byte, plus readiness, advisory locking and PostgreSQL index checks |
-| Pairing and feed                                             | Device lifecycle, ordering, cache and replay tests                          | Same assertions, plus a browser-to-agent-to-API smoke test                                                          |
+| Pairing and feed                                             | Device lifecycle, ordering, cache and replay tests                          | Retained lifecycle, cached-plan ownership and ordering. Added draft claims, deltas and payload budget checks.       |
 | Setup tokens and remote whitelist                            | Legacy device pairing and ownership checks                                 | Phone lock/expiry, credential rotation, QR overlap, write whitelist, revocation, undo, reset confirmation and rotation |
 | News clustering, categories and geotags                      | Curated exact fixtures and multi-source ranking                             | Same curated fixtures with ranking revision checks in core                                                          |
 
@@ -48,7 +48,33 @@ line-coverage report for these modules.
 - The development policy matcher registers one case per operation plus dedicated routing examples. The operation table and the routing edge cases have different purposes and can be validated independently.
 - The same 207 files ran serially on both providers. PostgreSQL will be the sole provider. Keep all provider-independent coverage and PostgreSQL migrations, search, locking and isolation checks.
 
-The core tier and critical coverage comparison will be measured after the test runner change.
+## Core verification across parts
+
+| Part | Passed | Files | Wall time |
+| --- | ---: | ---: | ---: |
+| 0. PostgreSQL and test tiers | 279 | 19 | 64.92 s |
+| 1. Phone setup and control | 285 | 21 | 72.14 s |
+| 2. Clock | 289 | 22 | 88.58 s |
+| 3. Calendar | 293 | 22 | 73.04 s |
+| 4. Map stop picker | 293 | 22 | 77.83 s |
+| 5. Registration drafts | 295 | 23 | 84.80 s |
+| 6. Display transitions | 294 | 23 | 98.68 s |
+| 7. Storage and budgets | 294 | 23 | 78.26 s |
+
+The Part 0–6 timings are the runner measurements taken before cleanup moved
+inside the timer. The Part 6 measurement included concurrent verification
+work. The Part 7 core run includes database cleanup and used six PostgreSQL
+workers without another suite running alongside.
+The structural traffic tests cover grouping, viewports and the 5,000-feature
+cap. The 50,000-point, 300 ms latency benchmark runs in the nightly tier.
+
+The final full command exited successfully. The 210 passing Vitest files took
+499.65 seconds. One live electricity check and the nightly traffic benchmark
+were skipped. The browser-to-agent smoke test passed in 2.0 seconds. The
+550.86-second runner measurement includes database setup and cleanup. An earlier
+full run found that the simulated partial speech write depended on host free
+space. The test now simulates sufficient reserve for that case, and the server's
+actual disk guard still applies.
 
 ## Baseline by test file
 

@@ -50,8 +50,11 @@ export async function provisionTestDatabases(workers = 1, { e2e = false, migrate
   const created = [];
   const cleanup = async () => {
     try {
-      for (const name of created.reverse())
-        await admin.$executeRawUnsafe(`DROP DATABASE "${name}" WITH (FORCE)`);
+      const results = await Promise.allSettled(
+        created.splice(0).map((name) => admin.$executeRawUnsafe(`DROP DATABASE "${name}" WITH (FORCE)`)),
+      );
+      const failed = results.find((result) => result.status === 'rejected');
+      if (failed) throw failed.reason;
     } finally {
       await admin.$disconnect();
     }

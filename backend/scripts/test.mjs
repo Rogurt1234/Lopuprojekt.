@@ -40,6 +40,7 @@ const workers = Number(process.env.HOMMIK_TEST_WORKERS ?? Math.min(6, availableP
 const folder = await mkdtemp(path.resolve('.test-run-'));
 const start = performance.now();
 let databases;
+let passed = false;
 try {
   databases = await provisionTestDatabases(workers + Number(tier === 'full'));
   const env = {
@@ -97,22 +98,25 @@ try {
     await runNode(['--import', 'tsx', 'scripts/resilience.ts', '--chaos'], env);
     await runNode(['scripts/load-devices.mjs'], env);
   }
-  console.log(`${tier} tier finished in ${((performance.now() - start) / 1000).toFixed(2)} s`);
-  if (process.env.HOMMIK_TEST_TIMING) {
-    const report = path.resolve(process.env.HOMMIK_TEST_TIMING);
-    await mkdir(path.dirname(report), { recursive: true });
-    await writeFile(
-      report,
-      JSON.stringify({ tier, workers, elapsedMs: Math.round(performance.now() - start) }, null, 2) +
-        '\n',
-    );
-  }
+  passed = true;
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;
 } finally {
-  await databases?.cleanup();
-  if (path.dirname(folder) !== process.cwd() || !path.basename(folder).startsWith('.test-run-'))
-    throw new Error('Invalid test run directory');
-  await rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  try {
+    await databases?.cleanup();
+  } finally {
+    if (path.dirname(folder) !== process.cwd() || !path.basename(folder).startsWith('.test-run-'))
+      throw new Error('Invalid test run directory');
+    await rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+}
+if (passed) {
+  const elapsedMs = Math.round(performance.now() - start);
+  console.log(`${tier} tier finished in ${(elapsedMs / 1000).toFixed(2)} s`);
+  if (process.env.HOMMIK_TEST_TIMING) {
+    const report = path.resolve(process.env.HOMMIK_TEST_TIMING);
+    await mkdir(path.dirname(report), { recursive: true });
+    await writeFile(report, JSON.stringify({ tier, workers, elapsedMs }, null, 2) + '\n');
+  }
 }

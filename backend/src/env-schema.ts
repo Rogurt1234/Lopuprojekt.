@@ -75,6 +75,8 @@ export const environmentSchema = z.object({
   GOOGLE_CALENDAR_CLIENT_ID: z.string().default(''),
   GOOGLE_CALENDAR_CLIENT_SECRET: z.string().default(''),
   GOOGLE_CALENDAR_PUBLISHED: boolean.default(false),
+  ESTONIA_BASEMAP_PATH: z.string().default('./var/basemaps/estonia-20261207.pmtiles'),
+  ESTONIA_BASEMAP_DATE: z.iso.date().default('2026-12-07'),
   GOOGLE_CALENDAR_TEST_EMAILS: z.string().default(''),
   OUTLOOK_CLIENT_ID: z.string().default(''),
   OUTLOOK_CLIENT_SECRET: z.string().default(''),

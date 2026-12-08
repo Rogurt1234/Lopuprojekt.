@@ -46,6 +46,24 @@ final core run passed 293 tests across 22 files in 73.04 seconds. A real Google
 consent round trip still requires the owner's configured Cloud project. The
 registration draft variant will use the same calendar parser in Part 5.
 
+Part 4 adds the versioned Estonia PMTiles archive, official In-ADS geocoding,
+viewport clusters, GTFS directions and ordered favourites. The verified Estonia
+extract is 176,190,194 bytes with SHA-256
+`61111a8161b3eab879e3013acb1340dfbb392d4e92a21809d8b2c9a8221f7779`.
+It covers zooms 0–14 and stays outside Git. The original world archive is
+298,540 bytes. The national GTFS source reported a 49,347,080-byte ZIP and the
+importer keeps no raw ZIP on disk. GTFS data is materialized in the database.
+
+The Maa- ja Ruumiamet public WMTS capabilities responded successfully. The
+OSM extract supports local storage, byte ranges and theme-specific vector
+styling. To reproduce it with go-pmtiles, use
+`pmtiles extract https://build.protomaps.com/20261207.pmtiles estonia-20261207.pmtiles --bbox=21.65,57.47,28.27,60.08 --maxzoom=14`,
+then run `pmtiles verify estonia-20261207.pmtiles`. Set `ESTONIA_BASEMAP_PATH`
+and `ESTONIA_BASEMAP_DATE` for a deployment. For future builds, select an
+available archive date from Protomaps. See the [Protomaps downloads](https://docs.protomaps.com/basemaps/downloads),
+[OSM attribution](https://www.openstreetmap.org/copyright) and
+[Maa- ja Ruumiamet terms](https://geoportaal.maaruum.ee/est/Teenused/Avalik-WMS-teenus/Kasutamise-tingimused-p24.html).
+
 ## Finalisation completed: Parts 1–3
 
 Final frozen source `3336bc9` passes the complete suites: SQLite10459 passed/

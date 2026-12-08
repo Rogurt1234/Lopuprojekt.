@@ -8,6 +8,10 @@ import { AppError } from '../lib/errors.js';
 import { requireUser } from '../middleware/auth.js';
 import { requireDevice } from '../middleware/device.js';
 import { cornerQr, openRemote } from '../services/remote-access.js';
+import { lockDisplay, remoteSession } from '../services/remote-access.js';
+import { db } from '../db/client.js';
+import { geoQuery } from '../api/stop-picker.js';
+import { searchGeo } from '../services/stop-picker.js';
 import {
   acknowledgeRotation,
   confirmRotation,
@@ -80,6 +84,16 @@ remoteDisplayRouter.get('/remote/:deviceId', async (req, res) => {
   const session = remoteCredential(req);
   const result = await getRemoteDisplay(id, session, req.user?.id);
   refreshCookie(res, id, session!);
+  res.json(result);
+});
+remoteDisplayRouter.get('/remote/:deviceId/geo/search', async (req, res) => {
+  const id = pathId.parse(req.params.deviceId);
+  const token = remoteCredential(req);
+  const { q } = geoQuery.parse(req.query);
+  const access = await db.$transaction(async (tx) =>
+    remoteSession(tx, await lockDisplay(tx, id), token, req.user?.id));
+  const result = await searchGeo(q, !access.full);
+  refreshCookie(res, id, token!);
   res.json(result);
 });
 remoteDisplayRouter.patch('/remote/:deviceId/profile', async (req, res) => {

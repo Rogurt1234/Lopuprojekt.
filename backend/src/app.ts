@@ -45,6 +45,7 @@ import { phoneSetupRouter } from './routes/phone-setup.js';
 import { remoteDisplayRouter } from './routes/remote-display.js';
 import { clockSettingsRouter, timeRouter } from './routes/clock.js';
 import { managedCalendarRouter } from './routes/managed-calendars.js';
+import { stopPickerRouter } from './routes/stop-picker.js';
 import swaggerUi from 'swagger-ui-express';
 import { contractMiddleware, openApiDocument, healthSchema } from './api/schemas.js';
 import { healthStatus } from './services/monitoring.js';
@@ -419,6 +420,7 @@ export function createApp() {
   app.use('/api/v1', v3Router);
   app.use('/api/v1', featureRouter);
   app.use('/api/v1', transportRouter);
+  app.use('/api/v1', stopPickerRouter);
   app.use('/api/v1', capabilityRouter);
   app.use('/api/v1', demoRouter);
   app.use('/api/v1', dailyRouter);

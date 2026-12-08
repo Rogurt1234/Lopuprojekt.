@@ -174,13 +174,13 @@ export function walkingEstimate(
       origin: null,
       reason: 'ORIGIN_REQUIRED' as const,
     };
-  const distance = distanceMeters(origin, stop),
+  const distance = Math.round(distanceMeters(origin, stop) * 1.3),
     base = Math.ceil(distance / 80);
   const slippery =
     weather &&
     ([56, 57, 66, 67, 71, 73, 75, 77, 85, 86].includes(weather.code) ||
       (weather.tempC <= 1 && weather.precipMm > 0));
-  const extra = slippery ? Math.ceil(base * 0.3) : 0;
+  const extra = slippery ? Math.ceil((distance * 1.2) / 80) - base : 0;
   return {
     minutes: base + extra,
     distanceMeters: distance,
@@ -193,6 +193,7 @@ export async function batchDepartures(
   ids: string[],
   userId?: string,
   requestedOrigin?: { lat: number; lon: number },
+  { ignoreFavouriteFilters = false }: { ignoreFavouriteFilters?: boolean } = {},
 ): Promise<TransportDepartures> {
   await (await import('./flags/index.js')).assertFeatureRule('data.transport');
   const origin = requestedOrigin ?? (userId ? await consentedHomePoint(userId) : null);
@@ -212,14 +213,23 @@ export async function batchDepartures(
         cachedWeather &&
         Date.now() - +cachedWeather.fetchedAt < 3600000 &&
         (config.MOCK_MODE || cachedWeather.origin === 'real')
-      )
-        weather = parsed.data.current;
+      ) {
+        const current = parsed.data.current;
+        const snow = parsed.data.hourly.find(
+          (hour) =>
+            Date.parse(hour.time) >= Date.now() &&
+            Date.parse(hour.time) <= Date.now() + 3 * 3600000 &&
+            [56, 57, 66, 67, 71, 73, 75, 77, 85, 86].includes(hour.code),
+        );
+        weather = snow ? { ...current, tempC: snow.tempC, code: snow.code } : current;
+      }
     }
   }
   const catalog = config.MOCK_MODE ? await transportCatalog() : await ensureCatalog();
-  const favorites = userId
-    ? await db.favoriteStop.findMany({ where: { userId, stopId: { in: ids } } })
-    : [];
+  const favorites =
+    userId && !ignoreFavouriteFilters
+      ? await db.favoriteStop.findMany({ where: { userId, stopId: { in: ids } } })
+      : [];
   const [knownStops, memberships, nationalRows] = await Promise.all([
     db.transportStop.findMany({ where: { id: { in: ids } } }),
     db.transitLineStop.findMany({

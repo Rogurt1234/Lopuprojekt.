@@ -135,8 +135,9 @@ it('estimates walking and only adds weather delay from a real snow/ice observati
     stop = { lat: 59.442, lon: 24.7536 };
   const dry = walkingEstimate(origin, stop, { tempC: 5, precipMm: 0, code: 0 });
   const snow = walkingEstimate(origin, stop, { tempC: -2, precipMm: 1, code: 73 });
-  expect(dry.distanceMeters).toBeGreaterThan(500);
-  expect(snow.minutes).toBe(dry.minutes! + Math.ceil(dry.minutes! * 0.3));
+  expect(dry.distanceMeters).toBeCloseTo(723, -1);
+  expect(dry.minutes).toBe(Math.ceil(dry.distanceMeters! / 80));
+  expect(snow.minutes).toBe(Math.ceil(dry.distanceMeters! * 1.2 / 80));
   expect(walkingEstimate(origin, stop, null)).toMatchObject({
     weatherExtraMinutes: 0,
     reason: 'WEATHER_UNAVAILABLE',

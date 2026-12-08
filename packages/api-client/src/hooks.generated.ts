@@ -12400,6 +12400,63 @@ export function useGetApiV1SettingsSchemaV2<Selected = api.GetApiV1SettingsSchem
   });
 }
 
+export function useGetApiV1SetupByToken<Selected = api.GetApiV1SetupByTokenResponse>(
+  request: api.GetApiV1SetupByTokenRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1SetupByTokenResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/setup/{token}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1SetupByToken', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1SetupByToken(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/setup/{token}', operationId: 'getApiV1SetupByToken' },
+  });
+}
+
+export function useGetApiV1SetupByTokenV2<Selected = api.GetApiV1SetupByTokenV2Response>(
+  request: api.GetApiV1SetupByTokenV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1SetupByTokenV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/setup/{token}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1SetupByTokenV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1SetupByTokenV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/setup/{token}', operationId: 'getApiV1SetupByTokenV2' },
+  });
+}
+
 export function useGetApiV1SignalsCentralBanks<Selected = api.GetApiV1SignalsCentralBanksResponse>(
   request: api.GetApiV1SignalsCentralBanksRequest | typeof skipToken = {},
   options?: Omit<
@@ -16295,6 +16352,106 @@ export function usePostApiV1DevicesByIdReleasesByReleaseIdSeen(
   });
 }
 
+export function usePostApiV1DevicesByIdSetupCredential(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdSetupCredentialResponse,
+      HommikApiError,
+      api.PostApiV1DevicesByIdSetupCredentialRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdSetupCredential'],
+    mutationFn: (request) => api.postApiV1DevicesByIdSetupCredential(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1DevicesByIdSetupCredentialV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdSetupCredentialV2Response,
+      HommikApiError,
+      api.PostApiV1DevicesByIdSetupCredentialV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdSetupCredentialV2'],
+    mutationFn: (request) => api.postApiV1DevicesByIdSetupCredentialV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1DevicesByIdSetupSession(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdSetupSessionResponse,
+      HommikApiError,
+      api.PostApiV1DevicesByIdSetupSessionRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdSetupSession'],
+    mutationFn: (request) => api.postApiV1DevicesByIdSetupSession(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1DevicesByIdSetupSessionV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdSetupSessionV2Response,
+      HommikApiError,
+      api.PostApiV1DevicesByIdSetupSessionV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdSetupSessionV2'],
+    mutationFn: (request) => api.postApiV1DevicesByIdSetupSessionV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1DevicesByIdStorySummary(
   options?: Omit<
     UseMutationOptions<
@@ -18647,6 +18804,106 @@ export function usePostApiV1OnboardingSkipV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingSkipV2'],
     mutationFn: (request) => api.postApiV1OnboardingSkipV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1SetupByCode(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1SetupByCodeResponse,
+      HommikApiError,
+      api.PostApiV1SetupByCodeRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1SetupByCode'],
+    mutationFn: (request) => api.postApiV1SetupByCode(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1SetupByCodeV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1SetupByCodeV2Response,
+      HommikApiError,
+      api.PostApiV1SetupByCodeV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1SetupByCodeV2'],
+    mutationFn: (request) => api.postApiV1SetupByCodeV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1SetupClaim(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1SetupClaimResponse,
+      HommikApiError,
+      api.PostApiV1SetupClaimRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1SetupClaim'],
+    mutationFn: (request) => api.postApiV1SetupClaim(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1SetupClaimV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1SetupClaimV2Response,
+      HommikApiError,
+      api.PostApiV1SetupClaimV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1SetupClaimV2'],
+    mutationFn: (request) => api.postApiV1SetupClaimV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

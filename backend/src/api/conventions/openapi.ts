@@ -19,6 +19,8 @@ import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
 import { viewPageQuery } from './views.js';
 import { uiLocaleSchema } from '../../lib/ui-locale.js';
+import { apiExamples } from '../examples.js';
+import { phoneSetupEndpoints } from '../phone-setup.js';
 type Media = { schema: unknown; example?: unknown };
 type Operation = {
   parameters?: Record<string, unknown>[];
@@ -26,6 +28,19 @@ type Operation = {
 };
 export const canonicalExamples: Record<string, unknown> = {
   ...fixture.responses,
+  ...Object.fromEntries(
+    phoneSetupEndpoints.map(({ method, path }) => {
+      const key = method.toUpperCase() + ' ' + path;
+      return [key, {
+        data: apiExamples.responses[key],
+        updatedAt: '2026-12-08T17:00:00.000Z',
+        stale: false,
+        locale: 'et',
+        timezone: 'Europe/Tallinn',
+        source: { id: 'mock', type: 'mock', observedAt: null },
+      }];
+    }),
+  ),
   'GET /screen': screenFixture.canonicalResponse,
   'GET /markets/heatmap': indexFixture.canonicalResponse,
   ...Object.fromEntries(

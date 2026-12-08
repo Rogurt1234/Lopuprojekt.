@@ -23,6 +23,8 @@ export interface StreamEvents {
   'positions.updated': components['schemas']['StreamEvent_positions_updated'];
   'price.tick': components['schemas']['StreamEvent_price_tick'];
   'screen.updated': components['schemas']['StreamEvent_screen_updated'];
+  'setup.opened': components['schemas']['StreamEvent_setup_opened'];
+  'setup.progress': components['schemas']['StreamEvent_setup_progress'];
   'transport.departures': components['schemas']['StreamEvent_transport_departures'];
   'transport.vehicles': components['schemas']['StreamEvent_transport_vehicles'];
 }
@@ -50,6 +52,8 @@ export const streamEventNames = [
   'positions.updated',
   'price.tick',
   'screen.updated',
+  'setup.opened',
+  'setup.progress',
   'transport.departures',
   'transport.vehicles',
 ] as const;

@@ -5,6 +5,7 @@ import { screenUpdatedSchema } from './screen-stream-types.js';
 import { articleSchema, countryTagsSchema, locationSchema } from './article.js';
 import { alertTriggeredSchema, collectionSchema } from './v4-types.js';
 import { deviceStreamSchemas } from './device-types.js';
+import { setupStreamSchemas } from './phone-setup.js';
 import { homeStreamSchemas } from './home-types.js';
 import { householdStreamSchemas } from './household-types.js';
 import { forecastUpdatedSchema } from './forecast-types.js';
@@ -93,6 +94,7 @@ export const streamSchemas = {
     stale: z.boolean(),
   }),
   ...deviceStreamSchemas,
+  ...setupStreamSchemas,
   ...homeStreamSchemas,
   ...householdStreamSchemas,
   'alert.triggered': alertTriggeredSchema,

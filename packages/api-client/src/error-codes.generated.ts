@@ -1152,6 +1152,16 @@ export const httpErrors = {
     meaning: 'Enter a more specific street address.',
     recovery: 'correct',
   },
+  SETUP_EXPIRED: {
+    httpStatuses: [404],
+    meaning: 'The setup link or phone binding is missing, expired or consumed.',
+    recovery: 'refresh',
+  },
+  SETUP_IN_USE: {
+    httpStatuses: [409],
+    meaning: 'Another phone holds the display setup session.',
+    recovery: 'wait',
+  },
 } as const satisfies Record<ServerErrorCode, ServerErrorInfo>;
 export function isServerErrorCode(code: string): code is ServerErrorCode {
   return Object.hasOwn(httpErrors, code);

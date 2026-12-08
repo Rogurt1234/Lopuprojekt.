@@ -9248,6 +9248,45 @@ export function getApiV1SettingsSchemaV2(
 }
 export type GetApiV1SettingsSchemaV2Response = Awaited<ReturnType<typeof getApiV1SettingsSchemaV2>>;
 
+export type GetApiV1SetupByTokenRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1SetupByToken']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1SetupByToken(client: HommikClient, options: GetApiV1SetupByTokenRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/setup/{token}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1SetupByToken', method: 'get', path: '/api/v1/setup/{token}' },
+    options.signal,
+  );
+}
+export type GetApiV1SetupByTokenResponse = Awaited<ReturnType<typeof getApiV1SetupByToken>>;
+
+export type GetApiV1SetupByTokenV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1SetupByToken']>>,
+  'parseAs'
+>;
+export function getApiV1SetupByTokenV2(
+  client: HommikClient,
+  options: GetApiV1SetupByTokenV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/setup/{token}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1SetupByTokenV2', method: 'get', path: '/api/v1/setup/{token}', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1SetupByTokenV2Response = Awaited<ReturnType<typeof getApiV1SetupByTokenV2>>;
+
 export type GetApiV1SignalsCentralBanksRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SignalsCentralBanks']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -12873,6 +12912,116 @@ export type PostApiV1DevicesByIdReleasesByReleaseIdSeenResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdReleasesByReleaseIdSeen>
 >;
 
+export type PostApiV1DevicesByIdSetupCredentialRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdSetupCredential']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1DevicesByIdSetupCredential(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdSetupCredentialRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/devices/{id}/setup-credential', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdSetupCredential',
+      method: 'post',
+      path: '/api/v1/devices/{id}/setup-credential',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdSetupCredentialResponse = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdSetupCredential>
+>;
+
+export type PostApiV1DevicesByIdSetupCredentialV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1DevicesByIdSetupCredential']>>,
+  'parseAs'
+>;
+export function postApiV1DevicesByIdSetupCredentialV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdSetupCredentialV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/setup-credential', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdSetupCredentialV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/setup-credential',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdSetupCredentialV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdSetupCredentialV2>
+>;
+
+export type PostApiV1DevicesByIdSetupSessionRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdSetupSession']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1DevicesByIdSetupSession(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdSetupSessionRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/devices/{id}/setup-session', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdSetupSession',
+      method: 'post',
+      path: '/api/v1/devices/{id}/setup-session',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdSetupSessionResponse = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdSetupSession>
+>;
+
+export type PostApiV1DevicesByIdSetupSessionV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1DevicesByIdSetupSession']>>,
+  'parseAs'
+>;
+export function postApiV1DevicesByIdSetupSessionV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdSetupSessionV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/setup-session', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdSetupSessionV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/setup-session',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdSetupSessionV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdSetupSessionV2>
+>;
+
 export type PostApiV1DevicesByIdStorySummaryRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdStorySummary']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -15230,6 +15379,86 @@ export function postApiV1OnboardingSkipV2(
 export type PostApiV1OnboardingSkipV2Response = Awaited<
   ReturnType<typeof postApiV1OnboardingSkipV2>
 >;
+
+export type PostApiV1SetupByCodeRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1SetupByCode']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1SetupByCode(client: HommikClient, options: PostApiV1SetupByCodeRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/setup/by-code', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1SetupByCode', method: 'post', path: '/api/v1/setup/by-code' },
+    options.signal,
+  );
+}
+export type PostApiV1SetupByCodeResponse = Awaited<ReturnType<typeof postApiV1SetupByCode>>;
+
+export type PostApiV1SetupByCodeV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1SetupByCode']>>,
+  'parseAs'
+>;
+export function postApiV1SetupByCodeV2(
+  client: HommikClient,
+  options: PostApiV1SetupByCodeV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/setup/by-code', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1SetupByCodeV2',
+      method: 'post',
+      path: '/api/v1/setup/by-code',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1SetupByCodeV2Response = Awaited<ReturnType<typeof postApiV1SetupByCodeV2>>;
+
+export type PostApiV1SetupClaimRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1SetupClaim']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1SetupClaim(client: HommikClient, options: PostApiV1SetupClaimRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/setup/claim', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1SetupClaim', method: 'post', path: '/api/v1/setup/claim' },
+    options.signal,
+  );
+}
+export type PostApiV1SetupClaimResponse = Awaited<ReturnType<typeof postApiV1SetupClaim>>;
+
+export type PostApiV1SetupClaimV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1SetupClaim']>>,
+  'parseAs'
+>;
+export function postApiV1SetupClaimV2(client: HommikClient, options: PostApiV1SetupClaimV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/setup/claim', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1SetupClaimV2', method: 'post', path: '/api/v1/setup/claim', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1SetupClaimV2Response = Awaited<ReturnType<typeof postApiV1SetupClaimV2>>;
 
 export type PutApiV1AdminCuratedStoriesByStoryIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1AdminCuratedStoriesByStoryId']>>, 'parseAs'>,

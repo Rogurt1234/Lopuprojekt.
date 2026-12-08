@@ -2,6 +2,24 @@
 
 ## Phone setup on the Pi
 
+### Cloud claim (v39)
+
+All paths here use `/api/v1`. Every response carries `Cache-Control: no-store`. Configure `PUBLIC_APP_URL` to an HTTPS site in production. For phone testing on the same LAN, use the computer's LAN IP and run Vite with `--host 0.0.0.0`.
+
+| Method and path | Request | Success |
+|---|---|---|
+| POST `/devices/:id/setup-session` | Device bearer, `{ bootId: UUID, model?: string, screenSize?: ScreenSize, orientation?: "portrait" \| "landscape" }` | `{ setupUrl, shortCode, expiresAt }` |
+| GET `/setup/:token` | 22-character base64url token | `SetupDetails` and phone cookie |
+| POST `/setup/by-code` | `{ shortCode }` | `SetupDetails` and phone cookie |
+| POST `/setup/claim` | Account and phone cookies, `{ copyFromDeviceId?: string }` | `{ device: Device }` |
+| POST `/devices/:id/setup-credential` | Current or preceding device bearer, `{}` | `{ deviceId, deviceToken, generation }` |
+
+`SetupDetails = { suggestedName: string, model: string|null, screenSize: ScreenSize, orientation: "portrait"|"landscape", status: "available", expiresAt: ISO8601 }`. `ScreenSize = { widthPx: integer, heightPx: integer, diagonalInch: number|null }`. The server uses the saved screen dimensions and orientation if the agent has no measurement.
+
+The setup token has 128 bits of entropy and expires after 30 minutes. Devices refresh before expiry. All claim links for a device share a single 15-minute inactivity lock. A new boot ID releases the lock and invalidates the old boot's links. The phone cookie is scoped to `/api/v1/setup`. A second phone receives 409 `SETUP_IN_USE`. An expired, invalid or consumed link receives `SETUP_EXPIRED`. Account claims require an email-verified account. Successful claims invalidate all active links and rotate the bearer. The old bearer works only for credential retrieval until the Pi uses the replacement. The registered account draft will use this binding when Part 5 adds drafts.
+
+Device-only SSE `setup.opened` contains `{ deviceId, generation, updatedAt }`. `setup.progress` adds `step: "opened"|"claimed"`. `device.paired` remains the ownership-generation event. No stream frame contains tokens or phone identifiers. See [the v39 setup examples](backend/src/mocks/data/v39-phone-setup.json). Real and mock flows enforce the same locks and expiry.
+
 The Pi's [local setup OpenAPI](device/openapi.setup.json) and
 [setup fixtures](device/fixtures/setup.json) describe loopback and hotspot
 routes. The cloud API client describes cloud operations. The loopback token

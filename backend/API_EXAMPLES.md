@@ -1304,6 +1304,36 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/admin/dead-letters'
 ```
 
+## POST /api/v1/devices/:id/setup-session
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/api/v1/devices/ID/setup-session'
+```
+
+## GET /api/v1/setup/:token
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/setup/TOKEN'
+```
+
+## POST /api/v1/setup/by-code
+
+```sh
+curl -i -X POST 'http://localhost:3001/api/v1/setup/by-code'
+```
+
+## POST /api/v1/setup/claim
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/setup/claim'
+```
+
+## POST /api/v1/devices/:id/setup-credential
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/api/v1/devices/ID/setup-credential'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

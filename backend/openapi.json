@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "38.0.0" },
+  "info": { "title": "Hommik API", "version": "39.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -670,7 +670,9 @@
                   "PREFERENCES_REQUIRED",
                   "ENERGY_SETTINGS_INCOMPLETE",
                   "ADDRESS_NOT_FOUND",
-                  "ADDRESS_AMBIGUOUS"
+                  "ADDRESS_AMBIGUOUS",
+                  "SETUP_EXPIRED",
+                  "SETUP_IN_USE"
                 ]
               },
               "message": { "type": "string" },
@@ -1038,7 +1040,9 @@
                 "PREFERENCES_REQUIRED",
                 "ENERGY_SETTINGS_INCOMPLETE",
                 "ADDRESS_NOT_FOUND",
-                "ADDRESS_AMBIGUOUS"
+                "ADDRESS_AMBIGUOUS",
+                "SETUP_EXPIRED",
+                "SETUP_IN_USE"
               ]
             },
             "additionalProperties": {
@@ -1318,7 +1322,9 @@
               "PREFERENCES_REQUIRED",
               "ENERGY_SETTINGS_INCOMPLETE",
               "ADDRESS_NOT_FOUND",
-              "ADDRESS_AMBIGUOUS"
+              "ADDRESS_AMBIGUOUS",
+              "SETUP_EXPIRED",
+              "SETUP_IN_USE"
             ]
           }
         },
@@ -2314,6 +2320,37 @@
           }
         },
         "required": ["deviceId", "generation", "action", "updatedAt"],
+        "additionalProperties": false
+      },
+      "StreamEvent_setup_opened": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "deviceId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+          "generation": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": ["deviceId", "generation", "updatedAt"],
+        "additionalProperties": false
+      },
+      "StreamEvent_setup_progress": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "deviceId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+          "generation": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "step": { "type": "string", "enum": ["opened", "claimed"] }
+        },
+        "required": ["deviceId", "generation", "updatedAt", "step"],
         "additionalProperties": false
       },
       "StreamEvent_device_home_updated": {
@@ -9248,7 +9285,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -9906,7 +9945,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -10283,7 +10324,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -10983,7 +11026,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -11470,7 +11515,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -11802,7 +11849,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -12347,7 +12396,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -12834,7 +12885,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -13215,7 +13268,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -13512,7 +13567,9 @@
                                         "PREFERENCES_REQUIRED",
                                         "ENERGY_SETTINGS_INCOMPLETE",
                                         "ADDRESS_NOT_FOUND",
-                                        "ADDRESS_AMBIGUOUS"
+                                        "ADDRESS_AMBIGUOUS",
+                                        "SETUP_EXPIRED",
+                                        "SETUP_IN_USE"
                                       ]
                                     },
                                     "message": { "type": "string" }
@@ -16620,7 +16677,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -17333,7 +17392,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -17753,7 +17814,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -19422,7 +19485,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -20045,7 +20110,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -20441,7 +20508,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -21200,7 +21269,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -21722,7 +21793,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -22130,7 +22203,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -22430,7 +22505,9 @@
                                             "PREFERENCES_REQUIRED",
                                             "ENERGY_SETTINGS_INCOMPLETE",
                                             "ADDRESS_NOT_FOUND",
-                                            "ADDRESS_AMBIGUOUS"
+                                            "ADDRESS_AMBIGUOUS",
+                                            "SETUP_EXPIRED",
+                                            "SETUP_IN_USE"
                                           ]
                                         },
                                         "message": { "type": "string" }
@@ -203948,6 +204025,2880 @@
         }
       }
     },
+    "/api/v1/devices/{id}/setup-session": {
+      "post": {
+        "summary": "POST /devices/:id/setup-session",
+        "tags": ["devices"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "EXAMPLE_ID"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "bootId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "model": { "type": "string", "minLength": 1, "maxLength": 100 },
+                  "screenSize": {
+                    "type": "object",
+                    "properties": {
+                      "widthPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                      "heightPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                      "diagonalInch": {
+                        "anyOf": [
+                          { "type": "number", "minimum": 2, "maximum": 150 },
+                          { "type": "null" }
+                        ]
+                      }
+                    },
+                    "required": ["widthPx", "heightPx", "diagonalInch"],
+                    "additionalProperties": false
+                  },
+                  "orientation": { "type": "string", "enum": ["portrait", "landscape"] }
+                },
+                "required": ["bootId"],
+                "additionalProperties": false
+              },
+              "example": {
+                "bootId": "479bf280-fc89-480e-8898-ad718bfcadb3",
+                "model": "Raspberry Pi 5",
+                "screenSize": { "widthPx": 720, "heightPx": 1280, "diagonalInch": 7 },
+                "orientation": "portrait"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "setupUrl": { "type": "string", "format": "uri" },
+                    "shortCode": {
+                      "type": "string",
+                      "pattern": "^[2-9A-HJKMNP-Z]{3}-[2-9A-HJKMNP-Z]{3}$"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    }
+                  },
+                  "required": ["setupUrl", "shortCode", "expiresAt"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "setupUrl": "https://hommik.example/seo/FEU-HuzmiTHI6pqJYoqArw",
+                  "shortCode": "K7Q-4MP",
+                  "expiresAt": "2026-12-08T17:30:00.000Z"
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "setupUrl": { "type": "string", "format": "uri" },
+                        "shortCode": {
+                          "type": "string",
+                          "pattern": "^[2-9A-HJKMNP-Z]{3}-[2-9A-HJKMNP-Z]{3}$"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        }
+                      },
+                      "required": ["setupUrl", "shortCode", "expiresAt"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "setupUrl": "https://hommik.example/seo/FEU-HuzmiTHI6pqJYoqArw",
+                    "shortCode": "K7Q-4MP",
+                    "expiresAt": "2026-12-08T17:30:00.000Z"
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postApiV1DevicesByIdSetupSession",
+        "x-hommik-development": {
+          "operation": "POST /api/v1/devices/{id}/setup-session",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "Phone binding, expiry and device ownership checks use the security clock."
+        }
+      }
+    },
+    "/api/v1/setup/{token}": {
+      "get": {
+        "summary": "GET /setup/:token",
+        "tags": ["setup"],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[A-Za-z0-9_-]{22}$" },
+            "example": "FEU-HuzmiTHI6pqJYoqArw"
+          },
+          {
+            "name": "X-Hommik-Now",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "maxLength": 40,
+              "allOf": [
+                {
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                { "pattern": "^(?:20\\d{2}|2100)-" }
+              ]
+            },
+            "example": "2026-12-24T07:30:00+02:00",
+            "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation."
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "X-Hommik-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": [
+                "empty",
+                "stale",
+                "error-upstream",
+                "error-not-configured",
+                "slow",
+                "breaking-news",
+                "negative-prices",
+                "no-tomorrow-prices",
+                "offline-device",
+                "subscription-lapsed",
+                "night-mode"
+              ]
+            },
+            "description": "Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "suggestedName": { "type": "string" },
+                    "model": { "type": ["string", "null"] },
+                    "screenSize": {
+                      "type": "object",
+                      "properties": {
+                        "widthPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                        "heightPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                        "diagonalInch": {
+                          "anyOf": [
+                            { "type": "number", "minimum": 2, "maximum": 150 },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["widthPx", "heightPx", "diagonalInch"],
+                      "additionalProperties": false
+                    },
+                    "orientation": { "type": "string", "enum": ["portrait", "landscape"] },
+                    "status": { "type": "string", "const": "available" },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    }
+                  },
+                  "required": [
+                    "suggestedName",
+                    "model",
+                    "screenSize",
+                    "orientation",
+                    "status",
+                    "expiresAt"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "suggestedName": "Hommik-7A42",
+                  "model": "Raspberry Pi 5",
+                  "screenSize": { "widthPx": 720, "heightPx": 1280, "diagonalInch": 7 },
+                  "orientation": "portrait",
+                  "status": "available",
+                  "expiresAt": "2026-12-08T17:30:00.000Z"
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "suggestedName": { "type": "string" },
+                        "model": { "type": ["string", "null"] },
+                        "screenSize": {
+                          "type": "object",
+                          "properties": {
+                            "widthPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                            "heightPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                            "diagonalInch": {
+                              "anyOf": [
+                                { "type": "number", "minimum": 2, "maximum": 150 },
+                                { "type": "null" }
+                              ]
+                            }
+                          },
+                          "required": ["widthPx", "heightPx", "diagonalInch"],
+                          "additionalProperties": false
+                        },
+                        "orientation": { "type": "string", "enum": ["portrait", "landscape"] },
+                        "status": { "type": "string", "const": "available" },
+                        "expiresAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "suggestedName",
+                        "model",
+                        "screenSize",
+                        "orientation",
+                        "status",
+                        "expiresAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "suggestedName": "Hommik-7A42",
+                    "model": "Raspberry Pi 5",
+                    "screenSize": { "widthPx": 720, "heightPx": 1280, "diagonalInch": 7 },
+                    "orientation": "portrait",
+                    "status": "available",
+                    "expiresAt": "2026-12-08T17:30:00.000Z"
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
+                "schema": { "type": "string" }
+              },
+              "ETag": {
+                "description": "Validator for the finite representation; If-None-Match may return304 after normal access checks.",
+                "schema": { "type": "string" }
+              },
+              "Content-Encoding": {
+                "description": "Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions.",
+                "schema": { "type": "string", "enum": ["br", "gzip"] }
+              },
+              "X-Hommik-Cache": {
+                "description": "Optional backend read-snapshot diagnostic.",
+                "schema": { "type": "string", "enum": ["HIT", "MISS"] }
+              },
+              "X-Hommik-Now": {
+                "description": "Normalized accepted mock business clock; absent in real mode, production or without the header.",
+                "schema": { "type": "string", "format": "date-time" }
+              },
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" },
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified. Reuse the retained representation; authentication/scope checks still apply.",
+            "headers": {
+              "ETag": { "schema": { "type": "string" } },
+              "Cache-Control": { "schema": { "type": "string" } },
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            },
+            "x-hommik-example": { "status": 304, "body": null }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          }
+        },
+        "operationId": "getApiV1SetupByToken",
+        "x-hommik-development": {
+          "operation": "GET /api/v1/setup/{token}",
+          "scenarios": ["offline-device", "slow"],
+          "emptyFields": [],
+          "unchangedReason": null
+        }
+      }
+    },
+    "/api/v1/setup/by-code": {
+      "post": {
+        "summary": "POST /setup/by-code",
+        "tags": ["setup"],
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "shortCode": {
+                    "type": "string",
+                    "pattern": "^[2-9A-HJKMNP-Z]{3}-[2-9A-HJKMNP-Z]{3}$"
+                  }
+                },
+                "required": ["shortCode"],
+                "additionalProperties": false
+              },
+              "example": { "shortCode": "K7Q-4MP" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "suggestedName": { "type": "string" },
+                    "model": { "type": ["string", "null"] },
+                    "screenSize": {
+                      "type": "object",
+                      "properties": {
+                        "widthPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                        "heightPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                        "diagonalInch": {
+                          "anyOf": [
+                            { "type": "number", "minimum": 2, "maximum": 150 },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["widthPx", "heightPx", "diagonalInch"],
+                      "additionalProperties": false
+                    },
+                    "orientation": { "type": "string", "enum": ["portrait", "landscape"] },
+                    "status": { "type": "string", "const": "available" },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    }
+                  },
+                  "required": [
+                    "suggestedName",
+                    "model",
+                    "screenSize",
+                    "orientation",
+                    "status",
+                    "expiresAt"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "suggestedName": "Hommik-7A42",
+                  "model": "Raspberry Pi 5",
+                  "screenSize": { "widthPx": 720, "heightPx": 1280, "diagonalInch": 7 },
+                  "orientation": "portrait",
+                  "status": "available",
+                  "expiresAt": "2026-12-08T17:30:00.000Z"
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "suggestedName": { "type": "string" },
+                        "model": { "type": ["string", "null"] },
+                        "screenSize": {
+                          "type": "object",
+                          "properties": {
+                            "widthPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                            "heightPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                            "diagonalInch": {
+                              "anyOf": [
+                                { "type": "number", "minimum": 2, "maximum": 150 },
+                                { "type": "null" }
+                              ]
+                            }
+                          },
+                          "required": ["widthPx", "heightPx", "diagonalInch"],
+                          "additionalProperties": false
+                        },
+                        "orientation": { "type": "string", "enum": ["portrait", "landscape"] },
+                        "status": { "type": "string", "const": "available" },
+                        "expiresAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "suggestedName",
+                        "model",
+                        "screenSize",
+                        "orientation",
+                        "status",
+                        "expiresAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "suggestedName": "Hommik-7A42",
+                    "model": "Raspberry Pi 5",
+                    "screenSize": { "widthPx": 720, "heightPx": 1280, "diagonalInch": 7 },
+                    "orientation": "portrait",
+                    "status": "available",
+                    "expiresAt": "2026-12-08T17:30:00.000Z"
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postApiV1SetupByCode",
+        "x-hommik-development": {
+          "operation": "POST /api/v1/setup/by-code",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "Phone binding, expiry and device ownership checks use the security clock."
+        }
+      }
+    },
+    "/api/v1/setup/claim": {
+      "post": {
+        "summary": "POST /setup/claim",
+        "tags": ["setup"],
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          }
+        ],
+        "security": [{ "cookieSession": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "copyFromDeviceId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }
+                },
+                "additionalProperties": false
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "device": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "name": { "type": "string" },
+                        "room": { "type": ["string", "null"] },
+                        "serialSuffix": { "type": "string" },
+                        "paired": { "type": "boolean" },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        },
+                        "lastSeenAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "offline": { "type": "boolean" },
+                        "health": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "appVersion": { "type": "string", "minLength": 1, "maxLength": 80 },
+                                "agentVersion": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "osVersion": { "type": "string", "minLength": 1, "maxLength": 120 },
+                                "uptimeSec": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 10000000000
+                                },
+                                "cpuTempC": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": -50, "maximum": 150 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "freeDiskBytes": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "wifiSignalDbm": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": -150, "maximum": 0 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "currentScene": {
+                                  "anyOf": [
+                                    { "type": "string", "maxLength": 200 },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "lastError": {
+                                  "anyOf": [
+                                    { "type": "string", "maxLength": 1000 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "appVersion",
+                                "osVersion",
+                                "uptimeSec",
+                                "cpuTempC",
+                                "freeDiskBytes",
+                                "wifiSignalDbm",
+                                "currentScene",
+                                "lastError"
+                              ],
+                              "additionalProperties": false
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "displaySettings": {
+                          "type": "object",
+                          "properties": {
+                            "orientation": { "type": "string", "enum": ["portrait", "landscape"] },
+                            "rotationDegrees": {
+                              "anyOf": [
+                                { "type": "number", "const": 0 },
+                                { "type": "number", "const": 90 },
+                                { "type": "number", "const": 180 },
+                                { "type": "number", "const": 270 }
+                              ]
+                            },
+                            "screenSize": {
+                              "type": "object",
+                              "properties": {
+                                "widthPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                                "heightPx": { "type": "integer", "minimum": 240, "maximum": 8192 },
+                                "diagonalInch": {
+                                  "anyOf": [
+                                    { "type": "number", "minimum": 2, "maximum": 150 },
+                                    { "type": "null" }
+                                  ]
+                                }
+                              },
+                              "required": ["widthPx", "heightPx", "diagonalInch"],
+                              "additionalProperties": false
+                            },
+                            "scenes": {
+                              "minItems": 1,
+                              "maxItems": 11,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "news",
+                                      "weather",
+                                      "electricity",
+                                      "electricity-week",
+                                      "markets",
+                                      "world-event",
+                                      "baltic",
+                                      "transport",
+                                      "calendar",
+                                      "digest",
+                                      "signals"
+                                    ]
+                                  },
+                                  "enabled": { "type": "boolean" },
+                                  "durationSec": { "type": "integer", "minimum": 5, "maximum": 600 }
+                                },
+                                "required": ["type", "enabled", "durationSec"],
+                                "additionalProperties": false
+                              }
+                            },
+                            "sceneOrder": { "type": "string", "enum": ["smart", "fixed"] },
+                            "fixedZones": {
+                              "type": "object",
+                              "properties": {
+                                "top": { "type": "string", "const": "clock-weather-electricity" },
+                                "bottom": { "type": "string", "enum": ["ticker", "none"] }
+                              },
+                              "required": ["top", "bottom"],
+                              "additionalProperties": false
+                            },
+                            "idleReturnSec": { "type": "integer", "minimum": 5, "maximum": 3600 },
+                            "nightMode": {
+                              "type": "object",
+                              "properties": {
+                                "enabled": { "type": "boolean" },
+                                "from": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                                },
+                                "behaviour": {
+                                  "type": "string",
+                                  "enum": ["dim", "clock-only", "off"]
+                                },
+                                "brightness": { "type": "integer", "minimum": 0, "maximum": 100 }
+                              },
+                              "required": ["enabled", "from", "to", "behaviour", "brightness"],
+                              "additionalProperties": false
+                            },
+                            "dayBrightness": { "type": "integer", "minimum": 0, "maximum": 100 },
+                            "performance": { "type": "string", "enum": ["auto", "full", "lite"] },
+                            "burnInProtection": { "type": "boolean" },
+                            "revision": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          },
+                          "required": [
+                            "orientation",
+                            "rotationDegrees",
+                            "screenSize",
+                            "scenes",
+                            "sceneOrder",
+                            "fixedZones",
+                            "idleReturnSec",
+                            "nightMode",
+                            "dayBrightness",
+                            "performance",
+                            "burnInProtection",
+                            "revision",
+                            "updatedAt"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "room",
+                        "serialSuffix",
+                        "paired",
+                        "createdAt",
+                        "lastSeenAt",
+                        "offline",
+                        "health",
+                        "displaySettings"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["device"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "device": {
+                    "id": "example",
+                    "name": "example",
+                    "room": null,
+                    "serialSuffix": "example",
+                    "paired": false,
+                    "createdAt": "2026-12-04T05:30:00.000Z",
+                    "lastSeenAt": null,
+                    "offline": false,
+                    "health": null,
+                    "displaySettings": {
+                      "orientation": "portrait",
+                      "rotationDegrees": 0,
+                      "screenSize": { "widthPx": 240, "heightPx": 240, "diagonalInch": null },
+                      "scenes": [{ "type": "news", "enabled": false, "durationSec": 5 }],
+                      "sceneOrder": "smart",
+                      "fixedZones": { "top": "clock-weather-electricity", "bottom": "ticker" },
+                      "idleReturnSec": 5,
+                      "nightMode": {
+                        "enabled": false,
+                        "from": "07:30",
+                        "to": "07:30",
+                        "behaviour": "dim",
+                        "brightness": 0
+                      },
+                      "dayBrightness": 0,
+                      "performance": "auto",
+                      "burnInProtection": false,
+                      "revision": 0,
+                      "updatedAt": "2026-12-04T05:30:00.000Z"
+                    }
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "device": {
+                          "type": "object",
+                          "properties": {
+                            "id": { "type": "string" },
+                            "name": { "type": "string" },
+                            "room": { "type": ["string", "null"] },
+                            "serialSuffix": { "type": "string" },
+                            "paired": { "type": "boolean" },
+                            "createdAt": {
+                              "type": "string",
+                              "allOf": [
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                },
+                                {
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                }
+                              ]
+                            },
+                            "lastSeenAt": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "allOf": [
+                                    {
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  ]
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "offline": { "type": "boolean" },
+                            "health": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "appVersion": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "agentVersion": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "osVersion": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 120
+                                    },
+                                    "uptimeSec": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000000
+                                    },
+                                    "cpuTempC": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": -50, "maximum": 150 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "freeDiskBytes": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 9007199254740991
+                                        },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "wifiSignalDbm": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": -150, "maximum": 0 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "currentScene": {
+                                      "anyOf": [
+                                        { "type": "string", "maxLength": 200 },
+                                        { "type": "null" }
+                                      ]
+                                    },
+                                    "lastError": {
+                                      "anyOf": [
+                                        { "type": "string", "maxLength": 1000 },
+                                        { "type": "null" }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "appVersion",
+                                    "osVersion",
+                                    "uptimeSec",
+                                    "cpuTempC",
+                                    "freeDiskBytes",
+                                    "wifiSignalDbm",
+                                    "currentScene",
+                                    "lastError"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "displaySettings": {
+                              "type": "object",
+                              "properties": {
+                                "orientation": {
+                                  "type": "string",
+                                  "enum": ["portrait", "landscape"]
+                                },
+                                "rotationDegrees": {
+                                  "anyOf": [
+                                    { "type": "number", "const": 0 },
+                                    { "type": "number", "const": 90 },
+                                    { "type": "number", "const": 180 },
+                                    { "type": "number", "const": 270 }
+                                  ]
+                                },
+                                "screenSize": {
+                                  "type": "object",
+                                  "properties": {
+                                    "widthPx": {
+                                      "type": "integer",
+                                      "minimum": 240,
+                                      "maximum": 8192
+                                    },
+                                    "heightPx": {
+                                      "type": "integer",
+                                      "minimum": 240,
+                                      "maximum": 8192
+                                    },
+                                    "diagonalInch": {
+                                      "anyOf": [
+                                        { "type": "number", "minimum": 2, "maximum": 150 },
+                                        { "type": "null" }
+                                      ]
+                                    }
+                                  },
+                                  "required": ["widthPx", "heightPx", "diagonalInch"],
+                                  "additionalProperties": false
+                                },
+                                "scenes": {
+                                  "minItems": 1,
+                                  "maxItems": 11,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "news",
+                                          "weather",
+                                          "electricity",
+                                          "electricity-week",
+                                          "markets",
+                                          "world-event",
+                                          "baltic",
+                                          "transport",
+                                          "calendar",
+                                          "digest",
+                                          "signals"
+                                        ]
+                                      },
+                                      "enabled": { "type": "boolean" },
+                                      "durationSec": {
+                                        "type": "integer",
+                                        "minimum": 5,
+                                        "maximum": 600
+                                      }
+                                    },
+                                    "required": ["type", "enabled", "durationSec"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "sceneOrder": { "type": "string", "enum": ["smart", "fixed"] },
+                                "fixedZones": {
+                                  "type": "object",
+                                  "properties": {
+                                    "top": {
+                                      "type": "string",
+                                      "const": "clock-weather-electricity"
+                                    },
+                                    "bottom": { "type": "string", "enum": ["ticker", "none"] }
+                                  },
+                                  "required": ["top", "bottom"],
+                                  "additionalProperties": false
+                                },
+                                "idleReturnSec": {
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 3600
+                                },
+                                "nightMode": {
+                                  "type": "object",
+                                  "properties": {
+                                    "enabled": { "type": "boolean" },
+                                    "from": {
+                                      "type": "string",
+                                      "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                                    },
+                                    "to": {
+                                      "type": "string",
+                                      "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                                    },
+                                    "behaviour": {
+                                      "type": "string",
+                                      "enum": ["dim", "clock-only", "off"]
+                                    },
+                                    "brightness": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 100
+                                    }
+                                  },
+                                  "required": ["enabled", "from", "to", "behaviour", "brightness"],
+                                  "additionalProperties": false
+                                },
+                                "dayBrightness": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 100
+                                },
+                                "performance": {
+                                  "type": "string",
+                                  "enum": ["auto", "full", "lite"]
+                                },
+                                "burnInProtection": { "type": "boolean" },
+                                "revision": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "updatedAt": {
+                                  "type": "string",
+                                  "allOf": [
+                                    {
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "orientation",
+                                "rotationDegrees",
+                                "screenSize",
+                                "scenes",
+                                "sceneOrder",
+                                "fixedZones",
+                                "idleReturnSec",
+                                "nightMode",
+                                "dayBrightness",
+                                "performance",
+                                "burnInProtection",
+                                "revision",
+                                "updatedAt"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "room",
+                            "serialSuffix",
+                            "paired",
+                            "createdAt",
+                            "lastSeenAt",
+                            "offline",
+                            "health",
+                            "displaySettings"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["device"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "device": {
+                      "id": "example",
+                      "name": "example",
+                      "room": null,
+                      "serialSuffix": "example",
+                      "paired": false,
+                      "createdAt": "2026-12-04T05:30:00.000Z",
+                      "lastSeenAt": null,
+                      "offline": false,
+                      "health": null,
+                      "displaySettings": {
+                        "orientation": "portrait",
+                        "rotationDegrees": 0,
+                        "screenSize": { "widthPx": 240, "heightPx": 240, "diagonalInch": null },
+                        "scenes": [{ "type": "news", "enabled": false, "durationSec": 5 }],
+                        "sceneOrder": "smart",
+                        "fixedZones": { "top": "clock-weather-electricity", "bottom": "ticker" },
+                        "idleReturnSec": 5,
+                        "nightMode": {
+                          "enabled": false,
+                          "from": "07:30",
+                          "to": "07:30",
+                          "behaviour": "dim",
+                          "brightness": 0
+                        },
+                        "dayBrightness": 0,
+                        "performance": "auto",
+                        "burnInProtection": false,
+                        "revision": 0,
+                        "updatedAt": "2026-12-04T05:30:00.000Z"
+                      }
+                    }
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postApiV1SetupClaim",
+        "x-hommik-development": {
+          "operation": "POST /api/v1/setup/claim",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "Phone binding, expiry and device ownership checks use the security clock."
+        }
+      }
+    },
+    "/api/v1/devices/{id}/setup-credential": {
+      "post": {
+        "summary": "POST /devices/:id/setup-credential",
+        "tags": ["devices"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "EXAMPLE_ID"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          }
+        ],
+        "security": [{ "deviceToken": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "deviceId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                    "deviceToken": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                    "generation": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": ["deviceId", "deviceToken", "generation"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "deviceId": "demo-display",
+                  "deviceToken": "4242424242424242424242424242424242424242424242424242424242424242",
+                  "generation": 1
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "deviceId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+                        "deviceToken": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                        "generation": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": ["deviceId", "deviceToken", "generation"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "deviceId": "demo-display",
+                    "deviceToken": "4242424242424242424242424242424242424242424242424242424242424242",
+                    "generation": 1
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postApiV1DevicesByIdSetupCredential",
+        "x-hommik-development": {
+          "operation": "POST /api/v1/devices/{id}/setup-credential",
+          "scenarios": [],
+          "emptyFields": [],
+          "unchangedReason": "Phone binding, expiry and device ownership checks use the security clock."
+        }
+      }
+    },
     "/api/v1/devices/register": {
       "post": {
         "summary": "POST /devices/register",
@@ -355763,6 +358714,27 @@
         "delivery": "durable",
         "audience": "device"
       },
+      "setup.opened": {
+        "payload": { "$ref": "#/components/schemas/StreamEvent_setup_opened" },
+        "example": {
+          "deviceId": "demo-display",
+          "generation": 0,
+          "updatedAt": "2026-12-08T17:01:00.000Z"
+        },
+        "delivery": "durable",
+        "audience": "public"
+      },
+      "setup.progress": {
+        "payload": { "$ref": "#/components/schemas/StreamEvent_setup_progress" },
+        "example": {
+          "deviceId": "demo-display",
+          "generation": 0,
+          "updatedAt": "2026-12-08T17:01:00.000Z",
+          "step": "opened"
+        },
+        "delivery": "durable",
+        "audience": "public"
+      },
       "device.home.updated": {
         "payload": { "$ref": "#/components/schemas/StreamEvent_device_home_updated" },
         "example": {
@@ -357186,6 +360158,16 @@
       "httpStatuses": [409],
       "meaning": "Enter a more specific street address.",
       "recovery": "correct"
+    },
+    "SETUP_EXPIRED": {
+      "httpStatuses": [404],
+      "meaning": "The setup link or phone binding is missing, expired or consumed.",
+      "recovery": "refresh"
+    },
+    "SETUP_IN_USE": {
+      "httpStatuses": [409],
+      "meaning": "Another phone holds the display setup session.",
+      "recovery": "wait"
     }
   }
 }

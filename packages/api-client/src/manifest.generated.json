@@ -1,6 +1,6 @@
 {
-  "version": "38.0.0",
-  "schemaSha256": "5c8a3c9c7c9f5cdd661e7a49d36a532882fa5210a51614b98dc3b53ff7e5c88f",
+  "version": "39.0.0",
+  "schemaSha256": "4af91d883003a244f54ea9580ccc5de85670b516dfb9c755f385582d8f6bd652",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1899,6 +1899,15 @@
       "canonicalHook": "useGetApiV1SettingsSchemaV2"
     },
     {
+      "id": "getApiV1SetupByToken",
+      "method": "get",
+      "path": "/api/v1/setup/{token}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1SetupByToken",
+      "canonicalHook": "useGetApiV1SetupByTokenV2"
+    },
+    {
       "id": "getApiV1SignalsCentralBanks",
       "method": "get",
       "path": "/api/v1/signals/central-banks",
@@ -2568,6 +2577,24 @@
       "hook": "usePostApiV1DevicesByIdReleasesByReleaseIdSeen"
     },
     {
+      "id": "postApiV1DevicesByIdSetupCredential",
+      "method": "post",
+      "path": "/api/v1/devices/{id}/setup-credential",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1DevicesByIdSetupCredential",
+      "canonicalHook": "usePostApiV1DevicesByIdSetupCredentialV2"
+    },
+    {
+      "id": "postApiV1DevicesByIdSetupSession",
+      "method": "post",
+      "path": "/api/v1/devices/{id}/setup-session",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1DevicesByIdSetupSession",
+      "canonicalHook": "usePostApiV1DevicesByIdSetupSessionV2"
+    },
+    {
       "id": "postApiV1DevicesByIdStorySummary",
       "method": "post",
       "path": "/api/v1/devices/{id}/story-summary",
@@ -2990,6 +3017,24 @@
       "representation": "application/json",
       "hook": "usePostApiV1OnboardingSkip",
       "canonicalHook": "usePostApiV1OnboardingSkipV2"
+    },
+    {
+      "id": "postApiV1SetupByCode",
+      "method": "post",
+      "path": "/api/v1/setup/by-code",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1SetupByCode",
+      "canonicalHook": "usePostApiV1SetupByCodeV2"
+    },
+    {
+      "id": "postApiV1SetupClaim",
+      "method": "post",
+      "path": "/api/v1/setup/claim",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1SetupClaim",
+      "canonicalHook": "usePostApiV1SetupClaimV2"
     },
     {
       "id": "putApiV1AdminCuratedStoriesByStoryId",

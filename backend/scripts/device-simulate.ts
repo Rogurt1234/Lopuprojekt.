@@ -8,7 +8,7 @@ process.once('SIGINT', stop);
 process.once('SIGTERM', stop);
 try {
   const args = process.argv.slice(2);
-  const setup = args.length === 1 ? /^--setup-state=([a-z_]+)$/.exec(args[0])?.[1] : undefined;
+  const setup = args.length === 1 ? /^--setup-state=([a-z_]+)$/.exec(args[0] ?? '')?.[1] : undefined;
   if (setup) {
     const simulatorFile = new URL('../../device/scripts/simulate-setup.mjs', import.meta.url).href;
     const { simulateSetup } = (await import(simulatorFile)) as {

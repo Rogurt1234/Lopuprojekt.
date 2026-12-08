@@ -55,6 +55,7 @@ import { v4Endpoints } from './v4-schemas.js';
 import { v5Endpoints } from './v5-schemas.js';
 import { v6Endpoints } from './v6-schemas.js';
 import { v7Endpoints } from './v7-schemas.js';
+import { phoneSetupEndpoints } from './phone-setup.js';
 import { v8Operations } from './v8-operations.js';
 import { homeEndpoints } from './v8-home.js';
 import { householdEndpoints } from './v8-household.js';
@@ -363,6 +364,7 @@ export const endpoints: Endpoint[] = [
   ...homeEndpoints,
   ...householdEndpoints,
   ...v8Operations,
+  ...phoneSetupEndpoints,
   ...v7Endpoints,
   ...v6Endpoints,
   ...v5Endpoints,

@@ -71,7 +71,7 @@ export async function deviceFeed(device: Device) {
         }),
         feedRevision = await deviceFeedRevision(ownerId),
         curationRevision = await curationFingerprint(),
-        cacheKey = `v46-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}${clock === undefined ? '' : ':clock:' + clock}${scenario ? ':scenario:' + scenario : ''}`,
+        cacheKey = `v47-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}${clock === undefined ? '' : ':clock:' + clock}${scenario ? ':scenario:' + scenario : ''}`,
         old = await db.devicePlan.findFirst({
           where: {
             deviceId: device.id,
@@ -401,19 +401,15 @@ export async function deviceFeed(device: Device) {
             previousImage = null;
           } else previousImage = current;
         }
-        const base = scenes.filter((s) => s.type !== 'news'),
-          total = () => scenes.reduce((s, c) => s + c.durationSec, 0);
-        let index = 0;
-        while (base.length && total() < 1800) {
-          const scene = base[index++ % base.length]!;
-          scenes.push({ ...scene, id: sceneId(device.id, device.generation, scene.id + ':' + index) });
-          if (index > 1000) break;
-        }
         const planId = randomUUID();
         const feed = deviceFeedSchema.parse({
           deviceId: device.id,
           generation: device.generation,
           planId, feedVersion: planId,
+          displayOptions: {
+            theme: profile?.theme ?? preferences.display.theme,
+            heatmaps: profile?.markets.heatmaps ?? { baltic: true, us: true, eu: true },
+          },
           scenes,
           displaySettings: settings,
           generatedAt: now.toISOString(),

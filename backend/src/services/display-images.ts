@@ -27,7 +27,7 @@ const keyOf = (url: string) =>
   createHash('sha256')
     .update('wall-image-v1:' + url)
     .digest('hex');
-const prefix = 'wall-image:';
+export const imageManifestPrefix = 'wall-image:';
 export const displayImageDirectory = () => path.resolve(config.MEDIA_DIR, 'wall-v1');
 
 export function displayImageFile(key: string, variant: string) {
@@ -125,7 +125,7 @@ export async function renderDisplayImages(bytes: Buffer, key: string): Promise<M
 }
 
 export async function findDisplayImages(urls: (string | null)[]) {
-  const keys = [...new Set(urls.flatMap((url) => (url ? [prefix + keyOf(url)] : [])))];
+  const keys = [...new Set(urls.flatMap((url) => (url ? [imageManifestPrefix + keyOf(url)] : [])))];
   const rows = keys.length
     ? await db.apiCache.findMany({
         where: {
@@ -140,7 +140,7 @@ export async function findDisplayImages(urls: (string | null)[]) {
     const item = manifest.safeParse(row.payload);
     if (item.success) values.set(row.key, item.data);
   }
-  return (url: string | null) => (url ? values.get(prefix + keyOf(url)) : undefined);
+  return (url: string | null) => (url ? values.get(imageManifestPrefix + keyOf(url)) : undefined);
 }
 
 export async function refreshDisplayImages() {
@@ -174,9 +174,10 @@ export async function refreshDisplayImages() {
         fetchedAt: now,
         expiresAt: new Date(+article.publishedAt + 14 * 86400000),
       };
+      const cacheKey = imageManifestPrefix + key;
       await db.apiCache.upsert({
-        where: { key: prefix + key },
-        create: { key: prefix + key, ...validity },
+        where: { key: cacheKey },
+        create: { key: cacheKey, ...validity },
         update: validity,
       });
       prepared++;

@@ -205,6 +205,7 @@ export async function importNationalGtfs(bytes: Buffer, now = new Date()) {
       coverageTo: end.toJSDate(),
       stopCount: stops.size,
       departureCount,
+      sourceBytes: bytes.length,
       lastError: null,
       origin: config.MOCK_MODE ? 'fixture' : 'real',
     };

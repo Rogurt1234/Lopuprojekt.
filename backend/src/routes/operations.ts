@@ -5,7 +5,13 @@ import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
 import { feedHealth } from '../services/feed-health.js';
 import { getHistoryPage, finishHistoryPage } from '../api/conventions/histories.js';
+import { config } from '../config.js';
+import { readStorageStats } from '../services/storage-stats.js';
+import storageFixture from '../mocks/data/v47-storage.json' with { type: 'json' };
 export const operationsRouter = Router({ caseSensitive: true });
+operationsRouter.get('/stats/storage', async (_req, res) => {
+  res.json(config.MOCK_MODE ? storageFixture : await readStorageStats());
+});
 operationsRouter.get('/feeds', requireUser, async (req, res) => {
   if (req.role !== 'admin') throw new AppError(403, 'FORBIDDEN', 'Administrator role required.');
   z.object({}).strict().parse(req.query);

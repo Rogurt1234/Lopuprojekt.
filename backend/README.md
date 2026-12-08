@@ -1,5 +1,19 @@
 # Hommik backend v38
 
+## Display storage and map deployment
+
+Set `ESTONIA_BASEMAP_PATH` and `ESTONIA_BASEMAP_DATE` for the local PMTiles
+extract. Keep the file on the backend volume and request its versioned URL
+through `/api/v1/map/estonia`. National GTFS imports stay in PostgreSQL and
+record the compressed source length. [Archive verification and rebuild command](../PROGRESS.md)
+
+`MEDIA_DIR` holds publisher variants. `MEDIA_CACHE_MAX_BYTES` defaults to
+5,000,000,000 bytes. Keep job scheduling enabled to prepare images, evict
+older variants, expire setup sessions and record daily PostgreSQL samples.
+An administrator can inspect file sizes, table sizes and the weekly comparison
+through `/api/v1/admin/stats/storage`. Its comparison appears after the first
+eligible sample is at least seven days old.
+
 The [finalisation report](FINALISATION.md) records the verified account reset,
 data changes, complete test/audit results and performance limits. All active
 operations have [curl examples](API_EXAMPLES.md).

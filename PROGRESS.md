@@ -74,6 +74,13 @@ expire and are removed by the retention job. OpenID Connect sign-in is optional
 and deferred. The focused API suite passed 20 tests. The core suite passed 295
 tests across 23 files in 84.80 seconds. Eleven related Pi agent tests passed.
 
+Part 6 adds reading-time dwell, prepared image variants, raster world-event
+maps, conditional feed updates, feed deltas and frame metrics. It keeps
+morning ordering and reads legacy story links. The screen and image regression
+suite passed 19 tests. The corrected core run passed 294 tests across 23 files
+in 98.68 seconds alongside other verification work. Thirteen related agent
+tests passed. The final core run will measure the budget on its own.
+
 ## Finalisation completed: Parts 1–3
 
 Final frozen source `3336bc9` passes the complete suites: SQLite10459 passed/

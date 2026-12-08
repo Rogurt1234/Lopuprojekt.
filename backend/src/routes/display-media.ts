@@ -3,6 +3,7 @@ import sharp from 'sharp';
 import { config } from '../config.js';
 import { displayImageKey, displayVariant } from '../api/display-scenes.js';
 import { isReadyDisplayImage } from '../services/display-images.js';
+import { touchMedia } from '../services/media-retention.js';
 import { AppError } from '../lib/errors.js';
 import fixture from '../mocks/data/v46-display-scenes.json' with { type: 'json' };
 
@@ -29,6 +30,7 @@ displayMediaRouter.get('/display/image/:key/:variant', async (req, res, next) =>
     res.set('Cache-Control', 'private,max-age=86400').type(type).send(bytes);
     return;
   }
+  await touchMedia(file);
   res
     .set('Cache-Control', 'private,max-age=86400')
     .type(type)

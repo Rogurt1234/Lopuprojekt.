@@ -81,9 +81,15 @@ export async function remoteRetention(now = new Date()) {
     }),
   );
   await db.$transaction([
+    db.deviceSetupCode.deleteMany({ where: { expiresAt: { lte: now } } }),
+    db.pairingCode.deleteMany({ where: { expiresAt: { lte: now } } }),
     db.onboardingDraft.deleteMany({ where: { expiresAt: { lte: now } } }),
     db.devicePerformanceHour.deleteMany({ where: { hour: { lt: new Date(+now - 2 * 86400000) } } }),
     db.pendingSetupClaim.deleteMany({ where: { expiresAt: { lte: now } } }),
+    db.device.updateMany({
+      where: { setupPhoneUntil: { lt: now }, pendingSetupClaim: { is: null } },
+      data: { setupPhoneHash: null, setupPhoneUntil: null, setupPhoneCodeHash: null },
+    }),
     db.deviceRemoteCode.deleteMany({ where: { expiresAt: { lte: now } } }),
     db.deviceRemoteSession.deleteMany({ where: { expiresAt: { lte: now } } }),
     db.deviceRotationTrial.deleteMany({ where: { expiresAt: { lte: now } } }),

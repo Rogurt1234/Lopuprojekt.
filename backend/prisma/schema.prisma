@@ -1360,8 +1360,17 @@ model TransitFeed {
   coverageTo DateTime
   stopCount Int
   departureCount Int
+  sourceBytes Int?
   lastError String?
   origin String @default("real")
+}
+
+model StorageSample {
+  date DateTime @id @db.Date
+  measuredAt DateTime
+  postgresBytes BigInt
+  files Json
+  tables Json
 }
 
 model TransitDeparture {

@@ -36,6 +36,7 @@ import { deviceFeed } from '../services/device-feed.js';
 import { changedFeed } from '../services/feed-delta.js';
 import { displayPerformance, recordDisplayPerformance } from '../services/display-performance.js';
 import { feedQuery } from '../api/display-scenes.js';
+import { touchMedia } from '../services/media-retention.js';
 import { acceptEngagement, applyInterest } from '../services/device-learning.js';
 import { publishDeviceStream } from '../services/stream.js';
 import { mediaPath } from '../services/device-media.js';
@@ -133,7 +134,7 @@ v7Router.get('/devices/:id/feed', async (req, res) => {
   if (current?.ownerId !== device.ownerId || current?.generation !== device.generation)
     throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
   res.set({ 'X-Server-Time-Ms': String(Date.now()), ETag: `W/"${feed.planId}:${visible.delta?.fromVersion ?? 'full'}:${performanceMode}"` }).json({
-    ...visible, performanceMode, clock, agenda, clockCorrectionMs: clockCorrection(health.success ? health.data.clockOffsetMs : null),
+    ...visible, performanceMode, clock, agenda, cacheBudgetMb: 500, clockCorrectionMs: clockCorrection(health.success ? health.data.clockOffsetMs : null),
   });
 });
 v7Router.post('/devices/:id/events', requireDevice, async (req, res) => {
@@ -342,7 +343,7 @@ v7Router.get('/media/:key.webp', async (req, res, next) => {
   if (!parsed.success) throw new AppError(404, 'MEDIA_NOT_FOUND', 'Image not found.');
   const file = mediaPath(parsed.data);
   try {
-    await stat(file);
+    await touchMedia(file, await stat(file));
   } catch (error) {
     const missing =
       error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT';

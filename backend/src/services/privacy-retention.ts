@@ -8,6 +8,12 @@ export async function privacyRetention(now = new Date()) {
   const ago = (days: number) => new Date(+now - days * 86400000);
   await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      const today = DateTime.fromJSDate(now, { zone: 'Europe/Tallinn' }).startOf('day');
+      await tx.calendarEvent.deleteMany({ where: { OR: [
+        { endsAt: { lt: today.minus({ days: 7 }).toJSDate() } },
+        { startsAt: { gte: today.plus({ days: 61 }).toJSDate() } },
+      ] } });
+      await tx.calendarSnapshot.deleteMany({ where: { from: { lt: today.minus({ days: 7 }).toJSDate() } } });
       await tx.clientError.deleteMany({
         where: { createdAt: { lt: ago(config.CLIENT_ERROR_RETENTION_DAYS) } },
       });

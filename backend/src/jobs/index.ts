@@ -40,6 +40,8 @@ import { remoteRetention } from '../services/remote-notices.js';
 import { processPendingNarration, cleanupNarration } from '../services/narration/service.js';
 import { updateClassifiers, pruneClassifierHistory } from '../services/classifiers/train.js';
 import { refreshDisplayImages } from '../services/display-images.js';
+import { recordStorageSnapshot } from '../services/storage-stats.js';
+import { prunePublisherImages } from '../services/media-retention.js';
 
 async function report(
   name: string,
@@ -72,12 +74,6 @@ export async function cleanup() {
       db.session.deleteMany({ where: { expiresAt: { lt: now } } }),
       db.quoteObservation.deleteMany({ where: { observedAt: { lt: daysAgo(30) } } }),
       db.accountToken.deleteMany({ where: { expiresAt: { lt: now } } }),
-      db.pairingCode.deleteMany({ where: { expiresAt: { lt: now } } }),
-      db.deviceSetupCode.deleteMany({ where: { expiresAt: { lt: now } } }),
-      db.device.updateMany({
-        where: { setupPhoneUntil: { lt: now } },
-        data: { setupPhoneHash: null, setupPhoneUntil: null, setupPhoneCodeHash: null },
-      }),
       db.devicePlan.deleteMany({ where: { expiresAt: { lt: daysAgo(1) } } }),
       db.deviceShown.deleteMany({ where: { shownAt: { lt: daysAgo(7) } } }),
       db.deviceAction.deleteMany({ where: { expiresAt: { lt: daysAgo(7) } } }),
@@ -89,6 +85,8 @@ export async function cleanup() {
     ]),
   );
   await privacyRetention(now);
+  await prunePublisherImages(now);
+  await recordStorageSnapshot(now);
   await pruneClassifierHistory();
 }
 export async function ingestNewsJob() {
@@ -149,7 +147,10 @@ export function startJobs() {
     schedule('0 4 * * 1', 'classifier-training', () => updateClassifiers('train')),
     schedule('*/10 * * * *', 'news', ingestNewsJob),
     schedule('3-59/10 * * * *', 'display-images', async () => {
-      if (await refreshDisplayImages()) await invalidateDeviceFeeds('news');
+      if (await refreshDisplayImages()) {
+        await prunePublisherImages();
+        await invalidateDeviceFeeds('news');
+      }
     }),
     schedule('* * * * *', 'narration', processPendingNarration),
     schedule('*/15 * * * *', 'narration-cleanup', cleanupNarration),

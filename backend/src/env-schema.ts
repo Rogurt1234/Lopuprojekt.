@@ -161,6 +161,7 @@ export const environmentSchema = z.object({
   VITE_ORIGIN: z.url().default('http://localhost:5173'),
   PUBLIC_APP_URL: z.url().default('http://localhost:5173'),
   MEDIA_DIR: z.string().default('./var/media'),
+  MEDIA_CACHE_MAX_BYTES: z.coerce.number().int().safe().positive().default(5000000000),
   IMAGE_UPLOADS_ENABLED: boolean.default(true),
   IMAGE_MAX_UPLOAD_BYTES: z.coerce.number().int().min(1024).max(10485760).default(3145728),
   IMAGE_STORAGE_BYTES: z.coerce.number().int().min(1024).max(1073741824).default(104857600),

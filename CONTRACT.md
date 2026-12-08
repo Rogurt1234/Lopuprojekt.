@@ -2,6 +2,20 @@
 
 ## Phone setup on the Pi
 
+### Display commands and rotation trial (v41)
+
+| Method and path | Request | Success |
+|---|---|---|
+| POST `/me/devices/:id/commands/:command` | Owner/household account. `command` is `identify\|restart\|wifi-setup\|unpair\|factory-reset`. Body `{ confirmationId?: string }`. | 202 `{ action: CommandState }`. First factory-reset request returns 202 `{ confirmation: { id, expiresAt } }`. |
+| GET `/me/devices/:id/commands/:actionId` | Requesting account | `{ action: CommandState }` |
+| PATCH `/me/devices/:id` | Accepts optional `rotation: { orientation: "portrait" \| "landscape", rotationDegrees: 0 \| 90 \| 180 \| 270 }` | `{ device, rotationTrial?: RotationTrial }` |
+| POST `/me/devices/:id/rotation/:trialId/confirm` | Owner/household account. `{}`. | `{ confirmed: true }` |
+| POST `/devices/:id/rotation/:trialId/ack` | Device bearer. `{ applied: boolean }`. | `{ expiresAt }` |
+
+`CommandState = { id, command, status: "queued"|"completed"|"failed"|"timed_out", createdAt, expiresAt, message: string|null }`. An unacknowledged dispatched command expires after 30 seconds. For a restart, reset or Wi-Fi change, acknowledgement means the Pi received the command and is beginning the transition. Factory-reset confirmation IDs are bound to the requesting account and device generation and expire after 30 seconds.
+
+`RotationTrial = { id, orientation, rotationDegrees, applied, expiresAt }`. `GET /me/devices/:id` adds `rotationTrial: RotationTrial|null`. An acknowledged rotation can be confirmed for 15 seconds. The Pi restores its previous rotation locally when that interval expires, including if its connection goes down. Only confirmation persists the rotation. The device receives `device.rotation.trial { deviceId, generation, updatedAt, trial }` and listens for the confirmed `device.settings` revision. [Command and rotation fixtures](backend/src/mocks/data/v41-display-commands.json).
+
 ### Corner QR and display profile (v40)
 
 | Method and path | Request | Success |

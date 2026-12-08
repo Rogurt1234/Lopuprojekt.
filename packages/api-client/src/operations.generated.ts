@@ -6981,6 +6981,64 @@ export function getApiV1MeDevicesByIdV2(
 }
 export type GetApiV1MeDevicesByIdV2Response = Awaited<ReturnType<typeof getApiV1MeDevicesByIdV2>>;
 
+export type GetApiV1MeDevicesByIdCommandsByActionIdRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['getApiV1MeDevicesByIdCommandsByActionId']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function getApiV1MeDevicesByIdCommandsByActionId(
+  client: HommikClient,
+  options: GetApiV1MeDevicesByIdCommandsByActionIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/devices/{id}/commands/{actionId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeDevicesByIdCommandsByActionId',
+      method: 'get',
+      path: '/api/v1/me/devices/{id}/commands/{actionId}',
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeDevicesByIdCommandsByActionIdResponse = Awaited<
+  ReturnType<typeof getApiV1MeDevicesByIdCommandsByActionId>
+>;
+
+export type GetApiV1MeDevicesByIdCommandsByActionIdV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeDevicesByIdCommandsByActionId']>>,
+  'parseAs'
+>;
+export function getApiV1MeDevicesByIdCommandsByActionIdV2(
+  client: HommikClient,
+  options: GetApiV1MeDevicesByIdCommandsByActionIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/devices/{id}/commands/{actionId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeDevicesByIdCommandsByActionIdV2',
+      method: 'get',
+      path: '/api/v1/me/devices/{id}/commands/{actionId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeDevicesByIdCommandsByActionIdV2Response = Awaited<
+  ReturnType<typeof getApiV1MeDevicesByIdCommandsByActionIdV2>
+>;
+
 export type GetApiV1MeDevicesByIdLogConsentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeDevicesByIdLogConsents']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -13202,6 +13260,64 @@ export type PostApiV1DevicesByIdReleasesByReleaseIdSeenResponse = Awaited<
   ReturnType<typeof postApiV1DevicesByIdReleasesByReleaseIdSeen>
 >;
 
+export type PostApiV1DevicesByIdRotationByTrialIdAckRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['postApiV1DevicesByIdRotationByTrialIdAck']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function postApiV1DevicesByIdRotationByTrialIdAck(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdRotationByTrialIdAckRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/devices/{id}/rotation/{trialId}/ack', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdRotationByTrialIdAck',
+      method: 'post',
+      path: '/api/v1/devices/{id}/rotation/{trialId}/ack',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdRotationByTrialIdAckResponse = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdRotationByTrialIdAck>
+>;
+
+export type PostApiV1DevicesByIdRotationByTrialIdAckV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1DevicesByIdRotationByTrialIdAck']>>,
+  'parseAs'
+>;
+export function postApiV1DevicesByIdRotationByTrialIdAckV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdRotationByTrialIdAckV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/rotation/{trialId}/ack', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdRotationByTrialIdAckV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/rotation/{trialId}/ack',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdRotationByTrialIdAckV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdRotationByTrialIdAckV2>
+>;
+
 export type PostApiV1DevicesByIdSetupCredentialRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdSetupCredential']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -14466,6 +14582,64 @@ export type PostApiV1MeCalendarsOauthByProviderStartV2Response = Awaited<
   ReturnType<typeof postApiV1MeCalendarsOauthByProviderStartV2>
 >;
 
+export type PostApiV1MeDevicesByIdCommandsByCommandRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdCommandsByCommand']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function postApiV1MeDevicesByIdCommandsByCommand(
+  client: HommikClient,
+  options: PostApiV1MeDevicesByIdCommandsByCommandRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/me/devices/{id}/commands/{command}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeDevicesByIdCommandsByCommand',
+      method: 'post',
+      path: '/api/v1/me/devices/{id}/commands/{command}',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeDevicesByIdCommandsByCommandResponse = Awaited<
+  ReturnType<typeof postApiV1MeDevicesByIdCommandsByCommand>
+>;
+
+export type PostApiV1MeDevicesByIdCommandsByCommandV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdCommandsByCommand']>>,
+  'parseAs'
+>;
+export function postApiV1MeDevicesByIdCommandsByCommandV2(
+  client: HommikClient,
+  options: PostApiV1MeDevicesByIdCommandsByCommandV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/devices/{id}/commands/{command}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeDevicesByIdCommandsByCommandV2',
+      method: 'post',
+      path: '/api/v1/me/devices/{id}/commands/{command}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeDevicesByIdCommandsByCommandV2Response = Awaited<
+  ReturnType<typeof postApiV1MeDevicesByIdCommandsByCommandV2>
+>;
+
 export type PostApiV1MeDevicesByIdHistoryByChangeIdRestoreRequest = LegacyRequest<
   Omit<
     FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdHistoryByChangeIdRestore']>>,
@@ -14577,6 +14751,64 @@ export function postApiV1MeDevicesByIdLogConsentsV2(
 }
 export type PostApiV1MeDevicesByIdLogConsentsV2Response = Awaited<
   ReturnType<typeof postApiV1MeDevicesByIdLogConsentsV2>
+>;
+
+export type PostApiV1MeDevicesByIdRotationByTrialIdConfirmRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdRotationByTrialIdConfirm']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function postApiV1MeDevicesByIdRotationByTrialIdConfirm(
+  client: HommikClient,
+  options: PostApiV1MeDevicesByIdRotationByTrialIdConfirmRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/me/devices/{id}/rotation/{trialId}/confirm', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeDevicesByIdRotationByTrialIdConfirm',
+      method: 'post',
+      path: '/api/v1/me/devices/{id}/rotation/{trialId}/confirm',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeDevicesByIdRotationByTrialIdConfirmResponse = Awaited<
+  ReturnType<typeof postApiV1MeDevicesByIdRotationByTrialIdConfirm>
+>;
+
+export type PostApiV1MeDevicesByIdRotationByTrialIdConfirmV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdRotationByTrialIdConfirm']>>,
+  'parseAs'
+>;
+export function postApiV1MeDevicesByIdRotationByTrialIdConfirmV2(
+  client: HommikClient,
+  options: PostApiV1MeDevicesByIdRotationByTrialIdConfirmV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/devices/{id}/rotation/{trialId}/confirm', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeDevicesByIdRotationByTrialIdConfirmV2',
+      method: 'post',
+      path: '/api/v1/me/devices/{id}/rotation/{trialId}/confirm',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeDevicesByIdRotationByTrialIdConfirmV2Response = Awaited<
+  ReturnType<typeof postApiV1MeDevicesByIdRotationByTrialIdConfirmV2>
 >;
 
 export type PostApiV1MeExperimentsByIdEventsRequest = LegacyRequest<

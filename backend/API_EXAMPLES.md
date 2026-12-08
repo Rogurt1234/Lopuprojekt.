@@ -1382,6 +1382,30 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/devices/ID/history/CHANGE_ID/restore'
 ```
 
+## POST /api/v1/me/devices/:id/commands/:command
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/devices/ID/commands/COMMAND'
+```
+
+## GET /api/v1/me/devices/:id/commands/:actionId
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/devices/ID/commands/ACTION_ID'
+```
+
+## POST /api/v1/me/devices/:id/rotation/:trialId/confirm
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/devices/ID/rotation/TRIAL_ID/confirm'
+```
+
+## POST /api/v1/devices/:id/rotation/:trialId/ack
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/api/v1/devices/ID/rotation/TRIAL_ID/ack'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

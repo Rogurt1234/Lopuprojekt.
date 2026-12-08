@@ -11,6 +11,7 @@ export interface StreamEvents {
   'device.home.updated': components['schemas']['StreamEvent_device_home_updated'];
   'device.household.updated': components['schemas']['StreamEvent_device_household_updated'];
   'device.paired': components['schemas']['StreamEvent_device_paired'];
+  'device.rotation.trial': components['schemas']['StreamEvent_device_rotation_trial'];
   'device.settings': components['schemas']['StreamEvent_device_settings'];
   'device.unpaired': components['schemas']['StreamEvent_device_unpaired'];
   'electricity.forecast.updated': components['schemas']['StreamEvent_electricity_forecast_updated'];
@@ -41,6 +42,7 @@ export const streamEventNames = [
   'device.home.updated',
   'device.household.updated',
   'device.paired',
+  'device.rotation.trial',
   'device.settings',
   'device.unpaired',
   'electricity.forecast.updated',

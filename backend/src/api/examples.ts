@@ -14,6 +14,7 @@ import indexFixture from '../mocks/data/v38-index-heatmaps.json' with { type: 'j
 import screenFixture from '../mocks/data/v38-screen.json' with { type: 'json' };
 import phoneSetupFixture from '../mocks/data/v39-phone-setup.json' with { type: 'json' };
 import remoteFixture from '../mocks/data/v40-remote-display.json' with { type: 'json' };
+import commandFixture from '../mocks/data/v41-display-commands.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -42,10 +43,15 @@ export const apiExamples: {
     'GET /me/devices/:id': {
       ...fixture.responses['POST /devices/pair'],
       profile: remoteFixture.profile, remote: { ...remoteFixture.owner, history: [remoteFixture.change] },
+      rotationTrial: null,
     },
     'POST /me/devices/:id/history/:changeId/restore': {
       profile: remoteFixture.profile, change: { ...remoteFixture.change, source: 'restore' },
     },
+    'POST /me/devices/:id/commands/:command': { action: commandFixture.action },
+    'GET /me/devices/:id/commands/:actionId': { action: commandFixture.timedOut },
+    'POST /me/devices/:id/rotation/:trialId/confirm': { confirmed: true },
+    'POST /devices/:id/rotation/:trialId/ack': { expiresAt: commandFixture.rotation.trial.expiresAt },
     'GET /screen': screenFixture.response,
     'GET /markets/heatmap': indexFixture.response,
     ...Object.fromEntries(
@@ -83,6 +89,11 @@ export const apiExamples: {
     'POST /remote/:deviceId/undo': { params: { deviceId: remoteFixture.deviceId }, body: {} },
     'POST /devices/:id/now-showing': { body: { sceneId: remoteFixture.nowShowing[0]!.sceneId } },
     'POST /me/devices/:id/history/:changeId/restore': { body: {} },
+    'POST /me/devices/:id/commands/:command': {
+      params: { id: commandFixture.deviceId, command: commandFixture.action.command }, body: {},
+    },
+    'POST /me/devices/:id/rotation/:trialId/confirm': { body: {} },
+    'POST /devices/:id/rotation/:trialId/ack': { body: { applied: true } },
     'GET /screen': { query: { layout: 'desktop' } },
     'GET /markets/heatmap': { query: { index: 'omxt' } },
     ...Object.fromEntries(
@@ -109,6 +120,7 @@ export const apiExamples: {
     ...fixture.events, ...transportFixture.events, 'screen.updated': screenFixture.event,
     'setup.opened': phoneSetupFixture.opened, 'setup.progress': phoneSetupFixture.progress,
     'profile.changed': remoteFixture.event,
+    'device.rotation.trial': commandFixture.rotation,
   },
 };
 

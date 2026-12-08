@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
 import { strict as o, timestamp as t } from './v4-types.js';
 import { ownerDisplayPatch } from './remote-display.js';
+import { rotationTrial } from './display-commands.js';
 import {
   deviceSchema,
   screenSchema,
@@ -73,7 +74,7 @@ export const v7Endpoints: Endpoint[] = [
     path: '/me/devices/:id',
     auth: true,
     body: ownerDisplayPatch,
-    response: device,
+    response: device.extend({ rotationTrial: rotationTrial.optional() }),
   },
   { method: 'delete', path: '/me/devices/:id', auth: true, status: 204 },
   { method: 'get', path: '/devices/:id/display-settings', response: displaySettingsSchema },

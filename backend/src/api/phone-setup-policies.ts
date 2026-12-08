@@ -28,6 +28,8 @@ export const remoteDisplayPolicies = [
     'GET /devices/{id}/remote-qr', 'GET /r/{token}',
     'PATCH /remote/{deviceId}/profile', 'POST /remote/{deviceId}/undo',
     'POST /devices/{id}/now-showing', 'POST /me/devices/{id}/history/{changeId}/restore',
+    'POST /me/devices/{id}/commands/{command}', 'GET /me/devices/{id}/commands/{actionId}',
+    'POST /me/devices/{id}/rotation/{trialId}/confirm', 'POST /devices/{id}/rotation/{trialId}/ack',
   ].map((operation) => ({
     operation: operation.replace(' /', ' /api/v1/'),
     scenarios: [],

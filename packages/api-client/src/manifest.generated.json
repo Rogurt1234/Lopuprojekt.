@@ -1,6 +1,6 @@
 {
-  "version": "40.0.0",
-  "schemaSha256": "540a03fa10dad248c8df53a476c2d0c7ab24347ed6ee703beb1dcb5d6dd1ff6a",
+  "version": "41.0.0",
+  "schemaSha256": "f0ef7431cb45010e0bcf82efaef8dde4e673cc4393bdebe957c75b9c45b3bd25",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1435,6 +1435,15 @@
       "canonicalHook": "useGetApiV1MeDevicesByIdV2"
     },
     {
+      "id": "getApiV1MeDevicesByIdCommandsByActionId",
+      "method": "get",
+      "path": "/api/v1/me/devices/{id}/commands/{actionId}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeDevicesByIdCommandsByActionId",
+      "canonicalHook": "useGetApiV1MeDevicesByIdCommandsByActionIdV2"
+    },
+    {
       "id": "getApiV1MeDevicesByIdLogConsents",
       "method": "get",
       "path": "/api/v1/me/devices/{id}/log-consents",
@@ -2631,6 +2640,15 @@
       "hook": "usePostApiV1DevicesByIdReleasesByReleaseIdSeen"
     },
     {
+      "id": "postApiV1DevicesByIdRotationByTrialIdAck",
+      "method": "post",
+      "path": "/api/v1/devices/{id}/rotation/{trialId}/ack",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1DevicesByIdRotationByTrialIdAck",
+      "canonicalHook": "usePostApiV1DevicesByIdRotationByTrialIdAckV2"
+    },
+    {
       "id": "postApiV1DevicesByIdSetupCredential",
       "method": "post",
       "path": "/api/v1/devices/{id}/setup-credential",
@@ -2848,6 +2866,15 @@
       "canonicalHook": "usePostApiV1MeCalendarsOauthByProviderStartV2"
     },
     {
+      "id": "postApiV1MeDevicesByIdCommandsByCommand",
+      "method": "post",
+      "path": "/api/v1/me/devices/{id}/commands/{command}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeDevicesByIdCommandsByCommand",
+      "canonicalHook": "usePostApiV1MeDevicesByIdCommandsByCommandV2"
+    },
+    {
       "id": "postApiV1MeDevicesByIdHistoryByChangeIdRestore",
       "method": "post",
       "path": "/api/v1/me/devices/{id}/history/{changeId}/restore",
@@ -2864,6 +2891,15 @@
       "representation": "application/json",
       "hook": "usePostApiV1MeDevicesByIdLogConsents",
       "canonicalHook": "usePostApiV1MeDevicesByIdLogConsentsV2"
+    },
+    {
+      "id": "postApiV1MeDevicesByIdRotationByTrialIdConfirm",
+      "method": "post",
+      "path": "/api/v1/me/devices/{id}/rotation/{trialId}/confirm",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeDevicesByIdRotationByTrialIdConfirm",
+      "canonicalHook": "usePostApiV1MeDevicesByIdRotationByTrialIdConfirmV2"
     },
     {
       "id": "postApiV1MeExperimentsByIdEvents",

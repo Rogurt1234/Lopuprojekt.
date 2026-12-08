@@ -7,6 +7,7 @@ import { alertTriggeredSchema, collectionSchema } from './v4-types.js';
 import { deviceStreamSchemas } from './device-types.js';
 import { setupStreamSchemas } from './phone-setup.js';
 import { remoteStreamSchemas } from './remote-display.js';
+import { rotationStreamSchema } from './display-commands.js';
 import { homeStreamSchemas } from './home-types.js';
 import { householdStreamSchemas } from './household-types.js';
 import { forecastUpdatedSchema } from './forecast-types.js';
@@ -97,6 +98,7 @@ export const streamSchemas = {
   ...deviceStreamSchemas,
   ...setupStreamSchemas,
   ...remoteStreamSchemas,
+  ...rotationStreamSchema,
   ...homeStreamSchemas,
   ...householdStreamSchemas,
   'alert.triggered': alertTriggeredSchema,

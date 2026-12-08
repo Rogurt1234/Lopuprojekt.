@@ -161,7 +161,7 @@ export const deviceFeedSchema = o({
 });
 export const deviceActionSchema = o({
   id: z.string(),
-  type: z.enum(['reload', 'reboot', 'identify']),
+  type: z.enum(['reload', 'reboot', 'identify', 'wifi-setup', 'unpair', 'factory-reset']),
   createdAt: t,
   expiresAt: t,
 });

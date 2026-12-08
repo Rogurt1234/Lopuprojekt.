@@ -21,12 +21,18 @@ export async function readCalendarJson(response: Response): Promise<unknown> {
 }
 export async function calendarHttp(
   url: string,
-  init: { method?: string; headers?: Record<string, string>; body?: string } = {},
+  init: {
+    method?: string;
+    headers?: Record<string, string>;
+    body?: string;
+    allowStatus?: number[];
+  } = {},
 ) {
+  const { allowStatus, ...options } = init;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const response = await publicFetch(url, { ...init, timeoutMs: 8000, maxBytes: 1000000 });
-      if (!response.ok && response.status !== 409)
+      const response = await publicFetch(url, { ...options, timeoutMs: 8000, maxBytes: 1000000 });
+      if (!response.ok && response.status !== 409 && !allowStatus?.includes(response.status))
         throw new AppError(
           502,
           [400, 401, 403].includes(response.status)

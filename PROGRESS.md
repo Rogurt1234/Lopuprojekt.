@@ -38,6 +38,14 @@ screen suite was running independently. Fourteen related agent tests passed.
 The screen tests now explicitly enable markets because the workspace's new
 account defaults leave that panel off.
 
+The corrected screen suite passed 16 tests. Part 3 adds protected calendar
+management, 10-minute conditional ICS refresh, bounded recurrence projection,
+Google incremental synchronization and reconnect notices, and wall privacy for
+the agenda and clock line. The targeted PostgreSQL run passed 43 tests. The
+final core run passed 293 tests across 22 files in 73.04 seconds. A real Google
+consent round trip still requires the owner's configured Cloud project. The
+registration draft variant will use the same calendar parser in Part 5.
+
 ## Finalisation completed: Parts 1–3
 
 Final frozen source `3336bc9` passes the complete suites: SQLite10459 passed/

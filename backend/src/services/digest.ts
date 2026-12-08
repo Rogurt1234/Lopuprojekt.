@@ -142,7 +142,7 @@ async function scopedDailyDigest(userId: string, device?: Device) {
   try {
     const agenda = await mergedAgenda(userId, { date, days: 1 }, () =>
       device ? displayCalendars(device) : accountCalendars(userId),
-    );
+    Boolean(device));
     content.agenda = agenda.calendars.length ? agenda : null;
     if (agenda.stale) content.unavailable.push('agenda');
   } catch {

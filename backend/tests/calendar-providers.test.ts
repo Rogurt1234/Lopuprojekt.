@@ -22,10 +22,13 @@ import { startCalendarOAuth, completeCalendarOAuth } from '../src/services/calen
 import { getPreferences, persistPreferences } from '../src/services/preferences.js';
 import { calendarSnapshot } from '../src/services/calendars/snapshots.js';
 import { acquireJobLease, releaseJobLease } from '../src/services/job-leases.js';
+import { collectCalendarProjection } from '../src/services/calendars/sync-source.js';
+import { wallEvent } from '../src/services/calendars/agenda.js';
 const old = {
   INTEGRATIONS_KEY: config.INTEGRATIONS_KEY,
   GOOGLE_CALENDAR_CLIENT_ID: config.GOOGLE_CALENDAR_CLIENT_ID,
   GOOGLE_CALENDAR_CLIENT_SECRET: config.GOOGLE_CALENDAR_CLIENT_SECRET,
+  GOOGLE_CALENDAR_PUBLISHED: config.GOOGLE_CALENDAR_PUBLISHED,
   OUTLOOK_CLIENT_ID: config.OUTLOOK_CLIENT_ID,
   OUTLOOK_CLIENT_SECRET: config.OUTLOOK_CLIENT_SECRET,
 };
@@ -52,6 +55,7 @@ beforeAll(async () => {
     INTEGRATIONS_KEY: Buffer.alloc(32, 8).toString('base64'),
     GOOGLE_CALENDAR_CLIENT_ID: 'test-google',
     GOOGLE_CALENDAR_CLIENT_SECRET: 'test-google-secret',
+    GOOGLE_CALENDAR_PUBLISHED: true,
     OUTLOOK_CLIENT_ID: 'test-outlook',
     OUTLOOK_CLIENT_SECRET: 'test-outlook-secret',
   });
@@ -64,7 +68,10 @@ beforeAll(async () => {
     },
   });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 afterAll(async () => {
   await db.user.deleteMany({
     where: { id: { in: [userId, userId + '-oauth', userId + '-viewer'] } },
@@ -384,6 +391,7 @@ it('rechecks the session after OAuth token exchange so logout cannot create a ne
   expect(await db.calendarConnection.count({ where: { userId: id } })).toBe(0);
 });
 it('keeps floating ICS times in the owner timezone when a family member views another timezone', async () => {
+  vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
   const viewer = userId + '-viewer';
   await db.user.create({
     data: {
@@ -429,6 +437,7 @@ it('keeps floating ICS times in the owner timezone when a family member views an
   expect(result.items[0]?.from).toBe('2026-12-01T14:00:00.000Z');
 });
 it('retains a zero-duration calendar event at the beginning of a requested day', async () => {
+  vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
   const row = await connection();
   vi.stubGlobal(
     'fetch',
@@ -448,4 +457,117 @@ it('retains a zero-duration calendar event at the beginning of a requested day',
     { ...row, user: { displayName: 'Owner' } },
   ]);
   expect(result.items).toHaveLength(1);
+});
+
+it('keeps normalized ICS content on a conditional 304 and masks all four wall privacy levels', async () => {
+  const row = await connection('ics');
+  const prior = {
+    events: [
+      {
+        ...googleSourceEvent(event, 'UTC')!,
+        description: 'Private description',
+        location: 'Private address',
+        url: 'https://calendar.example.private/',
+      },
+    ],
+    truncated: false,
+  };
+  const secret = sealIntegration(
+    { type: 'ics', url: 'https://calendar.example.org/secret.ics' },
+    credentialScope(row),
+  );
+  const state = {
+    from: from.toISOString(),
+    to: to.toISOString(),
+    etag: '"calendar-v1"',
+    lastModified: 'Tue, 01 Dec 2026 09:00:00 GMT',
+  };
+  const network = vi.fn<typeof fetch>(async (_input, options) => {
+    const headers = new Headers(options?.headers);
+    expect(headers.get('if-none-match')).toBe(state.etag);
+    expect(headers.get('if-modified-since')).toBe(state.lastModified);
+    return new Response(null, { status: 304 });
+  });
+  vi.stubGlobal('fetch', network);
+  const result = await collectCalendarProjection(
+    {
+      ...row,
+      secret,
+      syncState: sealIntegration(state, credentialScope(row) + ':sync'),
+    },
+    from,
+    to,
+    'UTC',
+    prior,
+  );
+  expect(result).toMatchObject({ ...prior, unchanged: true });
+  expect(network).toHaveBeenCalledTimes(1);
+  const first = result.events[0]!;
+  expect(wallEvent(first, 'full', 'et')).toEqual(first);
+  expect(wallEvent(first, 'title_only', 'et')).toMatchObject({
+    title: 'Koosolek',
+    location: null,
+    description: null,
+    url: null,
+  });
+  expect(wallEvent(first, 'busy_only', 'en')).toMatchObject({
+    title: 'Busy',
+    location: null,
+    description: null,
+    url: null,
+  });
+  expect(wallEvent(first, 'hidden', 'et')).toBeNull();
+});
+
+it('drops an invalid Google cursor and refreshes the projection without it', async () => {
+  const row = await connection();
+  const cursor = { from: from.toISOString(), to: to.toISOString(), syncToken: 'expired-sync' };
+  const urls: URL[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn<typeof fetch>(async (input) => {
+      const url = new URL(String(input));
+      urls.push(url);
+      return urls.length === 1
+        ? new Response(null, { status: 410 })
+        : Response.json({ items: [event], nextSyncToken: 'new-sync' });
+    }),
+  );
+  const result = await collectCalendarProjection(
+    {
+      ...row,
+      syncState: sealIntegration(cursor, credentialScope(row) + ':sync'),
+    },
+    from,
+    to,
+    'UTC',
+    { events: [], truncated: false },
+  );
+  expect(urls[0]?.searchParams.get('syncToken')).toBe('expired-sync');
+  expect(urls[1]?.searchParams.has('syncToken')).toBe(false);
+  expect(urls[1]?.searchParams.get('timeMin')).toBe(from.toISOString());
+  expect(result.events).toHaveLength(1);
+  expect(result.state.syncToken).toBe('new-sync');
+});
+
+it('marks a revoked Google grant for reconnection and records one private notification', async () => {
+  const row = await connection('google', true);
+  vi.stubGlobal(
+    'fetch',
+    vi.fn<typeof fetch>(async () => Response.json({ error: 'invalid_grant' }, { status: 400 })),
+  );
+  const now = new Date();
+  const tomorrow = new Date(+now + 3600000);
+  const result = await calendarSnapshot(row, now, tomorrow, 'Europe/Tallinn', { force: true });
+  expect(result).toMatchObject({ data: null, stale: true });
+  expect(await db.calendarConnection.findUnique({ where: { id: row.id } })).toMatchObject({
+    needsReconnect: true,
+    connected: false,
+    lastError: 'CALENDAR_AUTH_REQUIRED',
+  });
+  expect(
+    await db.notification.count({
+      where: { userId, id: { startsWith: 'calendar-failure-' + row.id } },
+    }),
+  ).toBe(1);
 });

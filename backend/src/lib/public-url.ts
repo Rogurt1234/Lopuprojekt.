@@ -105,7 +105,7 @@ export async function publicFetch(
       Math.max(
         1,
         Math.min(
-          8000,
+          10000,
           options.timeoutMs ?? config.HTTP_TIMEOUT_MS,
           (requestContext.getStore()?.deadlineAt ?? Infinity) - Date.now(),
         ),

@@ -115,6 +115,7 @@ beforeAll(async () => {
     SMTP_FROM: 'hommik@example.org',
     GOOGLE_CALENDAR_CLIENT_ID: 'test-google-id',
     GOOGLE_CALENDAR_CLIENT_SECRET: 'test-google-secret',
+    GOOGLE_CALENDAR_PUBLISHED: true,
     OUTLOOK_CLIENT_ID: 'test-outlook-id',
     OUTLOOK_CLIENT_SECRET: 'test-outlook-secret',
     CALENDAR_WRITES_ENABLED: false,
@@ -382,6 +383,42 @@ it('keeps ICS subscriptions private, protects URLs, and only shares calendars by
   expect((await screen('get', '/agenda?date=' + date).expect(200)).body.items).toHaveLength(1);
   await member.delete('/api/v1/me/calendars/connections/' + icsId).expect(404);
   await owner.get('/api/v1/me/agenda?date=2026-02-30').expect(400);
+});
+it('manages a calendar by its new path and enforces busy and hidden wall privacy', async () => {
+  const result = await owner
+    .post('/api/v1/me/calendars')
+    .send({
+      source: 'ics',
+      name: 'Telefonis',
+      color: '#113355',
+      url: 'https://calendar.example.org/personal-secret.ics',
+      wallPrivacy: 'busy_only',
+    })
+    .expect(201);
+  expect(result.body.kind).toBe('connected');
+  const id = String(result.body.connection.id);
+  const url = '/api/v1/me/calendars/' + id;
+  expect(result.body.connection.sourceHint).toBe('calendar.example.org · ….ics');
+  expect(JSON.stringify(result.body)).not.toContain('personal-secret');
+  await member.get(url).expect(404);
+  await owner.get(url).expect(200);
+  const displayed = await screen('get', '/agenda?date=' + date).expect(200);
+  const busy = displayed.body.items.find((item: { calendarIds: string[] }) =>
+    item.calendarIds.includes(id),
+  );
+  expect(busy).toMatchObject({ title: 'Hõivatud', description: null, location: null, url: null });
+  const test = await owner
+    .post(url + '/test')
+    .send({})
+    .expect(200);
+  expect(test.body.available).toBe(true);
+  expect(test.body.items.length).toBeLessThanOrEqual(5);
+  expect(await db.calendarEvent.count({ where: { connectionId: id } })).toBeGreaterThan(0);
+  await owner.patch(url).send({ wallPrivacy: 'hidden' }).expect(200);
+  const hidden = await screen('get', '/agenda?date=' + date).expect(200);
+  expect(hidden.body.calendars.some((calendar: { id: string }) => calendar.id === id)).toBe(false);
+  await owner.delete(url).expect(204);
+  expect(await db.calendarEvent.count({ where: { connectionId: id } })).toBe(0);
 });
 it('uses session-bound PKCE, rejects OAuth replay, merges sources, and gates event creation', async () => {
   const first = await owner

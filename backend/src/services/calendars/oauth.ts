@@ -14,6 +14,7 @@ import {
   oauthProvider,
   tokenExchange,
   credentialScope,
+  requireGoogleCalendar,
 } from './credentials.js';
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 export async function startCalendarOAuth(
@@ -22,6 +23,7 @@ export async function startCalendarOAuth(
   kind: 'google' | 'outlook',
   input: z.input<typeof calendarSettingsSchema>,
 ) {
+  if (kind === 'google') await requireGoogleCalendar(userId);
   if (!calendarProviderAvailable(kind))
     throw new AppError(
       503,
@@ -64,13 +66,13 @@ export async function startCalendarOAuth(
       },
     }),
   );
-  const url = config.MOCK_MODE ? new URL(calendarCallback()) : new URL(provider.authorize);
+  const url = config.MOCK_MODE ? new URL(calendarCallback(kind)) : new URL(provider.authorize);
   if (config.MOCK_MODE) {
     url.searchParams.set('code', 'fixture-calendar-code');
     url.searchParams.set('state', state);
   } else {
     url.searchParams.set('client_id', provider.clientId);
-    url.searchParams.set('redirect_uri', calendarCallback());
+    url.searchParams.set('redirect_uri', calendarCallback(kind));
     url.searchParams.set('response_type', 'code');
     url.searchParams.set('scope', provider.scope);
     url.searchParams.set('state', state);
@@ -81,6 +83,7 @@ export async function startCalendarOAuth(
     url.searchParams.set('code_challenge_method', 'S256');
     if (kind === 'google') {
       url.searchParams.set('access_type', 'offline');
+      url.searchParams.set('include_granted_scopes', 'true');
       url.searchParams.set('prompt', 'consent');
     } else url.searchParams.set('response_mode', 'query');
   }
@@ -93,6 +96,7 @@ export async function completeCalendarOAuth(
   code: string,
   state: string,
 ) {
+  if (kind === 'google') await requireGoogleCalendar(userId);
   const row = await db.calendarOAuthState.findFirst({
     where: { hash: hash(state), userId, sessionId, provider: kind, expiresAt: { gt: new Date() } },
   });
@@ -128,17 +132,19 @@ export async function completeCalendarOAuth(
         grant_type: 'authorization_code',
         code,
         code_verifier: verifier,
-        redirect_uri: calendarCallback(),
+        redirect_uri: calendarCallback(kind),
       },
       requestedScopes,
     ),
     id = randomUUID(),
-    canCreate = secret.scopes.some(
-      (s) =>
-        s === 'Calendars.ReadWrite' ||
-        s === 'https://www.googleapis.com/auth/calendar.events' ||
-        s === 'https://graph.microsoft.com/Calendars.ReadWrite',
-    );
+    canCreate =
+      kind === 'outlook' &&
+      secret.scopes.some(
+        (s) =>
+          s === 'Calendars.ReadWrite' ||
+          s === 'https://www.googleapis.com/auth/calendar.events' ||
+          s === 'https://graph.microsoft.com/Calendars.ReadWrite',
+      );
   return databaseWrite(() =>
     db.$transaction(async (tx) => {
       if (

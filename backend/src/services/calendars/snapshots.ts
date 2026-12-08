@@ -1,5 +1,6 @@
 import type { CalendarConnection } from '@prisma/client';
 import { z } from 'zod';
+import { DateTime } from 'luxon';
 import { db } from '../../db/client.js';
 import { databaseWrite } from '../../db/write.js';
 import { config } from '../../config.js';
@@ -8,7 +9,10 @@ import { calendarSourceEventSchema } from '../../api/calendar-types.js';
 import { singleFlight } from '../cache.js';
 import { acquireJobLease, renewJobLease, releaseJobLease } from '../job-leases.js';
 import { recordUpstream } from '../monitoring.js';
-import { fetchCalendarEvents } from './providers.js';
+import { collectCalendarProjection } from './sync-source.js';
+import { sealIntegration } from '../integration-crypto.js';
+import { credentialScope } from './credentials.js';
+import { saveCalendarFailure } from './failures.js';
 import { developmentClockNow } from '../../lib/development-clock.js';
 const snapshot = z.object({
   events: z.array(calendarSourceEventSchema).max(1000),
@@ -19,6 +23,7 @@ export async function calendarSnapshot(
   from: Date,
   to: Date,
   timezone: string,
+  { force = false, cacheOnly = false }: { force?: boolean; cacheOnly?: boolean } = {},
 ) {
   await (
     await import('../flags/index.js')
@@ -34,83 +39,126 @@ export async function calendarSnapshot(
       updatedAt: new Date().toISOString(),
       stale: false,
     };
-  return singleFlight(
-    'calendar:' + row.id + ':' + from.toISOString() + ':' + to.toISOString(),
-    async () => {
-      const stored = await db.calendarSnapshot.findFirst({
-        where: { connectionId: row.id, from: { lte: from }, to: { gte: to } },
-        orderBy: { fetchedAt: 'desc' },
-      });
-      const fallback = () => ({
-        data: stored ? snapshot.parse(stored.payload) : null,
-        updatedAt: stored?.fetchedAt.toISOString() ?? row.updatedAt.toISOString(),
-        stale: true,
-      });
-      if (stored && stored.expiresAt > new Date())
-        return {
-          data: snapshot.parse(stored.payload),
-          updatedAt: stored.fetchedAt.toISOString(),
-          stale: false,
-        };
-      const lease = await acquireJobLease('calendar:' + row.id, 120000);
-      if (!lease) return fallback();
-      const timer = setInterval(() => {
-        void renewJobLease(lease, 120000).catch(() => undefined);
-      }, 30000);
-      timer.unref();
-      try {
-        const current = await db.calendarConnection.findUnique({ where: { id: row.id } });
-        if (!current) return { data: null, updatedAt: new Date().toISOString(), stale: true };
-        const data = config.MOCK_MODE
-            ? (await import('../../mocks/v8-household.js')).mockCalendarEvents(from, to, timezone)
-            : await fetchCalendarEvents(
-                current,
-                new Date(+from - 86400000),
-                new Date(+to + 86400000),
-                timezone,
-              ),
-          fetchedAt = new Date(),
-          expiresAt = new Date(+fetchedAt + 300000);
-        await databaseWrite(() =>
-          db.$transaction(async (tx) => {
-            await tx.calendarSnapshot.upsert({
-              where: { connectionId_from_to: { connectionId: row.id, from, to } },
-              create: { connectionId: row.id, from, to, payload: data, fetchedAt, expiresAt },
-              update: { payload: data, fetchedAt, expiresAt },
-            });
-            await tx.calendarConnection.update({
-              where: { id: row.id },
-              data: { connected: true, lastSuccessAt: fetchedAt, lastError: null },
-            });
-            const old = await tx.calendarSnapshot.findMany({
-              where: { connectionId: row.id },
-              orderBy: { fetchedAt: 'desc' },
-              skip: 20,
-              select: { id: true },
-            });
-            if (old.length)
-              await tx.calendarSnapshot.deleteMany({ where: { id: { in: old.map((x) => x.id) } } });
-          }),
-        );
-        if (!config.MOCK_MODE) await recordUpstream('calendar.' + row.kind, true);
-        return { data, updatedAt: fetchedAt.toISOString(), stale: false };
-      } catch (error) {
-        const code =
-          error instanceof AppError && error.code.startsWith('CALENDAR_')
-            ? error.code
-            : 'CALENDAR_PROVIDER_UNAVAILABLE';
-        await databaseWrite(() =>
-          db.calendarConnection.updateMany({
-            where: { id: row.id },
-            data: { connected: false, lastError: code },
-          }),
-        );
-        if (!config.MOCK_MODE) await recordUpstream('calendar.' + row.kind, false);
-        return fallback();
-      } finally {
-        clearInterval(timer);
-        await releaseJobLease(lease);
-      }
-    },
+  const today = DateTime.now().setZone(timezone).startOf('day');
+  const keptFrom = today.minus({ days: 7 }).toJSDate();
+  const startsAt = new Date(
+    Math.min(+today.minus({ days: 1 }).toJSDate(), Math.max(+keptFrom, +from)),
   );
+  const endsAt = today.plus({ days: 61 }).toJSDate();
+  return singleFlight('calendar:' + row.id + ':' + startsAt.toISOString(), async () => {
+    const stored = await db.calendarSnapshot.findFirst({
+      where: { connectionId: row.id, from: { lte: from }, to: { gte: to } },
+      orderBy: { fetchedAt: 'desc' },
+    });
+    const fallback = () => ({
+      data: stored ? snapshot.parse(stored.payload) : null,
+      updatedAt: stored?.fetchedAt.toISOString() ?? row.updatedAt.toISOString(),
+      stale: true,
+    });
+    if (!row.enabled) return { data: null, updatedAt: row.updatedAt.toISOString(), stale: false };
+    if (!force && stored && stored.expiresAt > new Date())
+      return {
+        data: snapshot.parse(stored.payload),
+        updatedAt: stored.fetchedAt.toISOString(),
+        stale: false,
+      };
+    if (cacheOnly) return fallback();
+    if (!force && (row.needsReconnect || +(row.retryAt ?? 0) > Date.now())) return fallback();
+    if (+from < +keptFrom || +to > +endsAt) return fallback();
+    const lease = await acquireJobLease('calendar:' + row.id, 120000);
+    if (!lease) return fallback();
+    const timer = setInterval(() => {
+      void renewJobLease(lease, 120000).catch(() => undefined);
+    }, 30000);
+    timer.unref();
+    try {
+      const current = await db.calendarConnection.findUnique({ where: { id: row.id } });
+      if (!current?.enabled)
+        return { data: null, updatedAt: new Date().toISOString(), stale: true };
+      const previous = await db.calendarSnapshot.findUnique({
+        where: { connectionId_from_to: { connectionId: row.id, from: startsAt, to: endsAt } },
+      });
+      const fetched = config.MOCK_MODE
+        ? {
+            ...(await import('../../mocks/v8-household.js')).mockCalendarEvents(
+              today.toJSDate(),
+              endsAt,
+              timezone,
+            ),
+            state: null,
+            unchanged: false,
+          }
+        : await collectCalendarProjection(
+            current,
+            startsAt,
+            endsAt,
+            timezone,
+            previous ? snapshot.parse(previous.payload) : undefined,
+          );
+      const data = snapshot.parse(fetched);
+      const fetchedAt = new Date();
+      const expiresAt = new Date(+fetchedAt + (row.kind === 'ics' ? 600000 : 300000));
+      await databaseWrite(() =>
+        db.$transaction(async (tx) => {
+          const active = await tx.calendarConnection.updateMany({
+            where: { id: row.id, enabled: true },
+            data: {
+              connected: true,
+              lastSuccessAt: fetchedAt,
+              lastError: null,
+              failureSince: null,
+              failureCount: 0,
+              retryAt: null,
+              needsReconnect: false,
+              syncState: fetched.state
+                ? sealIntegration(fetched.state, credentialScope(row) + ':sync')
+                : null,
+            },
+          });
+          if (!active.count) return;
+          await tx.calendarSnapshot.upsert({
+            where: { connectionId_from_to: { connectionId: row.id, from: startsAt, to: endsAt } },
+            create: {
+              connectionId: row.id,
+              from: startsAt,
+              to: endsAt,
+              payload: data,
+              fetchedAt,
+              expiresAt,
+            },
+            update: { payload: data, fetchedAt, expiresAt },
+          });
+          if (!fetched.unchanged) {
+            await tx.calendarEvent.deleteMany({ where: { connectionId: row.id } });
+            await tx.calendarEvent.createMany({
+              data: data.events.map((event) => ({
+                connectionId: row.id,
+                externalId: event.externalId,
+                startsAt: new Date(event.from),
+                endsAt: new Date(event.to),
+                payload: event,
+              })),
+              skipDuplicates: true,
+            });
+          }
+          await tx.calendarSnapshot.deleteMany({
+            where: { connectionId: row.id, from: { lt: keptFrom } },
+          });
+        }),
+      );
+      if (!config.MOCK_MODE) await recordUpstream('calendar.' + row.kind, true);
+      return { data, updatedAt: fetchedAt.toISOString(), stale: false };
+    } catch (error) {
+      const code =
+        error instanceof AppError && error.code.startsWith('CALENDAR_')
+          ? error.code
+          : 'CALENDAR_PROVIDER_UNAVAILABLE';
+      await saveCalendarFailure(row, code).catch(() => undefined);
+      if (!config.MOCK_MODE) await recordUpstream('calendar.' + row.kind, false);
+      return fallback();
+    } finally {
+      clearInterval(timer);
+      await releaseJobLease(lease);
+    }
+  });
 }

@@ -15,12 +15,17 @@ import {
   calendarEventInput,
   calendarSourceEventSchema,
 } from '../../api/calendar-types.js';
-import { sealIntegration } from '../integration-crypto.js';
+import { openIntegration, sealIntegration } from '../integration-crypto.js';
 import { acquireJobLease, releaseJobLease } from '../job-leases.js';
 import { publishStream, publishDeviceStream } from '../stream.js';
 import { sharingTarget, lockSharingTarget } from '../households/access.js';
 import { householdChanged } from '../households/stream.js';
-import { credentialScope, calendarProviderAvailable } from './credentials.js';
+import {
+  credentialScope,
+  calendarProviderAvailable,
+  googleCalendarAllowed,
+  icsCredentialsSchema,
+} from './credentials.js';
 import { calendarSnapshot } from './snapshots.js';
 import { agendaItem } from './agenda.js';
 import { insertProviderEvent } from './providers.js';
@@ -35,6 +40,15 @@ export async function connectionDto(row: CalendarConnection) {
     where: { id: row.userId },
     select: { displayName: true },
   });
+  let sourceHint: string | null = null;
+  if (row.kind === 'ics') {
+    try {
+      const { url } = icsCredentialsSchema.parse(openIntegration(row.secret, credentialScope(row)));
+      sourceHint = row.sourceHost + ' · …' + url.slice(-4);
+    } catch {
+      sourceHint = row.sourceHost;
+    }
+  }
   return calendarConnectionSchema.parse({
     id: row.id,
     kind: row.kind,
@@ -45,6 +59,10 @@ export async function connectionDto(row: CalendarConnection) {
     householdId: row.householdId,
     displayOnDevices: row.displayOnDevices,
     sourceHost: row.sourceHost,
+    sourceHint,
+    wallPrivacy: row.wallPrivacy,
+    enabled: row.enabled,
+    needsReconnect: row.needsReconnect,
     connected: row.connected,
     canCreate: row.canCreate && config.CALENDAR_WRITES_ENABLED,
     lastSuccessAt: row.lastSuccessAt?.toISOString() ?? null,
@@ -54,6 +72,7 @@ export async function connectionDto(row: CalendarConnection) {
   });
 }
 export async function calendarConnections(userId: string) {
+  const googleAllowed = await googleCalendarAllowed(userId);
   const rows = await db.calendarConnection.findMany({
     where: { userId, ...dataOrigin() },
     orderBy: { createdAt: 'asc' },
@@ -62,9 +81,9 @@ export async function calendarConnections(userId: string) {
     connections: await Promise.all(rows.map(connectionDto)),
     providers: (['google', 'outlook', 'ics'] as const).map((id) => ({
       id,
-      available: calendarProviderAvailable(id),
+      available: (id !== 'google' || googleAllowed) && calendarProviderAvailable(id),
       creationEnabled:
-        id !== 'ics' && config.CALENDAR_WRITES_ENABLED && calendarProviderAvailable(id),
+        id === 'outlook' && config.CALENDAR_WRITES_ENABLED && calendarProviderAvailable(id),
     })),
     ...dataMeta(),
   };
@@ -146,12 +165,34 @@ export async function connectIcs(userId: string, input: z.input<typeof calendarI
   await calendarChanged(row);
   return { connection: await connectionDto(await ownedCalendar(userId, id)), ...dataMeta() };
 }
-export async function initialCalendarRead(row: CalendarConnection) {
+export async function initialCalendarRead(row: CalendarConnection, force = false) {
   const preferences = await getPreferences(row.userId),
     zone = preferences.location.timezone,
-    from = DateTime.now().setZone(zone).startOf('day'),
-    to = from.plus({ days: 7 });
-  await calendarSnapshot(row, from.toJSDate(), to.toJSDate(), zone);
+    today = DateTime.now().setZone(zone).startOf('day'),
+    from = today.minus({ days: 1 }),
+    to = today.plus({ days: 61 });
+  return calendarSnapshot(row, from.toJSDate(), to.toJSDate(), zone, { force });
+}
+
+export async function testCalendar(userId: string, id: string) {
+  const row = await ownedCalendar(userId, id);
+  const [result, prefs] = await Promise.all([
+    initialCalendarRead(row, true),
+    getPreferences(userId),
+  ]);
+  const now = Date.now();
+  return {
+    items: (result.data?.events ?? [])
+      .flatMap((source) => {
+        const event = agendaItem(source, row.id, prefs.location.timezone);
+        return Date.parse(event.from) >= now ? [event] : [];
+      })
+      .sort((a, b) => a.from.localeCompare(b.from))
+      .slice(0, 5),
+    available: result.data !== null,
+    updatedAt: result.updatedAt,
+    stale: result.stale,
+  };
 }
 export async function patchCalendar(
   userId: string,

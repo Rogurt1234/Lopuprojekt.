@@ -9,7 +9,7 @@ import {
   sealIntegration,
   integrationEncryptionAvailable,
 } from '../integration-crypto.js';
-import { calendarJson, calendarProviderData } from './http.js';
+import { calendarHttp, calendarProviderData, readCalendarJson } from './http.js';
 export const oauthCredentialsSchema = z.object({
   type: z.literal('oauth'),
   accessToken: z.string().min(1).max(8192),
@@ -20,8 +20,11 @@ export const oauthCredentialsSchema = z.object({
 export const icsCredentialsSchema = z.object({ type: z.literal('ics'), url: z.url() });
 export const credentialScope = (row: Pick<CalendarConnection, 'userId' | 'id'>) =>
   'calendar:' + row.userId + ':' + row.id;
-export const calendarCallback = () =>
-  new URL('/connect/calendar/callback', config.PUBLIC_APP_URL).href;
+export const calendarCallback = (kind: 'google' | 'outlook' = 'outlook') =>
+  new URL(
+    kind === 'google' ? '/api/v1/me/calendars/oauth/google/callback' : '/connect/calendar/callback',
+    config.PUBLIC_APP_URL,
+  ).href;
 export function oauthProvider(kind: 'google' | 'outlook') {
   const google = kind === 'google';
   return {
@@ -34,9 +37,7 @@ export function oauthProvider(kind: 'google' | 'outlook') {
       ? 'https://oauth2.googleapis.com/token'
       : `https://login.microsoftonline.com/${config.OUTLOOK_TENANT}/oauth2/v2.0/token`,
     scope: google
-      ? config.CALENDAR_WRITES_ENABLED
-        ? 'https://www.googleapis.com/auth/calendar.events'
-        : 'https://www.googleapis.com/auth/calendar.events.readonly'
+      ? 'https://www.googleapis.com/auth/calendar.events.readonly'
       : config.CALENDAR_WRITES_ENABLED
         ? 'offline_access Calendars.ReadWrite'
         : 'offline_access Calendars.ReadBasic',
@@ -47,6 +48,28 @@ export function calendarProviderAvailable(kind: 'google' | 'outlook' | 'ics') {
   if (config.MOCK_MODE || kind === 'ics') return true;
   const provider = oauthProvider(kind);
   return Boolean(provider.clientId && provider.clientSecret);
+}
+export async function googleCalendarAllowed(userId: string) {
+  if (config.MOCK_MODE || config.GOOGLE_CALENDAR_PUBLISHED) return true;
+  const allowed = new Set(
+    config.GOOGLE_CALENDAR_TEST_EMAILS.split(',')
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
+  );
+  if (!allowed.size) return false;
+  const user = await db.user.findUnique({
+    where: { id: userId },
+    select: { emailVerified: true, email: true },
+  });
+  return Boolean(user?.emailVerified && allowed.has(user.email.toLowerCase()));
+}
+export async function requireGoogleCalendar(userId: string) {
+  if (!(await googleCalendarAllowed(userId)))
+    throw new AppError(
+      503,
+      'CALENDAR_PROVIDER_NOT_CONFIGURED',
+      'Google Calendar is available only to configured test accounts.',
+    );
 }
 export async function tokenExchange(
   kind: 'google' | 'outlook',
@@ -76,19 +99,29 @@ export async function tokenExchange(
         .positive()
         .max(31 * 86400),
       scope: z.string().optional(),
-    }),
-    response = calendarProviderData(
-      responseSchema,
-      await calendarJson(provider.token, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          client_id: provider.clientId,
-          client_secret: provider.clientSecret,
-          ...parameters,
-        }).toString(),
-      }),
+    });
+  const exchange = await calendarHttp(provider.token, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: provider.clientId,
+      client_secret: provider.clientSecret,
+      ...parameters,
+    }).toString(),
+    allowStatus: [400],
+  });
+  const decoded = await readCalendarJson(exchange);
+  if (exchange.status === 400) {
+    const result = z.object({ error: z.string() }).safeParse(decoded);
+    if (result.success && result.data.error === 'invalid_grant')
+      throw new AppError(502, 'CALENDAR_AUTH_REQUIRED', 'Reconnect the calendar account.');
+    throw new AppError(
+      502,
+      'CALENDAR_PROVIDER_UNAVAILABLE',
+      'Calendar authorization request failed.',
     );
+  }
+  const response = calendarProviderData(responseSchema, decoded);
   return oauthCredentialsSchema.parse({
     type: 'oauth',
     accessToken: response.access_token,
@@ -98,6 +131,7 @@ export async function tokenExchange(
   });
 }
 export async function calendarAccessToken(row: CalendarConnection) {
+  if (row.kind === 'google') await requireGoogleCalendar(row.userId);
   await (
     await import('../flags/index.js')
   ).assertFeatureRule('integration.' + (row.kind === 'ics' ? 'ics' : row.kind + '-calendar'), {

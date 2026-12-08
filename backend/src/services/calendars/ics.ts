@@ -36,7 +36,7 @@ export function calendarUrl(value: string | null) {
   }
 }
 export async function parseIcs(text: string, from: Date, to: Date, timezone: string) {
-  if (Buffer.byteLength(text) > 1000000)
+  if (Buffer.byteLength(text) > 5000000)
     throw new AppError(502, 'CALENDAR_TOO_LARGE', 'Calendar exceeds the input limit.');
   const release = await slot();
   try {

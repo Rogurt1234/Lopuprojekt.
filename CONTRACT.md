@@ -17,7 +17,7 @@ Connection records add `sourceHint: string|null`, `wallPrivacy: "full"|"title_on
 
 The wall receives `agenda: { items: AgendaEvent[], startsWithin15Minutes, available, updatedAt, stale }` in its feed, with up to 20 items for today and tomorrow. On the wall, title-only strips description, location and URL, busy-only also replaces the title, and hidden removes the calendar. The same visibility applies to the clock line. The signed-in private agenda retains the detail the account can access.
 
-Google Calendar uses the calendar-list and event read-only scopes. The OAuth flow uses state, PKCE, offline access and incremental authorization. Google Testing mode authorizations with Calendar scopes can expire after seven days. The production flag defaults off. [Calendar scopes](https://developers.google.com/workspace/calendar/api/auth) [Incremental sync](https://developers.google.com/workspace/calendar/api/guides/sync) [Google testing audience](https://support.google.com/cloud/answer/15549945)
+Google Calendar reads the primary calendar using only the event read-only scope. The OAuth flow uses state, PKCE, offline access and incremental authorization. Google Testing mode authorizations with Calendar scopes can expire after seven days. The production flag defaults off. [Calendar scopes](https://developers.google.com/workspace/calendar/api/auth) [Incremental sync](https://developers.google.com/workspace/calendar/api/guides/sync) [Google testing audience](https://support.google.com/cloud/answer/15549945)
 
 See the [calendar fixtures](backend/src/mocks/data/v43-calendars.json). The draft setup variant is added with the registration draft contract.
 

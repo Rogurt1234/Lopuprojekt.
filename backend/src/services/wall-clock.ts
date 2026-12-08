@@ -16,7 +16,7 @@ import { civilClock } from '../lib/wall-clock.js';
 import { getPreferences } from './preferences.js';
 import { deviceDataPreferences, currentDeviceProfile } from './display-profile.js';
 import { holidaysForYear } from './calendar.js';
-import { accountCalendars, agendaItem, displayCalendars } from './calendars/agenda.js';
+import { accountCalendars, agendaItem, displayCalendars, wallEvent } from './calendars/agenda.js';
 
 const parsedSnapshot = z.object({ events: z.array(calendarSourceEventSchema).max(1000) });
 const sunSchema = z.object({
@@ -69,12 +69,25 @@ export async function upcomingClockEvent(
   timezone: string,
   now: number,
   device?: Device,
+  language: 'et' | 'en' = 'et',
 ) {
   const connections = await (device ? displayCalendars(device) : accountCalendars(ownerId));
   if (!connections.length) return null;
-  const snapshots = await db.calendarSnapshot.findMany({
+  const instanceRows = await db.calendarEvent.findMany({
     where: {
       connectionId: { in: connections.map(({ id }) => id) },
+      endsAt: { gt: new Date(now) },
+      payload: { path: ['allDay'], equals: false },
+      connection: { ...dataOrigin(), lastSuccessAt: { gte: new Date(Date.now() - 86400000) } },
+    },
+    orderBy: { startsAt: 'asc' },
+    take: 100,
+    select: { connectionId: true, payload: true },
+  });
+  const projected = new Set(instanceRows.map(({ connectionId }) => connectionId));
+  const snapshots = await db.calendarSnapshot.findMany({
+    where: {
+      connectionId: { in: connections.map(({ id }) => id).filter((id) => !projected.has(id)) },
       from: { lte: new Date(now) },
       to: { gt: new Date(now) },
       fetchedAt: { gte: new Date(Date.now() - 86400000) },
@@ -84,16 +97,30 @@ export async function upcomingClockEvent(
     distinct: ['connectionId'],
     select: { payload: true, connectionId: true },
   });
-  const visible = new Set(
-    (await (device ? displayCalendars(device) : accountCalendars(ownerId))).map(({ id }) => id),
+  const visible = new Map(
+    (await (device ? displayCalendars(device) : accountCalendars(ownerId))).map((row) => [
+      row.id,
+      row,
+    ]),
   );
-  const events = snapshots
-    .flatMap(({ payload, connectionId }) => {
-      if (!visible.has(connectionId)) return [];
+  const documents = [
+    ...instanceRows.flatMap(({ connectionId, payload }) => {
+      const event = calendarSourceEventSchema.safeParse(payload);
+      return event.success ? [{ connectionId, events: [event.data] }] : [];
+    }),
+    ...snapshots.flatMap(({ payload, connectionId }) => {
       const data = parsedSnapshot.safeParse(payload);
-      return data.success
-        ? data.data.events.map((event) => agendaItem(event, connectionId, timezone))
-        : [];
+      return data.success ? [{ connectionId, events: data.data.events }] : [];
+    }),
+  ];
+  const events = documents
+    .flatMap(({ events, connectionId }) => {
+      const row = visible.get(connectionId);
+      if (!row) return [];
+      return events.flatMap((source) => {
+        const event = device ? wallEvent(source, row.wallPrivacy, language) : source;
+        return event ? [agendaItem(event, connectionId, timezone)] : [];
+      });
     })
     .filter((event) => !event.allDay && Date.parse(event.to) > now)
     .sort((a, b) => Date.parse(a.from) - Date.parse(b.from));
@@ -126,7 +153,7 @@ export async function buildClockContext(ownerId: string, device?: Device) {
       select: { payload: true, origin: true },
     }),
     savedClockSettings(ownerId),
-    upcomingClockEvent(ownerId, timezone, current.toMillis(), device),
+    upcomingClockEvent(ownerId, timezone, current.toMillis(), device, prefs.language),
     device?.remoteProfile ? currentDeviceProfile(device) : null,
   ]);
   const validSun = sunSchema.safeParse(

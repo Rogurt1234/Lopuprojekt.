@@ -233,7 +233,7 @@ householdRouter.get('/devices/:id/agenda', requireDevice, async (req, res) => {
   const device = await ownedDevice(req, param(req)),
     userId = validHouseholdDevice(device);
   res.json(
-    await mergedAgenda(userId, agendaQuery.parse(req.query), () => displayCalendars(device)),
+    await mergedAgenda(userId, agendaQuery.parse(req.query), () => displayCalendars(device), true),
   );
 });
 householdRouter.post('/devices/:id/household/actions', requireDevice, async (req, res) =>

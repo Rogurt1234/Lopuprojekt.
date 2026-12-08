@@ -40,6 +40,7 @@ import { listAdminDevices } from '../services/admin/devices.js';
 import { visibleArticleWhere } from '../services/admin/curation.js';
 import { buildClockContext } from '../services/wall-clock.js';
 import { clockCorrection } from '../lib/wall-clock.js';
+import { wallAgenda } from '../services/calendars/agenda.js';
 export const v7Router = Router({ caseSensitive: true });
 const meta = () => ({ updatedAt: new Date().toISOString(), stale: false as const });
 const releaseDto = (r: DeviceRelease) =>
@@ -119,14 +120,14 @@ v7Router.get('/devices/:id/feed', async (req, res) => {
   const device = await ownedDevice(req, String(req.params.id));
   const feed = await deviceFeed(device);
   const health = deviceHealthSchema.safeParse(device.health);
-  const clock = await buildClockContext(device.ownerId!, device);
+  const [clock, agenda] = await Promise.all([buildClockContext(device.ownerId!, device), wallAgenda(device)]);
   const current = await db.device.findUnique({
     where: { id: device.id }, select: { ownerId: true, generation: true },
   });
   if (current?.ownerId !== device.ownerId || current?.generation !== device.generation)
     throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
   res.set('X-Server-Time-Ms', String(Date.now())).json({
-    ...feed, clock, clockCorrectionMs: clockCorrection(health.success ? health.data.clockOffsetMs : null),
+    ...feed, clock, agenda, clockCorrectionMs: clockCorrection(health.success ? health.data.clockOffsetMs : null),
   });
 });
 v7Router.post('/devices/:id/events', requireDevice, async (req, res) => {

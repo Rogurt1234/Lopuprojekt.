@@ -454,6 +454,13 @@ model CalendarConnection {
   sourceHost String
   householdId String?
   displayOnDevices Boolean @default(false)
+  wallPrivacy String @default("title_only")
+  enabled Boolean @default(true)
+  needsReconnect Boolean @default(false)
+  syncState String?
+  failureSince DateTime?
+  retryAt DateTime?
+  failureCount Int @default(0)
   secret String
   connected Boolean @default(false)
   canCreate Boolean @default(false)
@@ -465,9 +472,21 @@ model CalendarConnection {
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   household Household? @relation(fields:[householdId],references:[id],onDelete:SetNull)
   snapshots CalendarSnapshot[]
+  events CalendarEvent[]
   mutations CalendarMutation[]
   @@index([userId])
   @@index([householdId])
+}
+model CalendarEvent {
+  connectionId String
+  externalId String
+  startsAt DateTime
+  endsAt DateTime
+  payload Json
+  connection CalendarConnection @relation(fields:[connectionId],references:[id],onDelete:Cascade)
+  @@id([connectionId,externalId,startsAt])
+  @@index([connectionId,startsAt,endsAt])
+  @@index([endsAt])
 }
 model CalendarSnapshot {
   id String @id @default(cuid())

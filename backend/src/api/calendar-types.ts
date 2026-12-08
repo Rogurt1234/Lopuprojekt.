@@ -91,10 +91,21 @@ export const agendaQuery = o({
     .default(1),
   from: familyDateSchema.optional(),
   to: familyDateSchema.optional(),
-  members: z.string().regex(/^[A-Za-z0-9_-]+(?:,[A-Za-z0-9_-]+){0,19}$/).max(1024).optional(),
-}).refine((value) =>
-  (!value.from && !value.to) || Boolean(value.from && value.to && !value.date && value.from < value.to &&
-    Date.parse(value.to) - Date.parse(value.from) <= 61 * 86400000),
+  members: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]+(?:,[A-Za-z0-9_-]+){0,19}$/)
+    .max(1024)
+    .optional(),
+}).refine(
+  (value) =>
+    (!value.from && !value.to) ||
+    Boolean(
+      value.from &&
+        value.to &&
+        !value.date &&
+        value.from < value.to &&
+        Date.parse(value.to) - Date.parse(value.from) <= 61 * 86400000,
+    ),
   'Use a from/to date range of at most 61 days',
 );
 export const displayAgenda = o({

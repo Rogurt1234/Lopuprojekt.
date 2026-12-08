@@ -7,6 +7,9 @@ import { dataOrigin } from '../../lib/data.js';
 import {
   agendaSchema,
   agendaEventSchema,
+  agendaQuery,
+  displayAgenda,
+  wallPrivacySchema,
   type CalendarSourceEvent,
 } from '../../api/calendar-types.js';
 import { deviceHousehold } from '../households/access.js';
@@ -15,7 +18,11 @@ import { calendarSnapshot } from './snapshots.js';
 import { calendarNow } from '../../lib/time.js';
 export async function accountCalendars(userId: string) {
   return db.calendarConnection.findMany({
-    where: { ...dataOrigin(), OR: [{ userId }, { household: { members: { some: { userId } } } }] },
+    where: {
+      ...dataOrigin(),
+      enabled: true,
+      OR: [{ userId }, { household: { members: { some: { userId } } } }],
+    },
     include: { user: { select: { displayName: true } } },
     orderBy: { createdAt: 'asc' },
   });
@@ -26,6 +33,8 @@ export async function displayCalendars(device: Device) {
   return db.calendarConnection.findMany({
     where: {
       ...dataOrigin(),
+      enabled: true,
+      wallPrivacy: { not: 'hidden' },
       OR: [
         { userId: device.ownerId, displayOnDevices: true },
         ...(link ? [{ householdId: link.householdId }] : []),
@@ -62,18 +71,38 @@ export function agendaItem(event: CalendarSourceEvent, calendarId: string, timez
     url: event.url,
   });
 }
+export function wallEvent(event: CalendarSourceEvent, privacy: string, language: 'et' | 'en') {
+  const mode = wallPrivacySchema.parse(privacy);
+  if (mode === 'hidden') return null;
+  if (mode === 'full') return event;
+  return {
+    ...event,
+    title: mode === 'busy_only' ? (language === 'en' ? 'Busy' : 'Hõivatud') : event.title,
+    description: null,
+    location: null,
+    url: null,
+  };
+}
 export async function mergedAgenda(
   ownerId: string,
-  query: { date?: string; days: number },
+  query: z.infer<typeof agendaQuery>,
   visible: () => Promise<VisibleCalendar[]>,
+  wall = false,
+  cacheOnly = false,
 ) {
   const preferences = await getPreferences(ownerId),
     timezone = preferences.location.timezone,
-    from = DateTime.fromISO(query.date ?? calendarNow().setZone(timezone).toISODate()!, {
-      zone: timezone,
-    }).startOf('day'),
-    to = from.plus({ days: query.days }),
-    rows = await visible(),
+    from = DateTime.fromISO(
+      query.from ?? query.date ?? calendarNow().setZone(timezone).toISODate()!,
+      {
+        zone: timezone,
+      },
+    ).startOf('day'),
+    to = query.to
+      ? DateTime.fromISO(query.to, { zone: timezone }).startOf('day')
+      : from.plus({ days: query.days }),
+    members = query.members ? new Set(query.members.split(',')) : null,
+    rows = (await visible()).filter((row) => !members || members.has(row.userId)),
     zones = new Map<string, Promise<string>>([[ownerId, Promise.resolve(timezone)]]),
     results = await Promise.all(
       rows.map(async (row) => {
@@ -89,11 +118,12 @@ export async function mergedAgenda(
             from.toJSDate(),
             to.toJSDate(),
             await zones.get(row.userId)!,
+            { cacheOnly },
           ),
         };
       }),
     ),
-    stillAllowed = new Set((await visible()).map((r) => r.id)),
+    stillAllowed = new Map((await visible()).map((r) => [r.id, r])),
     items = new Map<string, z.infer<typeof agendaEventSchema>>();
   let stale = false,
     truncated = false,
@@ -101,7 +131,8 @@ export async function mergedAgenda(
   const unavailableConnectionIds: string[] = [],
     timestamps: string[] = [];
   for (const { row, result } of results) {
-    if (!stillAllowed.has(row.id)) continue;
+    const current = stillAllowed.get(row.id);
+    if (!current) continue;
     stale ||= result.stale;
     truncated ||= result.data?.truncated ?? false;
     timestamps.push(result.updatedAt);
@@ -109,7 +140,11 @@ export async function mergedAgenda(
     if (!result.data) continue;
     available = true;
     for (const source of result.data.events) {
-      const event = agendaItem(source, row.id, timezone);
+      const visibleSource = wall
+        ? wallEvent(source, current.wallPrivacy, preferences.language)
+        : source;
+      if (!visibleSource) continue;
+      const event = agendaItem(visibleSource, row.id, timezone);
       const begin = Date.parse(event.from),
         end = Date.parse(event.to);
       if (begin >= +to || (end <= +from && !(begin === end && begin >= +from))) continue;
@@ -128,18 +163,49 @@ export async function mergedAgenda(
     timezone,
     calendars: rows
       .filter((r) => stillAllowed.has(r.id))
-      .map((r) => ({
-        id: r.id,
-        name: r.name,
-        color: r.color,
-        ownerId: r.userId,
-        ownerName: r.user.displayName,
-      })),
+      .map((r) => {
+        const busy = wall && stillAllowed.get(r.id)?.wallPrivacy === 'busy_only';
+        return {
+          id: r.id,
+          name: busy ? (preferences.language === 'en' ? 'Busy' : 'Hõivatud') : r.name,
+          color: r.color,
+          ownerId: busy ? '' : r.userId,
+          ownerName: busy ? '' : r.user.displayName,
+        };
+      }),
     items: sorted.slice(0, 1000),
     available,
     truncated: truncated || sorted.length > 1000,
     unavailableConnectionIds,
     updatedAt: timestamps.sort()[0] ?? new Date().toISOString(),
     stale,
+  });
+}
+
+export function startsIn15Minutes(event: { from: string; allDay: boolean } | null, now: number) {
+  return (
+    !!event &&
+    !event.allDay &&
+    Date.parse(event.from) >= now &&
+    Date.parse(event.from) - now <= 900000
+  );
+}
+
+export async function wallAgenda(device: Device) {
+  const result = await mergedAgenda(
+    device.ownerId!,
+    { days: 2 },
+    () => displayCalendars(device),
+    true,
+    true,
+  );
+  const now = calendarNow().toMillis();
+  const items = result.items.filter((item) => Date.parse(item.to) > now).slice(0, 20);
+  return displayAgenda.parse({
+    items,
+    startsWithin15Minutes: items.some((item) => startsIn15Minutes(item, now)),
+    available: result.available,
+    updatedAt: result.updatedAt,
+    stale: result.stale,
   });
 }

@@ -11,13 +11,19 @@ import { deliverHouseholdInvites } from '../services/households/invites.js';
 import { initialCalendarRead, calendarChanged } from '../services/calendars/manage.js';
 export async function refreshCalendars() {
   const rows = await db.calendarConnection.findMany({
-    where: dataOrigin(),
+    where: {
+      ...dataOrigin(),
+      enabled: true,
+      needsReconnect: false,
+      OR: [{ retryAt: null }, { retryAt: { lte: new Date() } }],
+    },
     orderBy: { updatedAt: 'asc' },
   });
   for (const row of rows) {
     try {
-      await initialCalendarRead(row);
-      await calendarChanged(row);
+      const snapshot = await initialCalendarRead(row);
+      if (!snapshot.stale && Date.parse(snapshot.updatedAt) > +(row.lastSuccessAt ?? 0))
+        await calendarChanged(row);
     } catch (error) {
       logger.warn({ err: error, connectionId: row.id }, 'Calendar refresh failed');
     }
@@ -30,6 +36,7 @@ export async function householdRetention() {
     db.$transaction([
       db.calendarOAuthState.deleteMany({ where: { expiresAt: { lte: now } } }),
       db.calendarSnapshot.deleteMany({ where: { fetchedAt: { lt: daysAgo(7) } } }),
+      db.calendarEvent.deleteMany({ where: { endsAt: { lt: daysAgo(7) } } }),
       db.householdInvite.updateMany({
         where: { expiresAt: { lte: now }, deliverySecret: { not: '' } },
         data: { deliverySecret: '' },

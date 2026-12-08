@@ -74,6 +74,8 @@ export const environmentSchema = z.object({
   INTEGRATIONS_PREVIOUS_KEYS: z.string().max(1000).default(''),
   GOOGLE_CALENDAR_CLIENT_ID: z.string().default(''),
   GOOGLE_CALENDAR_CLIENT_SECRET: z.string().default(''),
+  GOOGLE_CALENDAR_PUBLISHED: boolean.default(false),
+  GOOGLE_CALENDAR_TEST_EMAILS: z.string().default(''),
   OUTLOOK_CLIENT_ID: z.string().default(''),
   OUTLOOK_CLIENT_SECRET: z.string().default(''),
   OUTLOOK_TENANT: z

@@ -144,7 +144,7 @@ it('isolates custom timezone definitions and rejects undeclared unknown timezone
 });
 it('rejects invalid input and oversized feeds without unbounded parsing', async () => {
   await expect(range('not a calendar')).rejects.toMatchObject({ code: 'CALENDAR_SOURCE_INVALID' });
-  await expect(range('x'.repeat(1000001))).rejects.toMatchObject({ code: 'CALENDAR_TOO_LARGE' });
+  await expect(range('x'.repeat(5000001))).rejects.toMatchObject({ code: 'CALENDAR_TOO_LARGE' });
   await expect(
     range(calendar(event('UID:bad\nDTSTART:20261202T100000Z\nDTEND:20261201T100000Z'))),
   ).rejects.toMatchObject({ code: 'CALENDAR_SOURCE_INVALID' });

@@ -100,6 +100,7 @@ model FetchFailure {
 }
 
 model User {
+  deviceClaims DeviceClaimAudit[]
   questionnaire Questionnaire?
   loan LoanSettings?
   id           String   @id @default(cuid())
@@ -887,6 +888,11 @@ model Device {
   serialHash String @unique
   serialSuffix String
   tokenHash String @unique
+  setupRecoveryHash String? @unique
+  setupBootId String?
+  setupPhoneHash String? @unique
+  setupPhoneUntil DateTime?
+  setupPhoneCodeHash String?
   ownerId String?
   generation Int @default(0)
   name String @default("Hommik")
@@ -897,6 +903,8 @@ model Device {
   createdAt DateTime @default(now())
   owner User? @relation(fields:[ownerId],references:[id],onDelete:SetNull)
   codes PairingCode[]
+  setupCodes DeviceSetupCode[]
+  claimAudit DeviceClaimAudit[]
   plans DevicePlan[]
   actions DeviceAction[]
   events DeviceEngagement[]
@@ -910,6 +918,32 @@ model Device {
   organizationAssignment OrganizationDevice?
   @@index([ownerId])
   @@index([lastSeenAt,id])
+}
+
+model DeviceSetupCode {
+  hash String @id
+  shortCodeHash String @unique
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  expiresAt DateTime
+  model String?
+  screenSize Json?
+  orientation String?
+  @@index([deviceId,expiresAt])
+  @@index([expiresAt])
+}
+
+model DeviceClaimAudit {
+  id String @id @default(cuid())
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  generation Int
+  createdAt DateTime @default(now())
+  @@index([deviceId,createdAt])
+  @@index([userId])
 }
 
 model ClientError {

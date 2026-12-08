@@ -71,6 +71,11 @@ export async function cleanup() {
       db.quoteObservation.deleteMany({ where: { observedAt: { lt: daysAgo(30) } } }),
       db.accountToken.deleteMany({ where: { expiresAt: { lt: now } } }),
       db.pairingCode.deleteMany({ where: { expiresAt: { lt: now } } }),
+      db.deviceSetupCode.deleteMany({ where: { expiresAt: { lt: now } } }),
+      db.device.updateMany({
+        where: { setupPhoneUntil: { lt: now } },
+        data: { setupPhoneHash: null, setupPhoneUntil: null, setupPhoneCodeHash: null },
+      }),
       db.devicePlan.deleteMany({ where: { expiresAt: { lt: daysAgo(1) } } }),
       db.deviceShown.deleteMany({ where: { shownAt: { lt: daysAgo(7) } } }),
       db.deviceAction.deleteMany({ where: { expiresAt: { lt: daysAgo(7) } } }),

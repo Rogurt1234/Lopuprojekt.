@@ -14,12 +14,18 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   if (!auth) return next();
   if (!/^Bearer [a-f0-9]{64}$/.test(auth))
     throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
-  const row = await db.device.findUnique({
-    where: { tokenHash: tokenHash(auth.slice(7)) },
+  const hash = tokenHash(auth.slice(7));
+  const recovery = req.method === 'POST' && /^\/devices\/[^/]+\/setup-credential$/.test(req.path);
+  const row = await db.device.findFirst({
+    where: recovery
+      ? { OR: [{ tokenHash: hash }, { setupRecoveryHash: hash }] }
+      : { tokenHash: hash },
     select: {
       id: true,
       generation: true,
       ownerId: true,
+      tokenHash: true,
+      setupRecoveryHash: true,
       owner: {
         select: {
           displayName: true,
@@ -63,12 +69,17 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     );
   if (
     !row.ownerId &&
-    !['/devices/register', '/devices/pairing-code', '/client-errors'].includes(req.path) &&
-    !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|feature-flags|actions(?:\/[^/]+\/ack)?)$/.test(
+    !['/devices/register', '/devices/pairing-code', '/client-errors', '/stream'].includes(req.path) &&
+    !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|feature-flags|setup-session|setup-credential|actions(?:\/[^/]+\/ack)?)$/.test(
       req.path,
     )
   )
     throw new AppError(403, 'DEVICE_UNPAIRED', 'Pair this display first.');
+  if (!recovery && row.setupRecoveryHash && row.tokenHash === hash)
+    await db.device.updateMany({
+      where: { id: row.id, tokenHash: hash, setupRecoveryHash: row.setupRecoveryHash },
+      data: { setupRecoveryHash: null },
+    });
   next();
 };
 export const requireDevice: RequestHandler = (req, _res, next) => {

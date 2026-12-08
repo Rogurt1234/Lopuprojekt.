@@ -84,7 +84,7 @@ v3Router.get('/stream', async (req, res) => {
       .split(',')
       .map((value) => value.trim())
       .includes('prices');
-  const symbols = !wantsPrices
+    const symbols = !wantsPrices || req.device?.ownerId === null
     ? []
     : input.symbols
       ? await parseSymbols(input.symbols)

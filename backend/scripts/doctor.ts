@@ -36,6 +36,14 @@ if (!parsed.success) {
 } else {
   add('Required environment', 'ok', 'DATABASE_URL/default; SESSION_SECRET >=32 characters');
   const { config } = await import('../src/config.js');
+  if (config.NODE_ENV !== 'production' &&
+      /^(localhost|127(?:\.\d{1,3}){3}|\[::1\])$/i.test(new URL(config.PUBLIC_APP_URL).hostname))
+    add(
+      'Phone setup URL',
+      'warn',
+      'PUBLIC_APP_URL points to loopback and cannot be opened from a phone.',
+      'Set PUBLIC_APP_URL and VITE_ORIGIN to your LAN origin and run Vite with --host 0.0.0.0.',
+    );
   const client = await import('../src/db/client.js').catch(() => null);
   if (!client)
     add(

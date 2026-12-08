@@ -38,6 +38,7 @@ export async function simulateSetup(scenario, signal, log = console.log) {
       log("Local captive portal " + agent.snapshot.hotspot.portalUrl);
     } else if (fixture.network !== "none") {
       await agent.observeLink(fixture.network, fixture.paired);
+      agent.publish({ claimLink: fixture.claimLink });
     }
     local.listen(0, "127.0.0.1");
     await once(local, "listening");

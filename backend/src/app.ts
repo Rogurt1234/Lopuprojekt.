@@ -41,6 +41,7 @@ import { demoRouter } from './routes/demo.js';
 import { personalRouter } from './routes/personal.js';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { authenticateDevice } from './middleware/device.js';
+import { phoneSetupRouter } from './routes/phone-setup.js';
 import swaggerUi from 'swagger-ui-express';
 import { contractMiddleware, openApiDocument, healthSchema } from './api/schemas.js';
 import { healthStatus } from './services/monitoring.js';
@@ -274,7 +275,7 @@ export function createApp() {
     (req, res, next) => {
       res.set(
         'Cache-Control',
-        /^\/(?:auth|me|admin|devices|s)(?:\/|$)/.test(req.path)
+        /^\/(?:auth|me|admin|devices|s|setup)(?:\/|$)/.test(req.path)
           ? 'no-store'
           : 'private, max-age=0, must-revalidate',
       );
@@ -396,6 +397,7 @@ export function createApp() {
   app.use('/api/v1', basemapRouter);
   app.use('/api/v1', homeRouter);
   app.use('/api/v1', householdRouter);
+  app.use('/api/v1', phoneSetupRouter);
   app.use('/api/v1', v7Router);
   app.use('/api/v1', v6Router);
   app.use('/api/v1', v5Router);

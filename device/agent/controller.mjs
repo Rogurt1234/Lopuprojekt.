@@ -8,6 +8,7 @@ import path from "node:path";
 import { clearDirectory, readJson } from "./storage.mjs";
 import { deviceInfo, heartbeatHealth } from "./hardware.mjs";
 import { run } from "./commands.mjs";
+import { requestSetup, setupMetadata } from "./cloud-setup.mjs";
 import { Diagnostics } from "./diagnostics.mjs";
 export class Controller {
   constructor(
@@ -46,6 +47,8 @@ export class Controller {
       ? new Diagnostics(backend, state, clock)
       : null;
     this.lastDiagnostics = 0;
+    this.recovery = null;
+    this.metadata = null;
     backend.on("settings", (settings) => {
       void this.applySettings(settings).catch(() => {});
     });
@@ -61,7 +64,7 @@ export class Controller {
     });
     backend.on("paired", () => {
       this.provisioning.setPaired(true);
-      void this.refresh().catch(() => {});
+      void this.recoverClaim().then(() => this.refresh()).catch(() => {});
     });
   }
   seal(value) {
@@ -150,6 +153,52 @@ export class Controller {
     if (status.device.paired) {
       await this.backend.json(`/api/v1/devices/${id}/feed`);
       await this.applySettings(status.device.displaySettings);
+    }
+  }
+  recoverClaim() {
+    if (this.recovery) return this.recovery;
+    const { deviceId, deviceToken } = this.state.value;
+    if (!deviceId || !deviceToken) return Promise.resolve(false);
+    this.recovery = (async () => {
+      const credential = await requestSetup(
+        this.backend, this.config, deviceId, deviceToken, "setup-credential", {},
+      );
+      if (this.state.value.deviceToken !== deviceToken || credential?.deviceId !== deviceId ||
+          !/^[a-f0-9]{64}$/.test(credential.deviceToken ?? "") ||
+          !Number.isSafeInteger(credential.generation)) return false;
+      await this.state.update({
+        deviceToken: credential.deviceToken,
+        paired: true,
+        generation: credential.generation,
+        lastEventId: null,
+      });
+      this.provisioning.setPaired(true);
+      this.backend.streamAbort?.abort();
+      return true;
+    })().catch(() => false).finally(() => { this.recovery = null; });
+    return this.recovery;
+  }
+  async syncClaimLink() {
+    if (this.state.value.paired) return;
+    const present = this.provisioning.snapshot.claimLink;
+    const remaining = Date.parse(present?.expiresAt) - this.clock();
+    if (remaining > 120000) return;
+    if (!(remaining > 0)) this.provisioning.publish({ claimLink: null });
+    const { deviceId, deviceToken } = this.state.value;
+    this.metadata ??= setupMetadata(this.config, this.run);
+    try {
+      const data = await requestSetup(this.backend, this.config, deviceId, deviceToken, "setup-session", await this.metadata);
+      const url = new URL(data?.setupUrl);
+      if (this.state.value.paired || this.state.value.deviceToken !== deviceToken) return;
+      if (!(url.protocol === "https:" || this.config.allowInsecureLoopback && url.protocol === "http:") ||
+          url.username || url.password || !/^\/seo\/[A-Za-z0-9_-]{22}$/.test(url.pathname) ||
+          !/^[2-9A-HJKMNP-Z]{3}-[2-9A-HJKMNP-Z]{3}$/.test(data.shortCode ?? "") ||
+          !(Date.parse(data.expiresAt) > this.clock())) throw new Error("Invalid setup session");
+      this.provisioning.publish({
+        claimLink: { setupUrl: url.href, shortCode: data.shortCode, expiresAt: data.expiresAt },
+      });
+    } catch (error) {
+      if ([401, 409].includes(error.status)) await this.recoverClaim();
     }
   }
   async applySettings(settings) {
@@ -336,6 +385,7 @@ export class Controller {
         return;
       }
       await this.register();
+      await this.syncClaimLink();
       if (this.clock() - this.lastHeartbeat >= 60000) {
         this.lastHeartbeat = this.clock();
         const result = await this.backend.json(
@@ -377,6 +427,7 @@ export class Controller {
       if (this.state.value.lastError)
         await this.state.update({ lastError: null });
     } catch (error) {
+      if (error?.status === 401) await this.recoverClaim();
       await this.state
         .update({
           lastError: `DEVICE_SYNC_FAILED${Number.isInteger(error?.status) ? ":" + error.status : ""}`,

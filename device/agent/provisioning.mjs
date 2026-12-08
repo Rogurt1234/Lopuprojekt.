@@ -39,6 +39,7 @@ export class Provisioning extends EventEmitter {
       paired,
       network: "none",
       hotspot: null,
+      claimLink: null,
       error: null,
       updatedAt: new Date(clock()).toISOString(),
     };
@@ -76,6 +77,7 @@ export class Provisioning extends EventEmitter {
     this.publish({
       paired,
       state: network === "none" ? state : paired ? "claimed" : "online_unclaimed",
+      ...(paired ? { claimLink: null } : {}),
     });
   }
 
@@ -201,12 +203,12 @@ export class Provisioning extends EventEmitter {
       this.origin = port === 8080 ? `http://${address}` : this.listenOrigin;
       this.deadline = 0;
       this.touch();
-      this.publish({ state: "wifi_setup", network: "none", error });
+      this.publish({ state: "wifi_setup", network: "none", claimLink: null, error });
     } catch {
       await this.stopPortal();
       this.retryAt = this.clock() + 60000;
       this.credentials = null;
-      this.publish({ state: "wifi_setup", network: "none", hotspot: null, error: "CONNECTION_FAILED" });
+      this.publish({ state: "wifi_setup", network: "none", hotspot: null, claimLink: null, error: "CONNECTION_FAILED" });
     }
   }
 

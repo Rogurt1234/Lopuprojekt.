@@ -128,6 +128,11 @@ export async function unpairDevice(id: string, ownerId?: string) {
         data: {
           ownerId: null,
           generation: { increment: 1 },
+          setupRecoveryHash: null,
+          setupBootId: null,
+          setupPhoneHash: null,
+          setupPhoneUntil: null,
+          setupPhoneCodeHash: null,
           name: 'Hommik',
           room: null,
           health: Prisma.DbNull,
@@ -137,6 +142,7 @@ export async function unpairDevice(id: string, ownerId?: string) {
         },
       });
       await tx.pairingCode.deleteMany({ where: { deviceId: id } });
+      await tx.deviceSetupCode.deleteMany({ where: { deviceId: id } });
       await tx.devicePlan.deleteMany({ where: { deviceId: id } });
       await tx.deviceAction.deleteMany({ where: { deviceId: id } });
       await tx.releaseAcknowledgement.deleteMany({ where: { deviceId: id } });

@@ -31,7 +31,8 @@
                       "network": "none",
                       "hotspot": null,
                       "error": null,
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": null
                     }
                   },
                   "wifi_setup": {
@@ -46,7 +47,8 @@
                         "expiresAt": "2026-12-08T17:20:00.000Z"
                       },
                       "error": null,
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": null
                     }
                   },
                   "connecting": {
@@ -61,7 +63,8 @@
                         "expiresAt": "2026-12-08T17:20:00.000Z"
                       },
                       "error": null,
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": null
                     }
                   },
                   "online_unclaimed": {
@@ -71,7 +74,12 @@
                       "network": "wifi",
                       "hotspot": null,
                       "error": null,
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": {
+                        "setupUrl": "https://hommik.example/seo/FEU-HuzmiTHI6pqJYoqArw",
+                        "shortCode": "K7Q-4MP",
+                        "expiresAt": "2026-12-08T17:30:00.000Z"
+                      }
                     }
                   },
                   "claimed": {
@@ -81,7 +89,8 @@
                       "network": "wifi",
                       "hotspot": null,
                       "error": null,
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": null
                     }
                   },
                   "wifi_lost": {
@@ -96,7 +105,8 @@
                         "expiresAt": "2026-12-08T17:20:00.000Z"
                       },
                       "error": null,
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": null
                     }
                   },
                   "power_cycle_reset": {
@@ -111,7 +121,8 @@
                         "expiresAt": "2026-12-08T17:20:00.000Z"
                       },
                       "error": null,
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": null
                     }
                   },
                   "error_wrong_password": {
@@ -126,7 +137,8 @@
                         "expiresAt": "2026-12-08T17:20:00.000Z"
                       },
                       "error": "WRONG_PASSWORD",
-                      "updatedAt": "2026-12-08T17:00:00.000Z"
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": null
                     }
                   }
                 }
@@ -382,6 +394,35 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "claimLink": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "setupUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "shortCode": {
+                    "type": "string"
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "setupUrl",
+                  "shortCode",
+                  "expiresAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -390,7 +431,8 @@
           "network",
           "hotspot",
           "error",
-          "updatedAt"
+          "updatedAt",
+          "claimLink"
         ],
         "additionalProperties": false
       },

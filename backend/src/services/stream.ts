@@ -106,7 +106,7 @@ export function closeDeviceStreams(id: string) {
   for (const [response, deviceId] of deviceRecipients) if (id === deviceId) response.end();
 }
 export async function publishDeviceStream(
-  type: Extract<StreamType, `device.${string}`>,
+  type: Extract<StreamType, `device.${string}` | `setup.${string}`>,
   payload: unknown,
   deviceId: string,
   generation: number,
@@ -135,7 +135,7 @@ export async function publishStream(
   origin: 'real' | 'fixture' = config.MOCK_MODE ? 'fixture' : 'real',
   recipientUserId?: string,
 ) {
-  if (type.startsWith('device.') || type === 'positions.updated')
+  if (type.startsWith('device.') || type.startsWith('setup.') || type === 'positions.updated')
     throw new Error('Use the scoped device or volatile position publisher');
   if (
     [
@@ -191,7 +191,9 @@ export async function trimStream() {
   );
 }
 export async function serveStream(req: Request, res: Response, symbols: string[]) {
-  const topics = req.query.topics
+  const topics = req.device?.ownerId === null
+    ? new Set(['device'])
+    : req.query.topics
     ? new Set(
         String(req.query.topics)
           .split(',')
@@ -262,6 +264,10 @@ export async function serveStream(req: Request, res: Response, symbols: string[]
   let generation = req.device?.generation;
   const allowed = (message: StreamMessage) =>
     subscribedTo(message.type, topics) &&
+    (!device || device.ownerId !== null || (
+      message.recipientDeviceId === device.id &&
+      /^(setup\.|device\.)/.test(message.type)
+    )) &&
     matchesStreamOrigin(message.origin, originScope) &&
     (message.type !== 'price.tick' || permittedPriceTick(message.payload)) &&
     (message.recipientDeviceId === null ||

@@ -29,15 +29,17 @@ const data = (path: string, value: unknown) =>
   canonicalModel(endpoint(path)).convert(endpoint(path).response!.parse(value));
 
 describe('canonical examples and exact monetary rules', () => {
-  for (const item of endpoints.filter(supportsCanonical))
-    it(exampleKey(item), () => {
+  it('validates every canonical example and monetary mapping', () => {
+    for (const item of endpoints.filter(supportsCanonical)) {
       const key = exampleKey(item),
         fixture = canonicalModel(item).schema.parse(examples[key]);
       assertMonetaryRules(key, item.response!);
       expect(
         canonicalModel(item).convert(item.response!.parse(apiExamples.responses[key])),
+        key,
       ).toEqual(fixture.data);
-    });
+    }
+  });
   it('has no missing or obsolete response examples', () => {
     expect(Object.keys(examples).sort()).toEqual(
       endpoints.filter(supportsCanonical).map(exampleKey).sort(),

@@ -2,11 +2,12 @@ import { randomBytes } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { parse } from 'dotenv';
+import { localPostgres } from './test-environment.mjs';
 const existing = await readFile('.env', 'utf8').catch(() => null);
 if (existing === null)
   await writeFile(
     '.env',
-    `DATABASE_URL=file:./dev.db\nSESSION_SECRET=${randomBytes(48).toString('hex')}\nINTEGRATIONS_KEY=${randomBytes(32).toString('base64')}\nFORECAST_SERVICE_TOKEN=${randomBytes(32).toString('hex')}\nMOCK_MODE=false\nJOBS_ENABLED=true\nPORT=3001\nHOST=127.0.0.1\nVITE_ORIGIN=http://localhost:5173\nADMIN_EMAILS=\nLOG_LEVEL=info\n`,
+    `DATABASE_URL=${localPostgres}\nSESSION_SECRET=${randomBytes(48).toString('hex')}\nINTEGRATIONS_KEY=${randomBytes(32).toString('base64')}\nFORECAST_SERVICE_TOKEN=${randomBytes(32).toString('hex')}\nMOCK_MODE=false\nJOBS_ENABLED=true\nPORT=3001\nHOST=127.0.0.1\nVITE_ORIGIN=http://localhost:5173\nADMIN_EMAILS=\nLOG_LEVEL=info\n`,
     { flag: 'wx' },
   );
 else if (!process.env.INTEGRATIONS_KEY && !parse(existing).INTEGRATIONS_KEY) {
@@ -20,6 +21,10 @@ else if (!process.env.INTEGRATIONS_KEY && !parse(existing).INTEGRATIONS_KEY) {
   );
 }
 const configured = await readFile('.env', 'utf8');
+if ((process.env.DATABASE_URL ?? parse(configured).DATABASE_URL)?.startsWith('file:'))
+  throw new Error(
+    'Legacy SQLite database retained. Start local PostgreSQL with docker compose up -d db and configure its URL in backend/.env. See TESTING.md for the cutover.',
+  );
 if (!process.env.FORECAST_SERVICE_TOKEN && !parse(configured).FORECAST_SERVICE_TOKEN)
   await writeFile(
     '.env',

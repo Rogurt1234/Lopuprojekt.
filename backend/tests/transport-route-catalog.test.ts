@@ -2,20 +2,15 @@ import { afterEach, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { strToU8, zipSync } from 'fflate';
 import { db } from '../src/db/client.js';
-import { config } from '../src/config.js';
 import { gtfsArchive } from '../src/services/daily/gtfs-archive.js';
 import { importRouteCatalog, deleteRouteGeneration } from '../src/services/daily/route-catalog.js';
 const generations: string[] = [];
-it.runIf(config.DATABASE_URL.startsWith('file:'))(
-  'uses a leading stop index for foreign-key lookups in the large departures table',
-  async () => {
-    const plan = await db.$queryRaw<
-      { detail: string }[]
-    >`EXPLAIN QUERY PLAN SELECT "id" FROM "TransitDeparture" WHERE "stopId" = 'index-regression-probe'`;
-    expect(plan.some((row) => row.detail.includes('TransitDeparture_stopId_idx'))).toBe(true);
-    expect(plan.some((row) => /SCAN TransitDeparture/.test(row.detail))).toBe(false);
-  },
-);
+it('uses a leading stop index for foreign-key lookups in the large departures table', async () => {
+  const indexes = await db.$queryRaw<
+    { indexdef: string }[]
+  >`SELECT indexdef FROM pg_indexes WHERE schemaname = current_schema() AND tablename = 'TransitDeparture'`;
+  expect(indexes.some((row) => row.indexdef.includes('USING btree ("stopId")'))).toBe(true);
+});
 afterEach(async () => {
   for (const generation of generations.splice(0)) await deleteRouteGeneration(generation);
   await db.transportStop.deleteMany({ where: { id: '938000' } });

@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { isolatedTestEnvironment } from './test-environment.mjs';
+import { provisionTestDatabases } from './test-postgres.mjs';
 import policies from '../src/api/development-policies.json' with { type: 'json' };
 if (process.env.NODE_ENV === 'production')
   throw new Error('Mock contract audits refuse production.');
@@ -19,12 +20,13 @@ if (
   !path.basename(directory).startsWith('.test-contract-scenarios-')
 )
   throw new Error('Invalid owned contract-audit path.');
+const database = await provisionTestDatabases(1, { e2e: true });
 const env = isolatedTestEnvironment({
   ...process.env,
   NODE_ENV: 'test',
   MOCK_MODE: 'true',
   DEMO_MODE: 'true',
-  DATABASE_URL: 'file:' + path.join(directory, 'demo.db').replaceAll('\\', '/'),
+  DATABASE_URL: database.urls[0],
   SESSION_SECRET: 'isolated-contract-audit-session-secret-30',
   INTEGRATIONS_KEY: Buffer.alloc(32, 30).toString('base64'),
   JOBS_ENABLED: 'false',
@@ -71,8 +73,6 @@ const run = (command) =>
     });
   });
 try {
-  await run(['scripts/database.mjs', 'generate']);
-  await run(['scripts/database.mjs', 'migrate']);
   await run([
     '--import',
     'tsx',
@@ -82,6 +82,7 @@ try {
 } finally {
   process.off('SIGINT', stop);
   process.off('SIGTERM', stop);
+  await database.cleanup();
   if (
     path.dirname(directory) !== root ||
     !path.basename(directory).startsWith('.test-contract-scenarios-')

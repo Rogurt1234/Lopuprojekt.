@@ -88,39 +88,36 @@ it('does not make the first viewer drain an idle historical backlog before recei
     abort.abort();
   }
 });
-it.skipIf(config.DATABASE_URL.startsWith('file:'))(
-  'serializes PostgreSQL appends until the previous publisher commits',
-  async () => {
-    let unlock: () => void = () => {},
-      held = false,
-      completed = false;
-    const gate = new Promise<void>((resolve) => {
-      unlock = resolve;
+it('serializes PostgreSQL appends until the previous publisher commits', async () => {
+  let unlock: () => void = () => {},
+    held = false,
+    completed = false;
+  const gate = new Promise<void>((resolve) => {
+    unlock = resolve;
+  });
+  const first = db.$transaction(
+    async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(${STREAM_COMMIT_LOCK}::integer,1::integer)`;
+      held = true;
+      await gate;
+      return tx.streamMessage.create({ data: data() });
+    },
+    { timeout: 10000 },
+  );
+  try {
+    for (let i = 0; i < 200 && !held; i++) await delay(5);
+    expect(held).toBe(true);
+    const second = appendMessage(data()).then((row) => {
+      completed = true;
+      return row;
     });
-    const first = db.$transaction(
-      async (tx) => {
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(${STREAM_COMMIT_LOCK}::integer,1::integer)`;
-        held = true;
-        await gate;
-        return tx.streamMessage.create({ data: data() });
-      },
-      { timeout: 10000 },
-    );
-    try {
-      for (let i = 0; i < 200 && !held; i++) await delay(5);
-      expect(held).toBe(true);
-      const second = appendMessage(data()).then((row) => {
-        completed = true;
-        return row;
-      });
-      await delay(50);
-      expect(completed).toBe(false);
-      unlock();
-      const [a, b] = await Promise.all([first, second]);
-      expect(b.id).toBeGreaterThan(a.id);
-    } finally {
-      unlock();
-      await first;
-    }
-  },
-);
+    await delay(50);
+    expect(completed).toBe(false);
+    unlock();
+    const [a, b] = await Promise.all([first, second]);
+    expect(b.id).toBeGreaterThan(a.id);
+  } finally {
+    unlock();
+    await first;
+  }
+});

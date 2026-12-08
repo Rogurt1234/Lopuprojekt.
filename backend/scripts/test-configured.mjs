@@ -11,7 +11,7 @@ try {
 } catch {
   throw new Error('Configured tests require a valid isolated PostgreSQL URL.');
 }
-if (!['postgres:', 'postgresql:'].includes(url.protocol) || !/_test$/.test(url.pathname))
+if (!['postgres:', 'postgresql:'].includes(url.protocol) || url.pathname !== '/hommik_test')
   throw new Error(
     'Configured tests require a dedicated PostgreSQL database whose name ends in _test.',
   );

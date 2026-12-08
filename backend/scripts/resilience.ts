@@ -1,12 +1,13 @@
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { openSync, closeSync } from 'node:fs';
-import { mkdtemp, mkdir, writeFile, readFile, cp, access, copyFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, access, copyFile, rm } from 'node:fs/promises';
 import { setTimeout as pause } from 'node:timers/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { environmentSchema } from '../src/env-schema.js';
+import { provisionTestDatabases } from './test-postgres.mjs';
 
 const root = process.cwd(),
   chaos = process.argv.includes('--chaos');
@@ -33,7 +34,6 @@ const env: NodeJS.ProcessEnv = {
   API_RATE_LIMIT: '20000',
   USER_RATE_LIMIT: '20000',
   WRITE_RATE_LIMIT: '20000',
-  DATABASE_URL: 'file:' + path.join(folder, 'test.db').replaceAll('\\', '/'),
   PUBLIC_APP_URL: 'http://localhost:5173',
   VITE_ORIGIN: 'http://localhost:5173',
 };
@@ -47,6 +47,7 @@ const exe = (name: string) => path.join(pgBin, name + (process.platform === 'win
 const data = path.join(folder, 'postgres');
 let pgRunning = false,
   server: ChildProcess | undefined;
+let database: Awaited<ReturnType<typeof provisionTestDatabases>> | undefined;
 const blocked = new Set<string>();
 const rows: {
   endpoint: string;
@@ -166,42 +167,10 @@ try {
       ],
     );
     env.DATABASE_URL = 'postgresql://hommik@127.0.0.1:55436/hommik?connect_timeout=2';
-    let schema = (await readFile('prisma/schema.prisma', 'utf8')).replace(
-      'provider = "sqlite"',
-      'provider = "postgresql"',
-    );
-    const client = path.resolve(
-      'node_modules/.prisma',
-      'hommik-postgresql-' + createHash('sha256').update(schema).digest('hex').slice(0, 16),
-    );
-    schema = schema.replace(
-      'provider = "prisma-client-js"',
-      'provider = "prisma-client-js"\n  output = "' + client.replaceAll('\\', '/') + '"',
-    );
-    await writeFile(path.join(folder, 'schema.prisma'), schema);
-    await cp('prisma/migrations/postgresql', path.join(folder, 'migrations'), { recursive: true });
-    node([
-      'node_modules/prisma/build/index.js',
-      'generate',
-      '--schema',
-      path.join(folder, 'schema.prisma'),
-    ]);
-    node([
-      'node_modules/prisma/build/index.js',
-      'migrate',
-      'deploy',
-      '--schema',
-      path.join(folder, 'schema.prisma'),
-    ]);
-    const hook = path.join(folder, 'prisma-hook.mjs');
-    await writeFile(
-      hook,
-      `import {registerHooks} from 'node:module'; const target=${JSON.stringify(pathToFileURL(path.join(client, 'index.js')).href)}; registerHooks({resolve(s,c,n){if(s==='@prisma/client')return {url:target,shortCircuit:true};const r=n(s,c);if(['/node_modules/@prisma/client/default.js','/node_modules/.prisma/client/default.js'].some(x=>r.url.endsWith(x)))return {...r,url:target};return r;}});`,
-    );
-    env.NODE_OPTIONS = '--import=' + pathToFileURL(hook).href;
-  } else {
-    node(['scripts/database.mjs', 'generate']);
     node(['scripts/database.mjs', 'migrate']);
+  } else {
+    database = await provisionTestDatabases(1, { e2e: true });
+    env.DATABASE_URL = database.urls[0];
   }
   node(['--import', 'tsx', 'prisma/seed.ts']);
   Object.assign(process.env, env);
@@ -400,6 +369,7 @@ try {
     }
   }
   if (pgRunning) pgStop();
+  await database?.cleanup();
   closeSync(log);
   await mkdir('verification', { recursive: true });
   await writeFile(

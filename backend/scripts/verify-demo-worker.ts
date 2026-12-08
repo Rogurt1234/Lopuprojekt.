@@ -4,7 +4,6 @@ import { writeFile } from 'node:fs/promises';
 import request from 'supertest';
 import { DateTime } from 'luxon';
 import { db } from '../src/db/client.js';
-import { config } from '../src/config.js';
 import { createApp } from '../src/app.js';
 import { seedDemo } from '../src/mocks/demo.js';
 import { demoAccounts, demoReadyKey } from '../src/mocks/demo-world.js';
@@ -235,7 +234,7 @@ try {
         startedAt,
         finishedAt: new Date().toISOString(),
         mode: 'explicit isolated demo',
-        databaseProvider: config.DATABASE_URL.startsWith('file:') ? 'sqlite' : 'postgresql',
+        databaseProvider: 'postgresql',
         checks,
         synthetic: true,
         noProductionDomainAvailabilityClaim: true,

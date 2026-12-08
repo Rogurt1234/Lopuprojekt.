@@ -18,6 +18,14 @@ import { publicDataPath } from './api/access-policy.js';
 import { finalisationRouter } from './routes/finalisation.js';
 import { compileEndpointMatcher } from './api/endpoint-matcher.js';
 const endpointForPath = compileEndpointMatcher(endpoints);
+let cachedDocumentation: ReturnType<typeof openApiResponseSchema.parse> | undefined;
+const documentation = () =>
+  (cachedDocumentation ??= openApiResponseSchema.parse(openApiDocument()));
+let cachedDocsUi: ReturnType<typeof swaggerUi.setup> | undefined;
+const serveDocsUi: RequestHandler = (req, res, next) => {
+  cachedDocsUi ??= swaggerUi.setup(documentation(), { customSiteTitle: 'Hommik API' });
+  return cachedDocsUi(req, res, next);
+};
 import { AppError } from './lib/errors.js';
 import { authenticate, protectOrigin, requireUser } from './middleware/auth.js';
 import { imagesRouter } from './routes/images.js';
@@ -256,16 +264,11 @@ export function createApp() {
     const status = healthSchema.parse(await healthStatus());
     res.status(status.database === 'ok' ? 200 : 503).json(status);
   });
-  const documentation = openApiResponseSchema.parse(openApiDocument());
   app.get('/api/openapi.json', (_req, res) => {
     res.set('Cache-Control', 'public, max-age=300');
-    res.json(documentation);
+    res.json(documentation());
   });
-  app.use(
-    '/api/docs',
-    swaggerUi.serve,
-    swaggerUi.setup(documentation, { customSiteTitle: 'Hommik API' }),
-  );
+  app.use('/api/docs', swaggerUi.serve, serveDocsUi);
   app.use(
     '/api/v1',
     (req, res, next) => {

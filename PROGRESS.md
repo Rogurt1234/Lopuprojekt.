@@ -1,5 +1,21 @@
 # Autonomous night run
 
+## Phone setup and device software
+
+Part 0 moved the workspace code and test harness to PostgreSQL, preserved the
+49 migration checksums, and moved exhaustive scenarios to nightly CI. The
+archived baseline and critical regression inventory are in TESTING.md. The final
+core command passed 279 tests in 64.92 seconds. The PostgreSQL browser/agent smoke
+passed in 2.2 seconds, another 41 focused migration, SSE and fixture-isolation
+tests passed, and backend TypeScript passed. The full tier timing will be measured
+at the end. Docker was unavailable locally, so verification used PostgreSQL 17
+on loopback.
+
+The legacy development database remains intact. It contains an account and
+1.58 million forecast observations. The workstation had about 1 GB free at
+verification, so the existing historical data has not been copied to PostgreSQL.
+The test and demo tooling uses isolated PostgreSQL databases.
+
 ## Finalisation completed: Parts 1–3
 
 Final frozen source `3336bc9` passes the complete suites: SQLite10459 passed/

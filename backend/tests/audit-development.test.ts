@@ -11,7 +11,7 @@ import canonical from '../src/mocks/data/v30-scenario-resources.json' with { typ
 import { developmentScenarioSchema } from '../src/api/development-types.js';
 const environment = isolatedTestEnvironment({
   NODE_ENV: 'test',
-  DATABASE_URL: 'file:owned-audit.db',
+  DATABASE_URL: 'postgresql://test@localhost/hommik_test',
   MOCK_MODE: 'true',
 });
 it('retains the real-only default and requires an explicit isolated matching mock environment', () => {

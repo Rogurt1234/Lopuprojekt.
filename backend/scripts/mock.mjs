@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createDemoEnvironment, readDemoParent } from './demo-environment.mjs';
+import { fixtureDatabaseUrl, localPostgres } from './test-environment.mjs';
 const backendRoot = fileURLToPath(new URL('../', import.meta.url));
 if (process.argv.slice(2).some((argument) => argument !== '--demo'))
   throw new Error('Unknown mock launcher argument.');
@@ -13,7 +14,8 @@ const env = process.argv.includes('--demo')
       ...parent,
       MOCK_MODE: 'true',
       DEMO_MODE: 'false',
-      DATABASE_URL: 'file:./mock.db',
+      NODE_ENV: 'development',
+      DATABASE_URL: fixtureDatabaseUrl(parent.LOCAL_POSTGRES_URL ?? localPostgres, 'hommik_mock'),
       SESSION_SECRET: randomBytes(32).toString('hex'),
       JOBS_ENABLED: 'false',
     };

@@ -2,7 +2,7 @@ import { it, expect } from 'vitest';
 import parser from '@apidevtools/swagger-parser';
 import { openApiDocument } from '../src/api/schemas.js';
 import { endpoints, errorResponseSchema } from '../src/api/schemas.js';
-import { apiExamples, assertApiExamples, exampleKey } from '../src/api/examples.js';
+import { apiExamples, assertApiExamples } from '../src/api/examples.js';
 import { assertRouteCoverage } from '../src/api/route-inventory.js';
 import { openApiResponseSchema, streamComponentName } from '../src/api/documentation-types.js';
 import { streamSchemas } from '../src/api/v3-schemas.js';
@@ -22,12 +22,6 @@ it('covers every mounted owned route with a unique operationId', () => {
   expect(new Set(ids).size).toBe(ids.length);
   expect(() => assertApiExamples(endpoints, streamSchemas)).not.toThrow();
 });
-for (const endpoint of endpoints.filter((endpoint) => endpoint.response))
-  it('publishes a valid JSON example: ' + exampleKey(endpoint), () => {
-    expect(endpoint.response!.safeParse(apiExamples.responses[exampleKey(endpoint)]).success).toBe(
-      true,
-    );
-  });
 it('publishes every typed SSE payload and its valid example', () => {
   const document = openApiDocument();
   expect(Object.keys(document['x-hommik-sse'].events).sort()).toEqual(

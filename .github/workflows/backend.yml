@@ -1,174 +1,24 @@
 name: Backend CI
 on:
   push:
-    paths:
-      [
-        "backend/**",
-        "device/**",
-        "forecast/**",
-        "translation/**",
-        "FORECAST.md",
-        "CONTRACT.md",
-        ".github/workflows/backend.yml",
-        "docker-compose.yml",
-        "ops/**",
-        "packages/**",
-        "package*.json",
-        "frontend/**",
-      ]
   pull_request:
-    paths:
-      [
-        "backend/**",
-        "device/**",
-        "forecast/**",
-        "translation/**",
-        "FORECAST.md",
-        "CONTRACT.md",
-        ".github/workflows/backend.yml",
-        "docker-compose.yml",
-        "ops/**",
-        "packages/**",
-        "package*.json",
-        "frontend/**",
-      ]
+  schedule:
+    - cron: "15 1 * * *"
+permissions:
+  contents: read
 jobs:
-  mock-contract:
+  full:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        scenario:
-          [
-            empty,
-            stale,
-            error-upstream,
-            error-not-configured,
-            slow,
-            breaking-news,
-            negative-prices,
-            no-tomorrow-prices,
-            offline-device,
-            subscription-lapsed,
-            night-mode,
-          ]
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
-      - run: npm ci
-      - name: Validate actual mock HTTP responses and selected-state coverage
-        run: npm run audit:scenarios -- --scenario=${{ matrix.scenario }}
-      - name: Select only this run's evidence
-        id: evidence
-        if: always()
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
         env:
-          EXPECTED_SCENARIO: ${{ matrix.scenario }}
-        run: |
-          node --input-type=module <<'NODE'
-          import {execFileSync} from 'node:child_process';
-          import {appendFileSync,readFileSync} from 'node:fs';
-          const files=execFileSync('git',['ls-files','--others','--exclude-standard','-z','--','verification/'],{encoding:'utf8'}).split('\0');
-          const manifests=files.filter(file=>/^verification\/mock-scenarios-\d+\.json$/.test(file));
-          if(manifests.length!==1)throw new Error('Expected exactly one newly generated audit manifest.');
-          const manifest=manifests[0],result=JSON.parse(readFileSync(manifest,'utf8'));
-          if(result.expected.length!==1||result.expected[0]!==process.env.EXPECTED_SCENARIO)throw new Error('Audit scenario evidence mismatch.');
-          const prefix=manifest.slice('verification/'.length,-'.json'.length);
-          appendFileSync(process.env.GITHUB_OUTPUT,'report_prefix='+prefix+'\n');
-          NODE
-      - uses: actions/upload-artifact@v7
-        if: always() && steps.evidence.outputs.report_prefix != ''
-        with:
-          name: mock-contract-${{ matrix.scenario }}
-          if-no-files-found: error
-          path: |
-            backend/verification/${{ steps.evidence.outputs.report_prefix }}.json
-            backend/verification/audit-${{ steps.evidence.outputs.report_prefix }}-*
-  translation:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: translation
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: translation/requirements*.txt
-      - run: python -m pip install -r requirements-dev.txt
-      - run: python -m pytest -q
-      - run: python -m ruff check src tests
-      - run: python -m ruff format --check src tests
-  resilience:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
-      - run: npm ci
-      - run: npm run db:generate
-      - run: npm run test:offline
-      - name: Locate a complete PostgreSQL server installation
-        run: |
-          for version in 18 17 16; do
-            if test -x "/usr/lib/postgresql/$version/bin/initdb"; then
-              echo "CHAOS_PG_BIN=/usr/lib/postgresql/$version/bin" >> "$GITHUB_ENV"
-              exit 0
-            fi
-          done
-          echo "PostgreSQL server binaries are required for the ten-second shutdown test"
-          exit 1
-      - run: npm run test:chaos
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: dependency-outage-evidence
-          path: |
-            backend/verification/resilience-*.json
-            backend/verification/resilience-*.md
-            backend/verification/resilience-*.log
-            backend/.test-resilience-*/process.log
-  forecast:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: forecast
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: forecast/requirements-dev.txt
-      - run: python -m pip install --require-hashes -r requirements-dev.txt
-      - run: python -m ruff check src tests
-      - run: python -m ruff format --check src tests
-      - run: python -m pytest -q
-      - run: node --test ../ops/python-environment.test.mjs
-  quality:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    env:
-      SESSION_SECRET: ci-session-secret-with-more-than-32-characters
-      DATABASE_URL: file:./ci.db
-      JOBS_ENABLED: "false"
-      NODE_ENV: test
+          POSTGRES_USER: hommik
+          POSTGRES_PASSWORD: hommik-local
+        ports: [5432:5432]
+        options: --health-cmd 'pg_isready -U hommik' --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -179,54 +29,31 @@ jobs:
             package-lock.json
             backend/package-lock.json
       - run: npm ci
-        working-directory: .
-      - run: npm ci
-      - run: npm run db:generate
-      - run: npm run docs:generate
-      - run: npm run contract:check
-      - run: git diff --exit-code -- openapi.json API_EXAMPLES.md
+      - run: npm --prefix backend ci
+      - run: npm --prefix backend run db:generate
+      - run: npm --prefix backend exec -- playwright install --with-deps chromium
+      - run: npm run test:full
+      - run: npm --prefix backend run docs:generate
+      - run: npm --prefix backend run contract:check
+      - run: git diff --exit-code -- backend/openapi.json backend/API_EXAMPLES.md
       - run: npm run client:check
-        working-directory: .
       - run: npm run client:test
-        working-directory: .
-      - run: npm run client:build
-        working-directory: .
-      - run: npm run lint
-      - run: npm run typecheck
-      - name: Upload six-language missing-key report
-        uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: interface-translation-coverage
-          path: backend/verification/i18n-coverage.json
-      - run: npm run test:devices
-      - run: npm --prefix ../device run check
-      - run: find ../device -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
-      - run: npm run test:coverage
-      - run: npm run verify:demo
-      - run: npm run build
-      - name: Require the frontend owner's committed source for browser tests
-        run: test -f ../frontend/package-lock.json || { echo 'Frontend owner must commit the current frontend and lockfile before CI can run product E2E'; exit 1; }
-      - run: npm --prefix ../frontend ci
-      - run: node --test ../ops/proxy-smoke.mjs ../ops/dev-service.test.mjs
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - run: npm run test:e2e:demo
+      - run: npm --prefix backend run typecheck
+      - run: npm --prefix device test
+      - run: npm --prefix device run check
+      - run: find device -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: backend-coverage
-          path: backend/coverage
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: product-e2e
+          name: backend-smoke
           path: |
-            backend/verification/e2e-v8.json
-            backend/verification/e2e-demo-scenarios.json
+            backend/verification/e2e-smoke.json
             backend/test-results
-  postgres:
+            backend/verification/i18n-coverage.json
+  slow:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     defaults:
       run:
         working-directory: backend
@@ -234,36 +61,64 @@ jobs:
       postgres:
         image: postgres:17-alpine
         env:
-          POSTGRES_DB: hommik_test
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: ci-isolated-database-password
+          POSTGRES_USER: hommik
+          POSTGRES_PASSWORD: hommik-local
         ports: [5432:5432]
-        options: >-
-          --health-cmd "pg_isready -U postgres -d hommik_test"
-          --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      DATABASE_URL: postgresql://postgres:ci-isolated-database-password@127.0.0.1:5432/hommik_test
-      BACKUP_TEST_DATABASE_URL: postgresql://postgres:ci-isolated-database-password@127.0.0.1:5432/postgres
-      SESSION_SECRET: ci-postgres-session-secret-over-32-characters
-      JOBS_ENABLED: "false"
-      NODE_ENV: test
-      HTTP_RETRIES: "0"
-      HTTP_TIMEOUT_MS: "200"
-      MARKET_MIN_INTERVAL_MS: "0"
-      LOG_LEVEL: silent
+        options: --health-cmd 'pg_isready -U hommik' --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
       - run: npm ci
-      - run: npm run db:generate && npm run db:migrate
-      - run: node scripts/test-configured.mjs
+      - run: npm run db:generate
+      - name: Locate PostgreSQL tools for outage and restore tests
+        run: |
+          for version in 18 17 16; do
+            if test -x "/usr/lib/postgresql/$version/bin/initdb"; then
+              echo "CHAOS_PG_BIN=/usr/lib/postgresql/$version/bin" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo 'PostgreSQL server binaries are required for the outage test'
+          exit 1
+      - run: npm run test:slow
       - run: docker build -f Dockerfile.backup -t hommik-backup-test .
-      - name: Exercise PostgreSQL dump and restore with matching client tools
+      - name: Verify PostgreSQL backup and restore
+        env:
+          NODE_ENV: test
+          BACKUP_TEST_DATABASE_URL: postgresql://hommik:hommik-local@127.0.0.1:5432/postgres
         run: docker run --rm --network host -v "$PWD:/app" -e NODE_ENV -e BACKUP_TEST_DATABASE_URL hommik-backup-test node scripts/test-backup.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: backup-restore-evidence
-          path: backend/verification/backup-v8.json
+          name: nightly-backend-evidence
+          path: |
+            backend/verification/mock-scenarios-*.json
+            backend/verification/audit-mock-scenarios-*.json
+            backend/verification/resilience-*.json
+            backend/verification/backup-v8.json
+  python:
+    strategy:
+      matrix:
+        project: [forecast, translation]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ matrix.project }}/requirements*.txt
+      - if: matrix.project == 'forecast'
+        run: python -m pip install --require-hashes -r requirements-dev.txt
+      - if: matrix.project == 'translation'
+        run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m ruff check src tests
+      - run: python -m ruff format --check src tests

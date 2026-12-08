@@ -85,9 +85,7 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
     ['P2021', 'P2022', 'P2024', 'P2028', 'P2034', 'P2037'].includes(code) ||
     (error instanceof Prisma.PrismaClientKnownRequestError &&
       code === 'P2010' &&
-      /^(08|53|57P0[123]|SQLITE_BUSY|SQLITE_FULL|5$|6$|13$)/.test(
-        String(error.meta?.code ?? ''),
-      )) ||
+      /^(08|53|57P0[123])/.test(String(error.meta?.code ?? ''))) ||
     (error instanceof Prisma.PrismaClientUnknownRequestError &&
       /database|disk|locked|closed|connection/i.test(error.message));
   if (
@@ -103,13 +101,11 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, _nex
       'EHOSTUNREACH',
       'UND_ERR_CONNECT_TIMEOUT',
       'ENOSPC',
-      'SQLITE_BUSY',
-      'SQLITE_FULL',
     ].includes(code || causeCode)
   ) {
     const operationalCode = database
       ? 'DATABASE_UNAVAILABLE'
-      : code === 'ENOSPC' || code === 'SQLITE_FULL'
+      : code === 'ENOSPC'
         ? 'DISK_LOW'
         : 'UPSTREAM_UNAVAILABLE';
     logger.warn({ err: error, code: operationalCode, path: req.path }, 'Dependency unavailable');

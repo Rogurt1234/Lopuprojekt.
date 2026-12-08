@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import { provisionTestDatabases } from './test-postgres.mjs';
+import { isolatedTestEnvironment } from './test-environment.mjs';
 import { createServer } from 'node:net';
 const portArgument = (name, fallback) =>
   Number(
@@ -45,9 +47,11 @@ const folder = await mkdtemp(path.join(root, '.test-e2e-soak-')),
     process.argv.find((a) => a.startsWith('--output='))?.slice(9) ?? 'verification/soak-v8.json',
   );
 let start = performance.now();
-const env = {
+const database = await provisionTestDatabases(1, { e2e: true });
+const env = isolatedTestEnvironment({
   ...process.env,
-  DATABASE_URL: 'file:' + path.join(folder, 'soak.db').replaceAll('\\', '/'),
+  DATABASE_URL: database.urls[0],
+  HOMMIK_E2E_DIR: folder,
   MEDIA_DIR: path.join(folder, 'media'),
   SESSION_SECRET: 'isolated-soak-secret-over-32-characters',
   NODE_ENV: 'test',
@@ -66,7 +70,7 @@ const env = {
   HTTP_RETRIES: '0',
   WRITE_RATE_LIMIT: '1000',
   USER_RATE_LIMIT: '100000',
-};
+});
 const report = {
   status: 'starting',
   startedAt: startedAt.toISOString(),
@@ -125,13 +129,6 @@ const stopFile = process.argv.find((a) => a.startsWith('--stop-file='))?.slice(1
 const controlFetch = (route, options = {}) =>
   fetch(controlBase + route, { ...options, signal: AbortSignal.timeout(10000) });
 try {
-  for (const args of [
-    ['scripts/database.mjs', 'generate'],
-    ['scripts/database.mjs', 'migrate'],
-  ]) {
-    const r = spawnSync(process.execPath, args, { env, stdio: 'inherit' });
-    if (r.status) throw new Error('Soak database preparation failed');
-  }
   server = spawn(process.execPath, ['--import', 'tsx', 'tests/e2e/server.ts'], {
     env,
     stdio: 'inherit',
@@ -315,10 +312,7 @@ try {
   if (!path.resolve(folder).startsWith(path.join(root, '.test-e2e-soak-')))
     throw new Error('Unsafe soak cleanup path');
   await rm(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
-  spawnSync(process.execPath, ['scripts/database.mjs', 'generate'], {
-    env: process.env,
-    stdio: 'inherit',
-  });
+  await database.cleanup();
   console.log(
     JSON.stringify({
       status: report.status,

@@ -6,7 +6,7 @@ demo accounts. Real upstream failures never fall back to these fixtures.
 
 ## Run
 
-After `npm run setup`, from the repository root:
+Start PostgreSQL with `docker compose up -d db` and run `npm run setup` from the repository root. Then run:
 
 ```powershell
 npm.cmd run seed:demo
@@ -21,10 +21,12 @@ Point the frontend's existing `VITE_API_PROXY_TARGET` at that origin and restart
 Vite. Use separate browser profiles for parallel real/demo logins: cookies are
 shared between ports on the same host. No frontend source change is required.
 
-The owned database is `backend/var/demo/demo.db`. Stable random secrets live in
+The owned PostgreSQL database is `hommik_demo`. Ordinary mock runs use
+`hommik_mock`. Set `LOCAL_POSTGRES_URL` to use a different local port or role.
+Stable random secrets live in
 ignored `backend/var/demo/local-secrets.json`. The launcher pins mock mode,
 disables live ingestion/outbound delivery, and never accepts the real `DATABASE_URL`.
-It preserves `.env`, the real database and the older `backend/demo.db`.
+Existing SQLite demo files are retained as archives.
 Keep the secret file with its demo database across restarts.
 
 Local mock home-action/refresh, automation-planning and household workers stay

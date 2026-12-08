@@ -2,7 +2,7 @@ import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { readFile, writeFile, mkdir, realpath, lstat } from 'node:fs/promises';
 import { config as dotenv } from 'dotenv';
-import { assertTestDatabase } from './test-environment.mjs';
+import { assertFixtureDatabase, fixtureDatabaseUrl, localPostgres } from './test-environment.mjs';
 
 async function readDemoSecrets(file) {
   const info = await lstat(file);
@@ -21,14 +21,11 @@ export function readDemoParent(backendRoot) {
   return { ...parsed, ...process.env };
 }
 
-export function assertDemoDatabase(environment, backendRoot = process.cwd()) {
+export function assertDemoDatabase(environment) {
   if (environment.DEMO_MODE !== 'true') return;
   if (environment.NODE_ENV === 'production' || environment.MOCK_MODE !== 'true')
     throw new Error('Demo mode requires an explicit non-production mock runtime.');
-  if (environment.NODE_ENV === 'test') return assertTestDatabase(environment);
-  const expected = 'file:' + path.resolve(backendRoot, 'var/demo/demo.db').replaceAll('\\', '/');
-  if (environment.DATABASE_URL !== expected)
-    throw new Error('Demo mode requires its owned var/demo/demo.db database.');
+  assertFixtureDatabase(environment);
 }
 
 export async function createDemoEnvironment(parent, backendRoot) {
@@ -72,7 +69,7 @@ export async function createDemoEnvironment(parent, backendRoot) {
     NODE_ENV: 'development',
     MOCK_MODE: 'true',
     DEMO_MODE: 'true',
-    DATABASE_URL: 'file:' + path.join(directory, 'demo.db').replaceAll('\\', '/'),
+    DATABASE_URL: fixtureDatabaseUrl(parent.LOCAL_POSTGRES_URL ?? localPostgres, 'hommik_demo'),
     SESSION_SECRET: credentials.sessionSecret,
     INTEGRATIONS_KEY: credentials.integrationsKey,
     JOBS_ENABLED: 'false',
@@ -88,6 +85,6 @@ export async function createDemoEnvironment(parent, backendRoot) {
     TWELVE_DATA_KEY: '',
     AISSTREAM_KEY: '',
   };
-  assertDemoDatabase(environment, backendRoot);
+  assertDemoDatabase(environment);
   return environment;
 }

@@ -1,5 +1,4 @@
 import 'dotenv/config';
-import path from 'node:path';
 import { readEnvironment } from './env-schema.js';
 import { assertDemoDatabase } from '../scripts/demo-environment.mjs';
 const { result, warnings } = readEnvironment(process.env);
@@ -27,11 +26,6 @@ if (
   (config.MOCK_MODE || config.SESSION_SECRET.startsWith('replace-'))
 ) {
   throw new Error('Production requires a private SESSION_SECRET and MOCK_MODE=false');
-}
-if (config.NODE_ENV === 'production' && /(?:^|[\\/])(?:demo|mock)\.db$/.test(config.DATABASE_URL))
-  throw new Error('Production cannot serve a demo/mock fixture database.');
-if (config.DATABASE_URL.startsWith('file:')) {
-  config.DATABASE_URL = `file:${path.resolve(config.DATABASE_URL.slice(5)).replaceAll('\\', '/')}`;
 }
 assertDemoDatabase({
   ...process.env,

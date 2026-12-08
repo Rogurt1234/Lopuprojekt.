@@ -89,7 +89,7 @@ it('stores portable encrypted blobs/defaults and cascades bytes when their owner
 });
 it('uses bounded defaults and disables new uploads for invalid optional image configuration', () => {
   const core = {
-    DATABASE_URL: 'file:isolated-image-env.db',
+    DATABASE_URL: 'postgresql://test@localhost/hommik_test',
     SESSION_SECRET: 'test-image-environment-secret-longer-than-32',
   };
   const normal = readEnvironment(core);

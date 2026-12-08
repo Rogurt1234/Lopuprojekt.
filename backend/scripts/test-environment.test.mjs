@@ -5,7 +5,7 @@ import {
   isolatedTestEnvironment,
   assertFixtureDatabase,
 } from './test-environment.mjs';
-const base = { NODE_ENV: 'test', DATABASE_URL: 'file:C:/isolated/.test-example/test.db' };
+const base = { NODE_ENV: 'test', DATABASE_URL: 'postgresql://test@localhost/hommik_test' };
 test('only an explicitly marked target is accepted', () => {
   assert.throws(() => assertTestDatabase(base), /TEST_DATABASE_NOT_ISOLATED/);
   assert.doesNotThrow(() => assertTestDatabase(isolatedTestEnvironment(base)));
@@ -63,7 +63,7 @@ test('fixture loading refuses real mode and an ordinary development database', (
     assertFixtureDatabase({
       NODE_ENV: 'development',
       MOCK_MODE: 'true',
-      DATABASE_URL: 'file:./mock.db',
+      DATABASE_URL: 'postgresql://test@localhost/hommik_mock',
     }),
   );
   assert.doesNotThrow(() => assertFixtureDatabase(isolatedTestEnvironment(base)));

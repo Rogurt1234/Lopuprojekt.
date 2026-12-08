@@ -85,10 +85,10 @@ export const environmentSchema = z.object({
   DATABASE_URL: z
     .string()
     .refine(
-      (value) => /^file:.+/.test(value) || /^postgres(?:ql)?:\/\/[^/]+\/.+/.test(value),
-      'Use file:./dev.db or a PostgreSQL connection URL',
+      (value) => /^postgres(?:ql)?:\/\/[^/]+\/.+/.test(value),
+      'Use a PostgreSQL connection URL',
     )
-    .default('file:./dev.db'),
+    .default('postgresql://hommik:hommik-local@127.0.0.1:5432/hommik'),
   SESSION_SECRET: z.string().min(32),
   FINNHUB_KEY: z.string().default(''),
   MARKET_DATA_PROVIDER: z.enum(['legacy', 'twelvedata']).default('legacy'),

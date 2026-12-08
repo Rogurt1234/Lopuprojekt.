@@ -96,8 +96,7 @@ if (!parsed.success) {
             8000,
           );
           add('Schema structure', 'ok', 'Every Prisma model/table column is readable');
-          const provider = config.DATABASE_URL.startsWith('file:') ? 'sqlite' : 'postgresql';
-          const migrationFolder = path.resolve('prisma/migrations', provider);
+          const migrationFolder = path.resolve('prisma/migrations');
           const expected = new Set<string>();
           for (const migration of (await readdir(migrationFolder))
             .filter((name) => /^\d/.test(name))
@@ -113,14 +112,9 @@ if (!parsed.success) {
               else expected.add(match[2]!);
             }
           }
-          const indexes =
-            provider === 'sqlite'
-              ? await db.$queryRaw<
-                  { name: string }[]
-                >`SELECT name FROM sqlite_master WHERE type='index'`
-              : await db.$queryRaw<
-                  { name: string }[]
-                >`SELECT indexname AS name FROM pg_indexes WHERE schemaname=current_schema()`;
+          const indexes = await db.$queryRaw<
+            { name: string }[]
+          >`SELECT indexname AS name FROM pg_indexes WHERE schemaname=current_schema()`;
           const names = new Set(indexes.map((index) => index.name));
           const missing = [...expected].filter((name) => !names.has(name));
           add(

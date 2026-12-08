@@ -59,20 +59,27 @@ afterAll(async () => {
   await db.$disconnect();
 });
 it('keeps global providers disconnected while disabled, reconnects when enabled and closes them after a kill switch', async () => {
-  await market.start({ poll: false });
-  await ais.start();
-  expect(connections).toBe(0);
-  await db.featureFlag.updateMany({
-    where: { environment: 'live-flags-test' },
-    data: { enabled: true },
-  });
-  invalidateFeatureRules();
-  await vi.waitFor(() => expect(connections).toBe(2), { timeout: 6500, interval: 25 });
-  expect(server.clients.size).toBe(2);
-  await db.featureFlag.updateMany({
-    where: { environment: 'live-flags-test' },
-    data: { enabled: false },
-  });
-  invalidateFeatureRules();
-  await vi.waitFor(() => expect(server.clients.size).toBe(0), { timeout: 6500, interval: 25 });
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+  try {
+    await market.start({ poll: false });
+    await ais.start();
+    expect(connections).toBe(0);
+    await db.featureFlag.updateMany({
+      where: { environment: 'live-flags-test' },
+      data: { enabled: true },
+    });
+    invalidateFeatureRules();
+    await vi.advanceTimersByTimeAsync(5000);
+    await vi.waitFor(() => expect(connections).toBe(2), { timeout: 6500, interval: 25 });
+    expect(server.clients.size).toBe(2);
+    await db.featureFlag.updateMany({
+      where: { environment: 'live-flags-test' },
+      data: { enabled: false },
+    });
+    invalidateFeatureRules();
+    await vi.advanceTimersByTimeAsync(5000);
+    await vi.waitFor(() => expect(server.clients.size).toBe(0), { timeout: 6500, interval: 25 });
+  } finally {
+    vi.useRealTimers();
+  }
 });

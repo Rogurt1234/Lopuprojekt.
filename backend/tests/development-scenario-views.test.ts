@@ -33,9 +33,26 @@ it('covers every OpenAPI operation with the committed policy matrix', () => {
     assertDevelopmentPolicies({ ...paths, '/api/v1/undocumented-operation': { get: {} } }),
   ).toThrow('coverage drift');
 });
+const scenarioEndpoints =
+  process.env.HOMMIK_TEST_TIER === 'slow'
+    ? endpoints
+    : [
+        ...new Set(fixture.cases.map((entry) => endpoint(entry.operation))),
+        endpoint('POST /auth/register'),
+      ];
 it.each(
-  endpoints.flatMap((row) =>
-    developmentScenarioIds.map((scenario) => ({ row, scenario, key: exampleKey(row) })),
+  scenarioEndpoints.flatMap((row) =>
+    (process.env.HOMMIK_TEST_TIER === 'slow'
+      ? developmentScenarioIds
+      : [
+          ...new Set([
+            ...fixture.cases
+              .filter((entry) => entry.operation === exampleKey(row))
+              .map((entry) => entry.scenario as DevelopmentScenario),
+            'empty' as const,
+          ]),
+        ]
+    ).map((scenario) => ({ row, scenario, key: exampleKey(row) })),
   ),
 )('$scenario keeps $key within its published schema', ({ row, scenario, key }) => {
   const body = apiExamples.responses[key];
@@ -64,10 +81,17 @@ it('validates all eleven exact native fixtures and four stream fixture states', 
       streamSchemas[frame.type as keyof typeof streamSchemas].parse(frame.payload);
 });
 it.each(
-  endpoints
+  scenarioEndpoints
     .filter(supportsCanonical)
     .flatMap((row) =>
-      developmentScenarioIds.map((scenario) => ({ row, scenario, key: exampleKey(row) })),
+      (process.env.HOMMIK_TEST_TIER === 'slow'
+        ? developmentScenarioIds
+        : developmentScenarioIds.filter((scenario) =>
+            resources.cases.some(
+              (entry) => entry.operation === exampleKey(row) && entry.scenario === scenario,
+            ),
+          )
+      ).map((scenario) => ({ row, scenario, key: exampleKey(row) })),
     ),
 )('$scenario keeps canonical $key within its published schema', ({ row, scenario, key }) => {
   const body = canonicalExamples[key];

@@ -57,7 +57,7 @@ it('includes the future owner-only export group exactly once', () => {
 });
 it('bounds optional telemetry settings and disables intake rather than breaking startup', () => {
   const core = {
-    DATABASE_URL: 'file:isolated-client-error-env.db',
+    DATABASE_URL: 'postgresql://test@localhost/hommik_test',
     SESSION_SECRET: 'test-client-error-environment-secret-longer-than-32',
   };
   const normal = readEnvironment(core);

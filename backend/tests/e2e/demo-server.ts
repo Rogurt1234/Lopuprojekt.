@@ -8,7 +8,7 @@ import { closeStreams, startStreamBroker } from '../../src/services/stream.js';
 import { assertTestDatabase } from '../../scripts/test-environment.mjs';
 
 assertTestDatabase(process.env);
-if (!config.MOCK_MODE || !config.DEMO_MODE || !config.DATABASE_URL.includes('.test-e2e-'))
+if (!config.MOCK_MODE || !config.DEMO_MODE || !process.env.HOMMIK_E2E_DIR)
   throw new Error('Demo browser rehearsal requires its isolated explicit mock database.');
 await seedDemo({ refresh: true });
 const cloud = createApp().listen(Number(process.env.E2E_API_PORT ?? 3109), '127.0.0.1');

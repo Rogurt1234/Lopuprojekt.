@@ -1,5 +1,4 @@
 import 'dotenv/config';
-import { DatabaseSync, backup } from 'node:sqlite';
 import { randomBytes } from 'node:crypto';
 import { mkdtemp, rm, mkdir, writeFile, readFile, stat, open } from 'node:fs/promises';
 import { fork } from 'node:child_process';
@@ -7,14 +6,17 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { isolatedTestEnvironment } from './test-environment.mjs';
+import { isolatedTestEnvironment, postgresUrl } from './test-environment.mjs';
+import { provisionTestDatabases } from './test-postgres.mjs';
+import { connection, pgTool } from './postgres-tools.mjs';
 
 const root = process.cwd(),
   sourceUrl = process.env.DATABASE_URL;
-if (!sourceUrl?.startsWith('file:'))
-  throw new Error('Load test requires the current SQLite real-cache database.');
-const sourcePath = path.resolve(sourceUrl.slice(5));
-if (/(?:mock|demo)\.db$/i.test(sourcePath))
+const sourceDatabase = postgresUrl(sourceUrl);
+if (
+  !['127.0.0.1', 'localhost', '[::1]'].includes(sourceDatabase.hostname) ||
+  /(?:mock|demo|test)/i.test(sourceDatabase.pathname)
+)
   throw new Error('A real-cache source database is required.');
 const directory = await mkdtemp(path.join(root, '.test-screen-load-'));
 function ownedDirectory() {
@@ -25,10 +27,10 @@ function ownedDirectory() {
     throw new Error('Refusing to clean an unverified load-test path.');
 }
 ownedDirectory();
-const clone = path.join(directory, 'load.db'),
+const archive = path.join(directory, 'load.dump'),
   sessions = [],
   errors = [];
-let child, childLog, source;
+let child, childLog, database;
 const reportFile =
   process.argv.find((arg) => arg.startsWith('--report='))?.slice(9) ??
   'verification/finalisation-screen-load.json';
@@ -73,23 +75,34 @@ async function message(type, timeout = 120000) {
   }
 }
 try {
-  console.log('Creating consistent real-cache SQLite backup for isolated load test.');
-  source = new DatabaseSync(sourcePath, { readOnly: true });
-  source.exec('BEGIN');
-  // Pin one WAL read snapshot so active ingestion cannot restart every backup step.
-  source.prepare('SELECT count(*) FROM sqlite_schema').get();
-  await backup(source, clone, { rate: 10000 });
-  source.exec('ROLLBACK');
-  source.close();
-  source = undefined;
-  const cloneBytes = (await stat(clone)).size;
+  console.log('Creating consistent PostgreSQL backup for isolated load test.');
+  database = await provisionTestDatabases(1, { e2e: true, migrate: false });
+  await pgTool(
+    'pg_dump',
+    ['--format=custom', '--no-owner', '--no-acl', '--file', archive],
+    connection(sourceUrl),
+  );
+  await pgTool(
+    'pg_restore',
+    [
+      '--exit-on-error',
+      '--single-transaction',
+      '--no-owner',
+      '--no-acl',
+      '-d',
+      new URL(database.urls[0]).pathname.slice(1),
+      archive,
+    ],
+    connection(database.urls[0]),
+  );
+  const cloneBytes = (await stat(archive)).size;
   const environment = { ...process.env };
   for (const key of Object.keys(environment))
     if (/(?:KEY|TOKEN|SECRET|PASS|SMTP_|VAPID_|OPENSKY_|CALENDAR_)/.test(key))
       delete environment[key];
   const env = isolatedTestEnvironment({
     ...environment,
-    DATABASE_URL: 'file:' + clone.replaceAll('\\', '/'),
+    DATABASE_URL: database.urls[0],
     SESSION_SECRET: randomBytes(48).toString('hex'),
     NODE_ENV: 'test',
     MOCK_MODE: 'false',
@@ -270,7 +283,7 @@ try {
       logicalCpus: os.cpus().length,
     },
     mode: 'real',
-    source: 'consistent SQLite backup of current real-cache database',
+    source: 'consistent PostgreSQL backup of current real-cache database',
     cloneBytes,
     isolation: {
       identities: '500 distinct users and actual cookie sessions in disposable clone only',
@@ -331,7 +344,6 @@ try {
   throw error;
 } finally {
   for (const session of sessions) session.controller.abort();
-  if (source) source.close();
   if (child?.connected) {
     child.send({ type: 'stop' });
     const finished = await Promise.race([
@@ -344,6 +356,7 @@ try {
     }
   }
   await childLog?.close();
+  await database?.cleanup();
   ownedDirectory();
   await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 1000 });
 }

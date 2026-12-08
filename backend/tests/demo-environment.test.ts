@@ -45,9 +45,7 @@ it('pins an isolated offline runtime and preserves independent secrets across re
     SMTP_HOST: '',
     FINNHUB_KEY: '',
   });
-  expect(first.DATABASE_URL).toBe(
-    'file:' + path.join(root, 'var/demo/demo.db').replaceAll('\\', '/'),
-  );
+  expect(new URL(first.DATABASE_URL!).pathname).toBe('/hommik_demo');
   expect(first.SESSION_SECRET).not.toBe(parent.SESSION_SECRET);
   expect(parent.DATABASE_URL).toBe('file:./real.db');
 });
@@ -74,10 +72,16 @@ it('refuses real and foreign demo databases and requires the bound test marker',
     NODE_ENV: 'development',
     DATABASE_URL: 'file:./dev.db',
   };
-  expect(() => assertDemoDatabase(runtime)).toThrow('owned');
+  expect(() => assertDemoDatabase(runtime)).toThrow('FIXTURE_DATABASE_FORBIDDEN');
   expect(() => assertDemoDatabase({ ...runtime, MOCK_MODE: 'false' })).toThrow('non-production');
   expect(() => assertDemoDatabase({ ...runtime, NODE_ENV: 'test' })).toThrow('NOT_ISOLATED');
   expect(() =>
-    assertDemoDatabase(isolatedTestEnvironment({ ...runtime, NODE_ENV: 'test' })),
+    assertDemoDatabase(
+      isolatedTestEnvironment({
+        ...runtime,
+        NODE_ENV: 'test',
+        DATABASE_URL: 'postgresql://test@localhost/hommik_test',
+      }),
+    ),
   ).not.toThrow();
 });

@@ -3,15 +3,14 @@ import { once } from 'node:events';
 import { writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import { db } from '../src/db/client.js';
-import { config } from '../src/config.js';
+import { assertTestDatabase } from './test-environment.mjs';
 import { createApp } from '../src/app.js';
 import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { tokenHash } from '../src/services/account-security.js';
 import { publishDeviceStream, publishStream, closeStreams } from '../src/services/stream.js';
 import { replaceTraffic } from '../src/services/maps/traffic.js';
 import type { GeoFeature } from '../src/api/v4-types.js';
-if (config.NODE_ENV !== 'test' || !config.DATABASE_URL.includes('.test-device-load-'))
-  throw new Error('Load worker refuses nonisolated databases');
+assertTestDatabase(process.env);
 const count = 1000,
   user = await db.user.create({
     data: {

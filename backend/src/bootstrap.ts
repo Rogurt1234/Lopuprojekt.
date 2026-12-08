@@ -1,5 +1,6 @@
 import { createApp } from './app.js';
-import { db, prepareSqliteDatabase } from './db/client.js';
+import { db } from './db/client.js';
+import { assertFixtureDatabase } from '../scripts/test-environment.mjs';
 import { config } from './config.js';
 import { logger } from './logger.js';
 import { startJobs } from './jobs/index.js';
@@ -34,8 +35,7 @@ if (disabled.length)
     },
     'Optional features disabled; set their credentials to enable them',
   );
-if (config.MOCK_MODE && !/[\\/](?:mock|demo)\.db$/.test(config.DATABASE_URL))
-  throw new Error('Mock server must use its isolated mock.db database.');
+if (config.MOCK_MODE) assertFixtureDatabase(process.env);
 lifecycle.ready = false;
 let closing = false,
   initialized = false,
@@ -61,7 +61,6 @@ async function initialize() {
   if (checking || closing) return;
   checking = true;
   try {
-    if (!initialized) await prepareSqliteDatabase();
     const databaseOk = await checkDatabaseReadiness();
     if (initialized) {
       lifecycle.ready = databaseOk;

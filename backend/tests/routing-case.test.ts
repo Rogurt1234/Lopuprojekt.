@@ -25,16 +25,18 @@ import { dataRouter } from '../src/routes/data.js';
 import express from 'express';
 import { z } from 'zod';
 
-for (const fixture of fixtures.cases)
-  for (const accept of ['application/json', CANONICAL_JSON])
-    it('rejects undocumented case alias ' + fixture.path + ' ' + accept, async () => {
-      const response = await request(createApp())
+it('rejects every undocumented case alias in both representations', async () => {
+  const app = createApp();
+  for (const fixture of fixtures.cases)
+    for (const accept of ['application/json', CANONICAL_JSON]) {
+      const response = await request(app)
         .get(fixture.path)
         .set('Accept', accept)
         .set('Cookie', 'hommik_session=' + 'a'.repeat(64));
-      expect(response.status).toBe(fixture.status);
-      expect(response.body.error.code).toBe(fixture.body.error.code);
-    });
+      expect(response.status, `${fixture.path} ${accept}`).toBe(fixture.status);
+      expect(response.body.error.code, fixture.path).toBe(fixture.body.error.code);
+    }
+});
 it('keeps canonical checks on exact static paths and permits trailing slashes', async () => {
   const app = express();
   app.set('case sensitive routing', true);

@@ -12,9 +12,9 @@ them; authentication and current authorization still run on cache hits.
 Keep-alive is60seconds. Heatmap, news-ranking and electricity-summary jobs warm
 shared calculations; screen snapshots refresh in the background.
 
-`npm run load:screen` needs Node22.16+ for the SQLite online backup API (the
-normal server still supports Node20.19+). It clones the configured **real**
-SQLite database, validates that no fixture data exists, creates500 temporary
+`npm run load:screen` uses PostgreSQL's `pg_dump` and `pg_restore` client tools
+to clone the configured local **real** database. It validates fixture isolation,
+creates 500 temporary
 users/sessions only inside the clone, and warms populated screens. It measures
 500 SSE connections, a500-request burst and60seconds of staggered30-second
 screen polling. External sockets/fetches and delivery credentials are disabled
@@ -59,12 +59,12 @@ accounts gain the audited admin role; admin-mode off retains the role and denies
 admin operations with ADMIN_MODE_OFF. The current portable export is22/61 groups.
 See Contract38 and FRONTEND-TODO for the questionnaire, address consent and stats.
 
-SQLite starts in WAL mode with four pooled connections, so reads can use the
-last committed snapshot while ingestion writes. The shared writer queue still
-serializes mutations; an explicit `connection_limit` in DATABASE_URL is respected.
-Use SQLite's backup API or `VACUUM INTO` when backing up a running database so
-committed WAL transactions are included. PostgreSQL keeps its existing pool.
-See [SQLite concurrency](https://www.sqlite.org/wal.html) for the storage model.
+PostgreSQL is the only supported database. From the repository root, start a
+local instance with `docker compose up -d db` before setup. Set `DATABASE_URL`
+to the application database, and `LOCAL_POSTGRES_URL` for demo and test tools
+if the local service uses a different port or role. The production Compose file
+continues to use `docker-compose.yml`. PostgreSQL backup and restore use
+`scripts/pg-backup.mjs` and `scripts/pg-restore.mjs`.
 
 Frontend reporting API36 accepts rate-limited `POST /client-errors` and exposes
 sanitized reports to site administrators at `GET /admin/client-errors`. Only route
@@ -490,7 +490,7 @@ PowerShell: replace `cp .env.example .env` with `Copy-Item .env.example .env`. G
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-SQLite file paths are resolved from the backend working directory, so `file:./dev.db` creates `backend/dev.db`. The seed is idempotent and contains 15 Estonian cities, 13 active news feeds, and 366 name-day rows including February 29. Name-day facts were imported from [Statistics Estonia](https://www.stat.ee/nimed/NIMEPAEVAD) on 2026-11-29; that calendar credits Piret Mäeniit, _Eesti Nimed_ (2011). No articles, prices, weather or quotes are seeded into the live database.
+The seed is idempotent and contains Estonian cities, news source definitions and 366 name-day rows including February 29. Name-day facts were imported from [Statistics Estonia](https://www.stat.ee/nimed/NIMEPAEVAD) on 2026-11-29. That calendar credits Piret Mäeniit, _Eesti Nimed_ (2011).
 
 News and electricity refresh on demand and in background jobs. Open-Meteo, Frankfurter, Elering, RSS and Nasdaq Baltic work without keys. Set **FINNHUB_KEY** or **ALPHAVANTAGE_KEY** for global USD stock quotes. Finnhub takes precedence when both are set. Never put keys in frontend variables.
 
@@ -498,30 +498,32 @@ News and electricity refresh on demand and in background jobs. Open-Meteo, Frank
 
 All supported environment variables are listed in [.env.example](.env.example).
 
-| Variable               | Default / meaning                                                                                |
-| ---------------------- | ------------------------------------------------------------------------------------------------ |
-| DATABASE_URL           | `file:./dev.db`; alternatively `postgresql://user:password@host:5432/hommik?schema=public`       |
-| SESSION_SECRET         | Required, at least 32 characters; production rejects the example value                           |
-| FINNHUB_KEY            | Optional Finnhub token; sent as a header                                                         |
-| ALPHAVANTAGE_KEY       | Optional Alpha Vantage token; used when Finnhub is unset                                         |
-| PORT                   | `3001`                                                                                           |
-| HOST                   | `127.0.0.1`; use `0.0.0.0` in a container                                                        |
-| VITE_ORIGIN            | `http://localhost:5173`; one allowed credentialed browser origin                                 |
-| NODE_ENV               | `development`, `test`, or `production`; production enables Secure cookies                        |
-| MOCK_MODE              | `false`; use the dedicated `dev:mock` command to isolate fixtures                                |
-| JOBS_ENABLED           | `true`; turn off when running a separate job process                                             |
-| LOG_LEVEL              | `info`; Pino structured logs, `silent` supported for tests                                       |
-| HTTP_TIMEOUT_MS        | `10000`; per-attempt upstream timeout                                                            |
-| HTTP_RETRIES           | `2`; exponential backoff, network/429/5xx errors only                                            |
-| MARKET_MIN_INTERVAL_MS | `12000`; conservative global-provider request spacing; deferred symbols use cache or are omitted |
-| SESSION_DAYS           | `30`; session and cookie lifetime                                                                |
-| TRUST_PROXY_HOPS       | `0`; set to the actual trusted reverse-proxy hop count                                           |
+| Variable               | Default / meaning                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| DATABASE_URL           | PostgreSQL URL. The local Compose database is `postgresql://hommik:hommik-local@127.0.0.1:5432/hommik`. |
+| SESSION_SECRET         | Required, at least 32 characters; production rejects the example value                                  |
+| FINNHUB_KEY            | Optional Finnhub token; sent as a header                                                                |
+| ALPHAVANTAGE_KEY       | Optional Alpha Vantage token; used when Finnhub is unset                                                |
+| PORT                   | `3001`                                                                                                  |
+| HOST                   | `127.0.0.1`; use `0.0.0.0` in a container                                                               |
+| VITE_ORIGIN            | `http://localhost:5173`; one allowed credentialed browser origin                                        |
+| NODE_ENV               | `development`, `test`, or `production`; production enables Secure cookies                               |
+| MOCK_MODE              | `false`; use the dedicated `dev:mock` command to isolate fixtures                                       |
+| JOBS_ENABLED           | `true`; turn off when running a separate job process                                                    |
+| LOG_LEVEL              | `info`; Pino structured logs, `silent` supported for tests                                              |
+| HTTP_TIMEOUT_MS        | `10000`; per-attempt upstream timeout                                                                   |
+| HTTP_RETRIES           | `2`; exponential backoff, network/429/5xx errors only                                                   |
+| MARKET_MIN_INTERVAL_MS | `12000`; conservative global-provider request spacing; deferred symbols use cache or are omitted        |
+| SESSION_DAYS           | `30`; session and cookie lifetime                                                                       |
+| TRUST_PROXY_HOPS       | `0`; set to the actual trusted reverse-proxy hop count                                                  |
 
 The frontend should call `/api/v1` through its dev proxy or use `http://localhost:3001/api/v1` with `credentials: 'include'`. Use the same hostname (`localhost`) for both halves. An Origin header on a mutation must match VITE_ORIGIN. Serve the production API and frontend on the same site with HTTPS. Login and registration are each limited to 20 attempts per IP per 15 minutes; the built-in limiter is process-local.
 
 ## Database and PostgreSQL
 
-Prisma requires a static datasource provider, and SQL migration files differ between SQLite and PostgreSQL. The database scripts select both from DATABASE_URL automatically. Preferences and name lists use JSON arrays, which both databases support. All runtime queries and the seed are shared.
+Prisma uses PostgreSQL with one migration history in `prisma/migrations`.
+Search uses PostgreSQL `tsvector` and `pg_trgm`. Migrations require permission
+to create the trusted `pg_trgm` extension in the application database.
 
 To use PostgreSQL, create an empty UTF-8 database, change only DATABASE_URL in `.env`, and run:
 
@@ -533,9 +535,9 @@ npm run build
 npm start
 ```
 
-There are no source edits or manual provider substitutions. Rebuild after changing database providers, because Prisma generates a client for one provider at a time. Existing SQLite rows are not transferred automatically. Run the wrapper scripts instead of raw Prisma migration commands: they write an ignored active schema into `prisma/.generated` and select the committed migrations in `prisma/migrations/sqlite` or `prisma/migrations/postgresql`.
-
-To add schema changes, update `prisma/schema.prisma`, generate/review a migration for **both** providers against disposable databases, then commit both SQL migrations. The current schema uses no provider-specific columns or raw application SQL.
+To add schema changes, update `prisma/schema.prisma`, generate and review one
+PostgreSQL migration against a disposable database, then commit its SQL. Keep
+previously published migration checksums intact.
 
 ## Caches and jobs
 
@@ -563,15 +565,15 @@ npm audit
 npm run verify:upstreams
 ```
 
-`npm test` creates an isolated SQLite database, deploys committed migrations, runs Vitest/Supertest, disconnects and removes that database, then restores the client selected by the current `.env`. Tests cover all routes, session expiry, CSRF/CORS, per-user data, validation, auth limits, pagination, stale/partial/empty responses, RSS deduplication, provider mapping, and electricity windows including missing slots and DST. Deterministic tests never call external services. Schema/provider-specific generated engine directories avoid replacing a DLL held by a running Windows backend.
+`npm test` runs the core tests on isolated PostgreSQL databases. The runner
+applies migrations once, copies the migrated database when creating each
+worker's instance, and truncates its application tables between files. See
+[TESTING.md](../TESTING.md) for timings, `test:full` and the nightly tier.
 
 The upstream probe writes [verification/upstreams.json](verification/upstreams.json). It checks the actual public endpoints with timeouts and retries. Finnhub's unauthenticated 401 establishes reachability, not entitlement to market data; Alpha Vantage's IBM demo establishes the quote shape. Authenticated global tickers must be verified with your own key. The old Delfi feed returned 404 and was replaced with the working publisher-hosted feed recorded in CONTRACT.md.
 
-The package overrides patch vulnerable Prisma CLI transitive dependencies while retaining Prisma 6's compatible SQLite/PostgreSQL API. Keep `package-lock.json` and use `npm ci` for reproducible installation.
-
-To repeat the PostgreSQL suite, point `DATABASE_URL` at a separate disposable UTF-8 test database, export `NODE_ENV=test`, `JOBS_ENABLED=false`, `HTTP_TIMEOUT_MS=200`, `HTTP_RETRIES=0` and `MARKET_MIN_INTERVAL_MS=0`, run `db:generate` and `db:migrate`, then `npx vitest run`. The suite seeds fixtures; use a separate database from the running app. `npm test` always chooses its own isolated SQLite database. Restore the normal environment and run `db:generate` before restarting the app with its usual provider.
-
-The v2 verification record is in [verification/checks.json](verification/checks.json). Public data routes are checked against live providers separately from deterministic integration tests; the PostgreSQL checks use a temporary UTF-8 PostgreSQL 17 instance. Local development defaults to SQLite. Current v7 results are in [V7_NOTES.md](V7_NOTES.md).
+Keep `package-lock.json` and use `npm ci` for reproducible installation.
+The legacy v2 verification record remains in [verification/checks.json](verification/checks.json).
 
 ## Every endpoint with curl
 

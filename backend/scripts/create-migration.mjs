@@ -6,14 +6,13 @@ const fromSchema = process.argv
   .slice(3)
   .find((value) => value.startsWith('--from-schema='))
   ?.slice('--from-schema='.length);
-for (const provider of ['sqlite', 'postgresql'])
-  if (
-    await access('prisma/migrations/' + provider + '/' + name).then(
-      () => true,
-      () => false,
-    )
+if (
+  await access('prisma/migrations/' + name).then(
+    () => true,
+    () => false,
   )
-    throw new Error('Migration already exists; never overwrite a migration or its checksum.');
+)
+  throw new Error('Migration already exists; never overwrite a migration or its checksum.');
 const pending = spawnSync('git', ['status', '--porcelain', '--', 'prisma/migrations'], {
   encoding: 'utf8',
 });
@@ -28,34 +27,28 @@ const previous = fromSchema
 if (previous.status) throw new Error(previous.stderr);
 const next = await readFile('prisma/schema.prisma', 'utf8');
 await mkdir('prisma/.generated', { recursive: true });
-for (const provider of ['sqlite', 'postgresql']) {
-  const replace = (text) => text.replace('provider = "sqlite"', `provider = "${provider}"`);
-  await writeFile('prisma/.generated/before.prisma', replace(previous.stdout));
-  await writeFile('prisma/.generated/after.prisma', replace(next));
-  const result = spawnSync(
-    process.execPath,
-    [
-      'node_modules/prisma/build/index.js',
-      'migrate',
-      'diff',
-      '--from-schema-datamodel',
-      'prisma/.generated/before.prisma',
-      '--to-schema-datamodel',
-      'prisma/.generated/after.prisma',
-      '--script',
-    ],
-    {
-      encoding: 'utf8',
-      env: {
-        ...process.env,
-        DATABASE_URL:
-          provider === 'sqlite'
-            ? 'file:./unused.db'
-            : 'postgresql://unused:unused@localhost/unused',
-      },
+await writeFile('prisma/.generated/before.prisma', previous.stdout);
+await writeFile('prisma/.generated/after.prisma', next);
+const result = spawnSync(
+  process.execPath,
+  [
+    'node_modules/prisma/build/index.js',
+    'migrate',
+    'diff',
+    '--from-schema-datamodel',
+    'prisma/.generated/before.prisma',
+    '--to-schema-datamodel',
+    'prisma/.generated/after.prisma',
+    '--script',
+  ],
+  {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      DATABASE_URL: 'postgresql://unused:unused@localhost/unused',
     },
-  );
-  if (result.status) throw new Error(result.stderr);
-  await mkdir(`prisma/migrations/${provider}/${name}`, { recursive: true });
-  await writeFile(`prisma/migrations/${provider}/${name}/migration.sql`, result.stdout);
-}
+  },
+);
+if (result.status) throw new Error(result.stderr);
+await mkdir(`prisma/migrations/${name}`, { recursive: true });
+await writeFile(`prisma/migrations/${name}/migration.sql`, result.stdout);

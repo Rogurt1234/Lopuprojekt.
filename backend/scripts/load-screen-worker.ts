@@ -2,19 +2,17 @@ import { randomBytes, createHmac, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { config } from '../src/config.js';
+import { assertTestDatabase } from './test-environment.mjs';
 
-if (
-  config.NODE_ENV !== 'test' ||
-  config.MOCK_MODE ||
-  !config.DATABASE_URL.includes('.test-screen-load-')
-)
+if (config.NODE_ENV !== 'test' || config.MOCK_MODE || !process.send)
   throw new Error('Screen load worker requires an isolated, real-mode database clone.');
 let blockedUpstreamRequests = 0;
 globalThis.fetch = async () => {
   blockedUpstreamRequests++;
   throw new Error('LOAD_TEST_UPSTREAM_DISABLED');
 };
-const { db, prepareSqliteDatabase } = await import('../src/db/client.js');
+assertTestDatabase(process.env);
+const { db } = await import('../src/db/client.js');
 const { defaultPreferences } = await import('../src/services/preferences.js');
 const { createApp } = await import('../src/app.js');
 const { refreshScreenSnapshots } = await import('../src/services/screen.js');
@@ -23,7 +21,6 @@ const { closeStreams, startStreamBroker, streamClientCount } = await import(
 );
 const { checkDatabaseReadiness } = await import('../src/services/database-readiness.js');
 const { assertDatabaseMode } = await import('../src/services/runtime.js');
-await prepareSqliteDatabase();
 if (!(await checkDatabaseReadiness())) throw new Error('Load clone migrations are not current.');
 await assertDatabaseMode();
 const preferences = await defaultPreferences();

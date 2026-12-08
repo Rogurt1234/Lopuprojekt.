@@ -18,7 +18,7 @@ export async function exportForecastDataset() {
   try {
     for (;;) {
       const rows = await db.forecastObservation.findMany({
-        // A primary-key range avoids SQLite sorting every matching payload per page.
+        // A primary-key range avoids sorting every matching payload per page.
         // Filter provenance after the bounded read, before any bytes enter the dataset.
         where: { id: { gt: cursor ?? '' } },
         orderBy: { id: 'asc' },

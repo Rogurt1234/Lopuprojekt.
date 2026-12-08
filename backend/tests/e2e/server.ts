@@ -5,21 +5,27 @@ import path from 'node:path';
 import { createApp } from '../../src/app.js';
 import { seed } from '../../src/db/seed.js';
 import { loadFixtures } from '../../src/mocks/fixtures.js';
-import { config } from '../../src/config.js';
 import { db } from '../../src/db/client.js';
 import { closeStreams } from '../../src/services/stream.js';
 import { startStreamBroker } from '../../src/services/stream.js';
 import { streamClientCount } from '../../src/services/stream.js';
 import { createAgent } from '../../../device/agent/server.mjs';
+import { assertTestDatabase } from '../../scripts/test-environment.mjs';
 
-if (config.NODE_ENV !== 'test' || !config.DATABASE_URL.includes('.test-e2e-'))
-  throw new Error('E2E server requires an isolated test database');
+assertTestDatabase(process.env);
+const testDirectory = process.env.HOMMIK_E2E_DIR;
+if (
+  !testDirectory ||
+  path.dirname(testDirectory) !== process.cwd() ||
+  !path.basename(testDirectory).startsWith('.test-e2e-')
+)
+  throw new Error('E2E server requires an isolated test directory');
 await seed();
 await loadFixtures();
 const cloud = createApp().listen(Number(process.env.E2E_API_PORT ?? 3109), '127.0.0.1');
 await once(cloud, 'listening');
 const stopBroker = await startStreamBroker();
-const folder = path.join(path.dirname(config.DATABASE_URL.slice(5)), 'agent'),
+const folder = path.join(testDirectory, 'agent'),
   frontend = path.join(folder, 'frontend');
 await mkdir(frontend, { recursive: true });
 await writeFile(path.join(frontend, 'index.html'), await readFile('tests/e2e/display-client.html'));

@@ -1,15 +1,10 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { db, reopenSqliteConnection, disconnectedEngine } from '../db/client.js';
-import { config } from '../config.js';
+import { db } from '../db/client.js';
 import { within } from '../lib/deadline.js';
 import { singleFlight } from './cache.js';
-import { logger } from '../logger.js';
 
 export const databaseReadiness = { reason: 'starting', checkedAt: null as string | null };
-let generation = 0,
-  lastRecovery = -Infinity;
-let recovery: Promise<void> | undefined;
 const migrationHashes = new Map<string, { signature: string; hash: string }>();
 async function migrationHash(url: URL) {
   const metadata = await stat(url),
@@ -26,16 +21,14 @@ async function migrationHash(url: URL) {
 export async function checkDatabaseReadiness() {
   return singleFlight('database-readiness', async () => {
     try {
-      if (recovery) return false;
       await within(
-        singleFlight('database-readiness-work:' + generation, async () => {
+        singleFlight('database-readiness-work', async () => {
           await db.$queryRaw`SELECT 1`;
-          const provider = config.DATABASE_URL.startsWith('file:') ? 'sqlite' : 'postgresql';
-          const folder = new URL(`../../prisma/migrations/${provider}/`, import.meta.url);
+          const folder = new URL('../../prisma/migrations/', import.meta.url);
           const base = await readdir(folder)
             .then(() => folder)
-            .catch(() => new URL(`../../../prisma/migrations/${provider}/`, import.meta.url));
-          const expected = (await readdir(base)).filter((name) => /^\d/.test(name));
+            .catch(() => new URL('../../../prisma/migrations/', import.meta.url));
+          const expected = (await readdir(base)).filter((name) => /^\d{14}_/.test(name));
           const rows = await db.$queryRaw<
             {
               migration_name: string;
@@ -72,28 +65,6 @@ export async function checkDatabaseReadiness() {
         error instanceof Error && error.message === 'MIGRATIONS_PENDING'
           ? error.message
           : 'DATABASE_UNAVAILABLE';
-      if (
-        disconnectedEngine(error) &&
-        config.DATABASE_URL.startsWith('file:') &&
-        Date.now() - lastRecovery >= 30000
-      ) {
-        lastRecovery = Date.now();
-        // A caller timeout does not cancel the underlying SQLite query. Disconnecting
-        // that busy client can corrupt Prisma's native/JS connection state.
-        logger.warn('Reopening SQLite client after a confirmed disconnected native engine');
-        recovery = Promise.resolve()
-          .then(() => reopenSqliteConnection())
-          .then(() => {
-            generation++;
-            // Prisma reconnects lazily; readiness must validate the schema again.
-          })
-          .catch((error: unknown) =>
-            logger.error({ err: error }, 'SQLite connection recovery failed'),
-          )
-          .finally(() => {
-            recovery = undefined;
-          });
-      }
       return false;
     } finally {
       databaseReadiness.checkedAt = new Date().toISOString();

@@ -63,7 +63,7 @@ it('purges old generated crash leftovers while preserving active temporary files
 it('disables invalid optional narration paths without breaking core startup', () => {
   const result = readEnvironment({
     SESSION_SECRET: 'isolated-test-secret-over-thirty-two-characters',
-    DATABASE_URL: 'file:isolated-test-only.db',
+    DATABASE_URL: 'postgresql://test@localhost/hommik_test',
     NARRATION_DIR: '   ',
     TARTU_TTS_USE_APPROVED: 'true',
   });

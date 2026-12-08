@@ -1,5 +1,37 @@
 # Hommik API contract v38
 
+## Phone setup on the Pi
+
+The Pi's [local setup OpenAPI](device/openapi.setup.json) and
+[setup fixtures](device/fixtures/setup.json) describe loopback and hotspot
+routes. The cloud API client describes cloud operations. The loopback token
+or local cookie authorizes `GET /local/setup/state` and `GET /local/setup/events`.
+The stream sends `setup.state` with the same JSON immediately and on state
+changes. It sends a heartbeat every 25 seconds.
+
+The state is `first_boot`, `wifi_setup`, `connecting`, `online_unclaimed` or
+`claimed`. `paired` remains true during a paired display's network recovery.
+`network` is `none`, `ethernet` or `wifi`. `hotspot` is null until the local
+portal is active. When present it supplies the WPA2 Wi-Fi QR text, SSID, portal
+address and the current inactivity deadline. A new setup session uses a new
+random hotspot password. A failed connection may resume the same session and
+credentials. After 20 minutes idle the hotspot closes until reboot or a new
+network loss. A known connection skips the temporary hotspot.
+
+`GET /portal/networks` lists cached SSIDs, integer signal percentages and
+normalized security. `?refresh=1` requests a new scan. A single radio may
+briefly interrupt the hotspot. `POST /portal/connect` accepts `ssid`,
+`password` and optional `hidden`. The portal replies 202 before the phone's
+hotspot link drops. A failed attempt restores the portal so the phone can
+reconnect and read `error`. Failure codes are `WRONG_PASSWORD`, `NO_DHCP`,
+`NO_INTERNET`, `UNSUPPORTED_SECURITY` and `CONNECTION_FAILED`. The cached
+network response and display state expose the result without reflecting any
+submitted credential. WPA2 and WPA3 Personal are supported. Enterprise
+networks require a different provisioning path. DHCP and an HTTPS health
+check must succeed before the new profile is accepted. Hotspot ingress is
+restricted to DHCP, DNS and the portal. Traffic from hotspot clients is never
+forwarded. The portal returns its local landing page to OS connectivity probes.
+
 ## Finalisation Part 3: HTTP delivery and bounded read snapshots
 
 SSE session-revocation checks validate the captured connection cohort only.

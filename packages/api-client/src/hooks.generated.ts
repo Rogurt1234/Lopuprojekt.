@@ -7132,6 +7132,114 @@ export function useGetApiV1EventsByIdBriefingAudioV2<
   });
 }
 
+export function useGetApiV1GeoReverse<Selected = api.GetApiV1GeoReverseResponse>(
+  request: api.GetApiV1GeoReverseRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1GeoReverseResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/geo/reverse'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1GeoReverse', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1GeoReverse(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/geo/reverse', operationId: 'getApiV1GeoReverse' },
+  });
+}
+
+export function useGetApiV1GeoReverseV2<Selected = api.GetApiV1GeoReverseV2Response>(
+  request: api.GetApiV1GeoReverseV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1GeoReverseV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/geo/reverse'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1GeoReverseV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1GeoReverseV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/geo/reverse', operationId: 'getApiV1GeoReverseV2' },
+  });
+}
+
+export function useGetApiV1GeoSearch<Selected = api.GetApiV1GeoSearchResponse>(
+  request: api.GetApiV1GeoSearchRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1GeoSearchResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/geo/search'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1GeoSearch', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1GeoSearch(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/geo/search', operationId: 'getApiV1GeoSearch' },
+  });
+}
+
+export function useGetApiV1GeoSearchV2<Selected = api.GetApiV1GeoSearchV2Response>(
+  request: api.GetApiV1GeoSearchV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1GeoSearchV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/geo/search'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1GeoSearchV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1GeoSearchV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/geo/search', operationId: 'getApiV1GeoSearchV2' },
+  });
+}
+
 export function useGetApiV1Health<Selected = api.GetApiV1HealthResponse>(
   request: api.GetApiV1HealthRequest | typeof skipToken = {},
   options?: Omit<
@@ -7656,6 +7764,94 @@ export function useGetApiV1MapBasemapV2<Selected = api.GetApiV1MapBasemapV2Respo
               signal: requestSignal(signal, request.signal),
             }),
     meta: { hommik: true, path: '/api/v1/map/basemap', operationId: 'getApiV1MapBasemapV2' },
+  });
+}
+
+export function useGetApiV1MapEstonia<Selected = api.GetApiV1MapEstoniaResponse>(
+  request: api.GetApiV1MapEstoniaRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MapEstoniaResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/map/estonia'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MapEstonia', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MapEstonia(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/map/estonia', operationId: 'getApiV1MapEstonia' },
+  });
+}
+
+export function useGetApiV1MapEstoniaV2<Selected = api.GetApiV1MapEstoniaV2Response>(
+  request: api.GetApiV1MapEstoniaV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MapEstoniaV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/map/estonia'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MapEstoniaV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MapEstoniaV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/map/estonia', operationId: 'getApiV1MapEstoniaV2' },
+  });
+}
+
+export function useGetApiV1MapEstoniaPmtiles<Selected = api.GetApiV1MapEstoniaPmtilesResponse>(
+  request: api.GetApiV1MapEstoniaPmtilesRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MapEstoniaPmtilesResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/map/estonia.pmtiles'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MapEstoniaPmtiles',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MapEstoniaPmtiles(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/map/estonia.pmtiles',
+      operationId: 'getApiV1MapEstoniaPmtiles',
+    },
   });
 }
 
@@ -11582,6 +11778,78 @@ export function useGetApiV1MeStopsV2<Selected = api.GetApiV1MeStopsV2Response>(
   });
 }
 
+export function useGetApiV1MeTransportFavourites<
+  Selected = api.GetApiV1MeTransportFavouritesResponse,
+>(
+  request: api.GetApiV1MeTransportFavouritesRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeTransportFavouritesResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/transport/favourites'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeTransportFavourites',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeTransportFavourites(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/me/transport/favourites',
+      operationId: 'getApiV1MeTransportFavourites',
+    },
+  });
+}
+
+export function useGetApiV1MeTransportFavouritesV2<
+  Selected = api.GetApiV1MeTransportFavouritesV2Response,
+>(
+  request: api.GetApiV1MeTransportFavouritesV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeTransportFavouritesV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/transport/favourites'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeTransportFavouritesV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeTransportFavouritesV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/me/transport/favourites',
+      operationId: 'getApiV1MeTransportFavouritesV2',
+    },
+  });
+}
+
 export function useGetApiV1Nameday<Selected = api.GetApiV1NamedayResponse>(
   request: api.GetApiV1NamedayRequest | typeof skipToken = {},
   options?: Omit<
@@ -12783,6 +13051,78 @@ export function useGetApiV1RemoteByDeviceIdV2<Selected = api.GetApiV1RemoteByDev
   });
 }
 
+export function useGetApiV1RemoteByDeviceIdGeoSearch<
+  Selected = api.GetApiV1RemoteByDeviceIdGeoSearchResponse,
+>(
+  request: api.GetApiV1RemoteByDeviceIdGeoSearchRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1RemoteByDeviceIdGeoSearchResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/remote/{deviceId}/geo/search'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1RemoteByDeviceIdGeoSearch',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1RemoteByDeviceIdGeoSearch(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/remote/{deviceId}/geo/search',
+      operationId: 'getApiV1RemoteByDeviceIdGeoSearch',
+    },
+  });
+}
+
+export function useGetApiV1RemoteByDeviceIdGeoSearchV2<
+  Selected = api.GetApiV1RemoteByDeviceIdGeoSearchV2Response,
+>(
+  request: api.GetApiV1RemoteByDeviceIdGeoSearchV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1RemoteByDeviceIdGeoSearchV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/remote/{deviceId}/geo/search'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1RemoteByDeviceIdGeoSearchV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1RemoteByDeviceIdGeoSearchV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/remote/{deviceId}/geo/search',
+      operationId: 'getApiV1RemoteByDeviceIdGeoSearchV2',
+    },
+  });
+}
+
 export function useGetApiV1SByCode<Selected = api.GetApiV1SByCodeResponse>(
   request: api.GetApiV1SByCodeRequest | typeof skipToken,
   options?: Omit<
@@ -13763,6 +14103,76 @@ export function useGetApiV1TransportStopsV2<Selected = api.GetApiV1TransportStop
   });
 }
 
+export function useGetApiV1TransportStopsById<Selected = api.GetApiV1TransportStopsByIdResponse>(
+  request: api.GetApiV1TransportStopsByIdRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1TransportStopsByIdResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/transport/stops/{id}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1TransportStopsById',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1TransportStopsById(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/transport/stops/{id}',
+      operationId: 'getApiV1TransportStopsById',
+    },
+  });
+}
+
+export function useGetApiV1TransportStopsByIdV2<
+  Selected = api.GetApiV1TransportStopsByIdV2Response,
+>(
+  request: api.GetApiV1TransportStopsByIdV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1TransportStopsByIdV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/transport/stops/{id}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1TransportStopsByIdV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1TransportStopsByIdV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/transport/stops/{id}',
+      operationId: 'getApiV1TransportStopsByIdV2',
+    },
+  });
+}
+
 export function useGetApiV1TransportStopsNearby<
   Selected = api.GetApiV1TransportStopsNearbyResponse,
 >(
@@ -13831,6 +14241,78 @@ export function useGetApiV1TransportStopsNearbyV2<
       hommik: true,
       path: '/api/v1/transport/stops/nearby',
       operationId: 'getApiV1TransportStopsNearbyV2',
+    },
+  });
+}
+
+export function useGetApiV1TransportStopsViewport<
+  Selected = api.GetApiV1TransportStopsViewportResponse,
+>(
+  request: api.GetApiV1TransportStopsViewportRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1TransportStopsViewportResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/transport/stops/viewport'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1TransportStopsViewport',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1TransportStopsViewport(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/transport/stops/viewport',
+      operationId: 'getApiV1TransportStopsViewport',
+    },
+  });
+}
+
+export function useGetApiV1TransportStopsViewportV2<
+  Selected = api.GetApiV1TransportStopsViewportV2Response,
+>(
+  request: api.GetApiV1TransportStopsViewportV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1TransportStopsViewportV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/transport/stops/viewport'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1TransportStopsViewportV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1TransportStopsViewportV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/transport/stops/viewport',
+      operationId: 'getApiV1TransportStopsViewportV2',
     },
   });
 }
@@ -21095,6 +21577,56 @@ export function usePutApiV1MeStopsByStopIdV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeStopsByStopIdV2'],
     mutationFn: (request) => api.putApiV1MeStopsByStopIdV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MeTransportFavourites(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeTransportFavouritesResponse,
+      HommikApiError,
+      api.PutApiV1MeTransportFavouritesRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeTransportFavourites'],
+    mutationFn: (request) => api.putApiV1MeTransportFavourites(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1MeTransportFavouritesV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1MeTransportFavouritesV2Response,
+      HommikApiError,
+      api.PutApiV1MeTransportFavouritesV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1MeTransportFavouritesV2'],
+    mutationFn: (request) => api.putApiV1MeTransportFavouritesV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

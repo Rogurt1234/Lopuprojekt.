@@ -633,6 +633,12 @@
     }
   },
   "excluded": {
+    "GET /map/estonia": { "fields": ["bounds"], "reason": "The fixed four-number bounding box is part of the archive metadata." },
+    "GET /geo/search": { "fields": ["addresses", "places", "stops"], "reason": "Each group is limited to ten matches." },
+    "GET /remote/:deviceId/geo/search": { "fields": ["addresses", "places", "stops"], "reason": "Each group is limited to ten matches." },
+    "GET /transport/stops/viewport": { "fields": ["bbox", "features"], "reason": "The GeoJSON result is a single spatial selection." },
+    "GET /transport/stops/:id": { "fields": ["lines"], "reason": "Lines belong to the requested stop." },
+    "GET /me/transport/favourites": { "fields": ["favourites"], "reason": "The response carries the complete ordered list of at most 25 favourites." },
     "GET /me/clock-settings": {
       "fields": ["secondaryTimezones"],
       "reason": "The clock has at most two secondary timezones."

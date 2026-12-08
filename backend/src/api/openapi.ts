@@ -187,6 +187,24 @@ export function createOpenApiDocument(
         description: 'Resized publisher image',
         content: { 'image/webp': { schema: { type: 'string', format: 'binary' } } },
       };
+    if (endpoint.path === '/map/estonia.pmtiles') {
+      parameters.push({
+        name: 'Range',
+        in: 'header',
+        required: false,
+        schema: { type: 'string' },
+        example: 'bytes=0-126',
+      });
+      operation.responses['206'] = {
+        description: 'Requested PMTiles byte range',
+        headers: {
+          'Content-Range': { schema: { type: 'string' } },
+          'Accept-Ranges': { schema: { type: 'string', const: 'bytes' } },
+        },
+        content: { 'application/vnd.pmtiles': { schema: { type: 'string', format: 'binary' } } },
+      };
+      operation.responses['416'] = { description: 'Range not satisfiable' };
+    }
     if (endpoint.path === '/s/:code')
       operation.responses['302'] = {
         description: 'Redirect to the original article',
@@ -385,7 +403,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '43.0.0' },
+    info: { title: 'Hommik API', version: '44.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

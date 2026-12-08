@@ -17,6 +17,7 @@ import remoteFixture from '../mocks/data/v40-remote-display.json' with { type: '
 import commandFixture from '../mocks/data/v41-display-commands.json' with { type: 'json' };
 import clockFixture from '../mocks/data/v42-clock.json' with { type: 'json' };
 import calendarFixture from '../mocks/data/v43-calendars.json' with { type: 'json' };
+import stopFixture from '../mocks/data/v44-stop-picker.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -28,6 +29,25 @@ export const apiExamples: {
   ...fixture,
   responses: {
     ...fixture.responses,
+    'GET /map/estonia': stopFixture.archive,
+    'GET /geo/search': {
+      addresses: [stopFixture.address], places: [], stops: [stopFixture.stop], addressAvailable: true,
+      attribution: stopFixture.geoAttribution, updatedAt: stopFixture.time, stale: false,
+    },
+    'GET /geo/reverse': { address: stopFixture.address, available: true, attribution: stopFixture.geoAttribution, updatedAt: stopFixture.time, stale: false },
+    'GET /remote/:deviceId/geo/search': {
+      addresses: [], places: [], stops: [stopFixture.stop], addressAvailable: false,
+      attribution: null, updatedAt: stopFixture.time, stale: false,
+    },
+    'GET /transport/stops/viewport': {
+      type: 'FeatureCollection', bbox: stopFixture.bounds, features: [stopFixture.feature],
+      truncated: false, updatedAt: stopFixture.time, stale: false,
+    },
+    'GET /transport/stops/:id': {
+      stop: stopFixture.stop, lines: [stopFixture.line], walking: null, updatedAt: stopFixture.time, stale: false,
+    },
+    'GET /me/transport/favourites': stopFixture.favourites,
+    'PUT /me/transport/favourites': stopFixture.favourites,
     'POST /me/calendars': calendarFixture.connection,
     'GET /me/calendars/:id': { connection: calendarFixture.connection.connection, updatedAt: calendarFixture.connection.updatedAt, stale: false },
     'PATCH /me/calendars/:id': { connection: calendarFixture.connection.connection, updatedAt: calendarFixture.connection.updatedAt, stale: false },
@@ -91,6 +111,13 @@ export const apiExamples: {
   },
   requests: {
     ...fixture.requests,
+    'GET /map/estonia.pmtiles': { query: {} },
+    'GET /geo/search': { query: { q: 'Viru väljak' } },
+    'GET /geo/reverse': { query: { lat: '59.436198', lon: '24.755250' } },
+    'GET /remote/:deviceId/geo/search': { query: { q: 'Estonia' } },
+    'GET /transport/stops/viewport': { query: { bbox: stopFixture.bounds.join(','), zoom: '14' } },
+    'GET /transport/stops/:id': { params: { id: stopFixture.stop.id } },
+    'PUT /me/transport/favourites': { body: stopFixture.favourites },
     'POST /me/calendars': { body: calendarFixture.input },
     'PATCH /me/calendars/:id': { body: { wallPrivacy: 'busy_only' } },
     'POST /me/calendars/:id/test': { body: {} },

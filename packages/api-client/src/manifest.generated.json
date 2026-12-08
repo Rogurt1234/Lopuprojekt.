@@ -1,6 +1,6 @@
 {
-  "version": "43.0.0",
-  "schemaSha256": "9ae70e4759836e99ae80bef9482bc7bc5b83e46258814f1f2fd1a473ac085207",
+  "version": "44.0.0",
+  "schemaSha256": "af291fc841f1f22d76223941d60888f09e797671c1cded5773f77b065542541e",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -1114,6 +1114,24 @@
       "canonicalHook": "useGetApiV1EventsByIdBriefingAudioV2"
     },
     {
+      "id": "getApiV1GeoReverse",
+      "method": "get",
+      "path": "/api/v1/geo/reverse",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1GeoReverse",
+      "canonicalHook": "useGetApiV1GeoReverseV2"
+    },
+    {
+      "id": "getApiV1GeoSearch",
+      "method": "get",
+      "path": "/api/v1/geo/search",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1GeoSearch",
+      "canonicalHook": "useGetApiV1GeoSearchV2"
+    },
+    {
       "id": "getApiV1Health",
       "method": "get",
       "path": "/api/v1/health",
@@ -1200,6 +1218,23 @@
       "representation": "application/json",
       "hook": "useGetApiV1MapBasemap",
       "canonicalHook": "useGetApiV1MapBasemapV2"
+    },
+    {
+      "id": "getApiV1MapEstonia",
+      "method": "get",
+      "path": "/api/v1/map/estonia",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1MapEstonia",
+      "canonicalHook": "useGetApiV1MapEstoniaV2"
+    },
+    {
+      "id": "getApiV1MapEstoniaPmtiles",
+      "method": "get",
+      "path": "/api/v1/map/estonia.pmtiles",
+      "required": false,
+      "representation": "binary",
+      "hook": "useGetApiV1MapEstoniaPmtiles"
     },
     {
       "id": "getApiV1MapStyleJson",
@@ -1773,6 +1808,15 @@
       "canonicalHook": "useGetApiV1MeStopsV2"
     },
     {
+      "id": "getApiV1MeTransportFavourites",
+      "method": "get",
+      "path": "/api/v1/me/transport/favourites",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeTransportFavourites",
+      "canonicalHook": "useGetApiV1MeTransportFavouritesV2"
+    },
+    {
       "id": "getApiV1Nameday",
       "method": "get",
       "path": "/api/v1/nameday",
@@ -1952,6 +1996,15 @@
       "canonicalHook": "useGetApiV1RemoteByDeviceIdV2"
     },
     {
+      "id": "getApiV1RemoteByDeviceIdGeoSearch",
+      "method": "get",
+      "path": "/api/v1/remote/{deviceId}/geo/search",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1RemoteByDeviceIdGeoSearch",
+      "canonicalHook": "useGetApiV1RemoteByDeviceIdGeoSearchV2"
+    },
+    {
       "id": "getApiV1SByCode",
       "method": "get",
       "path": "/api/v1/s/{code}",
@@ -2103,6 +2156,15 @@
       "canonicalHook": "useGetApiV1TransportStopsV2"
     },
     {
+      "id": "getApiV1TransportStopsById",
+      "method": "get",
+      "path": "/api/v1/transport/stops/{id}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1TransportStopsById",
+      "canonicalHook": "useGetApiV1TransportStopsByIdV2"
+    },
+    {
       "id": "getApiV1TransportStopsNearby",
       "method": "get",
       "path": "/api/v1/transport/stops/nearby",
@@ -2110,6 +2172,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1TransportStopsNearby",
       "canonicalHook": "useGetApiV1TransportStopsNearbyV2"
+    },
+    {
+      "id": "getApiV1TransportStopsViewport",
+      "method": "get",
+      "path": "/api/v1/transport/stops/viewport",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1TransportStopsViewport",
+      "canonicalHook": "useGetApiV1TransportStopsViewportV2"
     },
     {
       "id": "getApiV1TransportVehicles",
@@ -3397,6 +3468,15 @@
       "representation": "application/json",
       "hook": "usePutApiV1MeStopsByStopId",
       "canonicalHook": "usePutApiV1MeStopsByStopIdV2"
+    },
+    {
+      "id": "putApiV1MeTransportFavourites",
+      "method": "put",
+      "path": "/api/v1/me/transport/favourites",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1MeTransportFavourites",
+      "canonicalHook": "usePutApiV1MeTransportFavouritesV2"
     },
     {
       "id": "putApiV1OnboardingAnswersByQuestionId",

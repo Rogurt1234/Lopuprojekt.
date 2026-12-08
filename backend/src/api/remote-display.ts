@@ -3,23 +3,15 @@ import type { Endpoint } from './schemas.js';
 import { deviceSchema, displaySettingsSchema } from './device-types.js';
 import { preferencesDocumentSchema } from './preferences-types.js';
 import { strict as o, timestamp as time } from './v4-types.js';
-import { stopIdSchema } from '../validation.js';
 import { rotationInput, rotationTrial } from './display-commands.js';
+import { stopFavourite } from './stop-picker.js';
 
 const id = z.string().regex(/^[A-Za-z0-9_-]{1,100}$/);
 const token = z.string().regex(/^[A-Za-z0-9_-]{16}$/);
 const fields = displaySettingsSchema.shape;
 const news = preferencesDocumentSchema.shape.news.omit({ languages: true });
 const watchlist = preferencesDocumentSchema.shape.markets.shape.watchlist;
-const favourites = z
-  .array(
-    o({
-      stopId: stopIdSchema,
-      lineId: id.optional(),
-      direction: z.union([z.literal(0), z.literal(1)]).optional(),
-    }),
-  )
-  .max(25);
+const favourites = z.array(stopFavourite).max(25);
 const markets = o({
   watchlist,
   heatmaps: o({ baltic: z.boolean(), us: z.boolean(), eu: z.boolean() }),

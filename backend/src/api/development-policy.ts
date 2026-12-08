@@ -2,7 +2,7 @@ import { z } from 'zod';
 import table from './development-policies.json' with { type: 'json' };
 import { compileEndpointMatcher } from './endpoint-matcher.js';
 import { retiredOperation } from './retired-operations.js';
-import { clockPolicies, managedCalendarPolicies, phoneSetupPolicies, remoteDisplayPolicies } from './phone-setup-policies.js';
+import { clockPolicies, managedCalendarPolicies, phoneSetupPolicies, remoteDisplayPolicies, stopPickerPolicies } from './phone-setup-policies.js';
 import {
   developmentPolicySchema,
   developmentScenarioSchema,
@@ -14,7 +14,7 @@ const document = z
     scenarios: z.array(developmentScenarioSchema),
     operations: z.array(developmentPolicySchema),
   })
-  .parse({ ...table, operations: [...table.operations, ...phoneSetupPolicies, ...remoteDisplayPolicies, ...clockPolicies, ...managedCalendarPolicies] });
+  .parse({ ...table, operations: [...table.operations, ...phoneSetupPolicies, ...remoteDisplayPolicies, ...clockPolicies, ...managedCalendarPolicies, ...stopPickerPolicies] });
 const policies = new Map(document.operations.map((row) => [row.operation, row]));
 const match = compileEndpointMatcher(
   document.operations

@@ -1,5 +1,28 @@
 # Hommik API contract v38
 
+## Estonia stop picker (v44)
+
+| Method and path | Request | Success |
+|---|---|---|
+| GET `/map/estonia` | Public | `{ id: "estonia-osm", format: "pmtiles", url, bounds, minZoom, maxZoom, bytes: integer|null, sha256: string|null, available, attribution, licenseUrl, updatedAt, stale }` |
+| GET `/map/estonia.pmtiles` | Public. Optional `v` checksum from the metadata. Accepts HTTP byte ranges. | PMTiles bytes, with 206 and Content-Range for valid range requests |
+| GET `/geo/search?q=` | Signed-in account, 4–120 characters | `{ addresses: AddressHit[], places: AddressHit[], stops: Stop[], addressAvailable, attribution: Attribution|null, updatedAt, stale }` |
+| GET `/geo/reverse?lat=&lon=` | Signed-in account, WGS84 | `{ address: AddressHit|null, available, attribution: Attribution, updatedAt, stale }` |
+| GET `/remote/:deviceId/geo/search?q=` | Device-scoped remote cookie | Same search shape. View sessions receive stops only. |
+| GET `/transport/stops/viewport?bbox=&zoom=` | Account or paired device. Bbox `west,south,east,north`, zoom 0–22. | `{ type: "FeatureCollection", bbox, features, truncated, updatedAt, stale }` |
+| GET `/transport/stops/:id` | Account or paired device | `{ stop: Stop, lines: StopLine[], walking: WalkingEstimate|null, updatedAt, stale }` |
+| GET/PUT `/me/transport/favourites` | Signed-in account. PUT `{ favourites: StopFavourite[] }`. | `{ favourites: StopFavourite[] }` |
+
+`AddressHit = { id, label, lat, lon, municipality: string|null }`. `Attribution = { name, licenseUrl }`. `Stop = { id, name, code: string|null, lat, lon }`. A viewport feature uses `{ type: "Feature", id, geometry: { type: "Point", coordinates: [lon,lat] }, properties }`. Properties are `{ kind: "cluster", count }` or `{ kind: "stop", stopId, name, code }`. Zooms below 14 cluster the active GTFS stops. Results contain at most 500 features.
+
+`StopLine = { id, label, mode, destinations: string[], directions: { id, label, bearingDegrees: number|null }[], departures: TransportDeparture[] }`. Each line contains its next three departures. Unknown bearings are null. A walking estimate uses the consented home position of the signed-in account. It is absent from device-token and anonymous remote responses. Walking distance is the straight-line distance multiplied by 1.3, at 4.8 km/h, with 20% added when snow or ice is expected.
+
+`StopFavourite = { stopId, lineId?: string, direction?: 0|1 }`. The ordered account collection supports up to 25 distinct stops. Edit a single display through `profile.transport.favourites`. Draft variants are part of the registration draft contract.
+
+The Estonia map uses a local OpenStreetMap vector PMTiles extract from Protomaps. Show **© OpenStreetMap contributors** with an ODbL link. Maa- ja Ruumiamet's WMTS is a working raster alternative that requires dated attribution and a server proxy. The Estonia archive was selected for local vector styling and range delivery. [Protomaps downloads](https://docs.protomaps.com/basemaps/downloads) [OSM licence](https://www.openstreetmap.org/copyright) [MaRu map terms](https://geoportaal.maaruum.ee/est/Teenused/Avalik-WMS-teenus/Kasutamise-tingimused-p24.html)
+
+Address search uses the public In-ADS Gazetteer. Start typing-based queries after four characters and a 500 ms pause. Send explicit searches and map reverse lookups through this backend, and display the returned attribution. Normal requests are limited to two upstream calls per second or fewer. Search/results use a short cache. The existing national GTFS archive is served by the Peatus timetable provider and includes rail stops. The [stop picker fixtures](backend/src/mocks/data/v44-stop-picker.json) show the grouped and spatial response shapes. [In-ADS terms](https://geoportaal.maaruum.ee/docs/aadress/In-ADS_terms_of_use.pdf) [In-ADS documentation](https://geoportaal.maaruum.ee/eng/services/in-ads-p660.html)
+
 ## Calendar connections and agenda (v43)
 
 | Method and path | Request | Success |

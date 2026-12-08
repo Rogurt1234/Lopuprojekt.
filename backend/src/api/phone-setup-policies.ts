@@ -74,3 +74,16 @@ export const managedCalendarPolicies = [
     unchangedReason: 'Calendar connection changes and OAuth state require the authenticated account.',
   })),
 ];
+
+export const stopPickerPolicies = [
+  ...['/geo/search', '/geo/reverse', '/remote/{deviceId}/geo/search', '/transport/stops/{id}', '/transport/stops/viewport', '/me/transport/favourites'].map((path) => ({
+    operation: 'GET /api/v1' + path,
+    scenarios: ['slow'],
+    emptyFields: [],
+    unchangedReason: null,
+  })),
+  ...['GET /map/estonia', 'GET /map/estonia.pmtiles', 'PUT /me/transport/favourites'].map((operation) => ({
+    operation: operation.replace(' /', ' /api/v1/'), scenarios: [], emptyFields: [],
+    unchangedReason: 'Archive availability and stored settings reflect the selected environment.',
+  })),
+];

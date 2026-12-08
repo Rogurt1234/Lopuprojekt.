@@ -1466,6 +1466,60 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/calendars/oauth/google/callback'
 ```
 
+## GET /api/v1/map/estonia
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/map/estonia'
+```
+
+## GET /api/v1/map/estonia.pmtiles
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/map/estonia.pmtiles'
+```
+
+## GET /api/v1/geo/search
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/geo/search'
+```
+
+## GET /api/v1/geo/reverse
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/geo/reverse'
+```
+
+## GET /api/v1/remote/:deviceId/geo/search
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/remote/DEVICE_ID/geo/search'
+```
+
+## GET /api/v1/transport/stops/viewport
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/stops/viewport'
+```
+
+## GET /api/v1/transport/stops/:id
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/transport/stops/ID'
+```
+
+## GET /api/v1/me/transport/favourites
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/transport/favourites'
+```
+
+## PUT /api/v1/me/transport/favourites
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/me/transport/favourites'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

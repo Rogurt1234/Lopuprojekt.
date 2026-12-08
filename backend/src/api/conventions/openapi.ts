@@ -25,6 +25,7 @@ import { remoteEndpoints } from '../remote-display.js';
 import { displayCommandEndpoints } from '../display-commands.js';
 import { clockEndpoints } from '../clock.js';
 import { managedCalendarEndpoints } from '../managed-calendars.js';
+import { stopPickerEndpoints } from '../stop-picker.js';
 type Media = { schema: unknown; example?: unknown };
 type Operation = {
   parameters?: Record<string, unknown>[];
@@ -33,7 +34,7 @@ type Operation = {
 export const canonicalExamples: Record<string, unknown> = {
   ...fixture.responses,
   ...Object.fromEntries(
-    [...phoneSetupEndpoints, ...remoteEndpoints, ...displayCommandEndpoints, ...clockEndpoints, ...managedCalendarEndpoints.filter(({ response }) => response)].map(({ method, path }) => {
+    [...phoneSetupEndpoints, ...remoteEndpoints, ...displayCommandEndpoints, ...clockEndpoints, ...managedCalendarEndpoints.filter(({ response }) => response), ...stopPickerEndpoints.filter(({ response }) => response)].map(({ method, path }) => {
       const key = method.toUpperCase() + ' ' + path;
       return [key, {
         data: apiExamples.responses[key],

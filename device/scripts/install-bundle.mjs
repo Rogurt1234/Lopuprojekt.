@@ -55,7 +55,6 @@ if (!existing)
     frontendDir: path.join(dataDir, "current/frontend"),
     updateHosts: [url.hostname],
     wifiInterface: "wlan0",
-    hotspotInterface: "hommik-ap",
     displayOutput: "DSI-1",
     touchDevice: "",
     timezone: "Europe/Tallinn",

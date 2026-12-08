@@ -48,8 +48,9 @@ chown hommik:hommik "$DATA_DIR/config.json"
 install -m 0755 "$SCRIPT_DIR/system/hotspot.mjs" /usr/local/libexec/hommik-hotspot
 install -m 0755 "$SCRIPT_DIR/system/maintenance.sh" /usr/local/libexec/hommik-maintenance
 install -m 0755 "$SCRIPT_DIR/system/seal-root.sh" /usr/local/libexec/hommik-seal-root
-install -m 0644 "$SCRIPT_DIR/system/identity.mjs" /usr/local/libexec/hommik-identity.mjs
+install -m 0644 "$SCRIPT_DIR/system/boot-tracker.mjs" /usr/local/libexec/hommik-boot-tracker.mjs
 install -m 0644 "$SCRIPT_DIR/system/hommik-identity.service" /etc/systemd/system/
+install -m 0644 "$SCRIPT_DIR/system/hommik-boot-track.service" "$SCRIPT_DIR/system/hommik-boot-stable.service" "$SCRIPT_DIR/system/hommik-boot-stable.timer" /etc/systemd/system/
 install -m 0755 "$SCRIPT_DIR/system/browser.sh" /usr/local/libexec/hommik-browser
 install -m 0755 "$SCRIPT_DIR/system/session.sh" /usr/local/libexec/hommik-session
 install -m 0644 "$SCRIPT_DIR/system/hommik-agent.service" /etc/systemd/user/
@@ -95,7 +96,7 @@ EOF
 node "$SCRIPT_DIR/scripts/initial-rotation.mjs" "$DATA_DIR/home/.config/labwc"
 chown -R hommik:hommik "$DATA_DIR/home"
 ln -sfn /usr/share/zoneinfo/Europe/Tallinn /etc/localtime
-systemctl enable getty@tty1.service hommik-guard.service hommik-maintenance.service hommik-identity.service hommik-seal-root.service NetworkManager.service
+systemctl enable getty@tty1.service hommik-guard.service hommik-maintenance.service hommik-identity.service hommik-boot-track.service hommik-boot-stable.timer hommik-seal-root.service NetworkManager.service
 systemctl set-default multi-user.target
 systemctl disable display-manager.service 2>/dev/null || true
 systemctl disable ssh.service ssh.socket 2>/dev/null || true

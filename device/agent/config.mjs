@@ -47,16 +47,13 @@ export async function loadConfig(
     updateHosts: input.updateHosts ?? [backend.hostname],
     allowInsecureLoopback: input.allowInsecureLoopback === true,
     wifiInterface: input.wifiInterface ?? "wlan0",
-    hotspotInterface: input.hotspotInterface ?? "hommik-ap",
-    hotspotAddress: input.hotspotAddress ?? "192.168.88.1",
+    hotspotAddress: "192.168.88.1",
     displayOutput: input.displayOutput ?? "DSI-1",
     touchDevice: input.touchDevice ?? "",
     labwcDir: path.resolve(input.labwcDir ?? "/home/hommik/.config/labwc"),
     timezone: input.timezone ?? "Europe/Tallinn",
     agentVersion: (await readJson(new URL("../bundle.json", import.meta.url)))
       .version,
-    setupSecretFile:
-      input.setupSecretFile ?? path.join(dataDir, "setup-secret"),
     nightlyRestart: true,
   };
 }

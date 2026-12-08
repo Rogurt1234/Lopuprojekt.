@@ -3,10 +3,40 @@ import { mkdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { atomicWrite } from "./storage.mjs";
 import { run, splitEscaped } from "./commands.mjs";
+import { responseJson } from "./http.mjs";
+
+export function wifiSecurity(value) {
+  if (!value || value === "--") return "open";
+  if (/802\.1X|EAP|WEP|OWE/i.test(value)) return "unsupported";
+  if (/WPA2/.test(value)) return "wpa2-personal";
+  if (/WPA3/.test(value)) return "wpa3-personal";
+  return "unsupported";
+}
+
+export function wifiError(code, status = 502) {
+  return Object.assign(new Error("Wi-Fi connection failed"), { code, status });
+}
+
+export function validCredentials(ssid, password) {
+  return (
+    typeof ssid === "string" &&
+    ssid.length > 0 &&
+    Buffer.byteLength(ssid) <= 32 &&
+    !/[\r\n\0]/.test(ssid) &&
+    typeof password === "string" &&
+    Buffer.byteLength(password) <= 64 &&
+    !/[\r\n\0]/.test(password) &&
+    (password.length === 0 ||
+      /^[0-9a-f]{64}$/i.test(password) ||
+      (Buffer.byteLength(password) >= 8 && Buffer.byteLength(password) < 64))
+  );
+}
+
 export class Wifi {
-  constructor(config, runner = run) {
+  constructor(config, runner = run, fetcher = fetch) {
     this.config = config;
     this.run = runner;
+    this.fetch = fetcher;
   }
   async scan() {
     try {
@@ -94,20 +124,62 @@ export class Wifi {
       return { connected: false, ssid: null, ip: null, signal: null };
     }
   }
-  async connect(ssid, password) {
-    if (
-      typeof ssid !== "string" ||
-      !ssid.length ||
-      Buffer.byteLength(ssid) > 32 ||
-      /[\r\n\0]/.test(ssid) ||
-      typeof password !== "string" ||
-      password.length > 64 ||
-      /[\r\n\0]/.test(password) ||
-      (password.length > 0 && password.length < 8)
-    )
+  async uplink() {
+    const text = await this.run("nmcli", [
+      "--terse", "--fields", "DEVICE,TYPE,STATE", "device", "status",
+    ]).catch(() => "");
+    const connected = text.trim().split("\n").map(splitEscaped).filter(
+      ([, , state]) => state === "connected",
+    );
+    if (connected.some(([, type]) => type === "ethernet")) return "ethernet";
+    if (connected.some(([name, type]) =>
+      name === this.config.wifiInterface && type === "wifi"
+    )) return "wifi";
+    return "none";
+  }
+
+  async failureReason() {
+    const output = await this.run("nmcli", [
+      "--get-values", "GENERAL.REASON", "device", "show",
+      this.config.wifiInterface,
+    ]).catch(() => "");
+    const reason = Number(/^\s*(\d+)\b/.exec(output)?.[1]);
+    if (reason === 7) return "WRONG_PASSWORD";
+    if ([5, 6, 15, 16, 17].includes(reason)) return "NO_DHCP";
+    return "CONNECTION_FAILED";
+  }
+
+  async verifyConnection() {
+    const addresses = await this.run("nmcli", [
+      "--get-values", "IP4.ADDRESS,IP6.ADDRESS", "device", "show",
+      this.config.wifiInterface,
+    ]).catch(() => "");
+    if (!addresses.trim().split("\n").some((line) => {
+      const address = line.replaceAll("\\:", ":").split("/")[0];
+      return address && !/^(-|169\.254\.|fe80:|::1$|127\.)/i.test(address);
+    })) throw wifiError("NO_DHCP");
+    try {
+      const response = await this.fetch(new URL("/health", this.config.backendUrl), {
+        redirect: "error",
+        signal: AbortSignal.timeout(8000),
+        headers: { Accept: "application/json" },
+      });
+      if (![200, 503].includes(response.status)) throw new Error();
+      const payload = await responseJson(response, 65536);
+      if (typeof payload?.database !== "string") throw new Error();
+    } catch {
+      throw wifiError("NO_INTERNET");
+    }
+  }
+
+  async connect(ssid, password, { hidden = false, security, verify = false } = {}) {
+    if (!validCredentials(ssid, password))
       throw Object.assign(new Error("Invalid Wi-Fi credentials"), {
         status: 400,
       });
+    if (security === "unsupported") throw wifiError("UNSUPPORTED_SECURITY", 400);
+    if (security && security !== "open" && !password)
+      throw wifiError("WRONG_PASSWORD", 400);
     const uuid = randomUUID(),
       args = [
         "connection",
@@ -123,11 +195,13 @@ export class Wifi {
         "ssid",
         ssid,
       ];
-    if (password)
-      args.push("wifi-sec.key-mgmt", "wpa-psk", "wifi-sec.psk-flags", "0");
-    await this.run("nmcli", args);
+    if (hidden) args.push("802-11-wireless.hidden", "yes");
+    const secured = password && security !== "open";
+    if (secured)
+      args.push("wifi-sec.key-mgmt", security === "wpa3-personal" ? "sae" : "wpa-psk", "wifi-sec.psk-flags", "0");
     const secrets = path.join(this.config.dataDir, "secrets", uuid);
     try {
+      await this.run("nmcli", args);
       const up = [
         "--wait",
         "30",
@@ -138,7 +212,7 @@ export class Wifi {
         "ifname",
         this.config.wifiInterface,
       ];
-      if (password) {
+      if (secured) {
         await mkdir(path.dirname(secrets), { recursive: true, mode: 0o700 });
         await atomicWrite(
           secrets,
@@ -147,14 +221,14 @@ export class Wifi {
         up.push("passwd-file", secrets);
       }
       await this.run("nmcli", up, { timeoutMs: 35000 });
+      if (verify) await this.verifyConnection();
       return { connected: true, ssid };
-    } catch {
+    } catch (error) {
+      const code = error.code ?? (verify ? await this.failureReason() : "CONNECTION_FAILED");
       await this.run("nmcli", ["connection", "delete", "uuid", uuid]).catch(
         () => {},
       );
-      throw Object.assign(new Error("Wi-Fi connection failed"), {
-        status: 502,
-      });
+      throw wifiError(code);
     } finally {
       await unlink(secrets).catch(() => {});
     }

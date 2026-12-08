@@ -5,10 +5,9 @@ import {
   createHash,
 } from "node:crypto";
 import path from "node:path";
-import { clearDirectory } from "./storage.mjs";
+import { clearDirectory, readJson } from "./storage.mjs";
 import { deviceInfo, heartbeatHealth } from "./hardware.mjs";
 import { run } from "./commands.mjs";
-import { shouldProvision } from "./provisioning.mjs";
 import { Diagnostics } from "./diagnostics.mjs";
 export class Controller {
   constructor(
@@ -39,7 +38,6 @@ export class Controller {
     });
     this.uiHeartbeat = 0;
     this.touchResponsive = false;
-    this.offlineSince = null;
     this.challenges = new Map();
     this.lastHeartbeat = 0;
     this.busy = false;
@@ -52,6 +50,7 @@ export class Controller {
       void this.applySettings(settings).catch(() => {});
     });
     backend.on("unpaired", () => {
+      this.provisioning.setPaired(false);
       void this.state.update({ displaySettings: null, currentScene: null });
     });
     backend.on("disabled", () => {
@@ -61,6 +60,7 @@ export class Controller {
       void this.action(action);
     });
     backend.on("paired", () => {
+      this.provisioning.setPaired(true);
       void this.refresh().catch(() => {});
     });
   }
@@ -264,6 +264,9 @@ export class Controller {
         new Error("Hold the confirmation for at least four seconds"),
         { status: 400 },
       );
+    return this.factoryReset();
+  }
+  async factoryReset() {
     const info = await deviceInfo(this.config, this.run),
       token = this.state.value.deviceToken,
       pendingReset = token
@@ -320,21 +323,18 @@ export class Controller {
     if (this.busy) return;
     this.busy = true;
     try {
-      const wifi = await this.wifi.status();
-      if (wifi.connected) {
-        this.offlineSince = null;
-        if (this.provisioning.server) await this.provisioning.stop();
-      } else this.offlineSince ??= this.clock();
-      if (
-        shouldProvision({
-          offlineSince: this.offlineSince,
-          now: this.clock(),
-          touchResponsive: this.touchResponsive,
-          lastUiHeartbeat: this.uiHeartbeat,
-          online: this.backend.online,
-        })
-      )
-        await this.provisioning.start();
+      const marker = await readJson(path.join(this.config.dataDir, "boot-reset.json"));
+      if (/^[a-f0-9-]{36}$/.test(marker?.bootId ?? "") && this.state.value.bootResetId !== marker.bootId) {
+        await this.factoryReset();
+        await this.state.update({ bootResetId: marker.bootId });
+      }
+      const online = await this.provisioning.observeLink(
+        await this.wifi.uplink(), !!this.state.value.paired,
+      );
+      if (!online) {
+        await this.nightBrightness();
+        return;
+      }
       await this.register();
       if (this.clock() - this.lastHeartbeat >= 60000) {
         this.lastHeartbeat = this.clock();
@@ -350,6 +350,7 @@ export class Controller {
           },
         );
         if (!result.paired) {
+          this.provisioning.setPaired(false);
           await this.backend.cache.purge();
           this.backend.frames = [];
         } else if (
@@ -362,6 +363,7 @@ export class Controller {
             paired: true,
             generation: result.generation,
           });
+          this.provisioning.setPaired(true);
           this.diagnostics?.clear();
           await this.refresh();
         }

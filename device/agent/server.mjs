@@ -34,11 +34,11 @@ export async function createAgent(
     backend = new Backend(config, state, { fetcher, clock }),
     releaseNotes = new ReleaseNotes(config, state, backend),
     home = new HomeBridge(backend, state, runner),
-    wifi = new Wifi(config, runner),
+    wifi = new Wifi(config, runner, fetcher),
     brightness = new Brightness(runner),
     rotation = new Rotation(config, runner),
     updater = new Updater(config, state, fetcher),
-    provisioning = new Provisioning(config, wifi, runner),
+    provisioning = new Provisioning(config, wifi, { runner, clock, paired: !!state.value.paired }),
     controller = new Controller(config, state, backend, {
       wifi,
       brightness,
@@ -97,6 +97,10 @@ export async function createAgent(
       }
       if (route === "/local/status" && req.method === "GET")
         return json(res, 200, backend.status(await updater.status()));
+      if (route === "/local/setup/state" && req.method === "GET")
+        return json(res, 200, provisioning.snapshot);
+      if (route === "/local/setup/events" && req.method === "GET")
+        return provisioning.events(res);
       if (route === "/local/release-notes" && req.method === "GET")
         return json(res, 200, await releaseNotes.read());
       if (
@@ -483,6 +487,7 @@ export async function createAgent(
     state,
     backend,
     controller,
+    provisioning,
     wifi,
     brightness,
     rotation,
@@ -494,7 +499,7 @@ export async function createAgent(
       clearInterval(homeTimer);
       home.stop();
       backend.stop();
-      if (provisioning.server) await provisioning.stop();
+      await provisioning.close();
       await new Promise((resolve) => {
         server.close(resolve);
         server.closeAllConnections();

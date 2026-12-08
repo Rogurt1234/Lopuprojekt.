@@ -78,21 +78,11 @@ test("Wi-Fi password is supplied through a private file and never appears in arg
     await t.cleanup();
   }
 });
-test("a healthy idle touchscreen does not trigger provisioning", () => {
-  const base = {
-    offlineSince: 0,
-    now: 200000,
-    touchResponsive: true,
-    lastUiHeartbeat: 199000,
-    online: false,
-  };
-  assert.equal(shouldProvision(base), false);
-  assert.equal(shouldProvision({ ...base, touchResponsive: false }), true);
-  assert.equal(shouldProvision({ ...base, lastUiHeartbeat: 0 }), true);
-  assert.equal(
-    shouldProvision({ ...base, touchResponsive: false, online: true }),
-    false,
-  );
+test("first boot provisions immediately and a paired device waits two minutes", () => {
+  assert.equal(shouldProvision({ offlineSince: null, now: 0, paired: false }), false);
+  assert.equal(shouldProvision({ offlineSince: 0, now: 0, paired: false }), true);
+  assert.equal(shouldProvision({ offlineSince: 0, now: 119999, paired: true }), false);
+  assert.equal(shouldProvision({ offlineSince: 0, now: 120000, paired: true }), true);
 });
 test("local HTTP API rejects missing token, foreign origin and DNS rebinding; reset requires elapsed hold", async () => {
   const t = await temporary();

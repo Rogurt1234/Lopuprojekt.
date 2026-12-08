@@ -51,13 +51,13 @@ sudo bash device/setup.sh --backend https://your-hommik-host.example --bundle /a
 sudo reboot
 ```
 
-Setup refuses a missing/shared data mount and never formats an existing disk. It installs Chromium, labwc, NetworkManager, Node and the services, then first boot generates each device's own printed setup secret. The root-sealing service enables overlayroot and boot write protection through raspi-config, verifies its command-line setting and reboots once. Root/boot changes then require a deliberate maintenance operation; OTA writes only the data partition. The system watchdog and restart services operate independently of frontend JavaScript. [Raspberry Pi overlay documentation](https://www.raspberrypi.com/documentation/computers/configuration.html#enable-or-disable-overlay-file-system).
+Setup refuses a missing/shared data mount and never formats an existing disk. It installs Chromium, labwc, NetworkManager, Node and the services. The root-sealing service enables overlayroot and boot write protection through raspi-config, verifies its command-line setting and reboots once. Root/boot changes then require a deliberate maintenance operation. OTA writes only the data partition. The system watchdog and restart services operate independently of frontend JavaScript. [Raspberry Pi overlay documentation](https://www.raspberrypi.com/documentation/computers/configuration.html#enable-or-disable-overlay-file-system)
 
 `image/pi-gen/00-run.sh` is a custom-stage entry for an existing pi-gen build. Its export/partition stage must first provide and mount the third writable data partition at ROOTFS_DIR/var/lib/hommik; the entry deliberately fails without it. Set HOMMIK_DEVICE_SOURCE, HOMMIK_BUNDLE and HOMMIK_BACKEND_URL. The standalone image builder above supplies that partition layout without modifying pi-gen itself.
 
 ## First boot and pairing
 
-Print `/var/lib/hommik/setup-label.txt` privately for that unit. It contains the per-device setup code and hotspot SSID, not an account password. Each unit creates its cloud device credential on first connection. Only a keyed hash is stored in the backend. The renderer obtains the device ID from `GET /local/status`, requests a pairing code through the local proxy and displays its QR. The phone owner calls the cookie-authenticated `/devices/pair` API.
+Ethernet and saved Wi-Fi skip hotspot setup. Otherwise the renderer reads `GET /local/setup/state` and follows `GET /local/setup/events` for the device's Wi-Fi QR and fallback address. The phone joins the temporary WPA2 network and opens the portal. Each unit creates a cloud device credential on first connection. Only a keyed hash is stored in the backend. The currently deployed pairing flow uses the short pairing code from the local proxy and the cookie-authenticated `/devices/pair` API.
 
 The local agent binds **127.0.0.1:8787**. Chromium opens `http://localhost:8787/ekraan`; that document request establishes an httpOnly SameSite=Strict local cookie. Privileged API calls require that cookie or the independent local bearer token in `/var/lib/hommik/local-token`. Host, Origin and cross-site checks prevent a remote website or DNS rebinding from accessing device controls. The cloud token is inserted by the agent and never returned to the browser. Account/export/admin APIs and browser registration requests are outside the proxy's scope.
 
@@ -81,7 +81,11 @@ Factory reset uses a single-use 30-second challenge and verifies that four secon
 
 ## Recovery, updates and maintenance
 
-If Wi-Fi remains unavailable for two minutes **and** renderer/touch health is missing or unresponsive, the agent requests a separate Hommik-XXXX AP. Healthy inactivity does not trigger it. A virtual AP interface is used; radios without concurrent AP/station support need hardware acceptance or a separate USB Wi-Fi adapter. The AP serves only its setup portal at `192.168.88.1:8080`, guarded by the printed secret, with DNS/DHCP captive discovery and scoped firewall rules. It does not expose loopback controls or scenes.
+The Pi starts its setup hotspot on first boot without a network or after two minutes without Ethernet or saved Wi-Fi on a paired device. It scans before starting the hotspot. Scan results are cached and can be refreshed from the portal. With one radio the hotspot goes away during a connection attempt. If association, DHCP or the HTTPS check fails, reconnect to the same Hommik network to see the error and retry. The hotspot expires after 20 minutes idle. The fallback portal is `http://192.168.88.1`. Its files and Wi-Fi list are served by the Pi with forwarding blocked.
+
+To erase Wi-Fi, pairing and cached personal content, power-cycle three times within roughly 90 seconds. Allow the Pi to begin booting after each reconnect, then cut power before it has run for a minute. A stable boot clears the counter. This requires the boot tracking service and timer installed by `setup.sh`. With an unsynced clock and no RTC, the persisted boot time is approximate.
+
+Run `npm run device:simulate -- --setup-state=wifi_setup` from the repository root for a loopback setup stream and fake portal. Other states are `first_boot`, `connecting`, `online_unclaimed`, `claimed`, `wifi_lost`, `power_cycle_reset`, and `error_wrong_password`. Select **Home Wi-Fi** with the simulator passphrase `hommik-demo`. The process exits on Ctrl+C.
 
 The backend selects a version, HTTPS URL, SHA-256, byte count and stable rollout cohort. The agent checks that exact manifest and allowlisted redirect targets, enforces download/extraction limits, rejects links/path traversal, stages a versioned release and asks the immutable root supervisor to activate it. The supervisor atomically switches `current`, restarts the user services and rolls back after 120 seconds without renderer health confirmation. Its state is outside the writable app bundle; restarting the supervisor preserves the deadline. The new renderer must call `POST /local/update/healthy` with the actual running version once its scene/UI is healthy. Never auto-confirm merely because Node started.
 
@@ -97,4 +101,10 @@ The capability proxy works before and after pairing, validates its cloud generat
 
 `npm test` covers loopback protection, private Wi-Fi arguments, all four rotation configurations, owner leases/unpair caching, guarded reset, archive validation, checksum enforcement and an independent supervisor restart/rollback. `npm run check` parses all JavaScript/JSON and checks shell syntax without running hardware operations.
 
-On the actual Pi, run `scripts/hardware-acceptance.sh` within its Wayland session and record the manual tests it lists. In particular test four corners at every rotation; 24-hour graphics/thermal behavior; DSI and at least one HDMI touch display; power interruption during cache and update writes; offline expiry; a crashing OTA release; AP recovery from a phone; and watchdog recovery. These checks are a release gate for a physical product, not claims already established on Windows. The backend's isolated 1,000-stream and world-view load measurements live in `backend/verification/v7-device-load.json`.
+On the actual Pi, run `scripts/hardware-acceptance.sh` in Wayland and record the results. Test the Pi 5 with 2 GB and the slim display build on a 1 GB board. Check DSI, HDMI, a full day of scene transitions and the unit's temperature with and without touch and an RTC battery. Also record the following on hardware:
+
+- iPhone and Android captive prompts and fallback URL without internet.
+- Wrong password, hidden SSID, WPA2, WPA3-Personal, 2.4 GHz and 5 GHz, Ethernet start and router replacement.
+- Three power cycles and recovery, loss of power during cache and update writes, offline lease expiry, OTA rollback and watchdog recovery.
+- Setup-link expiry and two phones scanning simultaneously.
+- Corner QR at 30 and 50 cm on 720×1280 and 1080×1920, during rotation, after expiry and in household-only mode.

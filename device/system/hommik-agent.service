@@ -7,7 +7,6 @@ StartLimitIntervalSec=0
 Type=notify
 NotifyAccess=all
 WorkingDirectory=/var/lib/hommik/current
-ExecStartPre=/usr/bin/test -r /var/lib/hommik/setup-secret
 ExecStart=/usr/bin/node /var/lib/hommik/current/agent/server.mjs
 Environment=HOMMIK_CONFIG=/var/lib/hommik/config.json
 Environment=WAYLAND_DISPLAY=wayland-0

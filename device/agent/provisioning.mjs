@@ -1,127 +1,253 @@
+import { randomBytes } from "node:crypto";
+import { EventEmitter } from "node:events";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { equal } from "./storage.mjs";
 import { run } from "./commands.mjs";
-export const shouldProvision = ({
-  offlineSince,
-  now,
-  touchResponsive,
-  lastUiHeartbeat,
-  online,
-}) =>
-  !online &&
-  offlineSince !== null &&
-  now - offlineSince >= 120000 &&
-  (!touchResponsive || now - lastUiHeartbeat > 90000);
-export class Provisioning {
-  constructor(config, wifi, runner = run) {
-    this.config = config;
-    this.wifi = wifi;
-    this.run = runner;
+import { sendJson } from "./http.mjs";
+import { servePortal } from "./portal.mjs";
+import { wifiSecurity } from "./wifi.mjs";
+
+const idleMs = 20 * 60 * 1000;
+const hotspotCommand = "/usr/local/libexec/hommik-hotspot";
+const setupErrors = new Set([
+  "WRONG_PASSWORD", "NO_DHCP", "NO_INTERNET",
+  "UNSUPPORTED_SECURITY", "CONNECTION_FAILED",
+]);
+
+export function shouldProvision({ offlineSince, now, paired }) {
+  return offlineSince !== null && (!paired || now - offlineSince >= 120000);
+}
+
+export class Provisioning extends EventEmitter {
+  constructor(config, wifi, { runner = run, clock = Date.now, paired = false } = {}) {
+    super();
+    Object.assign(this, { config, wifi, run: runner, clock });
     this.server = null;
-    this.nextTry = 0;
+    this.work = null;
+    this.scanTask = null;
+    this.networks = [];
+    this.scannedAt = null;
+    this.scanAgainAt = 0;
+    this.offlineSince = null;
+    this.idled = false;
+    this.closed = false;
+    this.connecting = false;
+    this.retryAt = 0;
+    this.credentials = null;
     this.attempts = new Map();
+    this.snapshot = {
+      state: "first_boot",
+      paired,
+      network: "none",
+      hotspot: null,
+      error: null,
+      updatedAt: new Date(clock()).toISOString(),
+    };
   }
-  async start() {
-    if (this.server || Date.now() < this.nextTry) return;
-    this.nextTry = Date.now() + 300000;
-    try {
-      await this.run(
-        "sudo",
-        ["-n", "/usr/local/libexec/hommik-hotspot", "start"],
-        { timeoutMs: 20000 },
-      );
-      const secret = (
-        await readFile(this.config.setupSecretFile, "utf8")
-      ).trim();
-      const origin = `http://${this.config.hotspotAddress}:8080`;
-      const server = createServer(async (req, res) => {
-        res.setHeader("Cache-Control", "no-store");
-        res.setHeader(
-          "Content-Security-Policy",
-          "default-src 'none'; form-action 'self'; frame-ancestors 'none'",
-        );
-        if (req.method === "GET" && req.url === "/captive-portal") {
-          res.setHeader("Content-Type", "application/captive+json");
-          res.end(
-            JSON.stringify({ captive: true, "user-portal-url": origin + "/" }),
-          );
-          return;
-        }
-        if (req.method === "GET") {
-          res.setHeader("Content-Type", "text/html; charset=utf-8");
-          res.end(
-            `<!doctype html><html lang="et"><meta name="viewport" content="width=device-width"><title>Hommik · Wi-Fi</title><h1>Hommik · Wi-Fi seadistus</h1><form method="post" action="${origin}/connect"><label>Seadme seadistuskood <input name="secret" type="password" required autocomplete="off"></label><p><label>Võrgu nimi <input name="ssid" maxlength="32" required></label></p><p><label>Wi-Fi parool <input name="password" type="password" maxlength="64" autocomplete="new-password"></label></p><button>Ühenda</button></form></html>`,
-          );
-          return;
-        }
-        if (
-          req.method !== "POST" ||
-          req.url !== "/connect" ||
-          (req.headers.origin && req.headers.origin !== origin)
-        ) {
-          res.writeHead(403);
-          res.end("Forbidden");
-          return;
-        }
-        const ip = req.socket.remoteAddress,
-          old = this.attempts.get(ip) ?? { count: 0, since: Date.now() };
-        if (Date.now() - old.since > 60000) {
-          old.count = 0;
-          old.since = Date.now();
-        }
-        old.count++;
-        if (this.attempts.size > 128) this.attempts.clear();
-        this.attempts.set(ip, old);
-        if (old.count > 10) {
-          res.writeHead(429);
-          res.end("Retry later");
-          return;
-        }
-        try {
-          let body = "";
-          for await (const c of req) {
-            body += c;
-            if (body.length > 4096) throw new Error("Too large");
-          }
-          const input = new URLSearchParams(body);
-          if (!equal(input.get("secret"), secret)) {
-            res.writeHead(401);
-            res.end("Invalid setup code");
-            return;
-          }
-          await this.wifi.connect(
-            input.get("ssid"),
-            input.get("password") ?? "",
-          );
-          res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
-          res.end("Ühendatud. Võid selle lehe sulgeda.");
-          setTimeout(() => void this.stop(), 1000);
-        } catch {
-          res.writeHead(400);
-          res.end("Wi-Fi setup failed");
-        }
+
+  publish(patch) {
+    if (Object.entries(patch).every(([key, value]) => value === this.snapshot[key])) return;
+    this.snapshot = { ...this.snapshot, ...patch, updatedAt: new Date(this.clock()).toISOString() };
+    this.emit("setup", this.snapshot);
+  }
+
+  events(res) {
+    if (this.listenerCount("setup") >= 8)
+      return sendJson(res, 429, { error: { code: "RATE_LIMITED", message: "Too many setup streams." } });
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-store, no-transform",
+      "X-Accel-Buffering": "no",
+    });
+    const write = (value) => {
+      if (!res.write(value)) res.end();
+    };
+    const push = (snapshot) => write(`event: setup.state\ndata: ${JSON.stringify(snapshot)}\n\n`);
+    const heartbeat = setInterval(() => write(": heartbeat\n\n"), 25000);
+    this.on("setup", push);
+    res.once("close", () => {
+      clearInterval(heartbeat);
+      this.off("setup", push);
+    });
+    push(this.snapshot);
+  }
+
+  setPaired(paired) {
+    const { state, network } = this.snapshot;
+    this.publish({
+      paired,
+      state: network === "none" ? state : paired ? "claimed" : "online_unclaimed",
+    });
+  }
+
+  online(network) {
+    this.offlineSince = null;
+    this.idled = false;
+    this.credentials = null;
+    this.publish({
+      state: this.snapshot.paired ? "claimed" : "online_unclaimed",
+      network,
+      hotspot: null,
+      error: null,
+    });
+  }
+
+  async observeLink(network, paired) {
+    this.setPaired(paired);
+    if (this.closed || this.connecting) return false;
+    if (network !== "none") {
+      if (this.server) await this.stopPortal();
+      this.online(network);
+      return true;
+    }
+    this.offlineSince ??= this.clock();
+    if (this.server && this.clock() >= this.deadline) {
+      this.idled = true;
+      this.credentials = null;
+      this.publish({ hotspot: null });
+      await this.stopPortal();
+    }
+    if (!this.idled && shouldProvision({ offlineSince: this.offlineSince, now: this.clock(), paired }))
+      await this.start();
+    return false;
+  }
+
+  networkList() {
+    return {
+      networks: this.networks,
+      scannedAt: this.scannedAt,
+      refreshing: this.scanTask !== null,
+      error: this.snapshot.error,
+    };
+  }
+
+  rescan() {
+    if (this.scanTask || this.connecting || this.clock() < this.scanAgainAt) return;
+    this.scanTask = this.scan().finally(() => { this.scanTask = null; });
+  }
+
+  async scan() {
+    this.scanAgainAt = this.clock() + 15000;
+    const scan = await this.wifi.scan().catch(() => null);
+    if (!scan?.available) return;
+    const matches = new Map();
+    for (const { ssid, signal, security } of scan.networks) {
+      if (!ssid || ssid === this.credentials?.ssid || /[\r\n\0]/.test(ssid)) continue;
+      if ((matches.get(ssid)?.signal ?? -1) >= signal) continue;
+      matches.set(ssid, {
+        ssid, signal: Math.max(0, Math.min(100, Math.round(signal))), security: wifiSecurity(security),
       });
-      await new Promise((resolve, reject) => {
-        server.once("error", reject);
-        server.listen(8080, this.config.hotspotAddress, resolve);
+    }
+    this.networks = [...matches.values()].sort((a, b) => b.signal - a.signal).slice(0, 100);
+    this.scannedAt = new Date(this.clock()).toISOString();
+  }
+
+  touch() {
+    if (!this.credentials || this.clock() + idleMs - this.deadline < 1000) return;
+    this.deadline = this.clock() + idleMs;
+    const { ssid, password } = this.credentials;
+    this.publish({
+      hotspot: {
+        ssid,
+        wifiQr: `WIFI:T:WPA;S:${ssid};P:${password};;`,
+        portalUrl: this.origin,
+        expiresAt: new Date(this.deadline).toISOString(),
+      },
+    });
+  }
+
+  allowAttempt(ip) {
+    const now = this.clock();
+    for (const [key, window] of this.attempts)
+      if (now - window.since >= 60000) this.attempts.delete(key);
+    if (!this.attempts.has(ip) && this.attempts.size >= 128) return false;
+    const window = this.attempts.get(ip) ?? { since: now, count: 0 };
+    this.attempts.set(ip, window);
+    return ++window.count <= 10;
+  }
+
+  async start() {
+    if (this.closed || this.server || this.work || this.connecting || this.clock() < this.retryAt) return;
+    this.work = (async () => {
+      await this.scan();
+      if (!this.closed) await this.startPortal();
+    })().finally(() => { this.work = null; });
+    await this.work;
+  }
+
+  async startPortal(error = null) {
+    const password = this.credentials?.password ?? randomBytes(18).toString("base64url");
+    try {
+      const { ssid } = JSON.parse(await this.run(
+        "sudo", ["-n", hotspotCommand, "start"],
+        { timeoutMs: 38000, input: password + "\n" },
+      ));
+      if (!/^Hommik-[A-F0-9]{4}$/.test(ssid)) throw new Error("Invalid hotspot identity");
+      this.credentials = { ssid, password };
+      const address = this.config.hotspotAddress;
+      const port = this.config.hotspotPort ?? 8080;
+      const server = createServer({ headersTimeout: 5000, requestTimeout: 8000 }, (req, res) => {
+        void servePortal(req, res, this, this.origin, this.listenOrigin).catch(() => {
+          if (!res.headersSent) sendJson(res, 400, { error: { code: "INVALID_REQUEST", message: "Invalid request." } });
+          else res.end();
+        });
       });
       this.server = server;
+      server.maxConnections = 32;
+      await new Promise((resolve, reject) => {
+        server.once("error", reject);
+        server.listen(port, address, resolve);
+      });
+      this.listenOrigin = `http://${address}:${server.address().port}`;
+      this.origin = port === 8080 ? `http://${address}` : this.listenOrigin;
+      this.deadline = 0;
+      this.touch();
+      this.publish({ state: "wifi_setup", network: "none", error });
     } catch {
-      await this.run("sudo", [
-        "-n",
-        "/usr/local/libexec/hommik-hotspot",
-        "stop",
-      ]).catch(() => {});
+      await this.stopPortal();
+      this.retryAt = this.clock() + 60000;
+      this.credentials = null;
+      this.publish({ state: "wifi_setup", network: "none", hotspot: null, error: "CONNECTION_FAILED" });
     }
   }
-  async stop() {
-    this.server?.close();
+
+  async stopPortal() {
+    const server = this.server;
     this.server = null;
-    await this.run("sudo", [
-      "-n",
-      "/usr/local/libexec/hommik-hotspot",
-      "stop",
-    ]).catch(() => {});
+    if (server) await new Promise((resolve) => {
+      server.close(resolve);
+      server.closeAllConnections();
+    });
+    await this.run("sudo", ["-n", hotspotCommand, "stop"], { timeoutMs: 20000 }).catch(() => {});
+  }
+
+  beginConnection() {
+    this.connecting = true;
+    this.touch();
+    this.publish({ state: "connecting", error: null });
+  }
+
+  connect(input, security) {
+    this.work = (async () => {
+      await this.scanTask;
+      await this.stopPortal();
+      if (this.closed) return;
+      try {
+        await this.wifi.connect(input.ssid, input.password, {
+          hidden: input.hidden, security, verify: true,
+        });
+        this.online("wifi");
+      } catch (error) {
+        if (!this.closed) await this.startPortal(setupErrors.has(error.code) ? error.code : "CONNECTION_FAILED");
+      }
+    })().finally(() => {
+      this.connecting = false;
+      this.work = null;
+    });
+  }
+
+  async close() {
+    this.closed = true;
+    await this.work;
+    if (this.server) await this.stopPortal();
   }
 }

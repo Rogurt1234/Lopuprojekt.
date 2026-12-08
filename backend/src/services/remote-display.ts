@@ -26,6 +26,7 @@ import { devicesLocale, notifyRemoteChange } from './remote-notices.js';
 import { deviceDto } from './devices.js';
 import { publishDeviceStream } from './stream.js';
 import { deepMerge } from './preferences.js';
+import { activeRotation, beginRotation, publishRotation } from './display-commands.js';
 
 const retention = 30 * 86400000;
 const undoLimit = 10 * 60000;
@@ -264,7 +265,7 @@ export async function ownerDisplaySettings(id: string, userId: string) {
   const device = await ownerDisplay(id, userId);
   const identity = { deviceId: id, generation: device.generation };
   const from = new Date(Date.now() - retention);
-  const [profile, history, scans] = await Promise.all([
+  const [profile, history, scans, rotationTrial] = await Promise.all([
     currentDeviceProfile(device),
     db.deviceRemoteChange.findMany({
       where: { ...identity, createdAt: { gt: from } },
@@ -281,6 +282,7 @@ export async function ownerDisplaySettings(id: string, userId: string) {
       orderBy: { date: 'asc' },
       take: 30,
     }),
+    activeRotation(device),
   ]);
   const counts = await db.$queryRaw<{ field: string; count: number }[]>`
     SELECT UNNEST("fields") AS field, COUNT(*)::int AS count FROM "DeviceRemoteChange"
@@ -293,6 +295,7 @@ export async function ownerDisplaySettings(id: string, userId: string) {
   return {
     device: deviceDto(device),
     profile,
+    rotationTrial,
     remote: {
       mode,
       lockedUntil: mode === 'locked_24h' ? (device.remoteLockedUntil?.toISOString() ?? null) : null,
@@ -316,6 +319,7 @@ export async function saveOwnerSettings(
   const result = await db.$transaction(async (tx) => {
     const device = await lockDisplay(tx, id);
     await requireHousehold(tx, device, userId);
+    const trial = patch.rotation ? await beginRotation(tx, device, patch.rotation) : undefined;
     const data: Prisma.DeviceUpdateInput = {
       name: patch.name,
       room: patch.room,
@@ -331,17 +335,21 @@ export async function saveOwnerSettings(
     if (patch.accessMode && patch.accessMode !== 'everyone_view')
       await tx.deviceRemoteSession.deleteMany({ where: { deviceId: id, full: false } });
     if (!patch.profile && !patch.performance)
-      return { changed: false, saved: await tx.device.update({ where: { id }, data }) };
+      return { trial, changed: false, saved: await tx.device.update({ where: { id }, data }) };
     const before = await currentDeviceProfile(device, tx);
     const after = patch.profile ? await mergeProfile(tx, before, patch.profile) : before;
     const result = await saveProfile(tx, device, before, after, 'owner', undefined, {
       ...data,
       ...(patch.performance ? { settings: { performance: patch.performance } } : {}),
     });
-    return { changed: true, saved: result.saved };
+    return { trial, changed: true, saved: result.saved };
   });
   if (result.changed) await publishChange(result.saved);
-  return deviceDto(result.saved);
+  if (result.trial) await publishRotation(result.saved, result.trial);
+  return {
+    device: deviceDto(result.saved),
+    ...(result.trial ? { rotationTrial: result.trial } : {}),
+  };
 }
 
 function sceneLink(scene: DisplayScene, locale: 'et' | 'en') {

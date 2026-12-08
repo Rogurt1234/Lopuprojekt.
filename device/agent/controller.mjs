@@ -49,11 +49,14 @@ export class Controller {
     this.lastDiagnostics = 0;
     this.recovery = null;
     this.metadata = null;
+    this.actions = new Map();
+    this.rotationTrial = null;
     backend.on("settings", (settings) => {
       void this.applySettings(settings).catch(() => {});
     });
     backend.on("unpaired", () => {
       this.provisioning.setPaired(false);
+      void this.endRotationTrial().catch(() => {});
       void this.state.update({ displaySettings: null, currentScene: null });
     });
     backend.on("disabled", () => {
@@ -62,9 +65,15 @@ export class Controller {
     backend.on("action", (action) => {
       void this.action(action);
     });
+    backend.on("rotation-trial", (payload) => {
+      void this.tryRotation(payload).catch(() => {});
+    });
     backend.on("paired", () => {
       this.provisioning.setPaired(true);
-      void this.recoverClaim().then(() => this.refresh()).catch(() => {});
+      void this.recoverClaim().then(() => {
+        this.backend.streamAbort?.abort();
+        return this.refresh();
+      }).catch(() => {});
     });
   }
   seal(value) {
@@ -205,9 +214,41 @@ export class Controller {
     if (!settings) return;
     this.backend.operations?.record("display", "display.settings");
     await this.state.update({ displaySettings: settings });
+    if (this.rotationTrial && settings.rotationDegrees === this.rotationTrial.rotationDegrees) {
+      clearTimeout(this.rotationTrial.timer);
+      this.rotationTrial = null;
+    }
     if (this.rotation.rotation !== settings.rotationDegrees)
       await this.rotation.apply(settings.rotationDegrees);
     await this.nightBrightness();
+  }
+  async endRotationTrial() {
+    if (!this.rotationTrial) return;
+    clearTimeout(this.rotationTrial.timer);
+    this.rotationTrial = null;
+    await this.rotation.endPreview();
+  }
+  async tryRotation(payload) {
+    const { trial, deviceId, generation } = payload ?? {};
+    if (deviceId !== this.state.value.deviceId || generation !== this.state.value.generation ||
+        !trial || !/^[A-Za-z0-9_-]{1,100}$/.test(trial.id ?? "") ||
+        ![0, 90, 180, 270].includes(trial.rotationDegrees) ||
+        !(Date.parse(trial.expiresAt) > this.clock()) ||
+        this.rotationTrial || this.actions.has(trial.id)) return;
+    this.actions.set(trial.id, Date.parse(trial.expiresAt));
+    const ack = `/api/v1/devices/${deviceId}/rotation/${trial.id}/ack`;
+    try {
+      await this.rotation.preview(trial.rotationDegrees);
+      this.rotationTrial = {
+        ...trial,
+        timer: setTimeout(() => { void this.endRotationTrial().catch(() => {}); }, 15000),
+      };
+      this.rotationTrial.timer.unref();
+    } catch {
+      await this.backend.json(ack, { method: "POST", body: { applied: false } }).catch(() => {});
+      return;
+    }
+    await this.backend.json(ack, { method: "POST", body: { applied: true } }).catch(() => {});
   }
   async nightBrightness() {
     const s = this.state.value.displaySettings;
@@ -234,12 +275,18 @@ export class Controller {
     }
   }
   async action(action) {
+    const now = this.clock();
+    for (const [id, expires] of this.actions)
+      if (expires <= now) this.actions.delete(id);
     if (
       !action ||
-      !["reload", "reboot", "identify"].includes(action.type) ||
-      Date.parse(action.expiresAt) <= this.clock()
+      !/^[A-Za-z0-9_-]{1,100}$/.test(action.id ?? "") ||
+      !["reload", "reboot", "identify", "wifi-setup", "unpair", "factory-reset"].includes(action.type) ||
+      !(Date.parse(action.expiresAt) > now) ||
+      this.actions.has(action.id)
     )
       return;
+    this.actions.set(action.id, Date.parse(action.expiresAt));
     try {
       this.backend.operations?.record("agent", "device.action.started");
       if (action.type === "reload")
@@ -265,6 +312,8 @@ export class Controller {
       );
       if (action.type === "reboot")
         await this.run("sudo", ["-n", "/usr/bin/systemctl", "reboot"]);
+      if (action.type === "wifi-setup") await this.provisioning.force();
+      if (action.type === "factory-reset") await this.factoryReset();
       this.backend.operations?.record("agent", "device.action.completed");
     } catch {
       this.backend.operations?.record(
@@ -403,6 +452,12 @@ export class Controller {
           this.provisioning.setPaired(false);
           await this.backend.cache.purge();
           this.backend.frames = [];
+          if (this.state.value.paired || this.state.value.generation !== result.generation) {
+            await this.state.update({
+              paired: false, generation: result.generation,
+              displaySettings: null, currentScene: null,
+            });
+          }
         } else if (
           !this.state.value.paired ||
           this.state.value.generation !== result.generation

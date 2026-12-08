@@ -118,12 +118,15 @@ export async function pairDevice(code: string, userId: string) {
   );
   return deviceDto(device);
 }
-export async function unpairDevice(id: string, ownerId?: string) {
+export async function unpairDevice(id: string, ownerId?: string, expectedGeneration?: number) {
   const d = await databaseWrite(() =>
     db.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT "id" FROM "Device" WHERE "id" = ${id} FOR UPDATE`;
       const old = await tx.device.findUniqueOrThrow({ where: { id } });
       if (ownerId && old.ownerId !== ownerId)
         throw new AppError(404, 'DEVICE_NOT_FOUND', 'Display not found.');
+      if (expectedGeneration !== undefined && old.generation !== expectedGeneration)
+        throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
       const row = await tx.device.update({
         where: { id },
         data: {
@@ -154,7 +157,10 @@ export async function unpairDevice(id: string, ownerId?: string) {
       await tx.deviceRemoteShown.deleteMany({ where: { deviceId: id } });
       await tx.deviceRemoteScanDay.deleteMany({ where: { deviceId: id } });
       await tx.devicePlan.deleteMany({ where: { deviceId: id } });
-      await tx.deviceAction.deleteMany({ where: { deviceId: id } });
+      await tx.deviceAction.deleteMany({
+        where: { deviceId: id, OR: [{ requestedBy: null }, { status: null }, { status: 'confirm' }] },
+      });
+      await tx.deviceRotationTrial.deleteMany({ where: { deviceId: id } });
       await tx.releaseAcknowledgement.deleteMany({ where: { deviceId: id } });
       await tx.deviceEngagement.deleteMany({ where: { deviceId: id } });
       await tx.deviceShown.deleteMany({ where: { deviceId: id } });

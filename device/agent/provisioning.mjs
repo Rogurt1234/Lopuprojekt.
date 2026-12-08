@@ -29,6 +29,7 @@ export class Provisioning extends EventEmitter {
     this.scanAgainAt = 0;
     this.offlineSince = null;
     this.idled = false;
+    this.forced = false;
     this.closed = false;
     this.connecting = false;
     this.retryAt = 0;
@@ -84,6 +85,7 @@ export class Provisioning extends EventEmitter {
   online(network) {
     this.offlineSince = null;
     this.idled = false;
+    this.forced = false;
     this.credentials = null;
     this.publish({
       state: this.snapshot.paired ? "claimed" : "online_unclaimed",
@@ -96,7 +98,7 @@ export class Provisioning extends EventEmitter {
   async observeLink(network, paired) {
     this.setPaired(paired);
     if (this.closed || this.connecting) return false;
-    if (network !== "none") {
+    if (network !== "none" && !this.forced) {
       if (this.server) await this.stopPortal();
       this.online(network);
       return true;
@@ -104,6 +106,7 @@ export class Provisioning extends EventEmitter {
     this.offlineSince ??= this.clock();
     if (this.server && this.clock() >= this.deadline) {
       this.idled = true;
+      this.forced = false;
       this.credentials = null;
       this.publish({ hotspot: null });
       await this.stopPortal();
@@ -111,6 +114,15 @@ export class Provisioning extends EventEmitter {
     if (!this.idled && shouldProvision({ offlineSince: this.offlineSince, now: this.clock(), paired }))
       await this.start();
     return false;
+  }
+
+  async force() {
+    this.idled = false;
+    this.forced = true;
+    this.retryAt = 0;
+    this.offlineSince = this.clock() - 120000;
+    await this.start();
+    if (!this.server) this.forced = false;
   }
 
   networkList() {

@@ -56,7 +56,7 @@ The setup token has 128 bits of entropy and expires after 30 minutes. Devices re
 
 The local setup snapshot and its stream include `claimLink: { setupUrl, shortCode, expiresAt } | null`. It is present while an online unclaimed Pi has an active cloud session. Render the link or the code only from this authenticated loopback response.
 
-Device-only SSE `setup.opened` contains `{ deviceId, generation, updatedAt }`. `setup.progress` adds `step: "opened"|"claimed"`. `device.paired` remains the ownership-generation event. No stream frame contains tokens or phone identifiers. See [the v39 setup examples](backend/src/mocks/data/v39-phone-setup.json). Real and mock flows enforce the same locks and expiry.
+Unclaimed devices subscribe to `GET /stream?topics=device` with their bearer. Device-only SSE `setup.opened` contains `{ deviceId, generation, updatedAt }`. `setup.progress` adds `step: "opened"|"claimed"`. `device.paired` remains the ownership-generation event. No stream frame contains tokens or phone identifiers. See [the v39 setup examples](backend/src/mocks/data/v39-phone-setup.json). Real and mock flows enforce the same locks and expiry.
 
 The Pi's [local setup OpenAPI](device/openapi.setup.json) and
 [setup fixtures](device/fixtures/setup.json) describe loopback and hotspot

@@ -2,11 +2,18 @@ import { Router, type Request, type Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { deviceProfilePatch, nowShowingInput, ownerDisplayPatch } from '../api/remote-display.js';
+import { commandInput, deviceCommand } from '../api/display-commands.js';
 import { config } from '../config.js';
 import { AppError } from '../lib/errors.js';
 import { requireUser } from '../middleware/auth.js';
 import { requireDevice } from '../middleware/device.js';
 import { cornerQr, openRemote } from '../services/remote-access.js';
+import {
+  acknowledgeRotation,
+  confirmRotation,
+  displayCommandStatus,
+  queueDisplayCommand,
+} from '../services/display-commands.js';
 import {
   changeRemoteDisplay,
   getRemoteDisplay,
@@ -102,12 +109,55 @@ remoteDisplayRouter.get('/me/devices/:id', requireUser, async (req, res) => {
   res.json(await ownerDisplaySettings(pathId.parse(req.params.id), req.user!.id));
 });
 remoteDisplayRouter.patch('/me/devices/:id', requireUser, async (req, res) => {
-  const device = await saveOwnerSettings(
-    pathId.parse(req.params.id),
-    req.user!.id,
-    ownerDisplayPatch.parse(req.body),
+  res.json(
+    await saveOwnerSettings(
+      pathId.parse(req.params.id),
+      req.user!.id,
+      ownerDisplayPatch.parse(req.body),
+    ),
   );
-  res.json({ device });
+});
+remoteDisplayRouter.post('/me/devices/:id/commands/:command', requireUser, async (req, res) => {
+  const command = deviceCommand.parse(req.params.command);
+  const { confirmationId } = commandInput.parse(req.body);
+  res
+    .status(202)
+    .json(
+      await queueDisplayCommand(pathId.parse(req.params.id), req.user!.id, command, confirmationId),
+    );
+});
+remoteDisplayRouter.get('/me/devices/:id/commands/:actionId', requireUser, async (req, res) => {
+  res.json(
+    await displayCommandStatus(
+      pathId.parse(req.params.id),
+      req.user!.id,
+      pathId.parse(req.params.actionId),
+    ),
+  );
+});
+remoteDisplayRouter.post(
+  '/me/devices/:id/rotation/:trialId/confirm',
+  requireUser,
+  async (req, res) => {
+    res.json(
+      await confirmRotation(
+        pathId.parse(req.params.id),
+        req.user!.id,
+        pathId.parse(req.params.trialId),
+      ),
+    );
+  },
+);
+remoteDisplayRouter.post('/devices/:id/rotation/:trialId/ack', requireDevice, async (req, res) => {
+  const { id, generation } = req.device!;
+  res.json(
+    await acknowledgeRotation(
+      id,
+      generation,
+      pathId.parse(req.params.trialId),
+      req.body.applied === true,
+    ),
+  );
 });
 remoteDisplayRouter.post(
   '/me/devices/:id/history/:changeId/restore',

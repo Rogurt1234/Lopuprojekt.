@@ -38,7 +38,7 @@ line-coverage report for these modules.
 | Calendar SSRF, encryption, recurrences and privacy           | Calendar provider, ICS and household tests                                  | Same tests run against PostgreSQL, external HTTP mocked                                                             |
 | Migrations, search and read recovery                         | SQLite recovery/index and PostgreSQL migration/search tests                 | All PostgreSQL migration files retained byte for byte, plus readiness, advisory locking and PostgreSQL index checks |
 | Pairing and feed                                             | Device lifecycle, ordering, cache and replay tests                          | Same assertions, plus a browser-to-agent-to-API smoke test                                                          |
-| Setup tokens and remote whitelist                            | Scope-specific setup and remote coverage to be added with the new endpoints | Pending Part 1                                                                                                      |
+| Setup tokens and remote whitelist                            | Legacy device pairing and ownership checks                                 | Phone lock/expiry, credential rotation, QR overlap, write whitelist, revocation, undo, reset confirmation and rotation |
 | News clustering, categories and geotags                      | Curated exact fixtures and multi-source ranking                             | Same curated fixtures with ranking revision checks in core                                                          |
 
 ## Duplicate groups identified before changes

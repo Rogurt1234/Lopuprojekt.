@@ -16,6 +16,21 @@ The legacy development database remains intact. It contains an account and
 verification, so the existing historical data has not been copied to PostgreSQL.
 The test and demo tooling uses isolated PostgreSQL databases.
 
+Part 1 installs an offline-capable WPA2 setup portal, first-boot and recovery
+state streams, a power-cycle reset service, one-phone cloud claims, credential
+rotation, and per-display QR profiles with anonymous rights enforced on the
+server. It also adds owner commands and display rotation trials. The device and
+OpenAPI fixtures run on loopback. Linked registration drafts and the live wall
+preview depend on Part 5. Phone radio behavior, scan distances and the 1 GB
+display test require hardware. The corner token keeps 96 bits of entropy. Its
+19-character path leaves 13 characters for the complete origin to fit in a
+32-character URL.
+
+The Part 1 core run passed 285 tests across 21 files in 72.14 seconds. It
+includes the phone binding, credential exchange, QR whitelist and overlap,
+factory-reset confirmation and rotation API tests. Nineteen related agent tests
+passed. The device syntax checker accepted 79 files.
+
 ## Finalisation completed: Parts 1–3
 
 Final frozen source `3336bc9` passes the complete suites: SQLite10459 passed/

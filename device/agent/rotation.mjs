@@ -53,6 +53,15 @@ export class Rotation {
     this.run = runner;
     this.rotation = 0;
   }
+  async preview(value) {
+    const next = rotationConfig(value, this.config.displayOutput, this.config.touchDevice);
+    await this.run("wlr-randr", [
+      "--output", this.config.displayOutput, "--transform", next.displayTransform,
+    ]);
+  }
+  async endPreview() {
+    await this.preview(this.rotation);
+  }
   async apply(value) {
     const next = rotationConfig(
         value,

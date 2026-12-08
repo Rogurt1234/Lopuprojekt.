@@ -101,6 +101,7 @@ model FetchFailure {
 
 model User {
   deviceClaims DeviceClaimAudit[]
+  deviceCommands DeviceAction[]
   questionnaire Questionnaire?
   loan LoanSettings?
   id           String   @id @default(cuid())
@@ -914,6 +915,7 @@ model Device {
   remoteChanges DeviceRemoteChange[]
   remoteShown DeviceRemoteShown[]
   remoteScans DeviceRemoteScanDay[]
+  rotationTrial DeviceRotationTrial?
   plans DevicePlan[]
   actions DeviceAction[]
   events DeviceEngagement[]
@@ -1065,8 +1067,23 @@ model DeviceAction {
   expiresAt DateTime
   status String?
   error String?
+  requestedBy String?
+  requester User? @relation(fields:[requestedBy],references:[id],onDelete:Cascade)
   device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
   @@index([deviceId,generation,expiresAt])
+  @@index([requestedBy])
+}
+
+model DeviceRotationTrial {
+  id String @id @default(cuid())
+  deviceId String @unique
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  orientation String
+  rotationDegrees Int
+  applied Boolean @default(false)
+  expiresAt DateTime
+  @@index([expiresAt])
 }
 
 model DeviceRelease {

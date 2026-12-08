@@ -159,3 +159,93 @@ test('rotating QR has a two-minute overlap and cannot be opened before validity'
   await request(app).get(openPath(old.body.url)).expect(401);
   await request(app).get(openPath(future.body.url)).expect(200);
 });
+
+test('commands require a device-scoped acknowledgement and factory reset is queued only after a second request', async () => {
+  const { display, auth, account } = await seedDisplay('remote-command');
+  const owner = '/api/v1/me/devices/' + display.id;
+  const device = '/api/v1/devices/' + display.id;
+  const command = (kind: string, body: object = {}) =>
+    request(app)
+      .post(owner + '/commands/' + kind)
+      .set('Cookie', account)
+      .set('Origin', config.VITE_ORIGIN)
+      .send(body);
+  const pending = await command('factory-reset').expect(202);
+  expect(pending.body.confirmation.id).toBeTruthy();
+  const out = await request(app)
+    .get(device + '/actions')
+    .set('Authorization', auth)
+    .expect(200);
+  expect(out.body.actions).toEqual([]);
+  await command('factory-reset', { confirmationId: 'stale-challenge' }).expect(404);
+  const queued = await command('factory-reset', {
+    confirmationId: pending.body.confirmation.id,
+  }).expect(202);
+  expect(queued.body.action.status).toBe('queued');
+  await command('factory-reset', { confirmationId: pending.body.confirmation.id }).expect(404);
+  const id = queued.body.action.id;
+  await request(app)
+    .post(device + '/actions/' + id + '/ack')
+    .set('Authorization', auth)
+    .send({ status: 'completed' })
+    .expect(200);
+  const status = await request(app)
+    .get(owner + '/commands/' + id)
+    .set('Cookie', account)
+    .expect(200);
+  expect(status.body.action.status).toBe('completed');
+  const identify = await command('identify').expect(202);
+  await db.deviceAction.update({
+    where: { id: identify.body.action.id },
+    data: { expiresAt: new Date(0) },
+  });
+  const timedOut = await request(app)
+    .get(owner + '/commands/' + identify.body.action.id)
+    .set('Cookie', account)
+    .expect(200);
+  expect(timedOut.body.action).toMatchObject({ status: 'timed_out', message: 'Ekraan ei vasta' });
+});
+
+test('rotation is saved only during the acknowledged 15-second confirmation window', async () => {
+  const { display, auth, account } = await seedDisplay('rotation-trial');
+  const owner = '/api/v1/me/devices/' + display.id;
+  const device = '/api/v1/devices/' + display.id;
+  const mutate = (method: 'post' | 'patch', path: string, body: object) =>
+    request(app)[method](path).set('Cookie', account).set('Origin', config.VITE_ORIGIN).send(body);
+  const begin = () =>
+    mutate('patch', owner, { rotation: { orientation: 'landscape', rotationDegrees: 90 } });
+  const trial = (await begin().expect(200)).body.rotationTrial;
+  expect(trial.applied).toBe(false);
+  const confirm = (id: string) => mutate('post', owner + '/rotation/' + id + '/confirm', {});
+  const ack = (id: string) =>
+    request(app)
+      .post(device + '/rotation/' + id + '/ack')
+      .set('Authorization', auth)
+      .send({ applied: true })
+      .expect(200);
+  await confirm(trial.id).expect(404);
+  await begin().expect(409);
+  expect(
+    (await request(app).get(owner).set('Cookie', account).expect(200)).body.device.displaySettings
+      .rotationDegrees,
+  ).toBe(0);
+  await ack(trial.id);
+  await db.deviceRotationTrial.update({
+    where: { id: trial.id },
+    data: { expiresAt: new Date(0) },
+  });
+  await confirm(trial.id).expect(404);
+  const next = (await begin().expect(200)).body.rotationTrial;
+  const before = Date.now();
+  const acknowledged = await ack(next.id);
+  const expires = Date.parse(acknowledged.body.expiresAt);
+  expect(expires).toBeGreaterThanOrEqual(before + 15000);
+  expect(expires).toBeLessThanOrEqual(Date.now() + 15000);
+  await confirm(next.id).expect(200, { confirmed: true });
+  const result = await request(app).get(owner).set('Cookie', account).expect(200);
+  expect(result.body.rotationTrial).toBeNull();
+  expect(result.body.device.displaySettings).toMatchObject({
+    orientation: 'landscape',
+    rotationDegrees: 90,
+  });
+});

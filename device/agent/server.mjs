@@ -504,6 +504,7 @@ export async function createAgent(
       clearInterval(homeTimer);
       home.stop();
       backend.stop();
+      await controller.endRotationTrial().catch(() => {});
       await provisioning.close();
       await new Promise((resolve) => {
         server.close(resolve);

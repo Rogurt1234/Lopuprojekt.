@@ -20,6 +20,8 @@ const core = [
   'reset-accounts.test.ts',
   'availability-readiness.test.ts',
   'availability-pairing.test.ts',
+  'phone-setup.test.ts',
+  'remote-display.test.ts',
   'calendar-ics.test.ts',
   'calendar-providers.test.ts',
   'household-api.test.ts',

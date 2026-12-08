@@ -8,13 +8,22 @@ process.once('SIGINT', stop);
 process.once('SIGTERM', stop);
 try {
   const args = process.argv.slice(2);
-  const setup = args.length === 1 ? /^--setup-state=([a-z_]+)$/.exec(args[0] ?? '')?.[1] : undefined;
+  const setup =
+    args.length === 1 ? /^--setup-state=([a-z_]+)$/.exec(args[0] ?? '')?.[1] : undefined;
+  const remote =
+    args.length === 1 ? /^--remote-state=([a-z_0-9]+)$/.exec(args[0] ?? '')?.[1] : undefined;
   if (setup) {
     const simulatorFile = new URL('../../device/scripts/simulate-setup.mjs', import.meta.url).href;
     const { simulateSetup } = (await import(simulatorFile)) as {
       simulateSetup: (scenario: string, signal: AbortSignal) => Promise<void>;
     };
     await simulateSetup(setup, controller.signal);
+  } else if (remote) {
+    const remoteFile = new URL('../../device/scripts/simulate-remote.mjs', import.meta.url).href;
+    const { simulateRemote } = (await import(remoteFile)) as {
+      simulateRemote: (scenario: string, signal: AbortSignal) => Promise<void>;
+    };
+    await simulateRemote(remote, controller.signal);
   } else {
     const { config } = await import('../src/config.js');
     const options = simulatorOptions(args, `http://127.0.0.1:${config.PORT}`);

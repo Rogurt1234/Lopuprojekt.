@@ -1,5 +1,22 @@
 # Frontend build plan — API38 finalisation
 
+## Pi and phone handoff
+
+- Read `/local/setup/state` and its authenticated event stream before mounting the wall dashboard. Show `first_boot`, `wifi_setup`, `connecting`, `online_unclaimed` and `claimed`, including the Wi-Fi QR and fallback address when present. Remove the wall's Wi-Fi keyboard and hidden settings entry. The Pi serves the captive portal. Simulate recovery and power cycling with `npm run device:simulate -- --setup-state=wifi_lost`.
+- Show `claimLink` on an online unclaimed display. The phone page at `/seo/:token` opens `/setup/:token`; the manual entry at `/alusta` uses `/setup/by-code`. Use credentialed requests and the signed-in claim endpoint. Handle busy and expired links. Registration drafts and live wall preview are pending Part 5.
+- Render the permanent corner QR with `/devices/:id/remote-qr`. Fetch `?next=1` during the last two minutes and display it at `validFrom`. Open the phone path with `/r/:token`, then use `/remote/:deviceId`, its profile patch and undo. Respect the session's rights and show only accessible fixes. Use the five now-showing links on the phone. Remove per-story QR codes when the new feed fields land.
+- Use `/me/devices/:id` for full display settings, QR access mode, notifications and change history. Support restore and command status polling. Show a second confirmation for factory reset. For rotation, wait for `rotationTrial.applied` and give the user the remaining time from `expiresAt` to confirm.
+- Clock and agenda are pending Parts 2 and 3. Hide the wall clock while the agent reports unsynced time. Render ISO weeks, date and context, calendar privacy, upcoming events and the separate server-side Google Calendar flow.
+- The map stop picker is pending Part 4. Use a viewport query, distinct same-name stops by direction, ordered favourites and consented walking estimates. The device's public remote view needs stop-name results only.
+- Draft registration is pending Part 5. Build the preview before account creation. Send only the draft token to registration and clear it after completion.
+- Feed and size work is pending Parts 6 and 7. Use the returned dwell times, image variants, quality and transition groups at scene boundaries. Read phone links in the remote. Budget compressed responses at 80 KB for `/screen`, 60 KB for feed, 20 KB for agenda and 40 KB for remote.
+
+### Owner needs to do
+
+- Set `PUBLIC_APP_URL` and `VITE_ORIGIN` to the phone-reachable LAN origin in development. Run Vite with `--host 0.0.0.0`.
+- Test a Pi 5 with 2 GB and the slim build on a 1 GB board. Check iPhone and Android captive prompts, Wi-Fi security and bands, Ethernet, router replacement, power cycling, setup expiry, two-phone binding, corner QR readability and rotation. See [the device checklist](device/README.md).
+- For Google Calendar OAuth, create the Google Cloud project, configure the consent screen and redirect origin, publish the privacy policy, verify the domain, add test users and submit the verification request before enabling public access.
+
 Backend contracts, exact real/mock shapes, OpenAPI and the generated client are
 synced. Use the generated manifest for operation names. The ordered finalisation
 handoff below supersedes older guest, language and retired-feature instructions

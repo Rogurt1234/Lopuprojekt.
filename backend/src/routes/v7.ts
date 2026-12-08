@@ -67,7 +67,7 @@ v7Router.post('/devices/register', async (req, res) => {
     const old = await db.device.findUniqueOrThrow({ where: { id: req.device.id } });
     if (old.serialHash !== tokenHash('serial:' + i.hardwareSerial))
       throw new AppError(400, 'SERIAL_MISMATCH', 'Hardware serial does not match.');
-    await unpairDevice(old.id);
+    await unpairDevice(old.id, undefined, req.device!.generation);
     const deviceToken = secretToken();
     await databaseWrite(() =>
       db.device.update({ where: { id: old.id }, data: { tokenHash: tokenHash(deviceToken) } }),
@@ -204,6 +204,12 @@ v7Router.post('/devices/:id/actions/:actionId/ack', requireDevice, async (req, r
         },
       }),
     );
+  if (
+    a.type === 'unpair' &&
+    req.body.status === 'completed' &&
+    (!a.status || a.status === 'completed')
+  )
+    await unpairDevice(d.id, d.ownerId ?? undefined, d.generation);
   res.json({ acknowledged: true });
 });
 v7Router.get('/devices/:id/update', requireDevice, async (req, res) => {

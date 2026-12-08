@@ -705,7 +705,7 @@ export class Backend extends EventEmitter {
         let response;
         try {
           response = await this.fetch(
-            new URL("/api/v1/stream", this.config.backendUrl),
+            new URL(this.state.value.paired ? "/api/v1/stream" : "/api/v1/stream?topics=device", this.config.backendUrl),
             {
               signal: this.streamAbort.signal,
               redirect: "error",
@@ -770,6 +770,7 @@ export class Backend extends EventEmitter {
                 await this.cache.purge();
                 this.frames = [];
                 this.operations.clear();
+                await this.state.update({ paired: false, generation: payload.generation });
                 this.emit("unpaired");
               }
               if (event === "device.paired") {
@@ -786,6 +787,8 @@ export class Backend extends EventEmitter {
               }
               if (event === "device.action")
                 this.emit("action", payload.action);
+              if (event === "device.rotation.trial")
+                this.emit("rotation-trial", payload);
               if (
                 (event === "device.feed.updated" || event === "profile.changed") &&
                 payload.deviceId === this.state.value.deviceId &&

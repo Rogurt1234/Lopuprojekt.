@@ -597,6 +597,10 @@ it('applies strong QR interest once, show-less and quick-swipe negatives while r
   const feed = await deviceFeed(await db.device.findUniqueOrThrow({ where: { id: deviceId } }));
   const scene = feed.scenes.find((s) => s.type === 'news')!;
   const category = await db.article.findUniqueOrThrow({ where: { id: scene.articleIds[0]! } });
+  expect(scene.data).not.toHaveProperty('shortUrl');
+  await db.shortLink.create({ data: {
+    code: randomUUID(), deviceId, generation: feed.generation, articleId: category.id,
+  } });
   const events = ['qr.scanned', 'qr.scanned', 'show-less', 'swipe-away'].map((type) => ({
     id: randomUUID(),
     type,

@@ -390,7 +390,7 @@ export async function deviceFeed(device: Device) {
               settings.scenes.findIndex((s) => s.type === a.type) -
               settings.scenes.findIndex((s) => s.type === b.type),
           );
-        else scenes.sort((a, b) => Number(b.majorUpdate) - Number(a.majorUpdate) || priority(a) - priority(b));
+        else scenes.sort((a, b) => priority(a) - priority(b) || Number(b.majorUpdate) - Number(a.majorUpdate));
         let previousImage: string | null = null;
         for (const scene of scenes) {
           const current = fingerprints.get(scene.id) ?? null;

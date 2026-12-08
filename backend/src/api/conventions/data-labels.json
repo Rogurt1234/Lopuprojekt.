@@ -1,6 +1,11 @@
 {
   "version": 27,
   "operations": {
+    "GET /onboarding/drafts/:id/preview": [
+      { "pointer": "/properties/weather/properties/current", "kind": "weather" },
+      { "pointer": "/properties/weather/properties/hourly/items", "kind": "weather" },
+      { "pointer": "/properties/weather/properties/daily/items", "kind": "weather" }
+    ],
     "GET /admin/feature-flags/catalog": [
       {
         "pointer": "/properties/items/items",

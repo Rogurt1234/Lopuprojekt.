@@ -140,6 +140,70 @@
                       "updatedAt": "2026-12-08T17:00:00.000Z",
                       "claimLink": null
                     }
+                  },
+                  "draft_preview": {
+                    "value": {
+                      "state": "online_unclaimed",
+                      "paired": false,
+                      "network": "wifi",
+                      "hotspot": null,
+                      "error": null,
+                      "updatedAt": "2026-12-08T17:00:00.000Z",
+                      "claimLink": {
+                        "setupUrl": "https://hommik.example/seo/FEU-HuzmiTHI6pqJYoqArw",
+                        "shortCode": "K7Q-4MP",
+                        "expiresAt": "2026-12-08T17:30:00.000Z"
+                      },
+                      "draftPreview": {
+                        "draftId": "5f42df47-0c55-43c6-8a17-6d3d8b210533",
+                        "data": {
+                          "layout": "portrait",
+                          "revision": 1,
+                          "city": {
+                            "id": "tartu",
+                            "name": "Tartu",
+                            "lat": 58.378,
+                            "lon": 26.729
+                          },
+                          "theme": "system",
+                          "weather": {
+                            "current": {
+                              "tempC": -2,
+                              "feelsLikeC": -6,
+                              "windMs": 5,
+                              "windDir": 315,
+                              "precipMm": 0.1,
+                              "code": 71
+                            },
+                            "hourly": [
+                              {
+                                "time": "2026-12-08T17:00:00.000Z",
+                                "tempC": -2,
+                                "precipProb": 38,
+                                "code": 71
+                              }
+                            ],
+                            "daily": [
+                              {
+                                "date": "2026-12-08",
+                                "minC": -5,
+                                "maxC": 0,
+                                "precipMm": 1.4,
+                                "code": 71,
+                                "sunrise": "2026-12-08T06:55:00.000Z",
+                                "sunset": "2026-12-08T13:22:00.000Z"
+                              }
+                            ]
+                          },
+                          "electricity": null,
+                          "departures": null,
+                          "agenda": [],
+                          "news": [],
+                          "updatedAt": "2026-12-08T17:00:00.000Z",
+                          "stale": true
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -423,6 +487,24 @@
                 "type": "null"
               }
             ]
+          },
+          "draftPreview": {
+            "description": "Ephemeral preview of the paired phone draft. Present only while this display has a live result.",
+            "type": "object",
+            "properties": {
+              "draftId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "data": {
+                "$ref": "../backend/openapi.json#/paths/~1api~1v1~1onboarding~1drafts~1{id}~1preview/get/responses/200/content/application~1json/schema"
+              }
+            },
+            "required": [
+              "draftId",
+              "data"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

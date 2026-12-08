@@ -3,6 +3,7 @@ import table from './development-policies.json' with { type: 'json' };
 import { compileEndpointMatcher } from './endpoint-matcher.js';
 import { retiredOperation } from './retired-operations.js';
 import { clockPolicies, managedCalendarPolicies, phoneSetupPolicies, remoteDisplayPolicies, stopPickerPolicies } from './phone-setup-policies.js';
+import { registrationDraftEndpoints } from './registration-drafts.js';
 import {
   developmentPolicySchema,
   developmentScenarioSchema,
@@ -14,7 +15,14 @@ const document = z
     scenarios: z.array(developmentScenarioSchema),
     operations: z.array(developmentPolicySchema),
   })
-  .parse({ ...table, operations: [...table.operations, ...phoneSetupPolicies, ...remoteDisplayPolicies, ...clockPolicies, ...managedCalendarPolicies, ...stopPickerPolicies] });
+  .parse({ ...table, operations: [...table.operations, ...phoneSetupPolicies, ...remoteDisplayPolicies, ...clockPolicies, ...managedCalendarPolicies, ...stopPickerPolicies,
+    ...registrationDraftEndpoints.map(({ method, path }) => ({
+      operation: method.toUpperCase() + ' /api/v1' + path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}'),
+      scenarios: path.endsWith('/preview') ? ['slow', 'empty'] : method === 'get' ? ['slow'] : [],
+      emptyFields: path.endsWith('/preview') ? ['agenda', 'news'] : [],
+      unchangedReason: method === 'get' ? null : 'Draft changes depend on stored credentials and setup state.',
+    })),
+  ] });
 const policies = new Map(document.operations.map((row) => [row.operation, row]));
 const match = compileEndpointMatcher(
   document.operations

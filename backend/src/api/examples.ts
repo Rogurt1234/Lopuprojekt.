@@ -18,6 +18,7 @@ import commandFixture from '../mocks/data/v41-display-commands.json' with { type
 import clockFixture from '../mocks/data/v42-clock.json' with { type: 'json' };
 import calendarFixture from '../mocks/data/v43-calendars.json' with { type: 'json' };
 import stopFixture from '../mocks/data/v44-stop-picker.json' with { type: 'json' };
+import draftsFixture from '../mocks/data/v45-registration-drafts.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -29,6 +30,20 @@ export const apiExamples: {
   ...fixture,
   responses: {
     ...fixture.responses,
+    'POST /onboarding/drafts': draftsFixture.created,
+    'POST /setup/draft': draftsFixture.created,
+    'PUT /onboarding/drafts/:id/steps/:step': draftsFixture.status,
+    'GET /onboarding/drafts/:id/preview': draftsFixture.preview,
+    'GET /onboarding/drafts/:id/geo/search': {
+      addresses: [stopFixture.address], places: [], stops: [stopFixture.stop], addressAvailable: true,
+      attribution: stopFixture.geoAttribution, updatedAt: stopFixture.time, stale: false,
+    },
+    'GET /onboarding/drafts/:id/geo/reverse': { address: stopFixture.address, available: true, attribution: stopFixture.geoAttribution, updatedAt: stopFixture.time, stale: false },
+    'GET /onboarding/drafts/:id/transport/favourites': stopFixture.favourites,
+    'PUT /onboarding/drafts/:id/transport/favourites': stopFixture.favourites,
+    'POST /onboarding/drafts/:id/calendars/test': { items: [calendarFixture.event], available: true, updatedAt: stopFixture.time, stale: false },
+    'GET /me/setup/next': draftsFixture.next,
+    'GET /admin/onboarding/funnel': draftsFixture.funnel,
     'GET /map/estonia': stopFixture.archive,
     'GET /geo/search': {
       addresses: [stopFixture.address], places: [], stops: [stopFixture.stop], addressAvailable: true,
@@ -111,6 +126,15 @@ export const apiExamples: {
   },
   requests: {
     ...fixture.requests,
+    'POST /onboarding/drafts': { body: {} },
+    'POST /setup/draft': { body: {} },
+    'PUT /onboarding/drafts/:id/steps/:step': { params: { id: draftsFixture.created.draftId, step: 'location' }, body: draftsFixture.step },
+    'GET /onboarding/drafts/:id/preview': { params: { id: draftsFixture.created.draftId }, query: { layout: 'portrait' } },
+    'GET /onboarding/drafts/:id/geo/search': { params: { id: draftsFixture.created.draftId }, query: { q: 'Viru väljak' } },
+    'GET /onboarding/drafts/:id/geo/reverse': { params: { id: draftsFixture.created.draftId }, query: { lat: '59.436198', lon: '24.755250' } },
+    'GET /onboarding/drafts/:id/transport/favourites': { params: { id: draftsFixture.created.draftId } },
+    'PUT /onboarding/drafts/:id/transport/favourites': { params: { id: draftsFixture.created.draftId }, body: stopFixture.favourites },
+    'POST /onboarding/drafts/:id/calendars/test': { params: { id: draftsFixture.created.draftId }, body: draftsFixture.calendar },
     'GET /map/estonia.pmtiles': { query: {} },
     'GET /geo/search': { query: { q: 'Viru väljak' } },
     'GET /geo/reverse': { query: { lat: '59.436198', lon: '24.755250' } },

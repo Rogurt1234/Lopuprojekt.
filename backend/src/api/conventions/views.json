@@ -633,6 +633,10 @@
     }
   },
   "excluded": {
+    "GET /onboarding/drafts/:id/preview": { "fields": ["agenda", "news"], "reason": "A preview contains five entries per scene." },
+    "GET /onboarding/drafts/:id/geo/search": { "fields": ["addresses", "places", "stops"], "reason": "Each lookup group is limited to ten matches." },
+    "GET /onboarding/drafts/:id/transport/favourites": { "fields": ["favourites"], "reason": "The ordered list contains at most 25 favourites." },
+    "GET /admin/onboarding/funnel": { "fields": ["steps"], "reason": "Each registration step has one aggregate row." },
     "GET /map/estonia": { "fields": ["bounds"], "reason": "The fixed four-number bounding box is part of the archive metadata." },
     "GET /geo/search": { "fields": ["addresses", "places", "stops"], "reason": "Each group is limited to ten matches." },
     "GET /remote/:deviceId/geo/search": { "fields": ["addresses", "places", "stops"], "reason": "Each group is limited to ten matches." },

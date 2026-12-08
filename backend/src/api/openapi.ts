@@ -146,6 +146,14 @@ export function createOpenApiDocument(
       responses: Record<string, unknown>;
     };
     if (endpoint.admin) operation.description = 'Requires an administrator session.';
+    if (endpoint.path.startsWith('/onboarding/drafts/:id/')) {
+      const livePreview = endpoint.path.endsWith('/preview');
+      parameters.push({
+        name: 'X-Hommik-Draft-Token', in: 'header', required: !livePreview,
+        schema: { type: 'string', pattern: '^[a-f0-9]{64}$' },
+        description: livePreview ? 'Draft secret or a bearer credential for the linked display.' : 'Draft secret returned when creating the draft.',
+      });
+    }
     if (['/screen', '/devices/:id/feed', '/devices/:id/heartbeat'].includes(endpoint.path)) {
       operation.responses['200'] = {
         ...(operation.responses['200'] as object),

@@ -1,5 +1,31 @@
 # Hommik API contract v38
 
+## Interactive registration and linked wall previews (v45)
+
+Drafts use a UUID `id` and random 64-hex `X-Hommik-Draft-Token`. Send the credential in the header. Draft endpoints return `Cache-Control: no-store`; an expired, consumed, mismatched or unknown draft returns `404 DRAFT_NOT_FOUND`. Drafts expire 24 hours after creation and only authorize preview operations.
+
+| Request | Input | Success |
+| --- | --- | --- |
+| POST `/onboarding/drafts` | `{}` | 201 `{ draftId, draftToken }` |
+| POST `/setup/draft` | `{}` and existing setup-phone cookie | 201 `{ draftId, draftToken }` linked to the active display |
+| PUT `/onboarding/drafts/:id/steps/:step` | `DraftStepChange` | `{ step, status, revision, updatedAt }` |
+| GET `/onboarding/drafts/:id/preview?layout=portrait\|landscape` | Draft token or bearer credential for the draft's linked, unpaired device | `{ layout, revision, city: City, theme, weather: WeatherData|null, electricity: FinalSlot|null, departures: TransportDepartures|null, agenda: AgendaEvent[], news: Article[], updatedAt, stale }` |
+| GET `/onboarding/drafts/:id/geo/search?q=` | Draft token and the v44 query | v44 grouped geocoding response |
+| GET `/onboarding/drafts/:id/geo/reverse?lat=&lon=` | Draft token and the v44 query | v44 reverse geocoding response |
+| GET `/onboarding/drafts/:id/transport/favourites` | Draft token | v44 ordered `favourites` response |
+| PUT `/onboarding/drafts/:id/transport/favourites` | Draft token and the v44 `favourites` body | v44 ordered `favourites` response |
+| POST `/onboarding/drafts/:id/calendars/test` | Draft token, `{ url, name, wallPrivacy? }`, HTTPS or webcal ICS link | `{ items: AgendaEvent[], available, updatedAt, stale }` with at most five upcoming events |
+| GET `/me/setup/next` | Account cookie | `{ action: "verify_email" \| "connect_display" \| "complete", path: string|null }` |
+| GET `/admin/onboarding/funnel` | Administrator | `{ steps: { step, started, completed, skipped, totalDurationMs }[] }` |
+| POST `/auth/register` | Existing body plus optional `draftToken` | Existing 201 receipt. A consumed draft completes onboarding and redirects to `/`. |
+| POST `/auth/login` | Existing body plus optional `draftToken` | Existing 200 receipt. A valid linked draft pairs the display to the authenticated account. |
+
+`DraftStepChange` is `{ action: "started" | "skipped" }` or `{ action: "completed", data }`. The `step` path determines the exact `data` fields. `location` uses `{ cityId, homeAddress?, addressStorageConsent? }`, `news` uses `{ sources, categories, regionBalance? }`, `energy` uses the full v5 `EnergySettings` with optional `paysForElectricity`, `transport` uses the v44 ordered favourites object, and `display` uses `{ theme, language, panels? }`. `calendar` uses `{}` after successfully testing an ICS link. A skipped step clears its answers. Explicit address consent is required to store a home address.
+
+`setup.progress` carries the existing `deviceId`, `generation`, `updatedAt` and `step`. Its two new step values are `draft_created` and `draft_updated`, with `draftId` required for those values. The phone polls the preview for its own draft and the wall refreshes when its targeted event arrives. The wall is limited to one preview request per second and sees only calendar fields allowed by `wallPrivacy`. The phone preview may show the full tested calendar. Display pairing after registration waits for email verification. Linked drafts bind to the current setup phone and boot, and a pending claim cannot replace a display already claimed by somebody else.
+
+Preview sections use real source data with explicit null or empty states on unavailability. Published final prices reflect the selected network tariff. Registration persists completed answers, favourite filters and tested calendar credentials with the account in one transaction. The funnel records aggregate started, completed, skipped and elapsed time by step. Optional sign-in through OpenID Connect is deferred. [Request and response fixtures](backend/src/mocks/data/v45-registration-drafts.json)
+
 ## Estonia stop picker (v44)
 
 | Method and path | Request | Success |

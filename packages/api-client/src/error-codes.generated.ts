@@ -6,6 +6,11 @@ export type ServerErrorInfo = {
   readonly [Key in keyof Info]: Info[Key] extends (infer Item)[] ? readonly Item[] : Info[Key];
 };
 export const httpErrors = {
+  DRAFT_NOT_FOUND: {
+    httpStatuses: [404],
+    meaning: 'The registration draft is unavailable or the credential does not match.',
+    recovery: 'refresh',
+  },
   ACCOUNT_DISABLED: {
     httpStatuses: [403],
     meaning: 'The account is disabled.',

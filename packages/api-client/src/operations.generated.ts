@@ -2284,6 +2284,57 @@ export function getApiV1AdminJobsV2(
 }
 export type GetApiV1AdminJobsV2Response = Awaited<ReturnType<typeof getApiV1AdminJobsV2>>;
 
+export type GetApiV1AdminOnboardingFunnelRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1AdminOnboardingFunnel']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1AdminOnboardingFunnel(
+  client: HommikClient,
+  options: GetApiV1AdminOnboardingFunnelRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/admin/onboarding/funnel', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminOnboardingFunnel', method: 'get', path: '/api/v1/admin/onboarding/funnel' },
+    options.signal,
+  );
+}
+export type GetApiV1AdminOnboardingFunnelResponse = Awaited<
+  ReturnType<typeof getApiV1AdminOnboardingFunnel>
+>;
+
+export type GetApiV1AdminOnboardingFunnelV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1AdminOnboardingFunnel']>>,
+  'parseAs'
+>;
+export function getApiV1AdminOnboardingFunnelV2(
+  client: HommikClient,
+  options: GetApiV1AdminOnboardingFunnelV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/onboarding/funnel', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminOnboardingFunnelV2',
+      method: 'get',
+      path: '/api/v1/admin/onboarding/funnel',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminOnboardingFunnelV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminOnboardingFunnelV2>
+>;
+
 export type GetApiV1AdminStatsDevicesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminStatsDevices']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -8777,6 +8828,48 @@ export function getApiV1MeSavedV2(client: HommikClient, options: GetApiV1MeSaved
 }
 export type GetApiV1MeSavedV2Response = Awaited<ReturnType<typeof getApiV1MeSavedV2>>;
 
+export type GetApiV1MeSetupNextRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1MeSetupNext']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1MeSetupNext(
+  client: HommikClient,
+  options: GetApiV1MeSetupNextRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/setup/next', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeSetupNext', method: 'get', path: '/api/v1/me/setup/next' },
+    options.signal,
+  );
+}
+export type GetApiV1MeSetupNextResponse = Awaited<ReturnType<typeof getApiV1MeSetupNext>>;
+
+export type GetApiV1MeSetupNextV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeSetupNext']>>,
+  'parseAs'
+>;
+export function getApiV1MeSetupNextV2(
+  client: HommikClient,
+  options: GetApiV1MeSetupNextV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/setup/next', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeSetupNextV2', method: 'get', path: '/api/v1/me/setup/next', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1MeSetupNextV2Response = Awaited<ReturnType<typeof getApiV1MeSetupNextV2>>;
+
 export type GetApiV1MeStopsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeStops']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -9284,6 +9377,232 @@ export function getApiV1OnboardingV2(
   );
 }
 export type GetApiV1OnboardingV2Response = Awaited<ReturnType<typeof getApiV1OnboardingV2>>;
+
+export type GetApiV1OnboardingDraftsByIdGeoReverseRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdGeoReverse']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function getApiV1OnboardingDraftsByIdGeoReverse(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdGeoReverseRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/onboarding/drafts/{id}/geo/reverse', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdGeoReverse',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/geo/reverse',
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdGeoReverseResponse = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdGeoReverse>
+>;
+
+export type GetApiV1OnboardingDraftsByIdGeoReverseV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdGeoReverse']>>,
+  'parseAs'
+>;
+export function getApiV1OnboardingDraftsByIdGeoReverseV2(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdGeoReverseV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/onboarding/drafts/{id}/geo/reverse', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdGeoReverseV2',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/geo/reverse',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdGeoReverseV2Response = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdGeoReverseV2>
+>;
+
+export type GetApiV1OnboardingDraftsByIdGeoSearchRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdGeoSearch']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1OnboardingDraftsByIdGeoSearch(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdGeoSearchRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/onboarding/drafts/{id}/geo/search', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdGeoSearch',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/geo/search',
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdGeoSearchResponse = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdGeoSearch>
+>;
+
+export type GetApiV1OnboardingDraftsByIdGeoSearchV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdGeoSearch']>>,
+  'parseAs'
+>;
+export function getApiV1OnboardingDraftsByIdGeoSearchV2(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdGeoSearchV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/onboarding/drafts/{id}/geo/search', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdGeoSearchV2',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/geo/search',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdGeoSearchV2Response = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdGeoSearchV2>
+>;
+
+export type GetApiV1OnboardingDraftsByIdPreviewRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdPreview']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1OnboardingDraftsByIdPreview(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdPreviewRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/onboarding/drafts/{id}/preview', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdPreview',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/preview',
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdPreviewResponse = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdPreview>
+>;
+
+export type GetApiV1OnboardingDraftsByIdPreviewV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdPreview']>>,
+  'parseAs'
+>;
+export function getApiV1OnboardingDraftsByIdPreviewV2(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdPreviewV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/onboarding/drafts/{id}/preview', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdPreviewV2',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/preview',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdPreviewV2Response = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdPreviewV2>
+>;
+
+export type GetApiV1OnboardingDraftsByIdTransportFavouritesRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdTransportFavourites']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function getApiV1OnboardingDraftsByIdTransportFavourites(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdTransportFavouritesRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/onboarding/drafts/{id}/transport/favourites', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdTransportFavourites',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/transport/favourites',
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdTransportFavouritesResponse = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdTransportFavourites>
+>;
+
+export type GetApiV1OnboardingDraftsByIdTransportFavouritesV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1OnboardingDraftsByIdTransportFavourites']>>,
+  'parseAs'
+>;
+export function getApiV1OnboardingDraftsByIdTransportFavouritesV2(
+  client: HommikClient,
+  options: GetApiV1OnboardingDraftsByIdTransportFavouritesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/onboarding/drafts/{id}/transport/favourites', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1OnboardingDraftsByIdTransportFavouritesV2',
+      method: 'get',
+      path: '/api/v1/onboarding/drafts/{id}/transport/favourites',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1OnboardingDraftsByIdTransportFavouritesV2Response = Awaited<
+  ReturnType<typeof getApiV1OnboardingDraftsByIdTransportFavouritesV2>
+>;
 
 export type GetApiV1OnboardingQuestionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1OnboardingQuestions']>>, 'parseAs'>,
@@ -16551,6 +16870,115 @@ export type PostApiV1OnboardingCompleteV2Response = Awaited<
   ReturnType<typeof postApiV1OnboardingCompleteV2>
 >;
 
+export type PostApiV1OnboardingDraftsRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1OnboardingDrafts']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1OnboardingDrafts(
+  client: HommikClient,
+  options: PostApiV1OnboardingDraftsRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/onboarding/drafts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1OnboardingDrafts', method: 'post', path: '/api/v1/onboarding/drafts' },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingDraftsResponse = Awaited<
+  ReturnType<typeof postApiV1OnboardingDrafts>
+>;
+
+export type PostApiV1OnboardingDraftsV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1OnboardingDrafts']>>,
+  'parseAs'
+>;
+export function postApiV1OnboardingDraftsV2(
+  client: HommikClient,
+  options: PostApiV1OnboardingDraftsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/onboarding/drafts', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingDraftsV2',
+      method: 'post',
+      path: '/api/v1/onboarding/drafts',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingDraftsV2Response = Awaited<
+  ReturnType<typeof postApiV1OnboardingDraftsV2>
+>;
+
+export type PostApiV1OnboardingDraftsByIdCalendarsTestRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['postApiV1OnboardingDraftsByIdCalendarsTest']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function postApiV1OnboardingDraftsByIdCalendarsTest(
+  client: HommikClient,
+  options: PostApiV1OnboardingDraftsByIdCalendarsTestRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/onboarding/drafts/{id}/calendars/test', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingDraftsByIdCalendarsTest',
+      method: 'post',
+      path: '/api/v1/onboarding/drafts/{id}/calendars/test',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingDraftsByIdCalendarsTestResponse = Awaited<
+  ReturnType<typeof postApiV1OnboardingDraftsByIdCalendarsTest>
+>;
+
+export type PostApiV1OnboardingDraftsByIdCalendarsTestV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1OnboardingDraftsByIdCalendarsTest']>>,
+  'parseAs'
+>;
+export function postApiV1OnboardingDraftsByIdCalendarsTestV2(
+  client: HommikClient,
+  options: PostApiV1OnboardingDraftsByIdCalendarsTestV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/onboarding/drafts/{id}/calendars/test', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1OnboardingDraftsByIdCalendarsTestV2',
+      method: 'post',
+      path: '/api/v1/onboarding/drafts/{id}/calendars/test',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1OnboardingDraftsByIdCalendarsTestV2Response = Awaited<
+  ReturnType<typeof postApiV1OnboardingDraftsByIdCalendarsTestV2>
+>;
+
 export type PostApiV1OnboardingPreviewRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1OnboardingPreview']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -16811,6 +17239,42 @@ export function postApiV1SetupClaimV2(client: HommikClient, options: PostApiV1Se
   );
 }
 export type PostApiV1SetupClaimV2Response = Awaited<ReturnType<typeof postApiV1SetupClaimV2>>;
+
+export type PostApiV1SetupDraftRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1SetupDraft']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1SetupDraft(client: HommikClient, options: PostApiV1SetupDraftRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/setup/draft', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1SetupDraft', method: 'post', path: '/api/v1/setup/draft' },
+    options.signal,
+  );
+}
+export type PostApiV1SetupDraftResponse = Awaited<ReturnType<typeof postApiV1SetupDraft>>;
+
+export type PostApiV1SetupDraftV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1SetupDraft']>>,
+  'parseAs'
+>;
+export function postApiV1SetupDraftV2(client: HommikClient, options: PostApiV1SetupDraftV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/setup/draft', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1SetupDraftV2', method: 'post', path: '/api/v1/setup/draft', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1SetupDraftV2Response = Awaited<ReturnType<typeof postApiV1SetupDraftV2>>;
 
 export type PutApiV1AdminCuratedStoriesByStoryIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['putApiV1AdminCuratedStoriesByStoryId']>>, 'parseAs'>,
@@ -17972,6 +18436,122 @@ export function putApiV1OnboardingAnswersByQuestionIdV2(
 }
 export type PutApiV1OnboardingAnswersByQuestionIdV2Response = Awaited<
   ReturnType<typeof putApiV1OnboardingAnswersByQuestionIdV2>
+>;
+
+export type PutApiV1OnboardingDraftsByIdStepsByStepRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['putApiV1OnboardingDraftsByIdStepsByStep']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function putApiV1OnboardingDraftsByIdStepsByStep(
+  client: HommikClient,
+  options: PutApiV1OnboardingDraftsByIdStepsByStepRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.PUT('/api/v1/onboarding/drafts/{id}/steps/{step}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1OnboardingDraftsByIdStepsByStep',
+      method: 'put',
+      path: '/api/v1/onboarding/drafts/{id}/steps/{step}',
+    },
+    options.signal,
+  );
+}
+export type PutApiV1OnboardingDraftsByIdStepsByStepResponse = Awaited<
+  ReturnType<typeof putApiV1OnboardingDraftsByIdStepsByStep>
+>;
+
+export type PutApiV1OnboardingDraftsByIdStepsByStepV2Request = Omit<
+  FetchOptions<WireOperation<operations['putApiV1OnboardingDraftsByIdStepsByStep']>>,
+  'parseAs'
+>;
+export function putApiV1OnboardingDraftsByIdStepsByStepV2(
+  client: HommikClient,
+  options: PutApiV1OnboardingDraftsByIdStepsByStepV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/onboarding/drafts/{id}/steps/{step}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1OnboardingDraftsByIdStepsByStepV2',
+      method: 'put',
+      path: '/api/v1/onboarding/drafts/{id}/steps/{step}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1OnboardingDraftsByIdStepsByStepV2Response = Awaited<
+  ReturnType<typeof putApiV1OnboardingDraftsByIdStepsByStepV2>
+>;
+
+export type PutApiV1OnboardingDraftsByIdTransportFavouritesRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['putApiV1OnboardingDraftsByIdTransportFavourites']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function putApiV1OnboardingDraftsByIdTransportFavourites(
+  client: HommikClient,
+  options: PutApiV1OnboardingDraftsByIdTransportFavouritesRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.PUT('/api/v1/onboarding/drafts/{id}/transport/favourites', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1OnboardingDraftsByIdTransportFavourites',
+      method: 'put',
+      path: '/api/v1/onboarding/drafts/{id}/transport/favourites',
+    },
+    options.signal,
+  );
+}
+export type PutApiV1OnboardingDraftsByIdTransportFavouritesResponse = Awaited<
+  ReturnType<typeof putApiV1OnboardingDraftsByIdTransportFavourites>
+>;
+
+export type PutApiV1OnboardingDraftsByIdTransportFavouritesV2Request = Omit<
+  FetchOptions<WireOperation<operations['putApiV1OnboardingDraftsByIdTransportFavourites']>>,
+  'parseAs'
+>;
+export function putApiV1OnboardingDraftsByIdTransportFavouritesV2(
+  client: HommikClient,
+  options: PutApiV1OnboardingDraftsByIdTransportFavouritesV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PUT('/api/v1/onboarding/drafts/{id}/transport/favourites', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'putApiV1OnboardingDraftsByIdTransportFavouritesV2',
+      method: 'put',
+      path: '/api/v1/onboarding/drafts/{id}/transport/favourites',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PutApiV1OnboardingDraftsByIdTransportFavouritesV2Response = Awaited<
+  ReturnType<typeof putApiV1OnboardingDraftsByIdTransportFavouritesV2>
 >;
 
 export type PutApiV1OnboardingStepsByStepIdRequest = LegacyRequest<

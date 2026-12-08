@@ -2852,6 +2852,78 @@ export function useGetApiV1AdminJobsV2<Selected = api.GetApiV1AdminJobsV2Respons
   });
 }
 
+export function useGetApiV1AdminOnboardingFunnel<
+  Selected = api.GetApiV1AdminOnboardingFunnelResponse,
+>(
+  request: api.GetApiV1AdminOnboardingFunnelRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminOnboardingFunnelResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/onboarding/funnel'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminOnboardingFunnel',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminOnboardingFunnel(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/onboarding/funnel',
+      operationId: 'getApiV1AdminOnboardingFunnel',
+    },
+  });
+}
+
+export function useGetApiV1AdminOnboardingFunnelV2<
+  Selected = api.GetApiV1AdminOnboardingFunnelV2Response,
+>(
+  request: api.GetApiV1AdminOnboardingFunnelV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminOnboardingFunnelV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/onboarding/funnel'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminOnboardingFunnelV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminOnboardingFunnelV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/onboarding/funnel',
+      operationId: 'getApiV1AdminOnboardingFunnelV2',
+    },
+  });
+}
+
 export function useGetApiV1AdminStatsDevices<Selected = api.GetApiV1AdminStatsDevicesResponse>(
   request: api.GetApiV1AdminStatsDevicesRequest | typeof skipToken = {},
   options?: Omit<
@@ -11724,6 +11796,63 @@ export function useGetApiV1MeSavedV2<Selected = api.GetApiV1MeSavedV2Response>(
   });
 }
 
+export function useGetApiV1MeSetupNext<Selected = api.GetApiV1MeSetupNextResponse>(
+  request: api.GetApiV1MeSetupNextRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeSetupNextResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/setup/next'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeSetupNext', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeSetupNext(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/setup/next', operationId: 'getApiV1MeSetupNext' },
+  });
+}
+
+export function useGetApiV1MeSetupNextV2<Selected = api.GetApiV1MeSetupNextV2Response>(
+  request: api.GetApiV1MeSetupNextV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeSetupNextV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/setup/next'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeSetupNextV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeSetupNextV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/setup/next', operationId: 'getApiV1MeSetupNextV2' },
+  });
+}
+
 export function useGetApiV1MeStops<Selected = api.GetApiV1MeStopsResponse>(
   request: api.GetApiV1MeStopsRequest | typeof skipToken = {},
   options?: Omit<
@@ -12425,6 +12554,302 @@ export function useGetApiV1OnboardingV2<Selected = api.GetApiV1OnboardingV2Respo
               signal: requestSignal(signal, request.signal),
             }),
     meta: { hommik: true, path: '/api/v1/onboarding', operationId: 'getApiV1OnboardingV2' },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdGeoReverse<
+  Selected = api.GetApiV1OnboardingDraftsByIdGeoReverseResponse,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdGeoReverseRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingDraftsByIdGeoReverseResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/geo/reverse'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdGeoReverse',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdGeoReverse(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/geo/reverse',
+      operationId: 'getApiV1OnboardingDraftsByIdGeoReverse',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdGeoReverseV2<
+  Selected = api.GetApiV1OnboardingDraftsByIdGeoReverseV2Response,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdGeoReverseV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingDraftsByIdGeoReverseV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/geo/reverse'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdGeoReverseV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdGeoReverseV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/geo/reverse',
+      operationId: 'getApiV1OnboardingDraftsByIdGeoReverseV2',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdGeoSearch<
+  Selected = api.GetApiV1OnboardingDraftsByIdGeoSearchResponse,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdGeoSearchRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingDraftsByIdGeoSearchResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/geo/search'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdGeoSearch',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdGeoSearch(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/geo/search',
+      operationId: 'getApiV1OnboardingDraftsByIdGeoSearch',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdGeoSearchV2<
+  Selected = api.GetApiV1OnboardingDraftsByIdGeoSearchV2Response,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdGeoSearchV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingDraftsByIdGeoSearchV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/geo/search'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdGeoSearchV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdGeoSearchV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/geo/search',
+      operationId: 'getApiV1OnboardingDraftsByIdGeoSearchV2',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdPreview<
+  Selected = api.GetApiV1OnboardingDraftsByIdPreviewResponse,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdPreviewRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingDraftsByIdPreviewResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/preview'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdPreview',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdPreview(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/preview',
+      operationId: 'getApiV1OnboardingDraftsByIdPreview',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdPreviewV2<
+  Selected = api.GetApiV1OnboardingDraftsByIdPreviewV2Response,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdPreviewV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1OnboardingDraftsByIdPreviewV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/preview'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdPreviewV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdPreviewV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/preview',
+      operationId: 'getApiV1OnboardingDraftsByIdPreviewV2',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdTransportFavourites<
+  Selected = api.GetApiV1OnboardingDraftsByIdTransportFavouritesResponse,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdTransportFavouritesRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<
+      api.GetApiV1OnboardingDraftsByIdTransportFavouritesResponse,
+      HommikApiError,
+      Selected
+    >,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/transport/favourites'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdTransportFavourites',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdTransportFavourites(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/transport/favourites',
+      operationId: 'getApiV1OnboardingDraftsByIdTransportFavourites',
+    },
+  });
+}
+
+export function useGetApiV1OnboardingDraftsByIdTransportFavouritesV2<
+  Selected = api.GetApiV1OnboardingDraftsByIdTransportFavouritesV2Response,
+>(
+  request: api.GetApiV1OnboardingDraftsByIdTransportFavouritesV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<
+      api.GetApiV1OnboardingDraftsByIdTransportFavouritesV2Response,
+      HommikApiError,
+      Selected
+    >,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/onboarding/drafts/{id}/transport/favourites'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1OnboardingDraftsByIdTransportFavouritesV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1OnboardingDraftsByIdTransportFavouritesV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/onboarding/drafts/{id}/transport/favourites',
+      operationId: 'getApiV1OnboardingDraftsByIdTransportFavouritesV2',
+    },
   });
 }
 
@@ -20267,6 +20692,106 @@ export function usePostApiV1OnboardingCompleteV2(
   });
 }
 
+export function usePostApiV1OnboardingDrafts(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1OnboardingDraftsResponse,
+      HommikApiError,
+      api.PostApiV1OnboardingDraftsRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingDrafts'],
+    mutationFn: (request) => api.postApiV1OnboardingDrafts(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1OnboardingDraftsV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1OnboardingDraftsV2Response,
+      HommikApiError,
+      api.PostApiV1OnboardingDraftsV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingDraftsV2'],
+    mutationFn: (request) => api.postApiV1OnboardingDraftsV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1OnboardingDraftsByIdCalendarsTest(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1OnboardingDraftsByIdCalendarsTestResponse,
+      HommikApiError,
+      api.PostApiV1OnboardingDraftsByIdCalendarsTestRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingDraftsByIdCalendarsTest'],
+    mutationFn: (request) => api.postApiV1OnboardingDraftsByIdCalendarsTest(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1OnboardingDraftsByIdCalendarsTestV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1OnboardingDraftsByIdCalendarsTestV2Response,
+      HommikApiError,
+      api.PostApiV1OnboardingDraftsByIdCalendarsTestV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingDraftsByIdCalendarsTestV2'],
+    mutationFn: (request) => api.postApiV1OnboardingDraftsByIdCalendarsTestV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1OnboardingPreview(
   options?: Omit<
     UseMutationOptions<
@@ -20535,6 +21060,56 @@ export function usePostApiV1SetupClaimV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1SetupClaimV2'],
     mutationFn: (request) => api.postApiV1SetupClaimV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1SetupDraft(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1SetupDraftResponse,
+      HommikApiError,
+      api.PostApiV1SetupDraftRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1SetupDraft'],
+    mutationFn: (request) => api.postApiV1SetupDraft(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1SetupDraftV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1SetupDraftV2Response,
+      HommikApiError,
+      api.PostApiV1SetupDraftV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1SetupDraftV2'],
+    mutationFn: (request) => api.postApiV1SetupDraftV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);
@@ -21677,6 +22252,114 @@ export function usePutApiV1OnboardingAnswersByQuestionIdV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'putApiV1OnboardingAnswersByQuestionIdV2'],
     mutationFn: (request) => api.putApiV1OnboardingAnswersByQuestionIdV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1OnboardingDraftsByIdStepsByStep(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1OnboardingDraftsByIdStepsByStepResponse,
+      HommikApiError,
+      api.PutApiV1OnboardingDraftsByIdStepsByStepRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1OnboardingDraftsByIdStepsByStep'],
+    mutationFn: (request) => api.putApiV1OnboardingDraftsByIdStepsByStep(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1OnboardingDraftsByIdStepsByStepV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1OnboardingDraftsByIdStepsByStepV2Response,
+      HommikApiError,
+      api.PutApiV1OnboardingDraftsByIdStepsByStepV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'putApiV1OnboardingDraftsByIdStepsByStepV2'],
+    mutationFn: (request) => api.putApiV1OnboardingDraftsByIdStepsByStepV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1OnboardingDraftsByIdTransportFavourites(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1OnboardingDraftsByIdTransportFavouritesResponse,
+      HommikApiError,
+      api.PutApiV1OnboardingDraftsByIdTransportFavouritesRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [
+      client.id,
+      client.getSnapshot(),
+      'putApiV1OnboardingDraftsByIdTransportFavourites',
+    ],
+    mutationFn: (request) => api.putApiV1OnboardingDraftsByIdTransportFavourites(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePutApiV1OnboardingDraftsByIdTransportFavouritesV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PutApiV1OnboardingDraftsByIdTransportFavouritesV2Response,
+      HommikApiError,
+      api.PutApiV1OnboardingDraftsByIdTransportFavouritesV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [
+      client.id,
+      client.getSnapshot(),
+      'putApiV1OnboardingDraftsByIdTransportFavouritesV2',
+    ],
+    mutationFn: (request) => api.putApiV1OnboardingDraftsByIdTransportFavouritesV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

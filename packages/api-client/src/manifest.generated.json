@@ -1,6 +1,6 @@
 {
   "version": "44.0.0",
-  "schemaSha256": "af291fc841f1f22d76223941d60888f09e797671c1cded5773f77b065542541e",
+  "schemaSha256": "0fc19c43cb87d5cd525f9cd93debeb0ba96a5f384277d3754143a6a374939952",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -527,6 +527,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1AdminJobs",
       "canonicalHook": "useGetApiV1AdminJobsV2"
+    },
+    {
+      "id": "getApiV1AdminOnboardingFunnel",
+      "method": "get",
+      "path": "/api/v1/admin/onboarding/funnel",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminOnboardingFunnel",
+      "canonicalHook": "useGetApiV1AdminOnboardingFunnelV2"
     },
     {
       "id": "getApiV1AdminStatsDevices",
@@ -1799,6 +1808,15 @@
       "canonicalHook": "useGetApiV1MeSavedV2"
     },
     {
+      "id": "getApiV1MeSetupNext",
+      "method": "get",
+      "path": "/api/v1/me/setup/next",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeSetupNext",
+      "canonicalHook": "useGetApiV1MeSetupNextV2"
+    },
+    {
       "id": "getApiV1MeStops",
       "method": "get",
       "path": "/api/v1/me/stops",
@@ -1904,6 +1922,42 @@
       "representation": "application/json",
       "hook": "useGetApiV1Onboarding",
       "canonicalHook": "useGetApiV1OnboardingV2"
+    },
+    {
+      "id": "getApiV1OnboardingDraftsByIdGeoReverse",
+      "method": "get",
+      "path": "/api/v1/onboarding/drafts/{id}/geo/reverse",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1OnboardingDraftsByIdGeoReverse",
+      "canonicalHook": "useGetApiV1OnboardingDraftsByIdGeoReverseV2"
+    },
+    {
+      "id": "getApiV1OnboardingDraftsByIdGeoSearch",
+      "method": "get",
+      "path": "/api/v1/onboarding/drafts/{id}/geo/search",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1OnboardingDraftsByIdGeoSearch",
+      "canonicalHook": "useGetApiV1OnboardingDraftsByIdGeoSearchV2"
+    },
+    {
+      "id": "getApiV1OnboardingDraftsByIdPreview",
+      "method": "get",
+      "path": "/api/v1/onboarding/drafts/{id}/preview",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1OnboardingDraftsByIdPreview",
+      "canonicalHook": "useGetApiV1OnboardingDraftsByIdPreviewV2"
+    },
+    {
+      "id": "getApiV1OnboardingDraftsByIdTransportFavourites",
+      "method": "get",
+      "path": "/api/v1/onboarding/drafts/{id}/transport/favourites",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1OnboardingDraftsByIdTransportFavourites",
+      "canonicalHook": "useGetApiV1OnboardingDraftsByIdTransportFavouritesV2"
     },
     {
       "id": "getApiV1OnboardingQuestions",
@@ -3249,6 +3303,24 @@
       "canonicalHook": "usePostApiV1OnboardingCompleteV2"
     },
     {
+      "id": "postApiV1OnboardingDrafts",
+      "method": "post",
+      "path": "/api/v1/onboarding/drafts",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1OnboardingDrafts",
+      "canonicalHook": "usePostApiV1OnboardingDraftsV2"
+    },
+    {
+      "id": "postApiV1OnboardingDraftsByIdCalendarsTest",
+      "method": "post",
+      "path": "/api/v1/onboarding/drafts/{id}/calendars/test",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1OnboardingDraftsByIdCalendarsTest",
+      "canonicalHook": "usePostApiV1OnboardingDraftsByIdCalendarsTestV2"
+    },
+    {
       "id": "postApiV1OnboardingPreview",
       "method": "post",
       "path": "/api/v1/onboarding/preview",
@@ -3293,6 +3365,15 @@
       "representation": "application/json",
       "hook": "usePostApiV1SetupClaim",
       "canonicalHook": "usePostApiV1SetupClaimV2"
+    },
+    {
+      "id": "postApiV1SetupDraft",
+      "method": "post",
+      "path": "/api/v1/setup/draft",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1SetupDraft",
+      "canonicalHook": "usePostApiV1SetupDraftV2"
     },
     {
       "id": "putApiV1AdminCuratedStoriesByStoryId",
@@ -3486,6 +3567,24 @@
       "representation": "application/json",
       "hook": "usePutApiV1OnboardingAnswersByQuestionId",
       "canonicalHook": "usePutApiV1OnboardingAnswersByQuestionIdV2"
+    },
+    {
+      "id": "putApiV1OnboardingDraftsByIdStepsByStep",
+      "method": "put",
+      "path": "/api/v1/onboarding/drafts/{id}/steps/{step}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1OnboardingDraftsByIdStepsByStep",
+      "canonicalHook": "usePutApiV1OnboardingDraftsByIdStepsByStepV2"
+    },
+    {
+      "id": "putApiV1OnboardingDraftsByIdTransportFavourites",
+      "method": "put",
+      "path": "/api/v1/onboarding/drafts/{id}/transport/favourites",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePutApiV1OnboardingDraftsByIdTransportFavourites",
+      "canonicalHook": "usePutApiV1OnboardingDraftsByIdTransportFavouritesV2"
     },
     {
       "id": "putApiV1OnboardingStepsByStepId",

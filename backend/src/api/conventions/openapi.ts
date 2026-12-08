@@ -14,6 +14,7 @@ import transportFixture from '../../mocks/data/v38-transport.json' with { type: 
 import dataFixture from '../../mocks/data/v38-data.json' with { type: 'json' };
 import indexFixture from '../../mocks/data/v38-index-heatmaps.json' with { type: 'json' };
 import screenFixture from '../../mocks/data/v38-screen.json' with { type: 'json' };
+import draftsFixture from '../../mocks/data/v45-registration-drafts.json' with { type: 'json' };
 import { timezoneSchema } from '../../lib/time.js';
 import { cataloguePolicy, cataloguePageQuery } from './catalogues.js';
 import { historyPolicy } from './histories.js';
@@ -26,6 +27,7 @@ import { displayCommandEndpoints } from '../display-commands.js';
 import { clockEndpoints } from '../clock.js';
 import { managedCalendarEndpoints } from '../managed-calendars.js';
 import { stopPickerEndpoints } from '../stop-picker.js';
+import { registrationDraftEndpoints } from '../registration-drafts.js';
 type Media = { schema: unknown; example?: unknown };
 type Operation = {
   parameters?: Record<string, unknown>[];
@@ -34,7 +36,7 @@ type Operation = {
 export const canonicalExamples: Record<string, unknown> = {
   ...fixture.responses,
   ...Object.fromEntries(
-    [...phoneSetupEndpoints, ...remoteEndpoints, ...displayCommandEndpoints, ...clockEndpoints, ...managedCalendarEndpoints.filter(({ response }) => response), ...stopPickerEndpoints.filter(({ response }) => response)].map(({ method, path }) => {
+    [...phoneSetupEndpoints, ...remoteEndpoints, ...displayCommandEndpoints, ...clockEndpoints, ...managedCalendarEndpoints.filter(({ response }) => response), ...stopPickerEndpoints.filter(({ response }) => response), ...registrationDraftEndpoints].map(({ method, path }) => {
       const key = method.toUpperCase() + ' ' + path;
       return [key, {
         data: apiExamples.responses[key],
@@ -47,6 +49,18 @@ export const canonicalExamples: Record<string, unknown> = {
     }),
   ),
   'GET /screen': screenFixture.canonicalResponse,
+  'GET /onboarding/drafts/:id/preview': {
+    data: {
+      ...draftsFixture.preview,
+      weather: {
+        current: { ...draftsFixture.preview.weather.current, localized: { description: 'Nõrk lumesadu' } },
+        hourly: draftsFixture.preview.weather.hourly.map((hour) => ({ ...hour, localized: { description: 'Nõrk lumesadu' } })),
+        daily: draftsFixture.preview.weather.daily.map((day) => ({ ...day, localized: { description: 'Nõrk lumesadu' } })),
+      },
+    },
+    updatedAt: draftsFixture.preview.updatedAt, stale: true, locale: 'et', timezone: 'Europe/Tallinn',
+    source: { id: 'mock', type: 'mock', observedAt: null },
+  },
   'GET /markets/heatmap': indexFixture.canonicalResponse,
   ...Object.fromEntries(
     Object.entries(dataFixture.operations).map(([key, row]) => [key, row.canonicalResponse]),

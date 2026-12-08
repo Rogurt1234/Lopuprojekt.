@@ -40,13 +40,37 @@ const setupFrame = o({
 });
 export const setupStreamSchemas = {
   'setup.opened': setupFrame,
-  'setup.progress': setupFrame.extend({ step: z.enum(['opened', 'claimed']) }),
+  'setup.progress': z.union([
+    setupFrame.extend({ step: z.enum(['opened', 'claimed']) }),
+    setupFrame.extend({ step: z.enum(['draft_created', 'draft_updated']), draftId: z.uuid() }),
+  ]),
 };
 
 export const phoneSetupEndpoints: Endpoint[] = [
-  { method: 'post', path: '/devices/:id/setup-session', body: issueSetupInput, response: setupSessionResponse },
-  { method: 'get', path: '/setup/:token', params: o({ token: setupTokenSchema }), response: setupReadResponse },
+  {
+    method: 'post',
+    path: '/devices/:id/setup-session',
+    body: issueSetupInput,
+    response: setupSessionResponse,
+  },
+  {
+    method: 'get',
+    path: '/setup/:token',
+    params: o({ token: setupTokenSchema }),
+    response: setupReadResponse,
+  },
   { method: 'post', path: '/setup/by-code', body: setupCodeInput, response: setupReadResponse },
-  { method: 'post', path: '/setup/claim', auth: true, body: setupClaimInput, response: o({ device: deviceSchema }) },
-  { method: 'post', path: '/devices/:id/setup-credential', body: o({}), response: setupCredentialResponse },
+  {
+    method: 'post',
+    path: '/setup/claim',
+    auth: true,
+    body: setupClaimInput,
+    response: o({ device: deviceSchema }),
+  },
+  {
+    method: 'post',
+    path: '/devices/:id/setup-credential',
+    body: o({}),
+    response: setupCredentialResponse,
+  },
 ];

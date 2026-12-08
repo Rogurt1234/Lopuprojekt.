@@ -1,6 +1,11 @@
 {
   "version": 27,
   "errors": {
+    "DRAFT_NOT_FOUND": {
+      "httpStatuses": [404],
+      "meaning": "The registration draft is unavailable or the credential does not match.",
+      "recovery": "refresh"
+    },
     "ACCOUNT_DISABLED": {
       "httpStatuses": [403],
       "meaning": "The account is disabled.",

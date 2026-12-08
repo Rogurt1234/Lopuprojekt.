@@ -68,6 +68,7 @@ import { forecastSummarySchema } from './forecast-types.js';
 import { agendaSchema } from './calendar-types.js';
 import { managedCalendarEndpoints } from './managed-calendars.js';
 import { stopPickerEndpoints } from './stop-picker.js';
+import { draftTokenSchema, registrationDraftEndpoints } from './registration-drafts.js';
 import {
   searchGroup,
   searchInstrumentSchema,
@@ -375,6 +376,7 @@ export const endpoints: Endpoint[] = [
   ...clockEndpoints,
   ...managedCalendarEndpoints,
   ...stopPickerEndpoints,
+  ...registrationDraftEndpoints,
   ...v7Endpoints,
   ...v6Endpoints,
   ...v5Endpoints,
@@ -743,6 +745,7 @@ export const endpoints: Endpoint[] = [
       email: z.email().max(254),
       password: strongPassword,
       displayName: text.min(1).max(80),
+      draftToken: draftTokenSchema.optional(),
     }),
     response: object({ user, redirectTo: z.enum(['/', '/alusta']) }),
   },
@@ -752,6 +755,7 @@ export const endpoints: Endpoint[] = [
     body: object({
       email: z.email().max(254),
       password: text.min(1).max(1024),
+      draftToken: draftTokenSchema.optional(),
     }),
     response: object({ user, redirectTo: z.literal('/') }),
   },

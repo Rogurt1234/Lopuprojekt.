@@ -1520,6 +1520,72 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/me/transport/favourites'
 ```
 
+## POST /api/v1/onboarding/drafts
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/onboarding/drafts'
+```
+
+## POST /api/v1/setup/draft
+
+```sh
+curl -i -X POST 'http://localhost:3001/api/v1/setup/draft'
+```
+
+## PUT /api/v1/onboarding/drafts/:id/steps/:step
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/onboarding/drafts/ID/steps/STEP'
+```
+
+## GET /api/v1/onboarding/drafts/:id/preview
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/onboarding/drafts/ID/preview'
+```
+
+## GET /api/v1/onboarding/drafts/:id/geo/search
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/onboarding/drafts/ID/geo/search'
+```
+
+## GET /api/v1/onboarding/drafts/:id/geo/reverse
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/onboarding/drafts/ID/geo/reverse'
+```
+
+## GET /api/v1/onboarding/drafts/:id/transport/favourites
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/onboarding/drafts/ID/transport/favourites'
+```
+
+## PUT /api/v1/onboarding/drafts/:id/transport/favourites
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/onboarding/drafts/ID/transport/favourites'
+```
+
+## POST /api/v1/onboarding/drafts/:id/calendars/test
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/onboarding/drafts/ID/calendars/test'
+```
+
+## GET /api/v1/me/setup/next
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/setup/next'
+```
+
+## GET /api/v1/admin/onboarding/funnel
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/admin/onboarding/funnel'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

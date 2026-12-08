@@ -66,6 +66,7 @@ import { forecastEndpoints } from './v9-schemas.js';
 import { dailyEndpoints } from './daily-types.js';
 import { forecastSummarySchema } from './forecast-types.js';
 import { agendaSchema } from './calendar-types.js';
+import { managedCalendarEndpoints } from './managed-calendars.js';
 import {
   searchGroup,
   searchInstrumentSchema,
@@ -371,6 +372,7 @@ export const endpoints: Endpoint[] = [
   ...remoteEndpoints,
   ...displayCommandEndpoints,
   ...clockEndpoints,
+  ...managedCalendarEndpoints,
   ...v7Endpoints,
   ...v6Endpoints,
   ...v5Endpoints,

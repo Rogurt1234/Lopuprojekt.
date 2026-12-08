@@ -1,5 +1,26 @@
 # Hommik API contract v38
 
+## Calendar connections and agenda (v43)
+
+| Method and path | Request | Success |
+|---|---|---|
+| POST `/me/calendars` | `{ source: "ics", url, name, color, householdId?, displayOnDevices?, wallPrivacy?, enabled? }` or the same settings with `source: "google"` | 201 `{ kind: "connected", connection, updatedAt, stale }` or `{ kind: "authorization", authorizationUrl, stateExpiresAt, updatedAt, stale }` |
+| GET `/me/calendars/:id` | Signed-in connection owner | `{ connection, updatedAt, stale }` |
+| PATCH `/me/calendars/:id` | Signed-in connection owner. Partial `{ name, color, householdId, displayOnDevices, wallPrivacy, enabled }` | `{ connection, updatedAt, stale }` |
+| DELETE `/me/calendars/:id` | Signed-in connection owner | 204 |
+| POST `/me/calendars/:id/test` | Signed-in connection owner. `{}`. | `{ items: AgendaEvent[], available, updatedAt, stale }`, at most five |
+| GET `/me/agenda` | Signed-in account. Existing `date`/`days` or optional `from`/`to` dates, with an exclusive `to`. Optional `members` is a comma-separated list of visible account IDs. | Existing `Agenda` |
+| GET `/me/agenda/next` | Signed-in account | `{ event: AgendaEvent|null, startsWithin15Minutes: boolean, updatedAt, stale }` |
+| GET `/me/calendars/oauth/google/callback` | Browser session and one-time OAuth state | 302 to calendar settings |
+
+Connection records add `sourceHint: string|null`, `wallPrivacy: "full"|"title_only"|"busy_only"|"hidden"`, `enabled: boolean` and `needsReconnect: boolean`. A new connection defaults to enabled and title-only wall details. The secret URL is represented by its domain and final four characters. HTTPS and webcal are supported. Links and tokens are encrypted. Disconnecting deletes the synced event data.
+
+The wall receives `agenda: { items: AgendaEvent[], startsWithin15Minutes, available, updatedAt, stale }` in its feed, with up to 20 items for today and tomorrow. On the wall, title-only strips description, location and URL, busy-only also replaces the title, and hidden removes the calendar. The same visibility applies to the clock line. The signed-in private agenda retains the detail the account can access.
+
+Google Calendar uses the calendar-list and event read-only scopes. The OAuth flow uses state, PKCE, offline access and incremental authorization. Google Testing mode authorizations with Calendar scopes can expire after seven days. The production flag defaults off. [Calendar scopes](https://developers.google.com/workspace/calendar/api/auth) [Incremental sync](https://developers.google.com/workspace/calendar/api/guides/sync) [Google testing audience](https://support.google.com/cloud/answer/15549945)
+
+See the [calendar fixtures](backend/src/mocks/data/v43-calendars.json). The draft setup variant is added with the registration draft contract.
+
 ## Clock (v42)
 
 | Method and path | Request | Success |

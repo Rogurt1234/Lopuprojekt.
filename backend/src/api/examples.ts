@@ -16,6 +16,7 @@ import phoneSetupFixture from '../mocks/data/v39-phone-setup.json' with { type: 
 import remoteFixture from '../mocks/data/v40-remote-display.json' with { type: 'json' };
 import commandFixture from '../mocks/data/v41-display-commands.json' with { type: 'json' };
 import clockFixture from '../mocks/data/v42-clock.json' with { type: 'json' };
+import calendarFixture from '../mocks/data/v43-calendars.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -27,6 +28,15 @@ export const apiExamples: {
   ...fixture,
   responses: {
     ...fixture.responses,
+    'POST /me/calendars': calendarFixture.connection,
+    'GET /me/calendars/:id': { connection: calendarFixture.connection.connection, updatedAt: calendarFixture.connection.updatedAt, stale: false },
+    'PATCH /me/calendars/:id': { connection: calendarFixture.connection.connection, updatedAt: calendarFixture.connection.updatedAt, stale: false },
+    'POST /me/calendars/:id/test': {
+      items: [calendarFixture.event], available: true, updatedAt: calendarFixture.connection.updatedAt, stale: false,
+    },
+    'GET /me/agenda/next': {
+      event: calendarFixture.event, startsWithin15Minutes: true, updatedAt: calendarFixture.connection.updatedAt, stale: false,
+    },
     'GET /time': clockFixture.time,
     'GET /me/clock-settings': clockFixture.settings,
     'PUT /me/clock-settings': clockFixture.settings,
@@ -81,6 +91,10 @@ export const apiExamples: {
   },
   requests: {
     ...fixture.requests,
+    'POST /me/calendars': { body: calendarFixture.input },
+    'PATCH /me/calendars/:id': { body: { wallPrivacy: 'busy_only' } },
+    'POST /me/calendars/:id/test': { body: {} },
+    'GET /me/calendars/oauth/google/callback': { query: { error: 'access_denied' } },
     'GET /time': { query: { timezone: clockFixture.time.timezone } },
     'PUT /me/clock-settings': { body: clockFixture.settings },
     'POST /devices/:id/setup-session': { body: phoneSetupFixture.issue },

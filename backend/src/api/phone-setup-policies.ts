@@ -58,3 +58,19 @@ export const clockPolicies = [
     unchangedReason: 'Edits are saved to the authenticated account.',
   },
 ];
+
+export const managedCalendarPolicies = [
+  ...['/me/calendars/{id}', '/me/agenda/next'].map((path) => ({
+    operation: 'GET /api/v1' + path,
+    scenarios: ['slow', 'error-upstream'],
+    emptyFields: [],
+    unchangedReason: null,
+  })),
+  ...[
+    'POST /me/calendars', 'PATCH /me/calendars/{id}', 'DELETE /me/calendars/{id}',
+    'POST /me/calendars/{id}/test', 'GET /me/calendars/oauth/google/callback',
+  ].map((operation) => ({
+    operation: operation.replace(' /', ' /api/v1/'), scenarios: [], emptyFields: [],
+    unchangedReason: 'Calendar connection changes and OAuth state require the authenticated account.',
+  })),
+];

@@ -1,6 +1,6 @@
 {
-  "version": "42.0.0",
-  "schemaSha256": "14c796af57245a443ac6bf9d637ac5f87935d0dee31f37662092cd4be4f08c04",
+  "version": "43.0.0",
+  "schemaSha256": "9ae70e4759836e99ae80bef9482bc7bc5b83e46258814f1f2fd1a473ac085207",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -137,6 +137,14 @@
       "required": true,
       "representation": "empty",
       "hook": "useDeleteApiV1MeAutomationsById"
+    },
+    {
+      "id": "deleteApiV1MeCalendarsById",
+      "method": "delete",
+      "path": "/api/v1/me/calendars/{id}",
+      "required": true,
+      "representation": "empty",
+      "hook": "useDeleteApiV1MeCalendarsById"
     },
     {
       "id": "deleteApiV1MeCalendarsConnectionsById",
@@ -1336,6 +1344,15 @@
       "canonicalHook": "useGetApiV1MeAgendaV2"
     },
     {
+      "id": "getApiV1MeAgendaNext",
+      "method": "get",
+      "path": "/api/v1/me/agenda/next",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeAgendaNext",
+      "canonicalHook": "useGetApiV1MeAgendaNextV2"
+    },
+    {
       "id": "getApiV1MeAlertRules",
       "method": "get",
       "path": "/api/v1/me/alert-rules",
@@ -1408,6 +1425,15 @@
       "canonicalHook": "useGetApiV1MeAutomationsSavingsV2"
     },
     {
+      "id": "getApiV1MeCalendarsById",
+      "method": "get",
+      "path": "/api/v1/me/calendars/{id}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeCalendarsById",
+      "canonicalHook": "useGetApiV1MeCalendarsByIdV2"
+    },
+    {
       "id": "getApiV1MeCalendarsConnections",
       "method": "get",
       "path": "/api/v1/me/calendars/connections",
@@ -1415,6 +1441,14 @@
       "representation": "application/json",
       "hook": "useGetApiV1MeCalendarsConnections",
       "canonicalHook": "useGetApiV1MeCalendarsConnectionsV2"
+    },
+    {
+      "id": "getApiV1MeCalendarsOauthGoogleCallback",
+      "method": "get",
+      "path": "/api/v1/me/calendars/oauth/google/callback",
+      "required": false,
+      "representation": "redirect",
+      "hook": "useGetApiV1MeCalendarsOauthGoogleCallback"
     },
     {
       "id": "getApiV1MeClockSettings",
@@ -2271,6 +2305,15 @@
       "moneyHook": "usePatchApiV1MeAutomationsByIdMoney"
     },
     {
+      "id": "patchApiV1MeCalendarsById",
+      "method": "patch",
+      "path": "/api/v1/me/calendars/{id}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePatchApiV1MeCalendarsById",
+      "canonicalHook": "usePatchApiV1MeCalendarsByIdV2"
+    },
+    {
       "id": "patchApiV1MeCalendarsConnectionsById",
       "method": "patch",
       "path": "/api/v1/me/calendars/connections/{id}",
@@ -2846,6 +2889,24 @@
       "representation": "application/json",
       "hook": "usePostApiV1MeAutomationsByIdOverride",
       "canonicalHook": "usePostApiV1MeAutomationsByIdOverrideV2"
+    },
+    {
+      "id": "postApiV1MeCalendars",
+      "method": "post",
+      "path": "/api/v1/me/calendars",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeCalendars",
+      "canonicalHook": "usePostApiV1MeCalendarsV2"
+    },
+    {
+      "id": "postApiV1MeCalendarsByIdTest",
+      "method": "post",
+      "path": "/api/v1/me/calendars/{id}/test",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeCalendarsByIdTest",
+      "canonicalHook": "usePostApiV1MeCalendarsByIdTestV2"
     },
     {
       "id": "postApiV1MeCalendarsConnectionsByIdEvents",

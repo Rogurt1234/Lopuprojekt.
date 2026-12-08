@@ -442,6 +442,31 @@ export function useDeleteApiV1MeAutomationsById(
   });
 }
 
+export function useDeleteApiV1MeCalendarsById(
+  options?: Omit<
+    UseMutationOptions<
+      api.DeleteApiV1MeCalendarsByIdResponse,
+      HommikApiError,
+      api.DeleteApiV1MeCalendarsByIdRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'deleteApiV1MeCalendarsById'],
+    mutationFn: (request) => api.deleteApiV1MeCalendarsById(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function useDeleteApiV1MeCalendarsConnectionsById(
   options?: Omit<
     UseMutationOptions<
@@ -8566,6 +8591,63 @@ export function useGetApiV1MeAgendaV2<Selected = api.GetApiV1MeAgendaV2Response>
   });
 }
 
+export function useGetApiV1MeAgendaNext<Selected = api.GetApiV1MeAgendaNextResponse>(
+  request: api.GetApiV1MeAgendaNextRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeAgendaNextResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/agenda/next'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1MeAgendaNext', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeAgendaNext(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/agenda/next', operationId: 'getApiV1MeAgendaNext' },
+  });
+}
+
+export function useGetApiV1MeAgendaNextV2<Selected = api.GetApiV1MeAgendaNextV2Response>(
+  request: api.GetApiV1MeAgendaNextV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeAgendaNextV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/agenda/next'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeAgendaNextV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeAgendaNextV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/agenda/next', operationId: 'getApiV1MeAgendaNextV2' },
+  });
+}
+
 export function useGetApiV1MeAlertRules<Selected = api.GetApiV1MeAlertRulesResponse>(
   request: api.GetApiV1MeAlertRulesRequest | typeof skipToken = {},
   options?: Omit<
@@ -9091,6 +9173,74 @@ export function useGetApiV1MeAutomationsSavingsV2<
   });
 }
 
+export function useGetApiV1MeCalendarsById<Selected = api.GetApiV1MeCalendarsByIdResponse>(
+  request: api.GetApiV1MeCalendarsByIdRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeCalendarsByIdResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/calendars/{id}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeCalendarsById',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeCalendarsById(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/me/calendars/{id}',
+      operationId: 'getApiV1MeCalendarsById',
+    },
+  });
+}
+
+export function useGetApiV1MeCalendarsByIdV2<Selected = api.GetApiV1MeCalendarsByIdV2Response>(
+  request: api.GetApiV1MeCalendarsByIdV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeCalendarsByIdV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/calendars/{id}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeCalendarsByIdV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeCalendarsByIdV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/me/calendars/{id}',
+      operationId: 'getApiV1MeCalendarsByIdV2',
+    },
+  });
+}
+
 export function useGetApiV1MeCalendarsConnections<
   Selected = api.GetApiV1MeCalendarsConnectionsResponse,
 >(
@@ -9159,6 +9309,42 @@ export function useGetApiV1MeCalendarsConnectionsV2<
       hommik: true,
       path: '/api/v1/me/calendars/connections',
       operationId: 'getApiV1MeCalendarsConnectionsV2',
+    },
+  });
+}
+
+export function useGetApiV1MeCalendarsOauthGoogleCallback<
+  Selected = api.GetApiV1MeCalendarsOauthGoogleCallbackResponse,
+>(
+  request: api.GetApiV1MeCalendarsOauthGoogleCallbackRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeCalendarsOauthGoogleCallbackResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/calendars/oauth/google/callback'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeCalendarsOauthGoogleCallback',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeCalendarsOauthGoogleCallback(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/me/calendars/oauth/google/callback',
+      operationId: 'getApiV1MeCalendarsOauthGoogleCallback',
     },
   });
 }
@@ -14718,6 +14904,56 @@ export function usePatchApiV1MeAutomationsByIdMoney(
   });
 }
 
+export function usePatchApiV1MeCalendarsById(
+  options?: Omit<
+    UseMutationOptions<
+      api.PatchApiV1MeCalendarsByIdResponse,
+      HommikApiError,
+      api.PatchApiV1MeCalendarsByIdRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'patchApiV1MeCalendarsById'],
+    mutationFn: (request) => api.patchApiV1MeCalendarsById(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePatchApiV1MeCalendarsByIdV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PatchApiV1MeCalendarsByIdV2Response,
+      HommikApiError,
+      api.PatchApiV1MeCalendarsByIdV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'patchApiV1MeCalendarsByIdV2'],
+    mutationFn: (request) => api.patchApiV1MeCalendarsByIdV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePatchApiV1MeCalendarsConnectionsById(
   options?: Omit<
     UseMutationOptions<
@@ -17963,6 +18199,106 @@ export function usePostApiV1MeAutomationsByIdOverrideV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeAutomationsByIdOverrideV2'],
     mutationFn: (request) => api.postApiV1MeAutomationsByIdOverrideV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeCalendars(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeCalendarsResponse,
+      HommikApiError,
+      api.PostApiV1MeCalendarsRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeCalendars'],
+    mutationFn: (request) => api.postApiV1MeCalendars(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeCalendarsV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeCalendarsV2Response,
+      HommikApiError,
+      api.PostApiV1MeCalendarsV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeCalendarsV2'],
+    mutationFn: (request) => api.postApiV1MeCalendarsV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeCalendarsByIdTest(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeCalendarsByIdTestResponse,
+      HommikApiError,
+      api.PostApiV1MeCalendarsByIdTestRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeCalendarsByIdTest'],
+    mutationFn: (request) => api.postApiV1MeCalendarsByIdTest(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeCalendarsByIdTestV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeCalendarsByIdTestV2Response,
+      HommikApiError,
+      api.PostApiV1MeCalendarsByIdTestV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1MeCalendarsByIdTestV2'],
+    mutationFn: (request) => api.postApiV1MeCalendarsByIdTestV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

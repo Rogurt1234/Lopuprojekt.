@@ -1424,6 +1424,48 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 
 curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PUT 'http://localhost:3001/api/v1/me/clock-settings'
 ```
 
+## POST /api/v1/me/calendars
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/calendars'
+```
+
+## GET /api/v1/me/calendars/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/calendars/ID'
+```
+
+## PATCH /api/v1/me/calendars/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X PATCH 'http://localhost:3001/api/v1/me/calendars/ID'
+```
+
+## DELETE /api/v1/me/calendars/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X DELETE 'http://localhost:3001/api/v1/me/calendars/ID'
+```
+
+## POST /api/v1/me/calendars/:id/test
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/calendars/ID/test'
+```
+
+## GET /api/v1/me/agenda/next
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/agenda/next'
+```
+
+## GET /api/v1/me/calendars/oauth/google/callback
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/calendars/oauth/google/callback'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

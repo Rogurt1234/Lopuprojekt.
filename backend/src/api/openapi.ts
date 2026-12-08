@@ -197,6 +197,13 @@ export function createOpenApiDocument(
           },
         },
       };
+    if (endpoint.path === '/me/calendars/oauth/google/callback')
+      operation.responses['302'] = {
+        description: 'Redirect to the signed-in calendar settings page',
+        headers: {
+          Location: { description: 'Calendar settings URL', schema: { type: 'string', format: 'uri' } },
+        },
+      };
     if (endpoint.method === 'get')
       for (const [status, response] of Object.entries(operation.responses)) {
         if (Number(status) >= 400) continue;
@@ -378,7 +385,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '42.0.0' },
+    info: { title: 'Hommik API', version: '43.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {

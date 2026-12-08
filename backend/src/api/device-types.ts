@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { strict as o, timestamp as t } from './v4-types.js';
 import { clockContext } from './clock.js';
+import { displayAgenda } from './calendar-types.js';
 export const sceneTypes = [
   'news',
   'weather',
@@ -161,6 +162,7 @@ export const deviceFeedSchema = o({
   ownerLeaseExpiresAt: t,
   clock: clockContext.optional(),
   clockCorrectionMs: z.number().int().safe().nullable().optional(),
+  agenda: displayAgenda.optional(),
   available: z.boolean(),
   updatedAt: t,
   stale: z.boolean(),

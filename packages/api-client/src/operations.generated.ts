@@ -438,6 +438,28 @@ export type DeleteApiV1MeAutomationsByIdResponse = Awaited<
   ReturnType<typeof deleteApiV1MeAutomationsById>
 >;
 
+export type DeleteApiV1MeCalendarsByIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['deleteApiV1MeCalendarsById']>>, 'parseAs'>,
+  never
+>;
+export function deleteApiV1MeCalendarsById(
+  client: HommikClient,
+  options: DeleteApiV1MeCalendarsByIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.DELETE('/api/v1/me/calendars/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+      }),
+    { id: 'deleteApiV1MeCalendarsById', method: 'delete', path: '/api/v1/me/calendars/{id}' },
+    options.signal,
+  );
+}
+export type DeleteApiV1MeCalendarsByIdResponse = Awaited<
+  ReturnType<typeof deleteApiV1MeCalendarsById>
+>;
+
 export type DeleteApiV1MeCalendarsConnectionsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['deleteApiV1MeCalendarsConnectionsById']>>, 'parseAs'>,
   never
@@ -6450,6 +6472,53 @@ export function getApiV1MeAgendaV2(client: HommikClient, options: GetApiV1MeAgen
 }
 export type GetApiV1MeAgendaV2Response = Awaited<ReturnType<typeof getApiV1MeAgendaV2>>;
 
+export type GetApiV1MeAgendaNextRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1MeAgendaNext']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1MeAgendaNext(
+  client: HommikClient,
+  options: GetApiV1MeAgendaNextRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/agenda/next', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeAgendaNext', method: 'get', path: '/api/v1/me/agenda/next' },
+    options.signal,
+  );
+}
+export type GetApiV1MeAgendaNextResponse = Awaited<ReturnType<typeof getApiV1MeAgendaNext>>;
+
+export type GetApiV1MeAgendaNextV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeAgendaNext']>>,
+  'parseAs'
+>;
+export function getApiV1MeAgendaNextV2(
+  client: HommikClient,
+  options: GetApiV1MeAgendaNextV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/agenda/next', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeAgendaNextV2',
+      method: 'get',
+      path: '/api/v1/me/agenda/next',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeAgendaNextV2Response = Awaited<ReturnType<typeof getApiV1MeAgendaNextV2>>;
+
 export type GetApiV1MeAlertRulesRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeAlertRules']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -6843,6 +6912,55 @@ export type GetApiV1MeAutomationsSavingsV2Response = Awaited<
   ReturnType<typeof getApiV1MeAutomationsSavingsV2>
 >;
 
+export type GetApiV1MeCalendarsByIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1MeCalendarsById']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1MeCalendarsById(
+  client: HommikClient,
+  options: GetApiV1MeCalendarsByIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/calendars/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeCalendarsById', method: 'get', path: '/api/v1/me/calendars/{id}' },
+    options.signal,
+  );
+}
+export type GetApiV1MeCalendarsByIdResponse = Awaited<ReturnType<typeof getApiV1MeCalendarsById>>;
+
+export type GetApiV1MeCalendarsByIdV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeCalendarsById']>>,
+  'parseAs'
+>;
+export function getApiV1MeCalendarsByIdV2(
+  client: HommikClient,
+  options: GetApiV1MeCalendarsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/calendars/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeCalendarsByIdV2',
+      method: 'get',
+      path: '/api/v1/me/calendars/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeCalendarsByIdV2Response = Awaited<
+  ReturnType<typeof getApiV1MeCalendarsByIdV2>
+>;
+
 export type GetApiV1MeCalendarsConnectionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeCalendarsConnections']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize' | 'collection'
@@ -6896,6 +7014,37 @@ export function getApiV1MeCalendarsConnectionsV2(
 }
 export type GetApiV1MeCalendarsConnectionsV2Response = Awaited<
   ReturnType<typeof getApiV1MeCalendarsConnectionsV2>
+>;
+
+export type GetApiV1MeCalendarsOauthGoogleCallbackRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['getApiV1MeCalendarsOauthGoogleCallback']>>,
+    'parseAs'
+  >,
+  never
+>;
+export function getApiV1MeCalendarsOauthGoogleCallback(
+  client: HommikClient,
+  options: GetApiV1MeCalendarsOauthGoogleCallbackRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/calendars/oauth/google/callback', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'text',
+        redirect: 'manual',
+      }),
+    {
+      id: 'getApiV1MeCalendarsOauthGoogleCallback',
+      method: 'get',
+      path: '/api/v1/me/calendars/oauth/google/callback',
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeCalendarsOauthGoogleCallbackResponse = Awaited<
+  ReturnType<typeof getApiV1MeCalendarsOauthGoogleCallback>
 >;
 
 export type GetApiV1MeClockSettingsRequest = LegacyRequest<
@@ -11126,6 +11275,57 @@ export type PatchApiV1MeAutomationsByIdMoneyResponse = Awaited<
   ReturnType<typeof patchApiV1MeAutomationsByIdMoney>
 >;
 
+export type PatchApiV1MeCalendarsByIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['patchApiV1MeCalendarsById']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function patchApiV1MeCalendarsById(
+  client: HommikClient,
+  options: PatchApiV1MeCalendarsByIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.PATCH('/api/v1/me/calendars/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'patchApiV1MeCalendarsById', method: 'patch', path: '/api/v1/me/calendars/{id}' },
+    options.signal,
+  );
+}
+export type PatchApiV1MeCalendarsByIdResponse = Awaited<
+  ReturnType<typeof patchApiV1MeCalendarsById>
+>;
+
+export type PatchApiV1MeCalendarsByIdV2Request = Omit<
+  FetchOptions<WireOperation<operations['patchApiV1MeCalendarsById']>>,
+  'parseAs'
+>;
+export function patchApiV1MeCalendarsByIdV2(
+  client: HommikClient,
+  options: PatchApiV1MeCalendarsByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/me/calendars/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1MeCalendarsByIdV2',
+      method: 'patch',
+      path: '/api/v1/me/calendars/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1MeCalendarsByIdV2Response = Awaited<
+  ReturnType<typeof patchApiV1MeCalendarsByIdV2>
+>;
+
 export type PatchApiV1MeCalendarsConnectionsByIdRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['patchApiV1MeCalendarsConnectionsById']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -14442,6 +14642,96 @@ export function postApiV1MeAutomationsByIdOverrideV2(
 }
 export type PostApiV1MeAutomationsByIdOverrideV2Response = Awaited<
   ReturnType<typeof postApiV1MeAutomationsByIdOverrideV2>
+>;
+
+export type PostApiV1MeCalendarsRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1MeCalendars']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1MeCalendars(client: HommikClient, options: PostApiV1MeCalendarsRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/me/calendars', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeCalendars', method: 'post', path: '/api/v1/me/calendars' },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsResponse = Awaited<ReturnType<typeof postApiV1MeCalendars>>;
+
+export type PostApiV1MeCalendarsV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeCalendars']>>,
+  'parseAs'
+>;
+export function postApiV1MeCalendarsV2(
+  client: HommikClient,
+  options: PostApiV1MeCalendarsV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/calendars', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeCalendarsV2', method: 'post', path: '/api/v1/me/calendars', canonical: true },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsV2Response = Awaited<ReturnType<typeof postApiV1MeCalendarsV2>>;
+
+export type PostApiV1MeCalendarsByIdTestRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1MeCalendarsByIdTest']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1MeCalendarsByIdTest(
+  client: HommikClient,
+  options: PostApiV1MeCalendarsByIdTestRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/me/calendars/{id}/test', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1MeCalendarsByIdTest', method: 'post', path: '/api/v1/me/calendars/{id}/test' },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsByIdTestResponse = Awaited<
+  ReturnType<typeof postApiV1MeCalendarsByIdTest>
+>;
+
+export type PostApiV1MeCalendarsByIdTestV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeCalendarsByIdTest']>>,
+  'parseAs'
+>;
+export function postApiV1MeCalendarsByIdTestV2(
+  client: HommikClient,
+  options: PostApiV1MeCalendarsByIdTestV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/calendars/{id}/test', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeCalendarsByIdTestV2',
+      method: 'post',
+      path: '/api/v1/me/calendars/{id}/test',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeCalendarsByIdTestV2Response = Awaited<
+  ReturnType<typeof postApiV1MeCalendarsByIdTestV2>
 >;
 
 export type PostApiV1MeCalendarsConnectionsByIdEventsRequest = LegacyRequest<

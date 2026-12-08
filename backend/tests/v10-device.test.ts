@@ -100,14 +100,14 @@ it('validates explicit mock requests and the new typed stream frame', () => {
 });
 it('keeps the calendar scene available with the news feature disabled', async () => {
   await updatePreferences(devices[0]!.userId, { features: { enabled: ['weather'], hidden: [] } });
-  const feed = await deviceFeed(await row());
-  expect(feed.scenes.length).toBeGreaterThan(0);
-  expect(feed.scenes.every((scene) => scene.type === 'calendar')).toBe(true);
-  expect(feed.scenes.reduce((sum, scene) => sum + scene.durationSec, 0)).toBeGreaterThanOrEqual(
-    1800,
-  );
-  expect(network).not.toHaveBeenCalled();
-  await updatePreferences(devices[0]!.userId, { features: { enabled: ['news'], hidden: [] } });
+  try {
+    const feed = await deviceFeed(await row());
+    expect(feed.scenes.map(({ type }) => type)).toEqual(['calendar']);
+    expect(Date.parse(feed.validUntil) - Date.parse(feed.generatedAt)).toBe(1800000);
+    expect(network).not.toHaveBeenCalled();
+  } finally {
+    await updatePreferences(devices[0]!.userId, { features: { enabled: ['news'], hidden: [] } });
+  }
 });
 it('learns explicit show-more once, records QR display without claiming a scan, and refreshes the plan', async () => {
   const device = await row(),

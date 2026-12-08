@@ -16,25 +16,26 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
   const hash = tokenHash(auth.slice(7));
   const recovery = req.method === 'POST' && /^\/devices\/[^/]+\/setup-credential$/.test(req.path);
-  const row = await db.device.findFirst({
-    where: recovery
-      ? { OR: [{ tokenHash: hash }, { setupRecoveryHash: hash }] }
-      : { tokenHash: hash },
-    select: {
-      id: true,
-      generation: true,
-      ownerId: true,
-      tokenHash: true,
-      setupRecoveryHash: true,
-      owner: {
-        select: {
-          displayName: true,
-          disabledAt: true,
-          preferences: { select: { revision: true, document: true, language: true } },
-        },
+  const select = {
+    id: true,
+    generation: true,
+    ownerId: true,
+    tokenHash: true,
+    setupRecoveryHash: true,
+    owner: {
+      select: {
+        displayName: true,
+        disabledAt: true,
+        preferences: { select: { revision: true, document: true, language: true } },
       },
     },
-  });
+  } as const;
+  const row = recovery
+    ? await db.device.findFirst({
+        where: { OR: [{ tokenHash: hash }, { setupRecoveryHash: hash }] },
+        select,
+      })
+    : await db.device.findUnique({ where: { tokenHash: hash }, select });
   if (!row) throw new AppError(401, 'DEVICE_TOKEN_INVALID', 'Invalid device credential.');
   req.device = { id: row.id, generation: row.generation, ownerId: row.ownerId };
   req.user = undefined;

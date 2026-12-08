@@ -6,8 +6,23 @@ import type { PreferencesDocument } from '../api/preferences-types.js';
 import { db } from '../db/client.js';
 import { topicSchema } from '../validation.js';
 import { getPreferences } from './preferences.js';
+import type { panelSchema } from '../validation.js';
 
 export type DisplayProfile = z.infer<typeof deviceProfile>;
+const panels: Partial<
+  Record<DisplaySettings['scenes'][number]['type'], z.infer<typeof panelSchema>>
+> = {
+  news: 'news',
+  weather: 'weather',
+  electricity: 'electricity',
+  'electricity-week': 'electricity',
+  markets: 'markets',
+  'world-event': 'map',
+  baltic: 'baltic',
+  transport: 'transport',
+  digest: 'digest',
+  signals: 'signals',
+};
 
 const hardwareSettings = (settings: DisplaySettings) => ({
   scenes: settings.scenes,
@@ -20,6 +35,13 @@ export function defaultDeviceProfile(settings: DisplaySettings, preferences: Pre
   const { languages: _languages, ...news } = preferences.news;
   return deviceProfile.parse({
     ...hardwareSettings(settings),
+    scenes: settings.scenes.map((scene) => {
+      const panel = panels[scene.type];
+      return {
+        ...scene,
+        enabled: scene.enabled && (!panel || preferences.features.enabled.includes(panel)),
+      };
+    }),
     speed: 'normal',
     news,
     markets: { watchlist: preferences.watchlist, heatmaps: { baltic: true, us: true, eu: true } },

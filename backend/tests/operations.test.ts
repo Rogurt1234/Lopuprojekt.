@@ -74,7 +74,8 @@ describe('operations, schema documentation and monitoring', () => {
       workflow: unknown = parseYaml(await readFile('../.github/workflows/backend.yml', 'utf8'));
     expect(compose).toHaveProperty('services.postgres');
     expect(compose).toHaveProperty('services.api.depends_on.postgres.condition', 'service_healthy');
-    expect(workflow).toHaveProperty('jobs.quality.steps');
+    expect(workflow).toHaveProperty('jobs.full.steps');
+    expect(workflow).toHaveProperty('jobs.slow.steps');
   });
   it('records job completion and sanitized failure and limits admin access', async () => {
     expect(await monitoredJob('success-test', async () => 42)).toBe(42);

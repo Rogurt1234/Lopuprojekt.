@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import { DateTime } from 'luxon';
 import { db } from './client.js';
+import { utcTimestamp } from './timestamps.js';
 import { ZONE } from '../lib/time.js';
 import { serializeArticle } from '../services/news.js';
 import { normalizeTitle } from '../lib/news-normalization.js';
@@ -11,7 +12,19 @@ interface ArticleSearchRepository {
   fuzzy(input: SearchInput): Promise<{ ids: string[]; truncated: boolean }>;
 }
 function filters(input: SearchInput) {
-  return Prisma.sql`AND s."active" = ${true} AND NOT EXISTS (SELECT 1 FROM "StoryCuration" c WHERE c."storyId"=a."storyId" AND c."mode"='hide' AND c."expiresAt">${new Date()}) ${input.source ? Prisma.sql`AND a."sourceId" = ${input.source}` : Prisma.empty} ${input.from ? Prisma.sql`AND a."publishedAt" >= ${DateTime.fromISO(input.from, { zone: ZONE }).startOf('day').toJSDate()}` : Prisma.empty} ${input.to ? Prisma.sql`AND a."publishedAt" < ${DateTime.fromISO(input.to, { zone: ZONE }).plus({ days: 1 }).startOf('day').toJSDate()}` : Prisma.empty}`;
+  const from = input.from
+    ? DateTime.fromISO(input.from, { zone: ZONE }).startOf('day').toJSDate()
+    : null;
+  const to = input.to
+    ? DateTime.fromISO(input.to, { zone: ZONE }).plus({ days: 1 }).startOf('day').toJSDate()
+    : null;
+  return Prisma.sql`AND s."active" = TRUE AND NOT EXISTS (
+    SELECT 1 FROM "StoryCuration" c WHERE c."storyId" = a."storyId"
+    AND c."mode" = 'hide' AND c."expiresAt" > ${utcTimestamp(new Date())}
+  )
+  ${input.source ? Prisma.sql`AND a."sourceId" = ${input.source}` : Prisma.empty}
+  ${from ? Prisma.sql`AND a."publishedAt" >= ${utcTimestamp(from)}` : Prisma.empty}
+  ${to ? Prisma.sql`AND a."publishedAt" < ${utcTimestamp(to)}` : Prisma.empty}`;
 }
 class PostgresSearch implements ArticleSearchRepository {
   async search(input: SearchInput) {

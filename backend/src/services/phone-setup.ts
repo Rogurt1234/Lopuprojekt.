@@ -243,9 +243,10 @@ export async function attachPhoneDevice(
     revision: 1,
     updatedAt: new Date().toISOString(),
   });
-  const profile =
+  const profile = deviceProfile.parse(
     sourceProfile ??
-    defaultDeviceProfile(updatedSettings, draftPreferences ?? (await getPreferences(userId, tx)));
+      defaultDeviceProfile(updatedSettings, draftPreferences ?? (await getPreferences(userId, tx))),
+  );
   const updated = await tx.device.update({
     where: { id: device.id },
     data: {
@@ -257,9 +258,9 @@ export async function attachPhoneDevice(
       setupPhoneHash: null,
       setupPhoneUntil: null,
       setupPhoneCodeHash: null,
-      settings: updatedSettings,
+      settings: { ...updatedSettings, scenes: profile.scenes },
       remoteProfile: selection
-        ? deviceProfile.parse({ ...deviceProfile.parse(profile), transport: selection })
+        ? deviceProfile.parse({ ...profile, transport: selection })
         : profile,
     },
   });

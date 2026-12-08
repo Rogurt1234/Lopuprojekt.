@@ -25,7 +25,7 @@ import fixture from '../src/mocks/data/v20-translations.json' with { type: 'json
 const viewerRequest = authenticatedRequests();
 
 const app = createApp(),
-  prefix = 'translation-' + randomUUID(),
+  prefix = 'tr-' + randomUUID(),
   snapshot = {
     MOCK_MODE: config.MOCK_MODE,
     TARTUNLP_ENABLED: config.TARTUNLP_ENABLED,

@@ -10,6 +10,8 @@ import { registerDevice, pairingCode, pairDevice } from '../src/services/devices
 import { defaultDisplaySettings } from '../src/api/device-types.js';
 import { closeStreams, publishStream } from '../src/services/stream.js';
 import { withFeatureSubject, invalidateFeatureRules } from '../src/services/flags/index.js';
+import { CITIES } from '../src/db/seed.js';
+import { INSTRUMENTS } from '../src/db/symbols.js';
 
 const prefix = 'v12-stream-' + randomUUID(),
   subjects: { userId: string; deviceId: string; token: string }[] = [];
@@ -18,6 +20,14 @@ let server: Server,
   base = '';
 beforeAll(async () => {
   config.HOMMIK_ENVIRONMENT = 'stream-flags-test';
+  await db.city.createMany({
+    data: CITIES.filter(({ id }) => id === 'tallinn'),
+    skipDuplicates: true,
+  });
+  await db.instrument.createMany({
+    data: INSTRUMENTS.filter(({ symbol }) => symbol === 'AAPL'),
+    skipDuplicates: true,
+  });
   for (let index = 0; index < 2; index++) {
     const userId = (
       await db.user.create({
@@ -48,8 +58,10 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   closeStreams();
-  server.closeAllConnections();
-  await new Promise<void>((resolve) => server.close(() => resolve()));
+  if (server) {
+    server.closeAllConnections();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
   await db.featureFlag.deleteMany({ where: { environment: 'stream-flags-test' } });
   await db.device.deleteMany({ where: { id: { in: subjects.map((row) => row.deviceId) } } });
   await db.user.deleteMany({ where: { id: { in: subjects.map((row) => row.userId) } } });

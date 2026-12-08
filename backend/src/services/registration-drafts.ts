@@ -67,7 +67,7 @@ const progressSchema = z.partialRecord(
 async function lockDraft(tx: Prisma.TransactionClient, id: string, token: string) {
   const rows = await tx.$queryRaw<{ id: string }[]>`
     SELECT id FROM "OnboardingDraft" WHERE id = ${id}::uuid AND "tokenHash" = ${draftHash(token)}
-      AND "expiresAt" > CURRENT_TIMESTAMP FOR UPDATE`;
+      AND "expiresAt" > (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') FOR UPDATE`;
   if (!rows.length) throw expired();
   return tx.onboardingDraft.findUniqueOrThrow({ where: { id } });
 }

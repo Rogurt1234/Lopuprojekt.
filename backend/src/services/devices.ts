@@ -12,8 +12,7 @@ import {
   deviceSchema,
   type DisplaySettings,
 } from '../api/device-types.js';
-import { deepMerge, getPreferences } from './preferences.js';
-import { defaultDeviceProfile } from './display-profile.js';
+import { deepMerge } from './preferences.js';
 import { publishDeviceStream, closeDeviceStreams } from './stream.js';
 import { invalidateDeviceFeeds } from './device-feed-updates.js';
 import { invalidateFeatureRules } from './flags/index.js';
@@ -95,7 +94,7 @@ export async function pairDevice(code: string, userId: string) {
           ownerId: userId,
           generation: { increment: 1 },
           settings,
-          remoteProfile: defaultDeviceProfile(settings, await getPreferences(userId, tx)),
+          remoteProfile: Prisma.DbNull,
         },
       });
       if (changed.count !== 1)

@@ -7,6 +7,7 @@ import { config } from '../src/config.js';
 import { createApp } from '../src/app.js';
 import { publishStream, closeStreams } from '../src/services/stream.js';
 import { authenticatedRequests } from './helpers/authenticated-requests.js';
+import { INSTRUMENTS } from '../src/db/symbols.js';
 const viewer = authenticatedRequests();
 const users = [randomUUID(), randomUUID()],
   tokens = [randomBytes(32).toString('hex'), randomBytes(32).toString('hex')];
@@ -30,6 +31,10 @@ const metadata = () => ({ updatedAt: new Date().toISOString(), stale: false }),
     ...metadata(),
   });
 beforeAll(async () => {
+  await db.instrument.createMany({
+    data: INSTRUMENTS.filter(({ symbol }) => symbol === 'MSFT'),
+    skipDuplicates: true,
+  });
   for (let i = 0; i < users.length; i++) {
     await db.user.create({
       data: {

@@ -39,6 +39,7 @@ import { cleanupPush } from '../services/push/cleanup.js';
 import { remoteRetention } from '../services/remote-notices.js';
 import { processPendingNarration, cleanupNarration } from '../services/narration/service.js';
 import { updateClassifiers, pruneClassifierHistory } from '../services/classifiers/train.js';
+import { refreshDisplayImages } from '../services/display-images.js';
 
 async function report(
   name: string,
@@ -147,6 +148,9 @@ export function startJobs() {
   const tasks = [
     schedule('0 4 * * 1', 'classifier-training', () => updateClassifiers('train')),
     schedule('*/10 * * * *', 'news', ingestNewsJob),
+    schedule('3-59/10 * * * *', 'display-images', async () => {
+      if (await refreshDisplayImages()) await invalidateDeviceFeeds('news');
+    }),
     schedule('* * * * *', 'narration', processPendingNarration),
     schedule('*/15 * * * *', 'narration-cleanup', cleanupNarration),
     schedule('*/15 * * * *', 'data-quality', checkDataQuality),

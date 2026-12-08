@@ -106,7 +106,7 @@ export function closeDeviceStreams(id: string) {
   for (const [response, deviceId] of deviceRecipients) if (id === deviceId) response.end();
 }
 export async function publishDeviceStream(
-  type: Extract<StreamType, `device.${string}` | `setup.${string}` | 'profile.changed'>,
+  type: Extract<StreamType, `device.${string}` | `setup.${string}` | 'profile.changed' | 'feed.updated'>,
   payload: unknown,
   deviceId: string,
   generation: number,
@@ -135,7 +135,7 @@ export async function publishStream(
   origin: 'real' | 'fixture' = config.MOCK_MODE ? 'fixture' : 'real',
   recipientUserId?: string,
 ) {
-  if (type.startsWith('device.') || type.startsWith('setup.') || type === 'profile.changed' || type === 'positions.updated')
+  if (type.startsWith('device.') || type.startsWith('setup.') || ['profile.changed', 'feed.updated', 'positions.updated'].includes(type))
     throw new Error('Use the scoped device or volatile position publisher');
   if (
     [

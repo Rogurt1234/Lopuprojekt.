@@ -33,6 +33,9 @@ import {
 } from '../services/devices.js';
 import { secretToken, tokenHash } from '../services/account-security.js';
 import { deviceFeed } from '../services/device-feed.js';
+import { changedFeed } from '../services/feed-delta.js';
+import { displayPerformance, recordDisplayPerformance } from '../services/display-performance.js';
+import { feedQuery } from '../api/display-scenes.js';
 import { acceptEngagement, applyInterest } from '../services/device-learning.js';
 import { publishDeviceStream } from '../services/stream.js';
 import { mediaPath } from '../services/device-media.js';
@@ -120,14 +123,17 @@ v7Router.get('/devices/:id/feed', async (req, res) => {
   const device = await ownedDevice(req, String(req.params.id));
   const feed = await deviceFeed(device);
   const health = deviceHealthSchema.safeParse(device.health);
-  const [clock, agenda] = await Promise.all([buildClockContext(device.ownerId!, device), wallAgenda(device)]);
+  const { since } = feedQuery.parse(req.query);
+  const [clock, agenda, visible, performanceMode] = await Promise.all([
+    buildClockContext(device.ownerId!, device), wallAgenda(device), changedFeed(device, feed, since), displayPerformance(device),
+  ]);
   const current = await db.device.findUnique({
     where: { id: device.id }, select: { ownerId: true, generation: true },
   });
   if (current?.ownerId !== device.ownerId || current?.generation !== device.generation)
     throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
-  res.set('X-Server-Time-Ms', String(Date.now())).json({
-    ...feed, clock, agenda, clockCorrectionMs: clockCorrection(health.success ? health.data.clockOffsetMs : null),
+  res.set({ 'X-Server-Time-Ms': String(Date.now()), ETag: `W/"${feed.planId}:${visible.delta?.fromVersion ?? 'full'}:${performanceMode}"` }).json({
+    ...visible, performanceMode, clock, agenda, clockCorrectionMs: clockCorrection(health.success ? health.data.clockOffsetMs : null),
   });
 });
 v7Router.post('/devices/:id/events', requireDevice, async (req, res) => {
@@ -149,6 +155,8 @@ v7Router.post('/devices/:id/heartbeat', requireDevice, async (req, res) => {
       if (!current.ownerId || current.generation !== d.generation) {
         health.currentScene = null;
         health.lastError = null;
+      } else if (health.droppedFramePercent !== undefined && health.droppedFramePercent !== null) {
+        await recordDisplayPerformance(tx, current, health.droppedFramePercent);
       }
       return tx.device.update({
         where: { id: d.id },

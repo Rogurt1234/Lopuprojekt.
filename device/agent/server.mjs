@@ -210,6 +210,7 @@ export async function createAgent(
             (pathIn === "/client-errors" && req.method === "POST") ||
             (pathIn === "/img/info" && req.method === "GET") ||
             (pathIn === "/img" && req.method === "GET") ||
+            (req.method === "GET" && /^\/display\/(?:map\/[A-Za-z0-9:_-]{1,160}|image\/[a-f0-9]{64}\/(?:720x1280|1080x1920|1280x800|1920x1080)\.(?:webp|avif))$/.test(pathIn)) ||
             (pathIn === "/devices/" + id + "/images" && req.method === "GET") ||
             (pathIn.startsWith("/devices/" + id + "/images/") &&
               /^\/devices\/[^/]+\/images\/[A-Za-z0-9_-]+\/url$/.test(pathIn) &&
@@ -291,7 +292,7 @@ export async function createAgent(
           });
           return res.end(audio.bytes);
         }
-        if (pathIn === "/img" && req.method === "GET") {
+        if ((pathIn === "/img" || pathIn.startsWith("/display/")) && req.method === "GET") {
           const image = await backend.imageBytes(
             route + url.search,
             req.headers.accept,

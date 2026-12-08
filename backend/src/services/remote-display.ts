@@ -8,7 +8,7 @@ import {
   ownerDisplayPatch,
   remoteChange,
 } from '../api/remote-display.js';
-import { deviceFeedSchema, displaySettingsSchema, type DisplayScene } from '../api/device-types.js';
+import { deviceFeedSchema, displaySettingsSchema, newsSceneDataSchema, type DisplayScene } from '../api/device-types.js';
 import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { AppError } from '../lib/errors.js';
@@ -357,7 +357,7 @@ function sceneLink(scene: DisplayScene, locale: 'et' | 'en') {
   const defaultTitle = locale === 'en' ? 'On the display' : 'Ekraanil';
   if (scene.type === 'news' && typeof data?.headline === 'string') {
     const url = z.url().safeParse(data.shortUrl);
-    return { title: data.headline, phoneUrl: url.success ? url.data : null };
+    return { title: data.headline, phoneUrl: scene.phoneUrl ?? (url.success ? url.data : null) };
   }
   const pages: Partial<Record<DisplayScene['type'], [string, string, string]>> = {
     weather: ['Ilm', 'Weather', '/ilm'],
@@ -370,7 +370,7 @@ function sceneLink(scene: DisplayScene, locale: 'et' | 'en') {
   const page = pages[scene.type];
   return {
     title: page?.[locale === 'en' ? 1 : 0] ?? defaultTitle,
-    phoneUrl: page?.[2] ? new URL(page[2], config.PUBLIC_APP_URL).href : null,
+    phoneUrl: scene.phoneUrl ?? (page?.[2] ? new URL(page[2], config.PUBLIC_APP_URL).href : null),
   };
 }
 
@@ -399,6 +399,16 @@ export async function recordNowShowing(id: string, generation: number, sceneId: 
       })
       .find((candidate) => candidate.id === sceneId);
     if (!scene) return { accepted: false };
+    if (scene.majorUpdate && scene.type === 'news') {
+      const article = newsSceneDataSchema.parse(scene.data);
+      const storyKey = article.storyId ?? article.articleId;
+      const event = article.storyId ? await tx.worldEvent.findUnique({ where: { storyId: article.storyId } }) : null;
+      const values = { shownAt: new Date(), isBreaking: true, outletCount: event?.outletCount ?? 1, importance: article.importance };
+      await tx.deviceShown.upsert({
+        where: { deviceId_generation_storyKey: { ...scope, storyKey } },
+        create: { ...scope, storyKey, ...values }, update: values,
+      });
+    }
     const created = await tx.deviceRemoteShown.create({
       data: { ...scope, sceneId, ...sceneLink(scene, await devicesLocale(device.ownerId!, tx)) },
     });

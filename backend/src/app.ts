@@ -47,6 +47,7 @@ import { clockSettingsRouter, timeRouter } from './routes/clock.js';
 import { managedCalendarRouter } from './routes/managed-calendars.js';
 import { stopPickerRouter } from './routes/stop-picker.js';
 import { registrationDraftRouter } from './routes/registration-drafts.js';
+import { displayMediaRouter } from './routes/display-media.js';
 import swaggerUi from 'swagger-ui-express';
 import { contractMiddleware, openApiDocument, healthSchema } from './api/schemas.js';
 import { healthStatus } from './services/monitoring.js';
@@ -403,6 +404,7 @@ export function createApp() {
   app.use('/api/v1', energyDataRouter);
   app.use('/api/v1', screenRouter);
   app.use('/api/v1', basemapRouter);
+  app.use('/api/v1', displayMediaRouter);
   app.use('/api/v1', homeRouter);
   app.use('/api/v1', householdRouter);
   app.use('/api/v1', managedCalendarRouter);

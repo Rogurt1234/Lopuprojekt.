@@ -940,6 +940,7 @@ model Device {
   onboardingDrafts OnboardingDraft[]
   pendingSetupClaim PendingSetupClaim?
   claimAudit DeviceClaimAudit[]
+  performanceHours DevicePerformanceHour[]
   remoteCodes DeviceRemoteCode[]
   remoteSessions DeviceRemoteSession[]
   remoteChanges DeviceRemoteChange[]
@@ -979,6 +980,17 @@ model OnboardingDraft {
   device Device? @relation(fields: [deviceId], references: [id], onDelete: Cascade)
   @@index([expiresAt])
   @@index([deviceId, createdAt])
+}
+
+model DevicePerformanceHour {
+  deviceId String
+  generation Int
+  hour DateTime
+  samples Int
+  droppedSum Float
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  @@id([deviceId,generation,hour])
+  @@index([hour])
 }
 
 model PendingSetupClaim {

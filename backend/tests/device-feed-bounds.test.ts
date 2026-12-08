@@ -15,17 +15,13 @@ import {
 import { registerDevice, pairingCode, pairDevice } from '../src/services/devices.js';
 import { deviceFeed } from '../src/services/device-feed.js';
 import { getWeather } from '../src/services/weather.js';
-import { prefetchMedia } from '../src/services/device-media.js';
+import { fetchPublicImage } from '../src/services/device-media.js';
 import { deviceFeedSchema } from '../src/api/device-types.js';
 import { canonicalModel } from '../src/api/conventions/representation.js';
 import { endpoints } from '../src/api/schemas.js';
 import fixture from '../src/mocks/data/v28-device-feed-bounds.json' with { type: 'json' };
 type Weather = Awaited<ReturnType<typeof getWeather>>;
 const control = vi.hoisted(() => ({
-  mediaBlocked: false,
-  releaseMedia: false,
-  mediaStarted: null as (() => void) | null,
-  mediaWaiters: [] as ((value: string | null) => void)[],
   newsCount: 0,
   blockWeather: false,
   blockNextWeather: false,
@@ -34,11 +30,8 @@ const control = vi.hoisted(() => ({
 }));
 vi.mock('../src/services/device-media.js', async (original) => ({
   ...(await original<typeof import('../src/services/device-media.js')>()),
-  prefetchMedia: vi.fn(() => {
-    if (!control.mediaBlocked || control.releaseMedia) return Promise.resolve(null);
-    const pending = new Promise<string | null>((resolve) => control.mediaWaiters.push(resolve));
-    control.mediaStarted?.();
-    return pending;
+  fetchPublicImage: vi.fn(() => {
+    throw new Error('Image preparation must run in ingestion.');
   }),
 }));
 vi.mock('../src/services/weather.js', async (original) => {
@@ -102,14 +95,10 @@ beforeAll(async () => {
   weather = await getWeather((await getPreferences(userId)).city, 'et');
 }, 60000);
 beforeEach(async () => {
-  control.mediaBlocked =
-    control.releaseMedia =
-    control.blockWeather =
-    control.blockNextWeather =
-      false;
-  control.mediaStarted = control.weatherStarted = null;
+  control.blockWeather = control.blockNextWeather = false;
+  control.weatherStarted = null;
   control.newsCount = 0;
-  vi.mocked(prefetchMedia).mockClear();
+  vi.mocked(fetchPublicImage).mockClear();
   await db.device.update({ where: { id: deviceId }, data: { ownerId: userId, generation: 1 } });
   await db.preferences.update({ where: { userId }, data: { revision: preferenceRevision } });
   await db.devicePlan.deleteMany({ where: { deviceId } });
@@ -117,8 +106,6 @@ beforeEach(async () => {
   await db.shortLink.deleteMany({ where: { deviceId } });
 });
 afterEach(async () => {
-  control.releaseMedia = true;
-  control.mediaWaiters.splice(0).forEach((resolve) => resolve(null));
   control.weatherWaiters.splice(0).forEach((resolve) => resolve(weather));
   vi.restoreAllMocks();
   await immediate();
@@ -138,47 +125,30 @@ it('validates exact native/canonical degraded-feed fixtures', () => {
   expect(fixture.response.stale).toBe(true);
   expect(fixture.response.scenes.length).toBeGreaterThan(0);
 });
-it('starts the selected thumbnail batch without waiting serially for each image', async () => {
-  control.mediaBlocked = true;
-  const started = new Promise<void>((resolve) => {
-    control.mediaStarted = resolve;
-  });
-  const pending = deviceFeed(await db.device.findUniqueOrThrow({ where: { id: deviceId } }));
-  try {
-    await started;
-    expect(control.newsCount).toBeGreaterThan(1);
-    expect(vi.mocked(prefetchMedia).mock.calls.length).toBe(Math.min(20, control.newsCount));
-  } finally {
-    control.releaseMedia = true;
-    control.mediaWaiters.splice(0).forEach((resolve) => resolve(null));
-    await pending;
-  }
-});
-it('does not insert late thumbnails into an already returned or stored plan', async () => {
-  control.mediaBlocked = true;
-  const response = await request(app)
-    .get(`/api/v1/devices/${deviceId}/feed`)
-    .set('Authorization', 'Bearer ' + token)
-    .expect(200);
+it('uses text-only for unprepared images and returns conditional and delta responses', async () => {
+  const path = '/api/v1/devices/' + deviceId + '/feed';
+  const read = () =>
+    request(app)
+      .get(path)
+      .set('Authorization', 'Bearer ' + token);
+  const response = await read().expect(200);
   const feed = deviceFeedSchema.parse(response.body);
-  const news = feed.scenes.filter((scene) => scene.type === 'news');
+  expect(feed.feedVersion).toBe(feed.planId);
+  const news = feed.scenes.filter(({ type }) => type === 'news');
   expect(news.length).toBeGreaterThan(0);
-  expect(news.every((scene) => (scene.data as { imageUrl: unknown }).imageUrl === null)).toBe(true);
-  const before = (await db.devicePlan.findUniqueOrThrow({ where: { id: feed.planId } })).payload;
-  control.releaseMedia = true;
-  control.mediaWaiters
-    .splice(0)
-    .forEach((resolve) => resolve('https://fixture.hommik.test/late.webp'));
-  await immediate();
-  const stored = deviceFeedSchema.parse(
-    (await db.devicePlan.findUniqueOrThrow({ where: { id: feed.planId } })).payload,
-  );
-  expect(stored).toEqual(before);
-  expect(
-    stored.scenes
-      .filter((scene) => scene.type === 'news')
-      .every((scene) => (scene.data as { imageUrl: unknown }).imageUrl === null),
-  ).toBe(true);
+  expect(news.every((scene) => scene.images?.length === 0 && scene.dwellMs! >= 10000)).toBe(true);
+  expect(vi.mocked(fetchPublicImage)).not.toHaveBeenCalled();
+  expect(response.headers.etag).toBeDefined();
+  await read().set('If-None-Match', response.headers.etag!).expect(304);
+  const delta = await read().query({ since: feed.feedVersion }).expect(200);
+  expect(delta.body.scenes).toEqual([]);
+  expect(delta.body.delta).toMatchObject({
+    fromVersion: feed.feedVersion,
+    removedSceneIds: [],
+    sceneOrder: feed.scenes.map(({ id }) => id),
+  });
+  const unknown = await read().query({ since: randomUUID() }).expect(200);
+  expect(unknown.body.delta).toBeUndefined();
 });
 it('returns remaining real-data-shaped scenes when a weather provider never resolves', async () => {
   control.blockWeather = true;

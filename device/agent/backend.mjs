@@ -147,13 +147,16 @@ export class Backend extends EventEmitter {
   }
   async imageBytes(route, accept = "image/webp") {
     const target = new URL(route, this.config.backendUrl);
+    const map = /^\/api\/v1\/display\/map\/[A-Za-z0-9:_-]{1,160}$/.test(target.pathname);
+    const variant = /^\/api\/v1\/display\/image\/[a-f0-9]{64}\/(?:720x1280|1080x1920|1280x800|1920x1080)\.(?:webp|avif)$/.test(target.pathname);
+    const maxBytes = variant ? 150000 : 2097152;
     const error = (status, code, message) => ({
       status,
       body: { error: { code, message } },
     });
     if (
       target.origin !== new URL(this.config.backendUrl).origin ||
-      target.pathname !== "/api/v1/img" ||
+      (target.pathname !== "/api/v1/img" && !map && !variant) ||
       !this.state.value.paired
     )
       return error(403, "DEVICE_SCOPE_FORBIDDEN", "Pair this display first.");
@@ -189,8 +192,8 @@ export class Backend extends EventEmitter {
       }
       const contentType = response.headers.get("content-type")?.split(";")[0];
       if (
-        !["image/webp", "image/avif"].includes(contentType) ||
-        Number(response.headers.get("content-length")) > 2097152
+        !(map ? ["image/png"] : ["image/webp", "image/avif"]).includes(contentType) ||
+        Number(response.headers.get("content-length")) > maxBytes
       ) {
         await response.body?.cancel();
         throw new Error("Invalid image");
@@ -204,7 +207,7 @@ export class Backend extends EventEmitter {
           const part = await reader.read();
           if (part.done) break;
           total += part.value.byteLength;
-          if (total > 2097152) throw new Error("Image too large");
+          if (total > maxBytes) throw new Error("Image too large");
           parts.push(part.value);
         }
       } finally {
@@ -214,7 +217,7 @@ export class Backend extends EventEmitter {
         return error(409, "OWNERSHIP_CHANGED", "Display ownership changed.");
       const bytes = Buffer.concat(parts);
       if (
-        contentType === "image/webp"
+        contentType === "image/png" ? bytes.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" : contentType === "image/webp"
           ? bytes.subarray(0, 4).toString() !== "RIFF" ||
             bytes.subarray(8, 12).toString() !== "WEBP"
           : bytes.subarray(4, 8).toString() !== "ftyp" ||
@@ -800,6 +803,10 @@ export class Backend extends EventEmitter {
               ) {
                 this.feedEpoch++;
                 void this.refreshFeed().catch(() => {});
+              }
+              if (event === "feed.updated" && this.state.value.paired) {
+                const current = await this.cache.get(`/api/v1/devices/${this.state.value.deviceId}/feed`);
+                if (current?.body?.feedVersion !== payload.feedVersion) void this.refreshFeed().catch(() => {});
               }
               if (
                 (event === "device.household.updated" &&

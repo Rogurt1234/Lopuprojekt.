@@ -467,6 +467,11 @@ export class Controller {
       });
     this.uiHeartbeat = this.clock();
     this.touchResponsive = input.touchResponsive;
+    const metric = (sample, max) => Number.isFinite(sample) && sample >= 0 && sample <= max ? sample : null;
+    this.frameMetrics = {
+      transitionFrameP95Ms: metric(input.transitionFrameP95Ms, 10000),
+      droppedFramePercent: metric(input.droppedFramePercent, 100),
+    };
     void this.state.update({ appVersion: input.appVersion });
     return { accepted: true };
   }
@@ -501,7 +506,7 @@ export class Controller {
           `/api/v1/devices/${this.state.value.deviceId}/heartbeat`,
           {
             method: "POST",
-            body: { ...health, timeSynced, clockOffsetMs: this.clockOffsetMs },
+            body: { ...health, ...(this.clock() - this.uiHeartbeat < 90000 ? this.frameMetrics : {}), timeSynced, clockOffsetMs: this.clockOffsetMs },
           },
         );
         this.clockOffsetMs = measureClockOffset(sentAt, this.clock(), result.serverTime);

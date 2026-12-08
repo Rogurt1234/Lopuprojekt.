@@ -1,15 +1,16 @@
-import { randomUUID, randomBytes, createHash } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import type { Device, Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
-import { config } from '../config.js';
 import { AppError } from '../lib/errors.js';
 import { deviceFeedSchema, displaySettingsSchema, type DisplayScene } from '../api/device-types.js';
 import { getPreferences } from './preferences.js';
 import { deviceDataPreferences, currentDeviceProfile } from './display-profile.js';
 import { getNews } from './news.js';
 import { learnedBoost, mayRepeat } from './device-learning.js';
-import { prefetchMedia } from './device-media.js';
+import { findDisplayImages } from './display-images.js';
+import { adjacentImage, sceneMeta } from './display-scenes.js';
+import { publishDeviceStream } from './stream.js';
 import { singleFlight } from './cache.js';
 import { getWeather } from './weather.js';
 import { getElectricity } from './electricity.js';
@@ -33,8 +34,9 @@ import { logger } from '../logger.js';
 import { developmentClockNow } from '../lib/development-clock.js';
 import { activeScenario } from '../lib/development-controls.js';
 import { calendarNow, withCalendarZone } from '../lib/time.js';
-const MEDIA_BATCH_WAIT_MS = 150;
 const SCENE_WAIT_MS = 2500;
+const sceneId = (deviceId: string, generation: number, key: string) =>
+  createHash('sha256').update(`${deviceId}:${generation}:${key}`).digest('hex').slice(0, 24);
 const curationFingerprint = async () =>
   JSON.stringify(
     (await activeCurations()).map((row) => [row.storyId, row.mode, row.priority, +row.updatedAt]),
@@ -69,7 +71,7 @@ export async function deviceFeed(device: Device) {
         }),
         feedRevision = await deviceFeedRevision(ownerId),
         curationRevision = await curationFingerprint(),
-        cacheKey = `v12-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}${clock === undefined ? '' : ':clock:' + clock}${scenario ? ':scenario:' + scenario : ''}`,
+        cacheKey = `v46-flags:${device.generation}:${settings.revision}:${revision.revision}:${marketPolicyId()}:${feedRevision}:${createHash('sha256').update(curationRevision).digest('hex')}:${flagsRevision}${clock === undefined ? '' : ':clock:' + clock}${scenario ? ':scenario:' + scenario : ''}`,
         old = await db.devicePlan.findFirst({
           where: {
             deviceId: device.id,
@@ -128,27 +130,34 @@ export async function deviceFeed(device: Device) {
           evening = hour >= 17 && hour < 23,
           validUntil = new Date(+now + 1800000).toISOString(),
           scenes: DisplayScene[] = [],
-          shortLinks: Prisma.ShortLinkCreateManyInput[] = [];
-        let stale = false,
-          imagesPending = false;
+          fingerprints = new Map<string, string>();
+        let stale = false;
         const add = (
           type: DisplayScene['type'],
           data: unknown,
           articleIds: string[] = [],
           majorUpdate = false,
+          options: Parameters<typeof sceneMeta>[3] = {},
         ) => {
           const option = settings.scenes.find((s) => s.type === type);
-          if (option?.enabled)
+          if (option?.enabled) {
+            const id = sceneId(device.id, device.generation, type + ':' + articleIds.join(','));
+            if (options.media?.fingerprint) fingerprints.set(id, options.media.fingerprint);
+            const metadata = sceneMeta(type, data, profile?.speed ?? 'normal', {
+              ...options, scale: option.durationSec / (type === 'news' ? 30 : 20),
+            });
             scenes.push({
-              id: randomUUID(),
+              id,
               type,
               data,
               articleIds,
               majorUpdate,
-              durationSec: option.durationSec,
+              durationSec: metadata.dwellMs / 1000,
               createdAt: now.toISOString(),
               expiresAt: validUntil,
+              ...metadata,
             });
+          }
         };
         const enabled = (type: DisplayScene['type'], panel: string | null) =>
           Boolean(
@@ -188,35 +197,17 @@ export async function deviceFeed(device: Device) {
               return mayRepeat(prior, state) ? [{ article, prior, state }] : [];
             })
             .slice(0, 20);
-          const thumbnails = new Map<string, string | null>();
-          const warming = Promise.allSettled(
-            selected.map(async ({ article }) => {
-              thumbnails.set(
-                article.id,
-                await prefetchMedia(
-                  article.imageUrl,
-                  settings.screenSize.widthPx,
-                  settings.screenSize.heightPx,
-                ),
-              );
-            }),
-          );
-          await within(warming, MEDIA_BATCH_WAIT_MS).catch(() => undefined);
-          for (const { article, prior, state } of selected) {
-            const code = randomBytes(9).toString('base64url');
-            shortLinks.push({
-              code,
-              deviceId: device.id,
-              generation: device.generation,
-              articleId: article.id,
-            });
+          const thumbnails = await findDisplayImages(selected.map(({ article }) => article.imageUrl));
+          let breaker = !history.some((entry) => entry.isBreaking && +entry.shownAt > +now - 1800000);
+          for (const { article, state } of selected) {
             const summarySentences = (article.summary || article.title)
               .split(/(?<=[.!?])\s+/u)
               .filter(Boolean)
               .slice(0, 3)
               .map((text) => ({ text, articleId: article.id }));
-            const imageUrl = thumbnails.get(article.id) ?? null;
-            imagesPending ||= Boolean(article.imageUrl && !imageUrl);
+            const media = thumbnails(article.imageUrl);
+            const breaking = breaker && state.isBreaking;
+            if (breaking) breaker = false;
             add(
               'news',
               {
@@ -228,12 +219,12 @@ export async function deviceFeed(device: Device) {
                 source: article.source,
                 sourceName: article.sourceName,
                 time: article.publishedAt,
-                imageUrl,
-                shortUrl: new URL('/api/v1/s/' + code, config.PUBLIC_APP_URL).href,
+                imageUrl: media?.images.find(({ format }) => format === 'webp')?.url ?? null,
                 importance: state.importance,
               },
               [article.id],
-              Boolean(prior),
+              breaking,
+              { media, phoneUrl: article.url, imageUrl: article.imageUrl },
             );
           }
           stale ||= news.stale;
@@ -399,19 +390,30 @@ export async function deviceFeed(device: Device) {
               settings.scenes.findIndex((s) => s.type === a.type) -
               settings.scenes.findIndex((s) => s.type === b.type),
           );
-        else scenes.sort((a, b) => priority(a) - priority(b));
+        else scenes.sort((a, b) => Number(b.majorUpdate) - Number(a.majorUpdate) || priority(a) - priority(b));
+        let previousImage: string | null = null;
+        for (const scene of scenes) {
+          const current = fingerprints.get(scene.id) ?? null;
+          if (adjacentImage(previousImage, current)) {
+            scene.images = [];
+            scene.imageQuality = 'low';
+            if (scene.type === 'news') (scene.data as { imageUrl: string | null }).imageUrl = null;
+            previousImage = null;
+          } else previousImage = current;
+        }
         const base = scenes.filter((s) => s.type !== 'news'),
           total = () => scenes.reduce((s, c) => s + c.durationSec, 0);
         let index = 0;
         while (base.length && total() < 1800) {
           const scene = base[index++ % base.length]!;
-          scenes.push({ ...scene, id: randomUUID() });
+          scenes.push({ ...scene, id: sceneId(device.id, device.generation, scene.id + ':' + index) });
           if (index > 1000) break;
         }
+        const planId = randomUUID();
         const feed = deviceFeedSchema.parse({
           deviceId: device.id,
           generation: device.generation,
-          planId: randomUUID(),
+          planId, feedVersion: planId,
           scenes,
           displaySettings: settings,
           generatedAt: now.toISOString(),
@@ -426,7 +428,6 @@ export async function deviceFeed(device: Device) {
             const current = await tx.device.findUniqueOrThrow({ where: { id: device.id } });
             if (current.ownerId !== ownerId || current.generation !== device.generation)
               throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
-            if (shortLinks.length) await tx.shortLink.createMany({ data: shortLinks });
             await tx.devicePlan.create({
               data: {
                 id: feed.planId,
@@ -434,12 +435,14 @@ export async function deviceFeed(device: Device) {
                 generation: device.generation,
                 cacheKey,
                 payload: feed as Prisma.InputJsonValue,
-                expiresAt: imagesPending || stale ? new Date(+now + 60000) : new Date(validUntil),
+                expiresAt: stale ? new Date(+now + 60000) : new Date(validUntil),
               },
             });
           }),
         );
         await assertCurrentContext();
+        await publishDeviceStream('feed.updated', { feedVersion: planId }, device.id, device.generation)
+          .catch(() => logger.warn({ deviceId: device.id }, 'Feed version announcement failed'));
         return feed;
       });
     },

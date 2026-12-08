@@ -4,6 +4,8 @@ import { AppError } from '../lib/errors.js';
 import { screenQuerySchema } from '../api/screen-types.js';
 import { getScreen } from '../services/screen.js';
 import { buildClockContext } from '../services/wall-clock.js';
+import { screenRotation } from '../services/display-scenes.js';
+import { currentDeviceProfile } from '../services/display-profile.js';
 export const screenRouter = Router({ caseSensitive: true });
 screenRouter.get('/screen', async (req, res) => {
   const { layout } = screenQuerySchema.parse(req.query),
@@ -27,10 +29,12 @@ screenRouter.get('/screen', async (req, res) => {
       throw new AppError(409, 'OWNERSHIP_CHANGED', 'Display ownership changed.');
   }
   const header = value.sections.header;
-  const clock =
+  const [rotation, clock] = await Promise.all([
+    screenRotation(value, current?.remoteProfile ? (await currentDeviceProfile(current)).speed : 'normal'),
     header.status === 'ok' || header.status === 'stale'
-      ? await buildClockContext(ownerId, current ?? undefined)
-      : null;
+      ? buildClockContext(ownerId, current ?? undefined)
+      : null,
+  ]);
   if (
     req.device &&
     !(await db.device.count({
@@ -41,6 +45,7 @@ screenRouter.get('/screen', async (req, res) => {
   res.set('Cache-Control', 'private, no-cache');
   res.set('X-Server-Time-Ms', String(Date.now())).json({
     ...value,
+    rotation,
     sections: {
       ...value.sections,
       header:

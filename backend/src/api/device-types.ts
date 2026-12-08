@@ -161,6 +161,7 @@ export const deviceFeedSchema = o({
   feedVersion: feedVersion.optional(),
   delta: feedDelta.optional(),
   performanceMode: z.enum(['full', 'lite']).optional(),
+  cacheBudgetMb: z.literal(500).optional(),
   scenes: z.array(sceneSchema),
   displaySettings: displaySettingsSchema,
   generatedAt: t,

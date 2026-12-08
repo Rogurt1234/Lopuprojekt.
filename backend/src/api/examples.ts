@@ -20,6 +20,7 @@ import calendarFixture from '../mocks/data/v43-calendars.json' with { type: 'jso
 import stopFixture from '../mocks/data/v44-stop-picker.json' with { type: 'json' };
 import draftsFixture from '../mocks/data/v45-registration-drafts.json' with { type: 'json' };
 import scenesFixture from '../mocks/data/v46-display-scenes.json' with { type: 'json' };
+import storageFixture from '../mocks/data/v47-storage.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -105,8 +106,9 @@ export const apiExamples: {
     'GET /screen': { ...screenFixture.response, rotation: [] },
     'GET /devices/:id/feed': {
       ...fixture.responses['GET /devices/:id/feed'], feedVersion: scenesFixture.feedVersion,
-      performanceMode: 'full', scenes: [scenesFixture.newsScene],
+      performanceMode: 'full', cacheBudgetMb: 500, scenes: [scenesFixture.newsScene],
     },
+    'GET /admin/stats/storage': storageFixture,
     'GET /markets/heatmap': indexFixture.response,
     ...Object.fromEntries(
       Object.entries(dataFixture.operations).map(([key, row]) => [key, row.response]),

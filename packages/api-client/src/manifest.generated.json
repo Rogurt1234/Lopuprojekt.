@@ -1,6 +1,6 @@
 {
   "version": "44.0.0",
-  "schemaSha256": "5dc6f0e990eb73af2fc11e53fddcd9733ffbd34f491206f2b896b974157bcb23",
+  "schemaSha256": "e356e84e3eec73e45f1714af122cea3d13678ab02e0d57e718099c112d6ebda9",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -554,6 +554,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1AdminStatsOnboarding",
       "canonicalHook": "useGetApiV1AdminStatsOnboardingV2"
+    },
+    {
+      "id": "getApiV1AdminStatsStorage",
+      "method": "get",
+      "path": "/api/v1/admin/stats/storage",
+      "required": false,
+      "representation": "application/json",
+      "hook": "useGetApiV1AdminStatsStorage",
+      "canonicalHook": "useGetApiV1AdminStatsStorageV2"
     },
     {
       "id": "getApiV1AdminStatsSystem",

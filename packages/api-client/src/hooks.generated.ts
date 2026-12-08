@@ -3064,6 +3064,74 @@ export function useGetApiV1AdminStatsOnboardingV2<
   });
 }
 
+export function useGetApiV1AdminStatsStorage<Selected = api.GetApiV1AdminStatsStorageResponse>(
+  request: api.GetApiV1AdminStatsStorageRequest | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsStorageResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/storage'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsStorage',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsStorage(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/storage',
+      operationId: 'getApiV1AdminStatsStorage',
+    },
+  });
+}
+
+export function useGetApiV1AdminStatsStorageV2<Selected = api.GetApiV1AdminStatsStorageV2Response>(
+  request: api.GetApiV1AdminStatsStorageV2Request | typeof skipToken = {},
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1AdminStatsStorageV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/admin/stats/storage'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1AdminStatsStorageV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1AdminStatsStorageV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/admin/stats/storage',
+      operationId: 'getApiV1AdminStatsStorageV2',
+    },
+  });
+}
+
 export function useGetApiV1AdminStatsSystem<Selected = api.GetApiV1AdminStatsSystemResponse>(
   request: api.GetApiV1AdminStatsSystemRequest | typeof skipToken = {},
   options?: Omit<

@@ -2437,6 +2437,57 @@ export type GetApiV1AdminStatsOnboardingV2Response = Awaited<
   ReturnType<typeof getApiV1AdminStatsOnboardingV2>
 >;
 
+export type GetApiV1AdminStatsStorageRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1AdminStatsStorage']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1AdminStatsStorage(
+  client: HommikClient,
+  options: GetApiV1AdminStatsStorageRequest = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/admin/stats/storage', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1AdminStatsStorage', method: 'get', path: '/api/v1/admin/stats/storage' },
+    options.signal,
+  );
+}
+export type GetApiV1AdminStatsStorageResponse = Awaited<
+  ReturnType<typeof getApiV1AdminStatsStorage>
+>;
+
+export type GetApiV1AdminStatsStorageV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1AdminStatsStorage']>>,
+  'parseAs'
+>;
+export function getApiV1AdminStatsStorageV2(
+  client: HommikClient,
+  options: GetApiV1AdminStatsStorageV2Request = {},
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/admin/stats/storage', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1AdminStatsStorageV2',
+      method: 'get',
+      path: '/api/v1/admin/stats/storage',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1AdminStatsStorageV2Response = Awaited<
+  ReturnType<typeof getApiV1AdminStatsStorageV2>
+>;
+
 export type GetApiV1AdminStatsSystemRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1AdminStatsSystem']>>, 'parseAs'>,
   'lang' | 'tz'

@@ -27,6 +27,7 @@ const document = z
       operation: 'GET /api/v1' + path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}'),
       scenarios: [], emptyFields: [], unchangedReason: 'Display media represents the requested cached asset.',
     })),
+    { operation: 'GET /api/v1/admin/stats/storage', scenarios: ['slow'], emptyFields: [], unchangedReason: null },
   ] });
 const policies = new Map(document.operations.map((row) => [row.operation, row]));
 const match = compileEndpointMatcher(

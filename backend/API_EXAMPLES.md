@@ -1598,6 +1598,12 @@ curl -i -X GET 'http://localhost:3001/api/v1/display/map/ID'
 curl -i -X GET 'http://localhost:3001/api/v1/display/image/WEBP_SHA256/VARIANT'
 ```
 
+## GET /api/v1/admin/stats/storage
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/admin/stats/storage'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

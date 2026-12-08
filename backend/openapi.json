@@ -239119,6 +239119,1025 @@
         }
       }
     },
+    "/api/v1/admin/stats/storage": {
+      "get": {
+        "summary": "GET /admin/stats/storage",
+        "tags": ["admin"],
+        "parameters": [
+          {
+            "name": "X-Hommik-Now",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "maxLength": 40,
+              "allOf": [
+                {
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                { "pattern": "^(?:20\\d{2}|2100)-" }
+              ]
+            },
+            "example": "2026-12-24T07:30:00+02:00",
+            "description": "Read-only business clock, years 2000–2100. Enabled only in explicit non-production mock/demo mode; ignored in real mode, production and mutations. Security clocks and freshness timestamps remain real. Stored data may be unavailable for the selected date."
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Optional validator. A matching accessible representation returns304 with no body; retain/reuse the previous representation."
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": ["et", "en"]
+            },
+            "description": "Interface locale for canonical JSON. Publisher, authored and content-language fields retain their source language.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+            },
+            "example": "Europe/Tallinn",
+            "description": "IANA request calendar override. Canonical JSON representation only; default application/json query is unchanged.",
+            "x-hommik-representation": "canonical"
+          },
+          {
+            "name": "X-Hommik-Scenario",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "enum": [
+                "empty",
+                "stale",
+                "error-upstream",
+                "error-not-configured",
+                "slow",
+                "breaking-news",
+                "negative-prices",
+                "no-tomorrow-prices",
+                "offline-device",
+                "subscription-lapsed",
+                "night-mode"
+              ]
+            },
+            "description": "Explicit non-production mock/demo read state. See x-hommik-development for applicability. Real mode, production and mutations ignore controls; authorization and input checks remain authoritative."
+          }
+        ],
+        "security": [{ "cookieSession": [] }, { "deviceToken": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "measuredAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "files": {
+                      "type": "object",
+                      "properties": {
+                        "worldPmtilesBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "estoniaPmtilesBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gtfsZipDiskBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "gtfsSourceZipBytes": {
+                          "anyOf": [
+                            { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                            { "type": "null" }
+                          ]
+                        },
+                        "imageCacheBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "worldPmtilesBytes",
+                        "estoniaPmtilesBytes",
+                        "gtfsZipDiskBytes",
+                        "gtfsSourceZipBytes",
+                        "imageCacheBytes"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "postgres": {
+                      "type": "object",
+                      "properties": {
+                        "totalBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "tables": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": { "type": "string" },
+                              "bytes": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "weeklyGrowthBytes": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  { "type": "null" }
+                                ]
+                              }
+                            },
+                            "required": ["name", "bytes", "weeklyGrowthBytes"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": ["totalBytes", "tables"],
+                      "additionalProperties": false
+                    },
+                    "weeklyGrowth": {
+                      "type": "object",
+                      "properties": {
+                        "baselineAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "postgresBytes": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "filesBytes": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            { "type": "null" }
+                          ]
+                        },
+                        "imageCacheBytes": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["baselineAt", "postgresBytes", "filesBytes", "imageCacheBytes"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["measuredAt", "files", "postgres", "weeklyGrowth"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "measuredAt": "2026-12-08T19:00:00.000Z",
+                  "files": {
+                    "worldPmtilesBytes": 298540,
+                    "estoniaPmtilesBytes": 176190194,
+                    "gtfsZipDiskBytes": 0,
+                    "gtfsSourceZipBytes": 49347080,
+                    "imageCacheBytes": 2035014
+                  },
+                  "postgres": {
+                    "totalBytes": 85199432,
+                    "tables": [
+                      { "name": "TransitDeparture", "bytes": 15343616, "weeklyGrowthBytes": 245760 }
+                    ]
+                  },
+                  "weeklyGrowth": {
+                    "baselineAt": "2026-12-01T19:00:00.000Z",
+                    "postgresBytes": 402131,
+                    "filesBytes": 171705,
+                    "imageCacheBytes": 171705
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "measuredAt": {
+                          "type": "string",
+                          "allOf": [
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            {
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "files": {
+                          "type": "object",
+                          "properties": {
+                            "worldPmtilesBytes": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "estoniaPmtilesBytes": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "gtfsZipDiskBytes": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "gtfsSourceZipBytes": {
+                              "anyOf": [
+                                { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                                { "type": "null" }
+                              ]
+                            },
+                            "imageCacheBytes": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "worldPmtilesBytes",
+                            "estoniaPmtilesBytes",
+                            "gtfsZipDiskBytes",
+                            "gtfsSourceZipBytes",
+                            "imageCacheBytes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "postgres": {
+                          "type": "object",
+                          "properties": {
+                            "totalBytes": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "tables": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": { "type": "string" },
+                                  "bytes": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "weeklyGrowthBytes": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  }
+                                },
+                                "required": ["name", "bytes", "weeklyGrowthBytes"],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": ["totalBytes", "tables"],
+                          "additionalProperties": false
+                        },
+                        "weeklyGrowth": {
+                          "type": "object",
+                          "properties": {
+                            "baselineAt": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "allOf": [
+                                    {
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    },
+                                    {
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                                    }
+                                  ]
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "postgresBytes": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "filesBytes": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                { "type": "null" }
+                              ]
+                            },
+                            "imageCacheBytes": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                { "type": "null" }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "baselineAt",
+                            "postgresBytes",
+                            "filesBytes",
+                            "imageCacheBytes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["measuredAt", "files", "postgres", "weeklyGrowth"],
+                      "additionalProperties": false
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "stale": { "type": "boolean" },
+                    "locale": { "type": "string", "enum": ["et", "en"] },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "^[A-Za-z][A-Za-z0-9_+./-]*$"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "type": { "type": "string", "enum": ["derived", "mock"] },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            { "type": "null" }
+                          ]
+                        }
+                      },
+                      "required": ["id", "type", "observedAt"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["data", "updatedAt", "stale", "locale", "timezone", "source"],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "data": {
+                    "measuredAt": "2026-12-08T19:00:00.000Z",
+                    "files": {
+                      "worldPmtilesBytes": 298540,
+                      "estoniaPmtilesBytes": 176190194,
+                      "gtfsZipDiskBytes": 0,
+                      "gtfsSourceZipBytes": 49347080,
+                      "imageCacheBytes": 2035014
+                    },
+                    "postgres": {
+                      "totalBytes": 85199432,
+                      "tables": [
+                        {
+                          "name": "TransitDeparture",
+                          "bytes": 15343616,
+                          "weeklyGrowthBytes": 245760
+                        }
+                      ]
+                    },
+                    "weeklyGrowth": {
+                      "baselineAt": "2026-12-01T19:00:00.000Z",
+                      "postgresBytes": 402131,
+                      "filesBytes": 171705,
+                      "imageCacheBytes": 171705
+                    }
+                  },
+                  "updatedAt": "2026-12-08T17:00:00.000Z",
+                  "stale": false,
+                  "locale": "et",
+                  "timezone": "Europe/Tallinn",
+                  "source": { "id": "mock", "type": "mock", "observedAt": null }
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "description": "Private revalidation for ordinary data; no-store for sensitive/error responses; explicit public static exceptions.",
+                "schema": { "type": "string" }
+              },
+              "ETag": {
+                "description": "Validator for the finite representation; If-None-Match may return304 after normal access checks.",
+                "schema": { "type": "string" }
+              },
+              "Content-Encoding": {
+                "description": "Negotiated br/gzip for compressible bodies; absent for identity and binary/range exceptions.",
+                "schema": { "type": "string", "enum": ["br", "gzip"] }
+              },
+              "X-Hommik-Cache": {
+                "description": "Optional backend read-snapshot diagnostic.",
+                "schema": { "type": "string", "enum": ["HIT", "MISS"] }
+              },
+              "X-Hommik-Now": {
+                "description": "Normalized accepted mock business clock; absent in real mode, production or without the header.",
+                "schema": { "type": "string", "format": "date-time" }
+              },
+              "Vary": { "schema": { "type": "string" }, "example": "Accept, Accept-Language" },
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified. Reuse the retained representation; authentication/scope checks still apply.",
+            "headers": {
+              "ETag": { "schema": { "type": "string" } },
+              "Cache-Control": { "schema": { "type": "string" } },
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            },
+            "x-hommik-example": { "status": 304, "body": null }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "VALIDATION_ERROR", "message": "Validation error" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "AUTH_REQUIRED", "message": "Authentication required" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "FORBIDDEN", "message": "Forbidden" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "NOT_FOUND", "message": "Not found" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "CONFLICT", "message": "Conflict" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "BODY_TOO_LARGE", "message": "Request body too large" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "415": {
+            "description": "Request body media type is not supported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Request body media type is not supported"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "RATE_LIMITED", "message": "Rate limited" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": { "error": { "code": "INTERNAL_ERROR", "message": "Internal error" } }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream request failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream request failed" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream unavailable",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": { "code": "UPSTREAM_UNAVAILABLE", "message": "Upstream unavailable" }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          },
+          "default": {
+            "description": "Error; inspect the documented error code before retrying",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              },
+              "application/vnd.hommik.v2+json": {
+                "schema": { "$ref": "#/components/schemas/CanonicalError" },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Error; inspect the documented error code before retrying"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Hommik-Scenario": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "stale",
+                    "error-upstream",
+                    "error-not-configured",
+                    "slow",
+                    "breaking-news",
+                    "negative-prices",
+                    "no-tomorrow-prices",
+                    "offline-device",
+                    "subscription-lapsed",
+                    "night-mode"
+                  ]
+                },
+                "description": "Accepted development selection; conditional applicability is declared by x-hommik-development."
+              }
+            }
+          }
+        },
+        "description": "Requires an administrator session.",
+        "operationId": "getApiV1AdminStatsStorage",
+        "x-hommik-development": {
+          "operation": "GET /api/v1/admin/stats/storage",
+          "scenarios": ["slow"],
+          "emptyFields": [],
+          "unchangedReason": null
+        }
+      }
+    },
     "/api/v1/devices/register": {
       "post": {
         "summary": "POST /devices/register",
@@ -245219,6 +246238,7 @@
                       "additionalProperties": false
                     },
                     "performanceMode": { "type": "string", "enum": ["full", "lite"] },
+                    "cacheBudgetMb": { "type": "number", "const": 500 },
                     "scenes": {
                       "type": "array",
                       "items": {
@@ -249442,7 +250462,8 @@
                   "updatedAt": "2026-12-04T05:30:00.000Z",
                   "stale": false,
                   "feedVersion": "3574d381-997f-4594-b3bc-adec81ba71d9",
-                  "performanceMode": "full"
+                  "performanceMode": "full",
+                  "cacheBudgetMb": 500
                 }
               },
               "application/vnd.hommik.v2+json": {
@@ -249498,6 +250519,7 @@
                           "additionalProperties": false
                         },
                         "performanceMode": { "type": "string", "enum": ["full", "lite"] },
+                        "cacheBudgetMb": { "type": "number", "const": 500 },
                         "scenes": {
                           "type": "array",
                           "items": {

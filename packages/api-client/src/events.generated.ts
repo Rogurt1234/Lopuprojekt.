@@ -22,6 +22,7 @@ export interface StreamEvents {
   'notification.unread': components['schemas']['StreamEvent_notification_unread'];
   'positions.updated': components['schemas']['StreamEvent_positions_updated'];
   'price.tick': components['schemas']['StreamEvent_price_tick'];
+  'profile.changed': components['schemas']['StreamEvent_profile_changed'];
   'screen.updated': components['schemas']['StreamEvent_screen_updated'];
   'setup.opened': components['schemas']['StreamEvent_setup_opened'];
   'setup.progress': components['schemas']['StreamEvent_setup_progress'];
@@ -51,6 +52,7 @@ export const streamEventNames = [
   'notification.unread',
   'positions.updated',
   'price.tick',
+  'profile.changed',
   'screen.updated',
   'setup.opened',
   'setup.progress',

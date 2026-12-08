@@ -1,6 +1,6 @@
 {
-  "version": "39.0.0",
-  "schemaSha256": "4af91d883003a244f54ea9580ccc5de85670b516dfb9c755f385582d8f6bd652",
+  "version": "40.0.0",
+  "schemaSha256": "540a03fa10dad248c8df53a476c2d0c7ab24347ed6ee703beb1dcb5d6dd1ff6a",
   "operations": [
     {
       "id": "deleteApiV1AdminBroadcastsById",
@@ -917,6 +917,15 @@
       "canonicalHook": "useGetApiV1DevicesByIdReleasesV2"
     },
     {
+      "id": "getApiV1DevicesByIdRemoteQr",
+      "method": "get",
+      "path": "/api/v1/devices/{id}/remote-qr",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1DevicesByIdRemoteQr",
+      "canonicalHook": "useGetApiV1DevicesByIdRemoteQrV2"
+    },
+    {
       "id": "getApiV1DevicesByIdStatus",
       "method": "get",
       "path": "/api/v1/devices/{id}/status",
@@ -1417,6 +1426,15 @@
       "canonicalHook": "useGetApiV1MeDevicesV2"
     },
     {
+      "id": "getApiV1MeDevicesById",
+      "method": "get",
+      "path": "/api/v1/me/devices/{id}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1MeDevicesById",
+      "canonicalHook": "useGetApiV1MeDevicesByIdV2"
+    },
+    {
       "id": "getApiV1MeDevicesByIdLogConsents",
       "method": "get",
       "path": "/api/v1/me/devices/{id}/log-consents",
@@ -1837,6 +1855,15 @@
       "canonicalHook": "useGetApiV1PushKeyV2"
     },
     {
+      "id": "getApiV1RByToken",
+      "method": "get",
+      "path": "/api/v1/r/{token}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1RByToken",
+      "canonicalHook": "useGetApiV1RByTokenV2"
+    },
+    {
       "id": "getApiV1ReferenceCoverageRegions",
       "method": "get",
       "path": "/api/v1/reference/coverage-regions",
@@ -1862,6 +1889,15 @@
       "representation": "application/json",
       "hook": "useGetApiV1Releases",
       "canonicalHook": "useGetApiV1ReleasesV2"
+    },
+    {
+      "id": "getApiV1RemoteByDeviceId",
+      "method": "get",
+      "path": "/api/v1/remote/{deviceId}",
+      "required": true,
+      "representation": "application/json",
+      "hook": "useGetApiV1RemoteByDeviceId",
+      "canonicalHook": "useGetApiV1RemoteByDeviceIdV2"
     },
     {
       "id": "getApiV1SByCode",
@@ -2244,6 +2280,15 @@
       "canonicalHook": "usePatchApiV1MeNotificationsByIdV2"
     },
     {
+      "id": "patchApiV1RemoteByDeviceIdProfile",
+      "method": "patch",
+      "path": "/api/v1/remote/{deviceId}/profile",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePatchApiV1RemoteByDeviceIdProfile",
+      "canonicalHook": "usePatchApiV1RemoteByDeviceIdProfileV2"
+    },
+    {
       "id": "postApiV1AdminBroadcasts",
       "method": "post",
       "path": "/api/v1/admin/broadcasts",
@@ -2569,6 +2614,15 @@
       "canonicalHook": "usePostApiV1DevicesByIdNarrationV2"
     },
     {
+      "id": "postApiV1DevicesByIdNowShowing",
+      "method": "post",
+      "path": "/api/v1/devices/{id}/now-showing",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1DevicesByIdNowShowing",
+      "canonicalHook": "usePostApiV1DevicesByIdNowShowingV2"
+    },
+    {
       "id": "postApiV1DevicesByIdReleasesByReleaseIdSeen",
       "method": "post",
       "path": "/api/v1/devices/{id}/releases/{releaseId}/seen",
@@ -2794,6 +2848,15 @@
       "canonicalHook": "usePostApiV1MeCalendarsOauthByProviderStartV2"
     },
     {
+      "id": "postApiV1MeDevicesByIdHistoryByChangeIdRestore",
+      "method": "post",
+      "path": "/api/v1/me/devices/{id}/history/{changeId}/restore",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1MeDevicesByIdHistoryByChangeIdRestore",
+      "canonicalHook": "usePostApiV1MeDevicesByIdHistoryByChangeIdRestoreV2"
+    },
+    {
       "id": "postApiV1MeDevicesByIdLogConsents",
       "method": "post",
       "path": "/api/v1/me/devices/{id}/log-consents",
@@ -3017,6 +3080,15 @@
       "representation": "application/json",
       "hook": "usePostApiV1OnboardingSkip",
       "canonicalHook": "usePostApiV1OnboardingSkipV2"
+    },
+    {
+      "id": "postApiV1RemoteByDeviceIdUndo",
+      "method": "post",
+      "path": "/api/v1/remote/{deviceId}/undo",
+      "required": true,
+      "representation": "application/json",
+      "hook": "usePostApiV1RemoteByDeviceIdUndo",
+      "canonicalHook": "usePostApiV1RemoteByDeviceIdUndoV2"
     },
     {
       "id": "postApiV1SetupByCode",

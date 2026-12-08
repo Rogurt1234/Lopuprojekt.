@@ -2,6 +2,28 @@
 
 ## Phone setup on the Pi
 
+### Corner QR and display profile (v40)
+
+| Method and path | Request | Success |
+|---|---|---|
+| GET `/devices/:id/remote-qr` | Paired device bearer. Optional `?next=1` returns the next code during the last two minutes of the current window. | `{ url, validFrom, expiresAt, rotateAt }` |
+| GET `/r/:token` | 16 base64url characters from the QR. Owner/household recognition uses the account cookie. | `{ deviceId, rights: "view" \| "full", expiresAt }` and a device-scoped remote cookie |
+| GET `/remote/:deviceId` | Remote cookie | Opening response plus `{ name, profile: DisplayProfile, nowShowing, attention }` |
+| PATCH `/remote/:deviceId/profile` | Remote cookie and partial `DisplayProfile` | `{ profile: DisplayProfile, change: ProfileChange }` |
+| POST `/remote/:deviceId/undo` | Remote cookie, `{}` | `{ profile: DisplayProfile, change: ProfileChange }` |
+| POST `/devices/:id/now-showing` | Paired device bearer, `{ sceneId }` | `{ accepted: boolean }` |
+| GET `/me/devices/:id` | Signed-in owner/household | `{ device, profile: DisplayProfile, remote: RemoteSettings }` |
+| PATCH `/me/devices/:id` | Signed-in owner/household, partial `{ name, room, profile, accessMode, qrNotifications, performance }` | `{ device }` |
+| POST `/me/devices/:id/history/:changeId/restore` | Signed-in owner/household, `{}` | `{ profile: DisplayProfile, change: ProfileChange }` |
+
+The `DisplayProfile` schema includes display scenes, order, brightness and night schedule, speed `calm|normal|fast`, news balance, news filters and mutes, watchlist, toggles for Baltic, US and EU heatmaps, weather city, ordered stop favourites with optional line and direction, clock style, and theme. OpenAPI defines every nested property and enforces a closed schema. A view session may set only these fields. Full sessions use signed-in settings routes for private data and account changes.
+
+`nowShowing` holds up to five `{ sceneId, title, shownAt, phoneUrl: URL|null }`. `attention` holds `{ id, title, fixPath?: string }` with fix paths available only to full sessions. `ProfileChange = { id, source: "qr"|"owner"|"restore"|"undo", fields: string[], changedAt }`. `RemoteSettings = { mode: "everyone_view"|"household_only"|"locked_24h", lockedUntil: ISO8601|null, notifications: "off"|"daily"|"every_change", history: ProfileChange[], scansByDay: { date, count }[], qrChangeCount, mostChanged: { field, count }[] }`.
+
+The QR path is 19 characters including the 96-bit token. The full URL length depends on `PUBLIC_APP_URL`. Codes rotate every 30 minutes and remain valid for 32 minutes. Remote cookies expire after 30 minutes idle. Locking or switching to household-only ends anonymous sessions. Only a signed-in owner or household member receives full rights. Remote changes affect the selected display and emit `profile.changed { deviceId, generation, revision, updatedAt }`. Undo is available for the latest un-undone change from the same session for ten minutes. Conflicting newer edits yield 409.
+
+The OpenAPI and [display profile fixtures](backend/src/mocks/data/v40-remote-display.json) include the supported fields and example history. All remote and QR responses use `Cache-Control: no-store`.
+
 ### Cloud claim (v39)
 
 All paths here use `/api/v1`. Every response carries `Cache-Control: no-store`. Configure `PUBLIC_APP_URL` to an HTTPS site in production. For phone testing on the same LAN, use the computer's LAN IP and run Vite with `--host 0.0.0.0`.

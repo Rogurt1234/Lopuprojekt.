@@ -4334,6 +4334,57 @@ export type GetApiV1DevicesByIdReleasesV2Response = Awaited<
   ReturnType<typeof getApiV1DevicesByIdReleasesV2>
 >;
 
+export type GetApiV1DevicesByIdRemoteQrRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdRemoteQr']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1DevicesByIdRemoteQr(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdRemoteQrRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/devices/{id}/remote-qr', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1DevicesByIdRemoteQr', method: 'get', path: '/api/v1/devices/{id}/remote-qr' },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdRemoteQrResponse = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdRemoteQr>
+>;
+
+export type GetApiV1DevicesByIdRemoteQrV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1DevicesByIdRemoteQr']>>,
+  'parseAs'
+>;
+export function getApiV1DevicesByIdRemoteQrV2(
+  client: HommikClient,
+  options: GetApiV1DevicesByIdRemoteQrV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/devices/{id}/remote-qr', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1DevicesByIdRemoteQrV2',
+      method: 'get',
+      path: '/api/v1/devices/{id}/remote-qr',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1DevicesByIdRemoteQrV2Response = Awaited<
+  ReturnType<typeof getApiV1DevicesByIdRemoteQrV2>
+>;
+
 export type GetApiV1DevicesByIdStatusRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1DevicesByIdStatus']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -6886,6 +6937,50 @@ export function getApiV1MeDevicesV2(
 }
 export type GetApiV1MeDevicesV2Response = Awaited<ReturnType<typeof getApiV1MeDevicesV2>>;
 
+export type GetApiV1MeDevicesByIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1MeDevicesById']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1MeDevicesById(client: HommikClient, options: GetApiV1MeDevicesByIdRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/me/devices/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1MeDevicesById', method: 'get', path: '/api/v1/me/devices/{id}' },
+    options.signal,
+  );
+}
+export type GetApiV1MeDevicesByIdResponse = Awaited<ReturnType<typeof getApiV1MeDevicesById>>;
+
+export type GetApiV1MeDevicesByIdV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1MeDevicesById']>>,
+  'parseAs'
+>;
+export function getApiV1MeDevicesByIdV2(
+  client: HommikClient,
+  options: GetApiV1MeDevicesByIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/me/devices/{id}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1MeDevicesByIdV2',
+      method: 'get',
+      path: '/api/v1/me/devices/{id}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1MeDevicesByIdV2Response = Awaited<ReturnType<typeof getApiV1MeDevicesByIdV2>>;
+
 export type GetApiV1MeDevicesByIdLogConsentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1MeDevicesByIdLogConsents']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -8964,6 +9059,42 @@ export function getApiV1PushKeyV2(client: HommikClient, options: GetApiV1PushKey
 }
 export type GetApiV1PushKeyV2Response = Awaited<ReturnType<typeof getApiV1PushKeyV2>>;
 
+export type GetApiV1RByTokenRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1RByToken']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1RByToken(client: HommikClient, options: GetApiV1RByTokenRequest) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/r/{token}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1RByToken', method: 'get', path: '/api/v1/r/{token}' },
+    options.signal,
+  );
+}
+export type GetApiV1RByTokenResponse = Awaited<ReturnType<typeof getApiV1RByToken>>;
+
+export type GetApiV1RByTokenV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1RByToken']>>,
+  'parseAs'
+>;
+export function getApiV1RByTokenV2(client: HommikClient, options: GetApiV1RByTokenV2Request) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/r/{token}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1RByTokenV2', method: 'get', path: '/api/v1/r/{token}', canonical: true },
+    options.signal,
+  );
+}
+export type GetApiV1RByTokenV2Response = Awaited<ReturnType<typeof getApiV1RByTokenV2>>;
+
 export type GetApiV1ReferenceCoverageRegionsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1ReferenceCoverageRegions']>>, 'parseAs'>,
   'lang' | 'tz' | 'cursor' | 'pageSize'
@@ -9109,6 +9240,55 @@ export function getApiV1ReleasesV2(client: HommikClient, options: GetApiV1Releas
   );
 }
 export type GetApiV1ReleasesV2Response = Awaited<ReturnType<typeof getApiV1ReleasesV2>>;
+
+export type GetApiV1RemoteByDeviceIdRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['getApiV1RemoteByDeviceId']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function getApiV1RemoteByDeviceId(
+  client: HommikClient,
+  options: GetApiV1RemoteByDeviceIdRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.GET('/api/v1/remote/{deviceId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'getApiV1RemoteByDeviceId', method: 'get', path: '/api/v1/remote/{deviceId}' },
+    options.signal,
+  );
+}
+export type GetApiV1RemoteByDeviceIdResponse = Awaited<ReturnType<typeof getApiV1RemoteByDeviceId>>;
+
+export type GetApiV1RemoteByDeviceIdV2Request = Omit<
+  FetchOptions<WireOperation<operations['getApiV1RemoteByDeviceId']>>,
+  'parseAs'
+>;
+export function getApiV1RemoteByDeviceIdV2(
+  client: HommikClient,
+  options: GetApiV1RemoteByDeviceIdV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.GET('/api/v1/remote/{deviceId}', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'getApiV1RemoteByDeviceIdV2',
+      method: 'get',
+      path: '/api/v1/remote/{deviceId}',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type GetApiV1RemoteByDeviceIdV2Response = Awaited<
+  ReturnType<typeof getApiV1RemoteByDeviceIdV2>
+>;
 
 export type GetApiV1SByCodeRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['getApiV1SByCode']>>, 'parseAs'>,
@@ -11005,6 +11185,61 @@ export type PatchApiV1MeNotificationsByIdV2Response = Awaited<
   ReturnType<typeof patchApiV1MeNotificationsByIdV2>
 >;
 
+export type PatchApiV1RemoteByDeviceIdProfileRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['patchApiV1RemoteByDeviceIdProfile']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function patchApiV1RemoteByDeviceIdProfile(
+  client: HommikClient,
+  options: PatchApiV1RemoteByDeviceIdProfileRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.PATCH('/api/v1/remote/{deviceId}/profile', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1RemoteByDeviceIdProfile',
+      method: 'patch',
+      path: '/api/v1/remote/{deviceId}/profile',
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1RemoteByDeviceIdProfileResponse = Awaited<
+  ReturnType<typeof patchApiV1RemoteByDeviceIdProfile>
+>;
+
+export type PatchApiV1RemoteByDeviceIdProfileV2Request = Omit<
+  FetchOptions<WireOperation<operations['patchApiV1RemoteByDeviceIdProfile']>>,
+  'parseAs'
+>;
+export function patchApiV1RemoteByDeviceIdProfileV2(
+  client: HommikClient,
+  options: PatchApiV1RemoteByDeviceIdProfileV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.PATCH('/api/v1/remote/{deviceId}/profile', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'patchApiV1RemoteByDeviceIdProfileV2',
+      method: 'patch',
+      path: '/api/v1/remote/{deviceId}/profile',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PatchApiV1RemoteByDeviceIdProfileV2Response = Awaited<
+  ReturnType<typeof patchApiV1RemoteByDeviceIdProfileV2>
+>;
+
 export type PostApiV1AdminBroadcastsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1AdminBroadcasts']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -12883,6 +13118,61 @@ export type PostApiV1DevicesByIdNarrationV2Response = Awaited<
   ReturnType<typeof postApiV1DevicesByIdNarrationV2>
 >;
 
+export type PostApiV1DevicesByIdNowShowingRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1DevicesByIdNowShowing']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1DevicesByIdNowShowing(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdNowShowingRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/devices/{id}/now-showing', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdNowShowing',
+      method: 'post',
+      path: '/api/v1/devices/{id}/now-showing',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdNowShowingResponse = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdNowShowing>
+>;
+
+export type PostApiV1DevicesByIdNowShowingV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1DevicesByIdNowShowing']>>,
+  'parseAs'
+>;
+export function postApiV1DevicesByIdNowShowingV2(
+  client: HommikClient,
+  options: PostApiV1DevicesByIdNowShowingV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/devices/{id}/now-showing', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1DevicesByIdNowShowingV2',
+      method: 'post',
+      path: '/api/v1/devices/{id}/now-showing',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1DevicesByIdNowShowingV2Response = Awaited<
+  ReturnType<typeof postApiV1DevicesByIdNowShowingV2>
+>;
+
 export type PostApiV1DevicesByIdReleasesByReleaseIdSeenRequest = LegacyRequest<
   Omit<
     FetchOptions<WireOperation<operations['postApiV1DevicesByIdReleasesByReleaseIdSeen']>>,
@@ -14176,6 +14466,64 @@ export type PostApiV1MeCalendarsOauthByProviderStartV2Response = Awaited<
   ReturnType<typeof postApiV1MeCalendarsOauthByProviderStartV2>
 >;
 
+export type PostApiV1MeDevicesByIdHistoryByChangeIdRestoreRequest = LegacyRequest<
+  Omit<
+    FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdHistoryByChangeIdRestore']>>,
+    'parseAs'
+  >,
+  'lang' | 'tz'
+>;
+export function postApiV1MeDevicesByIdHistoryByChangeIdRestore(
+  client: HommikClient,
+  options: PostApiV1MeDevicesByIdHistoryByChangeIdRestoreRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/me/devices/{id}/history/{changeId}/restore', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeDevicesByIdHistoryByChangeIdRestore',
+      method: 'post',
+      path: '/api/v1/me/devices/{id}/history/{changeId}/restore',
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeDevicesByIdHistoryByChangeIdRestoreResponse = Awaited<
+  ReturnType<typeof postApiV1MeDevicesByIdHistoryByChangeIdRestore>
+>;
+
+export type PostApiV1MeDevicesByIdHistoryByChangeIdRestoreV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdHistoryByChangeIdRestore']>>,
+  'parseAs'
+>;
+export function postApiV1MeDevicesByIdHistoryByChangeIdRestoreV2(
+  client: HommikClient,
+  options: PostApiV1MeDevicesByIdHistoryByChangeIdRestoreV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/me/devices/{id}/history/{changeId}/restore', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1MeDevicesByIdHistoryByChangeIdRestoreV2',
+      method: 'post',
+      path: '/api/v1/me/devices/{id}/history/{changeId}/restore',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1MeDevicesByIdHistoryByChangeIdRestoreV2Response = Awaited<
+  ReturnType<typeof postApiV1MeDevicesByIdHistoryByChangeIdRestoreV2>
+>;
+
 export type PostApiV1MeDevicesByIdLogConsentsRequest = LegacyRequest<
   Omit<FetchOptions<WireOperation<operations['postApiV1MeDevicesByIdLogConsents']>>, 'parseAs'>,
   'lang' | 'tz'
@@ -15378,6 +15726,57 @@ export function postApiV1OnboardingSkipV2(
 }
 export type PostApiV1OnboardingSkipV2Response = Awaited<
   ReturnType<typeof postApiV1OnboardingSkipV2>
+>;
+
+export type PostApiV1RemoteByDeviceIdUndoRequest = LegacyRequest<
+  Omit<FetchOptions<WireOperation<operations['postApiV1RemoteByDeviceIdUndo']>>, 'parseAs'>,
+  'lang' | 'tz'
+>;
+export function postApiV1RemoteByDeviceIdUndo(
+  client: HommikClient,
+  options: PostApiV1RemoteByDeviceIdUndoRequest,
+) {
+  return client.execute(
+    (signal) =>
+      client.raw.POST('/api/v1/remote/{deviceId}/undo', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    { id: 'postApiV1RemoteByDeviceIdUndo', method: 'post', path: '/api/v1/remote/{deviceId}/undo' },
+    options.signal,
+  );
+}
+export type PostApiV1RemoteByDeviceIdUndoResponse = Awaited<
+  ReturnType<typeof postApiV1RemoteByDeviceIdUndo>
+>;
+
+export type PostApiV1RemoteByDeviceIdUndoV2Request = Omit<
+  FetchOptions<WireOperation<operations['postApiV1RemoteByDeviceIdUndo']>>,
+  'parseAs'
+>;
+export function postApiV1RemoteByDeviceIdUndoV2(
+  client: HommikClient,
+  options: PostApiV1RemoteByDeviceIdUndoV2Request,
+) {
+  return client.execute(
+    (signal) =>
+      client.rawCanonical.POST('/api/v1/remote/{deviceId}/undo', {
+        ...options,
+        signal: requestSignal(signal, options.signal),
+        parseAs: 'json',
+      }),
+    {
+      id: 'postApiV1RemoteByDeviceIdUndoV2',
+      method: 'post',
+      path: '/api/v1/remote/{deviceId}/undo',
+      canonical: true,
+    },
+    options.signal,
+  );
+}
+export type PostApiV1RemoteByDeviceIdUndoV2Response = Awaited<
+  ReturnType<typeof postApiV1RemoteByDeviceIdUndoV2>
 >;
 
 export type PostApiV1SetupByCodeRequest = LegacyRequest<

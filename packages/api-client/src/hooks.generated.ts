@@ -5668,6 +5668,76 @@ export function useGetApiV1DevicesByIdReleasesV2<
   });
 }
 
+export function useGetApiV1DevicesByIdRemoteQr<Selected = api.GetApiV1DevicesByIdRemoteQrResponse>(
+  request: api.GetApiV1DevicesByIdRemoteQrRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DevicesByIdRemoteQrResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/devices/{id}/remote-qr'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1DevicesByIdRemoteQr',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DevicesByIdRemoteQr(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/devices/{id}/remote-qr',
+      operationId: 'getApiV1DevicesByIdRemoteQr',
+    },
+  });
+}
+
+export function useGetApiV1DevicesByIdRemoteQrV2<
+  Selected = api.GetApiV1DevicesByIdRemoteQrV2Response,
+>(
+  request: api.GetApiV1DevicesByIdRemoteQrV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1DevicesByIdRemoteQrV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/devices/{id}/remote-qr'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1DevicesByIdRemoteQrV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1DevicesByIdRemoteQrV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/devices/{id}/remote-qr',
+      operationId: 'getApiV1DevicesByIdRemoteQrV2',
+    },
+  });
+}
+
 export function useGetApiV1DevicesByIdStatus<Selected = api.GetApiV1DevicesByIdStatusResponse>(
   request: api.GetApiV1DevicesByIdStatusRequest | typeof skipToken,
   options?: Omit<
@@ -9147,6 +9217,66 @@ export function useGetApiV1MeDevicesV2<Selected = api.GetApiV1MeDevicesV2Respons
   });
 }
 
+export function useGetApiV1MeDevicesById<Selected = api.GetApiV1MeDevicesByIdResponse>(
+  request: api.GetApiV1MeDevicesByIdRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeDevicesByIdResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/devices/{id}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeDevicesById',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeDevicesById(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/devices/{id}', operationId: 'getApiV1MeDevicesById' },
+  });
+}
+
+export function useGetApiV1MeDevicesByIdV2<Selected = api.GetApiV1MeDevicesByIdV2Response>(
+  request: api.GetApiV1MeDevicesByIdV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1MeDevicesByIdV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/me/devices/{id}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1MeDevicesByIdV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1MeDevicesByIdV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/me/devices/{id}', operationId: 'getApiV1MeDevicesByIdV2' },
+  });
+}
+
 export function useGetApiV1MeDevicesByIdLogConsents<
   Selected = api.GetApiV1MeDevicesByIdLogConsentsResponse,
 >(
@@ -12003,6 +12133,60 @@ export function useGetApiV1PushKeyV2<Selected = api.GetApiV1PushKeyV2Response>(
   });
 }
 
+export function useGetApiV1RByToken<Selected = api.GetApiV1RByTokenResponse>(
+  request: api.GetApiV1RByTokenRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1RByTokenResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/r/{token}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1RByToken', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1RByToken(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/r/{token}', operationId: 'getApiV1RByToken' },
+  });
+}
+
+export function useGetApiV1RByTokenV2<Selected = api.GetApiV1RByTokenV2Response>(
+  request: api.GetApiV1RByTokenV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1RByTokenV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/r/{token}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey('getApiV1RByTokenV2', request === skipToken ? 'disabled' : request),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1RByTokenV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: { hommik: true, path: '/api/v1/r/{token}', operationId: 'getApiV1RByTokenV2' },
+  });
+}
+
 export function useGetApiV1ReferenceCoverageRegions<
   Selected = api.GetApiV1ReferenceCoverageRegionsResponse,
 >(
@@ -12198,6 +12382,74 @@ export function useGetApiV1ReleasesV2<Selected = api.GetApiV1ReleasesV2Response>
               signal: requestSignal(signal, request.signal),
             }),
     meta: { hommik: true, path: '/api/v1/releases', operationId: 'getApiV1ReleasesV2' },
+  });
+}
+
+export function useGetApiV1RemoteByDeviceId<Selected = api.GetApiV1RemoteByDeviceIdResponse>(
+  request: api.GetApiV1RemoteByDeviceIdRequest | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1RemoteByDeviceIdResponse, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/remote/{deviceId}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1RemoteByDeviceId',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1RemoteByDeviceId(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/remote/{deviceId}',
+      operationId: 'getApiV1RemoteByDeviceId',
+    },
+  });
+}
+
+export function useGetApiV1RemoteByDeviceIdV2<Selected = api.GetApiV1RemoteByDeviceIdV2Response>(
+  request: api.GetApiV1RemoteByDeviceIdV2Request | typeof skipToken,
+  options?: Omit<
+    UseQueryOptions<api.GetApiV1RemoteByDeviceIdV2Response, HommikApiError, Selected>,
+    'queryFn' | 'queryKey'
+  >,
+) {
+  const client = useHommikClient();
+  return useQuery({
+    ...queryPolicy('/api/v1/remote/{deviceId}'),
+    retry: queryRetry,
+    retryDelay: queryRetryDelay,
+    refetchIntervalInBackground: false,
+    ...options,
+    queryKey: client.queryKey(
+      'getApiV1RemoteByDeviceIdV2',
+      request === skipToken ? 'disabled' : request,
+    ),
+    queryFn:
+      request === skipToken
+        ? skipToken
+        : ({ signal }) =>
+            api.getApiV1RemoteByDeviceIdV2(client, {
+              ...request,
+              signal: requestSignal(signal, request.signal),
+            }),
+    meta: {
+      hommik: true,
+      path: '/api/v1/remote/{deviceId}',
+      operationId: 'getApiV1RemoteByDeviceIdV2',
+    },
   });
 }
 
@@ -14471,6 +14723,56 @@ export function usePatchApiV1MeNotificationsByIdV2(
   });
 }
 
+export function usePatchApiV1RemoteByDeviceIdProfile(
+  options?: Omit<
+    UseMutationOptions<
+      api.PatchApiV1RemoteByDeviceIdProfileResponse,
+      HommikApiError,
+      api.PatchApiV1RemoteByDeviceIdProfileRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'patchApiV1RemoteByDeviceIdProfile'],
+    mutationFn: (request) => api.patchApiV1RemoteByDeviceIdProfile(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePatchApiV1RemoteByDeviceIdProfileV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PatchApiV1RemoteByDeviceIdProfileV2Response,
+      HommikApiError,
+      api.PatchApiV1RemoteByDeviceIdProfileV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'patchApiV1RemoteByDeviceIdProfileV2'],
+    mutationFn: (request) => api.patchApiV1RemoteByDeviceIdProfileV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1AdminBroadcasts(
   options?: Omit<
     UseMutationOptions<
@@ -16327,6 +16629,56 @@ export function usePostApiV1DevicesByIdNarrationV2(
   });
 }
 
+export function usePostApiV1DevicesByIdNowShowing(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdNowShowingResponse,
+      HommikApiError,
+      api.PostApiV1DevicesByIdNowShowingRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdNowShowing'],
+    mutationFn: (request) => api.postApiV1DevicesByIdNowShowing(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1DevicesByIdNowShowingV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1DevicesByIdNowShowingV2Response,
+      HommikApiError,
+      api.PostApiV1DevicesByIdNowShowingV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1DevicesByIdNowShowingV2'],
+    mutationFn: (request) => api.postApiV1DevicesByIdNowShowingV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1DevicesByIdReleasesByReleaseIdSeen(
   options?: Omit<
     UseMutationOptions<
@@ -17573,6 +17925,64 @@ export function usePostApiV1MeCalendarsOauthByProviderStartV2(
   });
 }
 
+export function usePostApiV1MeDevicesByIdHistoryByChangeIdRestore(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeDevicesByIdHistoryByChangeIdRestoreResponse,
+      HommikApiError,
+      api.PostApiV1MeDevicesByIdHistoryByChangeIdRestoreRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [
+      client.id,
+      client.getSnapshot(),
+      'postApiV1MeDevicesByIdHistoryByChangeIdRestore',
+    ],
+    mutationFn: (request) => api.postApiV1MeDevicesByIdHistoryByChangeIdRestore(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1MeDevicesByIdHistoryByChangeIdRestoreV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1MeDevicesByIdHistoryByChangeIdRestoreV2Response,
+      HommikApiError,
+      api.PostApiV1MeDevicesByIdHistoryByChangeIdRestoreV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [
+      client.id,
+      client.getSnapshot(),
+      'postApiV1MeDevicesByIdHistoryByChangeIdRestoreV2',
+    ],
+    mutationFn: (request) => api.postApiV1MeDevicesByIdHistoryByChangeIdRestoreV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
 export function usePostApiV1MeDevicesByIdLogConsents(
   options?: Omit<
     UseMutationOptions<
@@ -18804,6 +19214,56 @@ export function usePostApiV1OnboardingSkipV2(
     ...options,
     mutationKey: [client.id, client.getSnapshot(), 'postApiV1OnboardingSkipV2'],
     mutationFn: (request) => api.postApiV1OnboardingSkipV2(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1RemoteByDeviceIdUndo(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1RemoteByDeviceIdUndoResponse,
+      HommikApiError,
+      api.PostApiV1RemoteByDeviceIdUndoRequest
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1RemoteByDeviceIdUndo'],
+    mutationFn: (request) => api.postApiV1RemoteByDeviceIdUndo(client, request),
+    onSuccess: (...args) => {
+      void cache.invalidateQueries({ queryKey: [client.id] });
+      return options?.onSuccess?.(...args);
+    },
+  });
+}
+
+export function usePostApiV1RemoteByDeviceIdUndoV2(
+  options?: Omit<
+    UseMutationOptions<
+      api.PostApiV1RemoteByDeviceIdUndoV2Response,
+      HommikApiError,
+      api.PostApiV1RemoteByDeviceIdUndoV2Request
+    >,
+    'mutationFn' | 'mutationKey'
+  >,
+) {
+  const client = useHommikClient(),
+    cache = useQueryClient();
+  return useMutation({
+    retry: false,
+    gcTime: 0,
+    ...options,
+    mutationKey: [client.id, client.getSnapshot(), 'postApiV1RemoteByDeviceIdUndoV2'],
+    mutationFn: (request) => api.postApiV1RemoteByDeviceIdUndoV2(client, request),
     onSuccess: (...args) => {
       void cache.invalidateQueries({ queryKey: [client.id] });
       return options?.onSuccess?.(...args);

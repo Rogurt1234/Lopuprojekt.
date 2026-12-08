@@ -633,6 +633,10 @@
     }
   },
   "excluded": {
+    "GET /remote/:deviceId": {
+      "fields": ["nowShowing", "attention"],
+      "reason": "The remote snapshot contains at most five recent scenes and ten attention items."
+    },
     "GET /admin/analytics": {
       "fields": ["days", "features", "scenes"],
       "reason": "Daily/feature/scene metrics form bounded analytical vectors."

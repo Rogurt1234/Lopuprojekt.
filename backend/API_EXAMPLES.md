@@ -1334,6 +1334,54 @@ curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST
 curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/api/v1/devices/ID/setup-credential'
 ```
 
+## GET /api/v1/devices/:id/remote-qr
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X GET 'http://localhost:3001/api/v1/devices/ID/remote-qr'
+```
+
+## GET /api/v1/r/:token
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/r/TOKEN'
+```
+
+## GET /api/v1/remote/:deviceId
+
+```sh
+curl -i -X GET 'http://localhost:3001/api/v1/remote/DEVICE_ID'
+```
+
+## PATCH /api/v1/remote/:deviceId/profile
+
+```sh
+curl -i -X PATCH 'http://localhost:3001/api/v1/remote/DEVICE_ID/profile'
+```
+
+## POST /api/v1/remote/:deviceId/undo
+
+```sh
+curl -i -X POST 'http://localhost:3001/api/v1/remote/DEVICE_ID/undo'
+```
+
+## POST /api/v1/devices/:id/now-showing
+
+```sh
+curl -i -H "Authorization: Bearer $DEVICE_TOKEN" -X POST 'http://localhost:3001/api/v1/devices/ID/now-showing'
+```
+
+## GET /api/v1/me/devices/:id
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X GET 'http://localhost:3001/api/v1/me/devices/ID'
+```
+
+## POST /api/v1/me/devices/:id/history/:changeId/restore
+
+```sh
+curl -i -b cookies.txt -c cookies.txt -H "Origin: http://localhost:5173" -X POST 'http://localhost:3001/api/v1/me/devices/ID/history/CHANGE_ID/restore'
+```
+
 ## POST /api/v1/devices/register
 
 ```sh

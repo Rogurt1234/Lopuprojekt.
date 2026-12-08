@@ -73,7 +73,11 @@ export function createOpenApiDocument(
       tags: [endpoint.path.split('/')[1]],
       parameters,
       ...(endpoint.path === '/email/bounces' ? { security: [{ emailBounce: [] }] } : {}),
-      ...(endpoint.auth
+      ...(endpoint.path === '/setup/claim'
+        ? { security: [{ cookieSession: [], cookieSetup: [] }] }
+        : endpoint.path.startsWith('/remote/')
+          ? { security: [{ cookieRemote: [] }] }
+        : endpoint.auth
         ? { security: [{ cookieSession: [] }] }
         : endpoint.path.startsWith('/devices/') && endpoint.path !== '/devices/register'
           ? {
@@ -362,7 +366,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '39.0.0' },
+    info: { title: 'Hommik API', version: '40.0.0' },
     servers: [{ url: '/' }],
     components: {
       schemas: {
@@ -380,6 +384,8 @@ export function createOpenApiDocument(
       },
       securitySchemes: {
         cookieSession: { type: 'apiKey', in: 'cookie', name: 'hommik_session' },
+        cookieSetup: { type: 'apiKey', in: 'cookie', name: 'hommik_setup' },
+        cookieRemote: { type: 'apiKey', in: 'cookie', name: 'hommik_remote' },
         deviceToken: { type: 'http', scheme: 'bearer', bearerFormat: 'Hommik device token' },
         metricsToken: { type: 'http', scheme: 'bearer', bearerFormat: 'METRICS_TOKEN' },
         emailBounce: {

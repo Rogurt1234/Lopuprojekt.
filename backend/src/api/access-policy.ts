@@ -4,6 +4,7 @@ export function publicDataPath(path: string) {
     path.startsWith('/auth/') ||
     ['/public/intro', '/devices/register', '/devices/pairing-code'].includes(path) ||
     (path !== '/setup/claim' && /^\/setup\/[^/]+\/?$/.test(path)) ||
+    /^\/(?:r\/[^/]+|remote\/[^/]+(?:\/(?:profile|undo))?)\/?$/.test(path) ||
     /^\/s\/[^/]+\/?$/.test(path)
   );
 }

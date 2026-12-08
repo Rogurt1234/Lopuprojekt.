@@ -13,6 +13,7 @@ import dataFixture from '../mocks/data/v38-data.json' with { type: 'json' };
 import indexFixture from '../mocks/data/v38-index-heatmaps.json' with { type: 'json' };
 import screenFixture from '../mocks/data/v38-screen.json' with { type: 'json' };
 import phoneSetupFixture from '../mocks/data/v39-phone-setup.json' with { type: 'json' };
+import remoteFixture from '../mocks/data/v40-remote-display.json' with { type: 'json' };
 import type { Endpoint } from './schemas.js';
 
 type RequestExample = { body?: unknown; query?: unknown; headers?: unknown; params?: unknown };
@@ -29,6 +30,22 @@ export const apiExamples: {
     'POST /setup/by-code': phoneSetupFixture.available,
     'POST /setup/claim': fixture.responses['POST /devices/pair'],
     'POST /devices/:id/setup-credential': phoneSetupFixture.setupCredential,
+    'GET /devices/:id/remote-qr': remoteFixture.qr,
+    'GET /r/:token': remoteFixture.opened,
+    'GET /remote/:deviceId': {
+      ...remoteFixture.opened, profile: remoteFixture.profile, name: 'Kodu',
+      nowShowing: remoteFixture.nowShowing, attention: remoteFixture.attention,
+    },
+    'PATCH /remote/:deviceId/profile': { profile: remoteFixture.profile, change: remoteFixture.change },
+    'POST /remote/:deviceId/undo': { profile: remoteFixture.profile, change: { ...remoteFixture.change, source: 'undo' } },
+    'POST /devices/:id/now-showing': { accepted: true },
+    'GET /me/devices/:id': {
+      ...fixture.responses['POST /devices/pair'],
+      profile: remoteFixture.profile, remote: { ...remoteFixture.owner, history: [remoteFixture.change] },
+    },
+    'POST /me/devices/:id/history/:changeId/restore': {
+      profile: remoteFixture.profile, change: { ...remoteFixture.change, source: 'restore' },
+    },
     'GET /screen': screenFixture.response,
     'GET /markets/heatmap': indexFixture.response,
     ...Object.fromEntries(
@@ -59,6 +76,13 @@ export const apiExamples: {
     'POST /setup/by-code': { body: { shortCode: phoneSetupFixture.session.shortCode } },
     'POST /setup/claim': { body: {} },
     'POST /devices/:id/setup-credential': { body: {} },
+    'GET /devices/:id/remote-qr': { query: {} },
+    'GET /r/:token': { params: { token: 'DAJF25m0NXylwS3H' } },
+    'GET /remote/:deviceId': { params: { deviceId: remoteFixture.deviceId } },
+    'PATCH /remote/:deviceId/profile': { params: { deviceId: remoteFixture.deviceId }, body: remoteFixture.saved },
+    'POST /remote/:deviceId/undo': { params: { deviceId: remoteFixture.deviceId }, body: {} },
+    'POST /devices/:id/now-showing': { body: { sceneId: remoteFixture.nowShowing[0]!.sceneId } },
+    'POST /me/devices/:id/history/:changeId/restore': { body: {} },
     'GET /screen': { query: { layout: 'desktop' } },
     'GET /markets/heatmap': { query: { index: 'omxt' } },
     ...Object.fromEntries(
@@ -84,6 +108,7 @@ export const apiExamples: {
   events: {
     ...fixture.events, ...transportFixture.events, 'screen.updated': screenFixture.event,
     'setup.opened': phoneSetupFixture.opened, 'setup.progress': phoneSetupFixture.progress,
+    'profile.changed': remoteFixture.event,
   },
 };
 

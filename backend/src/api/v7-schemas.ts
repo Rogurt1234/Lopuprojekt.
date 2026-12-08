@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
 import { strict as o, timestamp as t } from './v4-types.js';
+import { ownerDisplayPatch } from './remote-display.js';
 import {
   deviceSchema,
   screenSchema,
@@ -71,10 +72,7 @@ export const v7Endpoints: Endpoint[] = [
     method: 'patch',
     path: '/me/devices/:id',
     auth: true,
-    body: o({
-      name: s.trim().min(1).max(80).optional(),
-      room: s.trim().min(1).max(80).nullable().optional(),
-    }),
+    body: ownerDisplayPatch,
     response: device,
   },
   { method: 'delete', path: '/me/devices/:id', auth: true, status: 204 },

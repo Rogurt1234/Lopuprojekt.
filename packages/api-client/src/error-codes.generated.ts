@@ -1162,6 +1162,21 @@ export const httpErrors = {
     meaning: 'Another phone holds the display setup session.',
     recovery: 'wait',
   },
+  REMOTE_SESSION_REQUIRED: {
+    httpStatuses: [401],
+    meaning: "Scan the display's current QR code to start a remote session.",
+    recovery: 'authenticate',
+  },
+  REMOTE_LOCKED: {
+    httpStatuses: [403],
+    meaning: 'This display is restricted to its signed-in household.',
+    recovery: 'permissions',
+  },
+  REMOTE_CHANGE_CONFLICT: {
+    httpStatuses: [409],
+    meaning: 'The display profile changed since the selected history entry.',
+    recovery: 'refresh',
+  },
 } as const satisfies Record<ServerErrorCode, ServerErrorInfo>;
 export function isServerErrorCode(code: string): code is ServerErrorCode {
   return Object.hasOwn(httpErrors, code);

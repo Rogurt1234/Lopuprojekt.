@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { apiErrorCatalogSchema } from './conventions/error-catalog.js';
 const object = <T extends z.ZodRawShape>(shape: T) => z.object(shape).strict();
 const text = z.string();
+export const API_CONTRACT_VERSION = '47.0.0';
 export const streamCatalogSchema = object({
   path: z.literal('/api/v1/stream'),
   heartbeatSeconds: z.literal(25),
@@ -24,7 +25,7 @@ export const streamCatalogSchema = object({
 });
 export const openApiResponseSchema = object({
   openapi: z.literal('3.1.0'),
-  info: object({ title: z.literal('Hommik API'), version: z.literal('38.0.0') }),
+  info: object({ title: z.literal('Hommik API'), version: z.literal(API_CONTRACT_VERSION) }),
   servers: z.array(object({ url: text })),
   components: object({
     schemas: z.record(text, z.unknown()),

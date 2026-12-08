@@ -49,7 +49,17 @@ export const canonicalExamples: Record<string, unknown> = {
       }];
     }),
   ),
-  'GET /screen': screenFixture.canonicalResponse,
+  'GET /screen': {
+    ...screenFixture.canonicalResponse,
+    data: { ...screenFixture.canonicalResponse.data, rotation: [] },
+  },
+  'GET /devices/:id/feed': {
+    ...fixture.responses['GET /devices/:id/feed'],
+    data: {
+      ...fixture.responses['GET /devices/:id/feed'].data,
+      ...(apiExamples.responses['GET /devices/:id/feed'] as object),
+    },
+  },
   'GET /onboarding/drafts/:id/preview': {
     data: {
       ...draftsFixture.preview,

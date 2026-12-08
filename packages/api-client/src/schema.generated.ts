@@ -6597,7 +6597,7 @@ export interface components {
         /** @constant */
         title: 'Hommik API';
         /** @constant */
-        version: '38.0.0';
+        version: '47.0.0';
       };
       /** @constant */
       openapi: '3.1.0';

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Endpoint } from './schemas.js';
-import { openApiResponseSchema, streamComponentName } from './documentation-types.js';
+import { API_CONTRACT_VERSION, openApiResponseSchema, streamComponentName } from './documentation-types.js';
 import { annotateOpenApiExamples, openApiStreamCatalog } from './openapi-examples.js';
 import { annotateCanonicalOpenApi } from './conventions/openapi.js';
 import { canonicalErrorSchema } from './conventions/representation.js';
@@ -415,7 +415,7 @@ export function createOpenApiDocument(
   annotateDevelopmentScenarios(paths);
   return {
     openapi: '3.1.0',
-    info: { title: 'Hommik API', version: '44.0.0' },
+    info: { title: 'Hommik API', version: API_CONTRACT_VERSION },
     servers: [{ url: '/' }],
     components: {
       schemas: {

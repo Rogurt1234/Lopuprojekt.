@@ -133,20 +133,23 @@ export function openApiStreamCatalog(events: Record<string, z.ZodType>) {
           )
             ? 'volatile'
             : 'durable',
-          audience: name.startsWith('device.')
-            ? 'device'
-            : [
-                  'notification.unread',
-                  'screen.updated',
-                  'transport.departures',
-                  'alert.triggered',
-                  'home.updated',
-                  'automation.updated',
-                  'household.updated',
-                  'calendar.updated',
-                ].includes(name)
-              ? 'user'
-              : 'public',
+          audience:
+            name.startsWith('device.') ||
+            name.startsWith('setup.') ||
+            ['profile.changed', 'feed.updated'].includes(name)
+              ? 'device'
+              : [
+                    'notification.unread',
+                    'screen.updated',
+                    'transport.departures',
+                    'alert.triggered',
+                    'home.updated',
+                    'automation.updated',
+                    'household.updated',
+                    'calendar.updated',
+                  ].includes(name)
+                ? 'user'
+                : 'public',
         },
       ]),
     ),

@@ -1,4 +1,4 @@
-# Hommik API contract v38
+# Hommik API contract v47
 
 ## Storage and delivery budgets (v47)
 

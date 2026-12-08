@@ -4,6 +4,7 @@ import fixture from '../src/mocks/data/v37-finalisation.json' with { type: 'json
 import { canonicalModel } from '../src/api/conventions/representation.js';
 import { endpoints, openApiDocument } from '../src/api/schemas.js';
 import { publicDataPath } from '../src/api/access-policy.js';
+import { API_CONTRACT_VERSION } from '../src/api/documentation-types.js';
 
 it('provides complete strict native/canonical fixtures and OpenAPI before handlers', () => {
   const rows: Record<
@@ -25,7 +26,7 @@ it('provides complete strict native/canonical fixtures and OpenAPI before handle
         );
   }
   const doc = openApiDocument();
-  expect(doc.info.version).toBe('38.0.0');
+  expect(doc.info.version).toBe(API_CONTRACT_VERSION);
   for (const endpoint of endpoints) {
     if (publicDataPath(endpoint.path)) continue;
     const path = '/api/v1' + endpoint.path.replace(/:([A-Za-z][A-Za-z0-9_]*)/g, '{$1}');

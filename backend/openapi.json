@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": { "title": "Hommik API", "version": "44.0.0" },
+  "info": { "title": "Hommik API", "version": "47.0.0" },
   "servers": [{ "url": "/" }],
   "components": {
     "schemas": {
@@ -707,7 +707,7 @@
             "type": "object",
             "properties": {
               "title": { "type": "string", "const": "Hommik API" },
-              "version": { "type": "string", "const": "38.0.0" }
+              "version": { "type": "string", "const": "47.0.0" }
             },
             "required": ["title", "version"],
             "additionalProperties": false
@@ -27884,7 +27884,8 @@
                       "notifications": { "status": "ok", "data": { "unreadCount": 2 } }
                     },
                     "updatedAt": "2026-12-05T08:00:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "rotation": []
                   },
                   "updatedAt": "2026-12-05T08:00:00.000Z",
                   "stale": false,
@@ -260082,7 +260083,40 @@
                     "deviceId": "example",
                     "generation": 0,
                     "planId": "example",
-                    "scenes": [],
+                    "scenes": [
+                      {
+                        "id": "example-news-scene",
+                        "type": "news",
+                        "durationSec": 13,
+                        "createdAt": "2026-12-08T17:00:00.000Z",
+                        "expiresAt": "2026-12-08T17:30:00.000Z",
+                        "majorUpdate": false,
+                        "articleIds": ["example-article"],
+                        "data": {
+                          "articleId": "example-article",
+                          "storyId": null,
+                          "headline": "Tartu linn avas talvise uisuväljaku",
+                          "summary": "Raekoja platsil saab uisutada igal õhtul.",
+                          "summarySentences": [
+                            {
+                              "text": "Raekoja platsil saab uisutada igal õhtul.",
+                              "articleId": "example-article"
+                            }
+                          ],
+                          "source": "err-et",
+                          "sourceName": "ERR",
+                          "time": "2026-12-08T16:30:00.000Z",
+                          "imageUrl": null,
+                          "importance": 42
+                        },
+                        "dwellMs": 12750,
+                        "images": [],
+                        "imageQuality": "none",
+                        "textLength": "medium",
+                        "transitionGroup": "news",
+                        "phoneUrl": "https://hommik.example/news/example"
+                      }
+                    ],
                     "displaySettings": {
                       "orientation": "portrait",
                       "rotationDegrees": 0,
@@ -260109,7 +260143,14 @@
                     "ownerLeaseExpiresAt": "2026-12-04T05:30:00.000Z",
                     "available": false,
                     "updatedAt": "2026-12-04T05:30:00.000Z",
-                    "stale": false
+                    "stale": false,
+                    "feedVersion": "3574d381-997f-4594-b3bc-adec81ba71d9",
+                    "performanceMode": "full",
+                    "cacheBudgetMb": 500,
+                    "displayOptions": {
+                      "theme": "system",
+                      "heatmaps": { "baltic": true, "us": true, "eu": true }
+                    }
                   }
                 }
               }
@@ -392985,7 +393026,7 @@
         "payload": { "$ref": "#/components/schemas/StreamEvent_feed_updated" },
         "example": { "feedVersion": "3574d381-997f-4594-b3bc-adec81ba71d9" },
         "delivery": "durable",
-        "audience": "public"
+        "audience": "device"
       },
       "device.feed.updated": {
         "payload": { "$ref": "#/components/schemas/StreamEvent_device_feed_updated" },
@@ -393075,7 +393116,7 @@
           "updatedAt": "2026-12-08T17:01:00.000Z"
         },
         "delivery": "durable",
-        "audience": "public"
+        "audience": "device"
       },
       "setup.progress": {
         "payload": { "$ref": "#/components/schemas/StreamEvent_setup_progress" },
@@ -393086,7 +393127,7 @@
           "step": "opened"
         },
         "delivery": "durable",
-        "audience": "public"
+        "audience": "device"
       },
       "profile.changed": {
         "payload": { "$ref": "#/components/schemas/StreamEvent_profile_changed" },
@@ -393097,7 +393138,7 @@
           "updatedAt": "2026-12-08T17:10:00.000Z"
         },
         "delivery": "durable",
-        "audience": "public"
+        "audience": "device"
       },
       "device.rotation.trial": {
         "payload": { "$ref": "#/components/schemas/StreamEvent_device_rotation_trial" },

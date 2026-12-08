@@ -18,6 +18,7 @@ export interface StreamEvents {
   'electricity.published': components['schemas']['StreamEvent_electricity_published'];
   'event.breaking': components['schemas']['StreamEvent_event_breaking'];
   'event.updated': components['schemas']['StreamEvent_event_updated'];
+  'feed.updated': components['schemas']['StreamEvent_feed_updated'];
   'home.updated': components['schemas']['StreamEvent_home_updated'];
   'household.updated': components['schemas']['StreamEvent_household_updated'];
   'notification.unread': components['schemas']['StreamEvent_notification_unread'];
@@ -49,6 +50,7 @@ export const streamEventNames = [
   'electricity.published',
   'event.breaking',
   'event.updated',
+  'feed.updated',
   'home.updated',
   'household.updated',
   'notification.unread',

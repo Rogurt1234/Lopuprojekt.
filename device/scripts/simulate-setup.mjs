@@ -39,6 +39,7 @@ export async function simulateSetup(scenario, signal, log = console.log) {
     } else if (fixture.network !== "none") {
       await agent.observeLink(fixture.network, fixture.paired);
       agent.publish({ claimLink: fixture.claimLink });
+      if (fixture.draftPreview) agent.setDraftPreview(fixture.draftPreview);
     }
     local.listen(0, "127.0.0.1");
     await once(local, "listening");

@@ -284,6 +284,7 @@ export class Backend extends EventEmitter {
     };
     const transient =
       scoped ||
+      /\/devices\/[^/]+\/(?:remote-qr|now-showing)(?:\?|$)/.test(route) ||
       /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$)|analytics-settings(?:\?|$)|experiments(?:\/|\?|$)|releases(?:\/|\?|$))/.test(
         route,
       );
@@ -786,7 +787,7 @@ export class Backend extends EventEmitter {
               if (event === "device.action")
                 this.emit("action", payload.action);
               if (
-                event === "device.feed.updated" &&
+                (event === "device.feed.updated" || event === "profile.changed") &&
                 payload.deviceId === this.state.value.deviceId &&
                 payload.generation === this.state.value.generation
               ) {

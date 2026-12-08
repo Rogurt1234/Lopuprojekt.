@@ -100,19 +100,6 @@ v7Router.get('/me/devices', requireUser, async (req, res) => {
     ...meta(),
   });
 });
-v7Router.patch('/me/devices/:id', requireUser, async (req, res) => {
-  const d = await ownedDevice(req, String(req.params.id));
-  res.json({
-    device: deviceDto(
-      await databaseWrite(() =>
-        db.device.update({
-          where: { id: d.id },
-          data: req.body as { name?: string; room?: string | null },
-        }),
-      ),
-    ),
-  });
-});
 v7Router.delete('/me/devices/:id', requireUser, async (req, res) => {
   const d = await ownedDevice(req, String(req.params.id));
   await unpairDevice(d.id, req.user!.id);

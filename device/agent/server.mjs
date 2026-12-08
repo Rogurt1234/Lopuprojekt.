@@ -219,6 +219,8 @@ export async function createAgent(
               req.method === "POST") ||
             (pathIn === "/devices/" + id + "/story-summary" &&
               req.method === "POST") ||
+            (pathIn === "/devices/" + id + "/now-showing" && req.method === "POST") ||
+            (pathIn === "/devices/" + id + "/remote-qr" && req.method === "GET") ||
             (pathIn.startsWith("/devices/" + id + "/") &&
               /\/(?:status|feed|display-settings|heartbeat|events|broadcasts|feature-flags|feedback|analytics-settings|analytics\/events|experiments(?:\/[^/]+\/events)?|actions(?:\/[^/]+\/ack)?|update|home|home\/actions|household|household\/actions|agenda|automations\/[^/]+\/override)$/.test(
                 pathIn,
@@ -399,10 +401,13 @@ export async function createAgent(
             feed &&
             shown &&
             feed.body.scenes.some((scene) => scene.id === shown.sceneId)
-          )
-            await state.update({
-              currentScene: shown.sceneId,
-            });
+          ) {
+            await state.update({ currentScene: shown.sceneId });
+            void backend.json(`/api/v1/devices/${id}/now-showing`, {
+              method: "POST",
+              body: { sceneId: shown.sceneId },
+            }).catch(() => {});
+          }
         }
         return json(res, response.status, response.body, response.headers);
       }

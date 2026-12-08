@@ -893,6 +893,10 @@ model Device {
   setupPhoneHash String? @unique
   setupPhoneUntil DateTime?
   setupPhoneCodeHash String?
+  remoteProfile Json?
+  remoteMode String @default("everyone_view")
+  remoteLockedUntil DateTime?
+  remoteNotifications String @default("daily")
   ownerId String?
   generation Int @default(0)
   name String @default("Hommik")
@@ -905,6 +909,11 @@ model Device {
   codes PairingCode[]
   setupCodes DeviceSetupCode[]
   claimAudit DeviceClaimAudit[]
+  remoteCodes DeviceRemoteCode[]
+  remoteSessions DeviceRemoteSession[]
+  remoteChanges DeviceRemoteChange[]
+  remoteShown DeviceRemoteShown[]
+  remoteScans DeviceRemoteScanDay[]
   plans DevicePlan[]
   actions DeviceAction[]
   events DeviceEngagement[]
@@ -918,6 +927,69 @@ model Device {
   organizationAssignment OrganizationDevice?
   @@index([ownerId])
   @@index([lastSeenAt,id])
+}
+
+model DeviceRemoteCode {
+  hash String @id
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  validFrom DateTime
+  expiresAt DateTime
+  @@index([deviceId,generation])
+  @@index([expiresAt])
+}
+
+model DeviceRemoteSession {
+  hash String @id
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  tokenHash String
+  full Boolean
+  expiresAt DateTime
+  @@index([deviceId,generation])
+  @@index([expiresAt])
+}
+
+model DeviceRemoteChange {
+  id String @id @default(cuid())
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  source String
+  sessionHash String?
+  tokenHash String?
+  fields String[]
+  before Json
+  after Json
+  undoneAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([deviceId,generation,createdAt])
+  @@index([sessionHash,createdAt])
+  @@index([createdAt])
+}
+
+model DeviceRemoteShown {
+  id String @id @default(cuid())
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  sceneId String
+  title String
+  phoneUrl String?
+  shownAt DateTime @default(now())
+  @@index([deviceId,generation,shownAt])
+}
+
+model DeviceRemoteScanDay {
+  deviceId String
+  device Device @relation(fields:[deviceId],references:[id],onDelete:Cascade)
+  generation Int
+  date DateTime @db.Date
+  count Int @default(0)
+  @@id([deviceId,generation,date])
+  @@index([date])
 }
 
 model DeviceSetupCode {

@@ -12,7 +12,8 @@ import {
   deviceSchema,
   type DisplaySettings,
 } from '../api/device-types.js';
-import { deepMerge } from './preferences.js';
+import { deepMerge, getPreferences } from './preferences.js';
+import { defaultDeviceProfile } from './display-profile.js';
 import { publishDeviceStream, closeDeviceStreams } from './stream.js';
 import { invalidateDeviceFeeds } from './device-feed-updates.js';
 import { invalidateFeatureRules } from './flags/index.js';
@@ -87,14 +88,14 @@ export async function pairDevice(code: string, userId: string) {
           'Pairing code is invalid, expired or already used.',
         );
       const registered = await tx.device.findUniqueOrThrow({ where: { id: c.deviceId } });
+      const settings = defaultDisplaySettings(displaySettingsSchema.parse(registered.settings).screenSize);
       const changed = await tx.device.updateMany({
         where: { id: c.deviceId, ownerId: null },
         data: {
           ownerId: userId,
           generation: { increment: 1 },
-          settings: defaultDisplaySettings(
-            displaySettingsSchema.parse(registered.settings).screenSize,
-          ) as Prisma.InputJsonValue,
+          settings,
+          remoteProfile: defaultDeviceProfile(settings, await getPreferences(userId, tx)),
         },
       });
       if (changed.count !== 1)
@@ -133,6 +134,10 @@ export async function unpairDevice(id: string, ownerId?: string) {
           setupPhoneHash: null,
           setupPhoneUntil: null,
           setupPhoneCodeHash: null,
+          remoteProfile: Prisma.DbNull,
+          remoteMode: 'everyone_view',
+          remoteLockedUntil: null,
+          remoteNotifications: 'daily',
           name: 'Hommik',
           room: null,
           health: Prisma.DbNull,
@@ -143,6 +148,11 @@ export async function unpairDevice(id: string, ownerId?: string) {
       });
       await tx.pairingCode.deleteMany({ where: { deviceId: id } });
       await tx.deviceSetupCode.deleteMany({ where: { deviceId: id } });
+      await tx.deviceRemoteCode.deleteMany({ where: { deviceId: id } });
+      await tx.deviceRemoteSession.deleteMany({ where: { deviceId: id } });
+      await tx.deviceRemoteChange.deleteMany({ where: { deviceId: id } });
+      await tx.deviceRemoteShown.deleteMany({ where: { deviceId: id } });
+      await tx.deviceRemoteScanDay.deleteMany({ where: { deviceId: id } });
       await tx.devicePlan.deleteMany({ where: { deviceId: id } });
       await tx.deviceAction.deleteMany({ where: { deviceId: id } });
       await tx.releaseAcknowledgement.deleteMany({ where: { deviceId: id } });

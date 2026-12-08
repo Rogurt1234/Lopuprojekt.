@@ -11,6 +11,8 @@ import { logger } from '../logger.js';
 import { tokenHash, secretToken } from './account-security.js';
 import { sendEmail } from './delivery.js';
 import { deviceDto } from './devices.js';
+import { defaultDeviceProfile } from './display-profile.js';
+import { getPreferences } from './preferences.js';
 import { invalidateFeatureRules } from './flags/index.js';
 import { publishDeviceStream } from './stream.js';
 
@@ -162,12 +164,18 @@ export async function claimPhoneSetup(phone: string | undefined, userId: string,
     if (!setup || setup.generation !== device.generation || +setup.expiresAt <= Date.now()) throw expired();
     const info = setupDetails(setup, device);
     let settings = displaySettingsSchema.parse(device.settings);
+    let sourceProfile: Prisma.JsonValue | null = null;
     if (copyFrom) {
       const source = await tx.device.findFirst({ where: { id: copyFrom, ownerId: userId } });
       if (!source) throw new AppError(404, 'DEVICE_NOT_FOUND', 'Display to copy was not found.');
       settings = displaySettingsSchema.parse(source.settings);
+      sourceProfile = source.remoteProfile;
     }
     const generation = device.generation + 1;
+    const updatedSettings = displaySettingsSchema.parse({
+      ...settings, screenSize: info.screenSize, orientation: info.orientation, rotationDegrees: 0,
+      revision: 1, updatedAt: new Date().toISOString(),
+    });
     const updated = await tx.device.update({
       where: { id: device.id },
       data: {
@@ -175,10 +183,8 @@ export async function claimPhoneSetup(phone: string | undefined, userId: string,
         tokenHash: tokenHash(replacement(device, device.tokenHash, generation)),
         setupRecoveryHash: device.tokenHash, setupPhoneHash: null,
         setupPhoneUntil: null, setupPhoneCodeHash: null,
-        settings: {
-          ...settings, screenSize: info.screenSize, orientation: info.orientation, rotationDegrees: 0,
-          revision: 1, updatedAt: new Date().toISOString(),
-        },
+        settings: updatedSettings,
+        remoteProfile: sourceProfile ?? defaultDeviceProfile(updatedSettings, await getPreferences(userId, tx)),
       },
     });
     await tx.deviceSetupCode.deleteMany({ where: { deviceId: device.id } });

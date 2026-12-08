@@ -6,6 +6,7 @@ import { config } from '../config.js';
 import { AppError } from '../lib/errors.js';
 import { deviceFeedSchema, displaySettingsSchema, type DisplayScene } from '../api/device-types.js';
 import { getPreferences } from './preferences.js';
+import { deviceDataPreferences, currentDeviceProfile } from './display-profile.js';
 import { getNews } from './news.js';
 import { learnedBoost, mayRepeat } from './device-learning.js';
 import { prefetchMedia } from './device-media.js';
@@ -59,7 +60,8 @@ export async function deviceFeed(device: Device) {
     async () => {
       const { flags: features, revision: flagsRevision } = await featureFingerprint(device.id);
       const ownerId = device.ownerId!,
-        preferences = await getPreferences(ownerId),
+        preferences = await deviceDataPreferences(device, await getPreferences(ownerId)),
+        profile = device.remoteProfile ? await currentDeviceProfile(device) : null,
         settings = displaySettingsSchema.parse(device.settings),
         revision = await db.preferences.findUniqueOrThrow({
           where: { userId: ownerId },
@@ -151,7 +153,7 @@ export async function deviceFeed(device: Device) {
         const enabled = (type: DisplayScene['type'], panel: string | null) =>
           Boolean(
             settings.scenes.find((s) => s.type === type)?.enabled &&
-              (panel === null ||
+              (profile !== null || panel === null ||
                 preferences.features.enabled.includes(
                   panel as (typeof preferences.features.enabled)[number],
                 )),
@@ -299,14 +301,20 @@ export async function deviceFeed(device: Device) {
             panel: 'transport',
             applicable: preferences.transport.favouriteStops.length > 0,
             load: async () => {
-              const batch = await batchDepartures(preferences.transport.favouriteStops, ownerId);
+              const batch = await batchDepartures(preferences.transport.favouriteStops, profile ? undefined : ownerId);
               return {
                 stops: batch.stops.map((row) => ({
                   id: row.stop.id,
                   name: row.stop.name,
                   departures: {
                     stop: row.stop,
-                    departures: row.departures.map((item) => ({
+                    departures: row.departures.filter((item) => {
+                      const favourites = profile?.transport.favourites.filter((entry) => entry.stopId === row.stop.id);
+                      return !favourites || favourites.some((entry) =>
+                        (!entry.lineId || entry.lineId === item.lineId) &&
+                        (entry.direction === undefined || String(entry.direction) === item.directionId)
+                      );
+                    }).map((item) => ({
                       route: item.route,
                       mode: item.type === 'trolley' ? 'trol' : item.type,
                       destination: item.headsign,

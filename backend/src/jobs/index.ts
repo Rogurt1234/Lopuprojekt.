@@ -36,6 +36,7 @@ import { analyticsRetention } from '../services/analytics/retention.js';
 import { emailRetention } from '../services/email/retention.js';
 import { deliverQueuedPush } from '../services/push/queue.js';
 import { cleanupPush } from '../services/push/cleanup.js';
+import { remoteRetention } from '../services/remote-notices.js';
 import { processPendingNarration, cleanupNarration } from '../services/narration/service.js';
 import { updateClassifiers, pruneClassifierHistory } from '../services/classifiers/train.js';
 
@@ -121,6 +122,7 @@ export async function runJobs(trigger: 'manual' | 'startup' = 'manual') {
     report('transport-stop-search', warmTransportSearch, trigger),
     report('electricity-summary', precomputeElectricitySummaries, trigger),
     report('cleanup', cleanup, trigger),
+    report('remote-retention', remoteRetention, trigger),
     report('market-retention', purgeLicensedMarketData, trigger),
     report('alert-rules', evaluateAlertRules, trigger),
     report('notification-email', deliverQueuedNotifications, trigger),
@@ -152,6 +154,7 @@ export function startJobs() {
     schedule('*/15 * * * *', 'email-retention', emailRetention),
     schedule('* * * * *', 'push-delivery', deliverQueuedPush),
     schedule('17 * * * *', 'push-cleanup', cleanupPush),
+    schedule('19 * * * *', 'remote-retention', remoteRetention),
     schedule('0 2 * * *', 'news-recluster', async () => {
       await clusterStories();
       await synchronizeEvents({ backfill: true, emit: true });

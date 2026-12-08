@@ -11,6 +11,7 @@ const definitions = [
   ['narration-cleanup', 'Kõnefailide korrastus', 'Narration cache cleanup', '*/15 * * * *', true],
   ['push-delivery', 'Tõuketeadete saatmine', 'Web Push delivery', '* * * * *', false],
   ['push-cleanup', 'Tõuketeadete korrastus', 'Web Push cleanup', '17 * * * *', true],
+  ['remote-retention', 'Ekraani kaugjuhtimise korrastus', 'Display remote retention', '19 * * * *', true],
   [
     'email-retention',
     'E-kirjade metaandmete säilitamine',
@@ -142,6 +143,8 @@ export async function executeManualJob(name: string) {
       return (await import('../push/queue.js')).deliverQueuedPush();
     case 'push-cleanup':
       return (await import('../push/cleanup.js')).cleanupPush();
+    case 'remote-retention':
+      return (await import('../remote-notices.js')).remoteRetention();
     case 'email-retention':
       return (await import('../email/retention.js')).emailRetention();
     case 'analytics-retention':

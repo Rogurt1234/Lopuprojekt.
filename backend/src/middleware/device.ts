@@ -48,7 +48,10 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
   res.locals.ownerName = row.owner?.displayName;
   if (row.owner?.disabledAt)
     throw new AppError(403, 'ACCOUNT_DISABLED', 'The display owner account has been disabled.');
+  const draftPreview =
+    req.method === 'GET' && /^\/onboarding\/drafts\/[^/]+\/preview$/.test(req.path);
   const allowed =
+    draftPreview ||
     (req.method === 'GET' &&
       !/^\/(?:me|admin|onboarding|auth|demo|devices)(?:\/|$)/.test(req.path)) ||
     (req.method === 'POST' && req.path === '/client-errors') ||
@@ -69,6 +72,7 @@ export const authenticateDevice: RequestHandler = async (req, res, next) => {
     );
   if (
     !row.ownerId &&
+    !draftPreview &&
     !['/devices/register', '/devices/pairing-code', '/client-errors', '/time'].includes(req.path) &&
     !(req.method === 'GET' && req.path === '/stream' && req.query.topics === 'device') &&
     !/^\/devices\/[^/]+\/(status|heartbeat|update|broadcasts|log-requests|feature-flags|setup-session|setup-credential|actions(?:\/[^/]+\/ack)?)$/.test(

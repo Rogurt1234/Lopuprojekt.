@@ -54,6 +54,11 @@ export class Controller {
     this.rotationTrial = null;
     this.timeSynced = false;
     this.clockOffsetMs = null;
+    this.previewDraftId = null;
+    this.lastPreviewRequest = 0;
+    this.previewTimer = null;
+    this.previewExpires = null;
+    this.previewEpoch = 0;
     backend.on("settings", (settings) => {
       void this.applySettings(settings).catch(() => {});
     });
@@ -72,12 +77,57 @@ export class Controller {
       void this.tryRotation(payload).catch(() => {});
     });
     backend.on("paired", () => {
+      this.clearDraftPreview();
       this.provisioning.setPaired(true);
       void this.recoverClaim().then(() => {
         this.backend.streamAbort?.abort();
         return this.refresh();
       }).catch(() => {});
     });
+    backend.on("frame", ({ event, data }) => {
+      if (event === "setup.opened") this.clearDraftPreview();
+      if (event === "setup.progress" && ["draft_created", "draft_updated"].includes(data?.step) &&
+          data.deviceId === this.state.value.deviceId && data.generation === this.state.value.generation &&
+          /^[0-9a-f-]{36}$/i.test(data.draftId ?? ""))
+        this.queueDraftPreview(data.draftId);
+    });
+  }
+  clearDraftPreview() {
+    this.previewEpoch++;
+    clearTimeout(this.previewTimer);
+    clearTimeout(this.previewExpires);
+    this.previewTimer = null;
+    this.previewDraftId = null;
+    this.provisioning.setDraftPreview(undefined);
+  }
+  queueDraftPreview(draftId) {
+    this.previewDraftId = draftId;
+    if (this.previewTimer || this.previewFetch) return;
+    this.previewTimer = setTimeout(() => {
+      this.previewTimer = null;
+      const activeId = this.previewDraftId;
+      if (!activeId || this.state.value.paired) return;
+      const epoch = this.previewEpoch;
+      this.previewDraftId = null;
+      this.lastPreviewRequest = this.clock();
+      const layout = this.metadata?.orientation === "landscape" ? "landscape" : "portrait";
+      this.previewFetch = this.backend.json(`/api/v1/onboarding/drafts/${activeId}/preview?layout=${layout}`)
+        .then((data) => {
+          if (epoch !== this.previewEpoch || this.state.value.paired || (this.previewDraftId && this.previewDraftId !== activeId)) return;
+          this.provisioning.setDraftPreview({ draftId: activeId, data });
+          clearTimeout(this.previewExpires);
+          this.previewExpires = setTimeout(() => this.provisioning.setDraftPreview(undefined), 15 * 60 * 1000);
+          this.previewExpires.unref();
+        }).catch((error) => {
+          if (epoch !== this.previewEpoch) return;
+          if (error?.status === 404) this.provisioning.setDraftPreview(undefined);
+          if (error?.status === 429 && !this.previewDraftId) this.previewDraftId = activeId;
+        }).finally(() => {
+          this.previewFetch = null;
+          if (this.previewDraftId) this.queueDraftPreview(this.previewDraftId);
+        });
+    }, Math.max(0, this.lastPreviewRequest + 1050 - this.clock()));
+    this.previewTimer.unref();
   }
   seal(value) {
     const key = createHash("sha256").update(this.config.localToken).digest(),

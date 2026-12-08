@@ -22,6 +22,7 @@ const core = [
   'availability-readiness.test.ts',
   'availability-pairing.test.ts',
   'phone-setup.test.ts',
+  'registration-drafts.test.ts',
   'remote-display.test.ts',
   'calendar-ics.test.ts',
   'calendar-providers.test.ts',

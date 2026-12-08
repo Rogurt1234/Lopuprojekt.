@@ -63,6 +63,16 @@ and `ESTONIA_BASEMAP_DATE` for a deployment. For future builds, select an
 available archive date from Protomaps. See the [Protomaps downloads](https://docs.protomaps.com/basemaps/downloads),
 [OSM attribution](https://www.openstreetmap.org/copyright) and
 [Maa- ja Ruumiamet terms](https://geoportaal.maaruum.ee/est/Teenused/Avalik-WMS-teenus/Kasutamise-tingimused-p24.html).
+The focused suite passed 35 tests. The core suite passed 293 tests across
+22 files in 77.83 seconds.
+
+Part 5 adds authenticated-by-token draft previews, ordered favourites, address
+consent, encrypted ICS tests and registration transfer. A linked display can
+read its own privacy-filtered preview once per second. It pairs after account
+verification or login with a valid linked draft. Pending requests and drafts
+expire and are removed by the retention job. OpenID Connect sign-in is optional
+and deferred. The focused API suite passed 20 tests. The core suite passed 295
+tests across 23 files in 84.80 seconds. Eleven related Pi agent tests passed.
 
 ## Finalisation completed: Parts 1–3
 

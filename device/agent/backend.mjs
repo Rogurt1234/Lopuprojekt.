@@ -285,6 +285,7 @@ export class Backend extends EventEmitter {
     const transient =
       scoped ||
       target.pathname === "/api/v1/time" ||
+      /^\/api\/v1\/onboarding\/drafts\/[^/]+\/preview$/.test(target.pathname) ||
       /\/devices\/[^/]+\/(?:remote-qr|now-showing)(?:\?|$)/.test(route) ||
       /\/devices\/[^/]+\/(?:log-requests(?:\/|$)|broadcasts(?:\?|$)|analytics-settings(?:\?|$)|experiments(?:\/|\?|$)|releases(?:\/|\?|$))/.test(
         route,

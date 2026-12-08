@@ -78,8 +78,13 @@ export class Provisioning extends EventEmitter {
     this.publish({
       paired,
       state: network === "none" ? state : paired ? "claimed" : "online_unclaimed",
-      ...(paired ? { claimLink: null } : {}),
+      ...(paired ? { claimLink: null, draftPreview: undefined } : {}),
     });
+  }
+
+  setDraftPreview(draftPreview) {
+    if (!this.snapshot.paired && this.snapshot.state === "online_unclaimed")
+      this.publish({ draftPreview });
   }
 
   online(network) {
@@ -104,6 +109,7 @@ export class Provisioning extends EventEmitter {
       return true;
     }
     this.offlineSince ??= this.clock();
+    this.setDraftPreview(undefined);
     if (this.server && this.clock() >= this.deadline) {
       this.idled = true;
       this.forced = false;

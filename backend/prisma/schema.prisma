@@ -130,6 +130,7 @@ model User {
   onboardingCompletedAt DateTime?
   onboardingSkippedAt DateTime?
   onboardingProgress Json?
+  pendingSetupClaim PendingSetupClaim?
   tokens AccountToken[]
   imageAssets ImageAsset[]
   clientErrors ClientError[]
@@ -920,6 +921,7 @@ model Device {
   setupPhoneHash String? @unique
   setupPhoneUntil DateTime?
   setupPhoneCodeHash String?
+  setupPreviewedAt DateTime?
   remoteProfile Json?
   remoteMode String @default("everyone_view")
   remoteLockedUntil DateTime?
@@ -935,6 +937,8 @@ model Device {
   owner User? @relation(fields:[ownerId],references:[id],onDelete:SetNull)
   codes PairingCode[]
   setupCodes DeviceSetupCode[]
+  onboardingDrafts OnboardingDraft[]
+  pendingSetupClaim PendingSetupClaim?
   claimAudit DeviceClaimAudit[]
   remoteCodes DeviceRemoteCode[]
   remoteSessions DeviceRemoteSession[]
@@ -955,6 +959,48 @@ model Device {
   organizationAssignment OrganizationDevice?
   @@index([ownerId])
   @@index([lastSeenAt,id])
+}
+
+model OnboardingDraft {
+  id String @id @db.Uuid
+  tokenHash String @unique
+  deviceId String?
+  setupPhoneHash String?
+  generation Int?
+  bootId String?
+  answers Json @default("{}")
+  progress Json @default("{}")
+  addressSecret String?
+  calendarSecret String?
+  revision Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expiresAt DateTime
+  device Device? @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+  @@index([deviceId, createdAt])
+}
+
+model PendingSetupClaim {
+  userId String @id
+  deviceId String @unique
+  generation Int
+  bootId String
+  phoneHash String
+  screenSize Json
+  orientation String
+  expiresAt DateTime
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+model OnboardingFunnel {
+  step String @id
+  started Int @default(0)
+  completed Int @default(0)
+  skipped Int @default(0)
+  totalDurationMs BigInt @default(0)
 }
 
 model DeviceRemoteCode {

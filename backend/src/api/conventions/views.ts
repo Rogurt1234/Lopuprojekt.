@@ -203,6 +203,19 @@ export function viewPageModel(operation: string, base: Model): Model {
     },
   };
 }
+function hasIdentity(schema: unknown, path: string[]): boolean {
+  const [property, ...rest] = path;
+  if (!property) return schema !== undefined;
+  if (!object(schema)) return false;
+  if (object(schema.properties)) return hasIdentity(schema.properties[property], rest);
+  const variants = schema.anyOf ?? schema.oneOf;
+  return (
+    Array.isArray(variants) &&
+    variants.length > 0 &&
+    variants.every((variant) => hasIdentity(variant, path))
+  );
+}
+
 export function assertViewPolicies(endpoints: Endpoint[]) {
   const operations = new Map(
     endpoints
@@ -217,13 +230,9 @@ export function assertViewPolicies(endpoints: Endpoint[]) {
       const fieldSchema = schema.properties?.[field];
       if (!object(fieldSchema) || fieldSchema.type !== 'array' || !object(fieldSchema.items))
         throw new Error('Invalid view field: ' + operation + ' ' + field);
-      for (const identity of rule.identity) {
-        let node: unknown = fieldSchema.items;
-        for (const key of identity.split('.'))
-          node = object(node) && object(node.properties) ? node.properties[key] : undefined;
-        if (!node)
+      for (const identity of rule.identity)
+        if (!hasIdentity(fieldSchema.items, identity.split('.')))
           throw new Error('Invalid view identity: ' + operation + ' ' + field + ' ' + identity);
-      }
     }
   }
   const nativeOperations = new Set(Object.keys(native.native));

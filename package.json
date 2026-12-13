@@ -23,9 +23,14 @@
     "client:check": "npm run generate:check --workspace @hommik/api-client && npm run typecheck --workspace @hommik/api-client",
     "client:build": "npm run build --workspace @hommik/api-client",
     "client:test": "npm test --workspace @hommik/api-client",
-    "dev:all": "concurrently --names api,ui,forecast --prefix-colors blue,magenta,green --kill-others-on-fail \"node ops/dev-service.mjs backend\" \"node ops/dev-service.mjs frontend\" \"node ops/dev-service.mjs forecast\""
+    "dev:all": "node ops/dev-all.mjs",
+    "dev:services": "concurrently --names api,ui,forecast --prefix-colors blue,magenta,green --kill-others-on-fail \"node ops/dev-service.mjs backend\" \"node ops/dev-service.mjs frontend\" \"node ops/dev-service.mjs forecast\""
   },
   "devDependencies": {
     "concurrently": "9.2.5"
+  },
+  "dependencies": {
+    "embedded-postgres": "17.12.0-beta.19",
+    "pg": "8.23.1"
   }
 }

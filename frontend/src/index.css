@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .light {
+    --paper: 250 250 247;
+    --sunken: 240 239 233;
+    --ink: 23 24 26;
+    --muted: 88 90 96;
+    --rule: 218 216 208;
+    --accent: 0 90 163;
+    --cheap: 21 108 62;
+    --dear: 176 36 36;
+    /* "Starts within 15 minutes": a quiet amber marker (3:1 against the paper, never alone: there is text too). */
+    --soon: 178 106 0;
+    /* Chart bar fills, validated for CVD separation against the paper colour. */
+    --bar-cheap: 21 108 62;
+    --bar-mid: 133 130 121;
+    --bar-dear: 176 36 36;
+    /* Comparison lines, validated (dataviz validator) against the paper colour; lines are direct-labelled. */
+    --series-1: 37 125 224;
+    --series-2: 244 114 48;
+    --series-3: 0 184 148;
+    --series-4: 242 166 0;
+    --series-5: 238 127 172;
+    color-scheme: light;
+  }
+
+  .dark {
+    --paper: 21 21 19;
+    --sunken: 31 31 28;
+    --ink: 232 230 224;
+    --muted: 163 160 151;
+    --rule: 58 57 53;
+    --accent: 120 176 236;
+    --cheap: 98 196 136;
+    --dear: 240 120 108;
+    --soon: 232 165 64;
+    --bar-cheap: 74 174 114;
+    --bar-mid: 108 106 99;
+    --bar-dear: 224 102 90;
+    --series-1: 51 140 237;
+    --series-2: 231 102 36;
+    --series-3: 0 168 136;
+    --series-4: 210 142 5;
+    --series-5: 226 77 139;
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.15em;
+  }
+
+  /* The system setting, unless the user chose "full motion" in Hommik's display settings. */
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion='full']) *,
+    html:not([data-motion='full']) *::before,
+    html:not([data-motion='full']) *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  /* Reduced motion chosen in Hommik, whatever the system says. */
+  html[data-motion='reduce'] *,
+  html[data-motion='reduce'] *::before,
+  html[data-motion='reduce'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Motion. Durations, easings and distances come from src/motion/tokens.ts (written onto <html> as
+ * --m-*, --ease-*, --d-*). Only transform and opacity animate (plus stroke-dashoffset for line
+ * drawing). Motion explains change; the reduced-motion rules above cut all of it to a swap.
+ */
+
+/* Something new arrived in a list: a short drop into place. */
+.slide-in {
+  animation: slide-in var(--m-base) var(--ease-standard) both;
+}
+@keyframes slide-in {
+  from {
+    transform: translateY(calc(-1 * var(--d-line)));
+    opacity: 0;
+  }
+}
+
+/* VÄRSKE: the breaking bar slides down from the top, once. */
+.just-in {
+  animation: just-in var(--m-base) var(--ease-standard);
+}
+@keyframes just-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+/* Onboarding steps move a short way in the direction of travel. */
+.step-forward {
+  animation: step-forward var(--m-fast) var(--ease-standard);
+}
+.step-back {
+  animation: step-back var(--m-fast) var(--ease-standard);
+}
+@keyframes step-forward {
+  from {
+    transform: translateX(var(--d-max));
+    opacity: 0;
+  }
+}
+@keyframes step-back {
+  from {
+    transform: translateX(calc(-1 * var(--d-max)));
+    opacity: 0;
+  }
+}
+.sheet[open] {
+  animation: sheet-up var(--m-base) var(--ease-standard);
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(var(--d-max));
+    opacity: 0;
+  }
+}
+
+/* An item the reader dismissed leaves sideways; the list then closes the gap without animating height. */
+.leave {
+  transition:
+    opacity var(--m-fast) var(--ease-exit),
+    transform var(--m-fast) var(--ease-exit);
+}
+.leave[data-gone='true'] {
+  opacity: 0;
+  transform: translateX(var(--d-max));
+}
+
+/* Rolling numbers: each digit is a 0–9 strip moved inside a one-line window. */
+.roll-col,
+.roll-char {
+  display: inline-block;
+  height: var(--roll-lh, 1.15em);
+  line-height: var(--roll-lh, 1.15em);
+  overflow: hidden;
+}
+.roll-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--m-base) var(--ease-standard);
+}
+.roll-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  animation: fade-out var(--m-slow) var(--ease-exit) forwards;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Split-flap tiles on the wall display: a dark slab with the hinge line across the middle. */
+.flap-tile {
+  position: relative;
+  display: inline-block;
+  min-width: 0.66em;
+  padding: 0.04em 0.06em;
+  text-align: center;
+  background: #1d1f23;
+  color: #f0ede5;
+}
+/* The colon between flap tiles is a narrow separator, not a tile (flip clocks print it on the frame). */
+.flap-sep {
+  display: inline-block;
+  width: 0.32em;
+  text-align: center;
+}
+.flap-tile::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: rgb(0 0 0 / 0.6);
+}
+
+/* Charts on scene entry: bars grow from the baseline (Web Animations), lines draw along their path. */
+.bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.bars-grow .bar {
+  animation: bar-grow var(--m-base) var(--ease-standard) both;
+  animation-delay: calc(var(--bar-start, 0ms) + var(--bar-i, 0) / var(--bar-last, 1) * var(--bar-stagger));
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.line-draw {
+  stroke-dasharray: 1;
+  animation: line-draw var(--m-slow) var(--ease-standard) both;
+}
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+/* "Now" moves as time passes, once a minute. */
+.now-marker {
+  transition: transform var(--m-base) var(--ease-standard);
+}
+
+/* Loading: a calm opacity pulse, nothing sweeping across. */
+.skeleton-pulse {
+  animation: skeleton-pulse var(--m-slow) var(--ease-standard) var(--m-base) infinite alternate;
+}
+@keyframes skeleton-pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* Touch feedback: pressed controls sink slightly and darken, instantly. */
+button:not(:disabled),
+.press {
+  transition: transform var(--m-instant) var(--ease-standard);
+}
+button:not(:disabled):active,
+.press:active {
+  transform: scale(0.98);
+  filter: brightness(0.94);
+}
+
+/* The ticker is one of the two loops allowed (the other is the wall display's progress line). */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker var(--ticker-duration, 60s) linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track,
+.ticker[data-paused='true'] .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* MapLibre controls on the globe, in either theme. */
+.globe .maplibregl-ctrl-group {
+  border: 1px solid rgb(var(--rule));
+  border-radius: 0;
+  background: rgb(var(--paper));
+  box-shadow: none;
+}
+.globe .maplibregl-ctrl-group button + button {
+  border-top-color: rgb(var(--rule));
+}
+.dark .globe .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+
+@layer utilities {
+  /* Swipeable rows on touch screens; the cut-off item already signals there is more. */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .chip {
+    @apply inline-flex h-7 shrink-0 items-center border border-rule px-2.5 text-sm text-muted hover:border-ink hover:text-ink;
+  }
+  .chip[aria-pressed='true'],
+  .chip[aria-checked='true'],
+  .chip[aria-current='true'] {
+    @apply border-ink bg-ink text-paper;
+  }
+  /* Controls are at least 44px tall (touch targets). */
+  .field {
+    @apply h-11 w-full border border-rule bg-paper px-3 text-ink placeholder:text-muted focus:border-ink;
+  }
+  /* A 12-hour clock needs room for "11:00 PM" and the picker icon. */
+  .field[type='time'] {
+    min-width: 9rem;
+  }
+  .button {
+    @apply inline-flex h-11 items-center justify-center gap-2 border border-ink bg-ink px-4 text-sm font-medium text-paper hover:bg-ink/85 disabled:opacity-50;
+  }
+  .button-quiet {
+    @apply relative inline-flex h-8 items-center justify-center gap-1.5 border border-rule px-3 text-sm text-ink hover:border-ink disabled:opacity-40;
+  }
+  /* The quiet button stays visually small; its hit area reaches 44px. */
+  .button-quiet::after,
+  .hit-44::after {
+    content: '';
+    position: absolute;
+    inset: -6px -2px;
+  }
+  .hit-44 {
+    position: relative;
+  }
+  /* A 16px icon control in the top bar: the hit area grows to 44px tall without moving anything. */
+  .hit-icon {
+    position: relative;
+  }
+  .hit-icon::after {
+    content: '';
+    position: absolute;
+    inset: -14px -8px;
+  }
+}
+
+/* A horizontally scrolling tab bar fades at its edges so more tabs read as "continues". */
+.fade-x[data-overflow='true'] {
+  mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1.5rem), transparent);
+}

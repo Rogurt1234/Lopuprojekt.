@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-12-04T10:42:34.360Z",
+  "http": 200,
+  "mode": "real",
+  "database": "ok",
+  "jobsEnabled": true,
+  "ready": true,
+  "newsRuns": [
+    {
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T10:40:00.223Z",
+      "finishedAt": "2026-12-04T10:40:19.059Z",
+      "error": null
+    },
+    {
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T10:35:14.346Z",
+      "finishedAt": "2026-12-04T10:35:32.174Z",
+      "error": null
+    },
+    {
+      "status": "skipped",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T10:33:49.167Z",
+      "finishedAt": "2026-12-04T10:33:49.167Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "status": "skipped",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T10:31:30.034Z",
+      "finishedAt": "2026-12-04T10:31:30.034Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "status": "skipped",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T10:30:18.143Z",
+      "finishedAt": "2026-12-04T10:30:18.143Z",
+      "error": "LEASE_HELD"
+    }
+  ],
+  "feeds": [
+    {
+      "_count": 240,
+      "status": "success"
+    }
+  ],
+  "recentRealArticles": 76,
+  "latestRealArticle": {
+    "publishedAt": "2026-12-04T10:37:23.000Z",
+    "firstSeenAt": "2026-12-04T10:40:07.806Z",
+    "sourceId": "cna"
+  }
+}

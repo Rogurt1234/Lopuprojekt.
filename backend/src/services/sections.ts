@@ -2,13 +2,18 @@ import { AppError } from '../lib/errors.js';
 import { within } from '../lib/deadline.js';
 import { logger } from '../logger.js';
 import { sectionSchema, type Section } from '../api/availability.js';
-export function snapshotSection(value: unknown, stale = false): Section {
+import { uiErrorText, type Language } from '../lib/localization.js';
+export function snapshotSection(value: unknown, stale = false, language: Language = 'en'): Section {
   if (value === null || value === undefined)
     return {
       status: 'error',
       error: {
         code: 'UPSTREAM_UNAVAILABLE',
-        message: 'No observation is available for this section.',
+        message: uiErrorText(
+          'UPSTREAM_UNAVAILABLE',
+          'No observation is available for this section.',
+          language,
+        ),
       },
     };
   try {

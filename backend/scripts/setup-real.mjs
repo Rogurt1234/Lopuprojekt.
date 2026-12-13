@@ -7,7 +7,7 @@ const existing = await readFile('.env', 'utf8').catch(() => null);
 if (existing === null)
   await writeFile(
     '.env',
-    `DATABASE_URL=${localPostgres}\nSESSION_SECRET=${randomBytes(48).toString('hex')}\nINTEGRATIONS_KEY=${randomBytes(32).toString('base64')}\nFORECAST_SERVICE_TOKEN=${randomBytes(32).toString('hex')}\nMOCK_MODE=false\nJOBS_ENABLED=true\nPORT=3001\nHOST=127.0.0.1\nVITE_ORIGIN=http://localhost:5173\nADMIN_EMAILS=\nLOG_LEVEL=info\n`,
+    `DATABASE_URL=${process.env.DATABASE_URL ?? localPostgres}\nSESSION_SECRET=${randomBytes(48).toString('hex')}\nINTEGRATIONS_KEY=${randomBytes(32).toString('base64')}\nFORECAST_SERVICE_TOKEN=${randomBytes(32).toString('hex')}\nMOCK_MODE=false\nJOBS_ENABLED=true\nPORT=3001\nHOST=127.0.0.1\nVITE_ORIGIN=http://localhost:5173\nADMIN_EMAILS=\nLOG_LEVEL=info\n`,
     { flag: 'wx' },
   );
 else if (!process.env.INTEGRATIONS_KEY && !parse(existing).INTEGRATIONS_KEY) {

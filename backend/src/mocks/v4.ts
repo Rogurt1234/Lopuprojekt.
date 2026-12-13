@@ -10,14 +10,15 @@ import { countryGeometry } from '../services/maps/geo.js';
 import { layerIds, type LayerId } from '../api/v4-types.js';
 import { publishStream } from '../services/stream.js';
 import { serializeNotification } from '../services/notifications.js';
+import { commodityFixtures, mockMarketSeries } from './market-fixtures.js';
+import { mockBankDecision } from './central-bank-fixtures.js';
 const ttl = 86400_000;
 const cache = (key: string, data: unknown) => writeCache(`v4:${key}`, data, ttl, 'fixture');
-export async function loadV4Fixtures() {
+export async function loadV4Fixtures(now = new Date()) {
   if (!config.MOCK_MODE && config.NODE_ENV !== 'test')
     throw new Error('V4 fixtures require mock mode or tests.');
   await seedMapReference();
-  const now = new Date(),
-    stamp = now.toISOString(),
+  const stamp = now.toISOString(),
     past = new Date(+now - 3600_000),
     later = new Date(+now + 86400_000),
     date = stamp.slice(0, 10);
@@ -109,24 +110,22 @@ export async function loadV4Fixtures() {
       value: [...ee, ...eu],
     });
   }
-  for (const [id, value] of [
-    ['brent', 76.2],
-    ['ttf', 33.8],
-    ['gold', 2800],
-    ['wheat', 550],
-  ] as const)
+  for (const { id, symbol, currency } of commodityFixtures) {
+    const { current, changePct, dailyHistory } = mockMarketSeries(symbol, +now);
+    const end = Date.parse(current.time);
     await cache(`commodity:${id}:v38`, {
-      price: value,
-      currency: id === 'ttf' ? 'EUR' : 'USD',
-      changePct: 1.2,
-      observedAt: stamp,
-      history: Array.from({ length: 24 }, (_, index) => ({
-        date: DateTime.fromJSDate(now)
-          .minus({ days: 23 - index })
-          .toISODate()!,
-        price: value * (0.98 + index * 0.001),
-      })),
+      price: current.close,
+      currency,
+      changePct,
+      observedAt: current.time,
+      history: dailyHistory(end - 35 * 86400_000, end)
+        .slice(-24)
+        .map((row) => ({
+          date: row.time.slice(0, 10),
+          price: row.close,
+        })),
     });
+  }
   const fxRates: Record<string, { USD: number }> = {};
   for (let index = 0; index < 110; index++) {
     const fxDate = DateTime.fromJSDate(now).minus({ days: index }).toISODate()!;
@@ -138,15 +137,8 @@ export async function loadV4Fixtures() {
     });
   }
   await writeCache('currency:history:USD:110:' + date, { rates: fxRates }, ttl, 'fixture');
-  for (const [id, rate] of [
-    ['ecb', 2.5],
-    ['fed', 4],
-    ['boe', 4],
-  ] as const)
-    await cache(`central-bank:${id}`, {
-      rates: [{ id: 'policy', name: 'Policy rate', ratePct: rate, from: date }],
-      nextMeeting: new Date(+now + 14 * 86400_000).toISOString().slice(0, 10),
-    });
+  for (const id of ['ecb', 'fed', 'boe'] as const)
+    await cache(`central-bank:${id}`, mockBankDecision(id, now));
   await cache('country:fx', {
     base: 'EUR',
     date,

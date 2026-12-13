@@ -7437,7 +7437,7 @@
         "rule": {
           "id": "example",
           "type": "aurora",
-          "params": {},
+          "params": { "thresholdKp": 5 },
           "minSeverity": 0,
           "enabled": false,
           "createdAt": "2026-12-04T05:30:00.000Z",
@@ -7460,7 +7460,7 @@
         "rule": {
           "id": "example",
           "type": "aurora",
-          "params": {},
+          "params": { "thresholdKp": 5 },
           "minSeverity": 0,
           "enabled": false,
           "createdAt": "2026-12-04T05:30:00.000Z",
@@ -7483,7 +7483,7 @@
         "rule": {
           "id": "example",
           "type": "aurora",
-          "params": {},
+          "params": { "thresholdKp": 5 },
           "minSeverity": 0,
           "enabled": false,
           "createdAt": "2026-12-04T05:30:00.000Z",

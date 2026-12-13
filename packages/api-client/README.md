@@ -2,9 +2,9 @@
 
 Generated from backend/openapi.json. Every published operation has typed fetch functions and named hooks, including the SSE lifecycle hook. All21 event payloads come from the spec's named components. The generated manifest records the current operation count and source hash. No handwritten business DTOs are maintained.
 
-Opt-in canonical response functions/hooks are suffixed V2 (for example getApiV1ElectricityV2/useElectricityV2). They return the Resource envelope, with explicit monetary units/currency/VAT, scoped cursor pages, concrete aggregate section types and six-language interface text. Existing functions/hooks keep application/json and their existing types. Each transport pins its Accept header; mixing representations through constructor/per-call headers cannot silently change the declared DTO. Canonical and legacy query cache entries are separate, with the same account-change fencing. V2 helpers retain native input bodies; Money helpers support the explicitly published canonical monetary inputs described below.
+Opt-in canonical response functions/hooks are suffixed V2 (for example getApiV1ElectricityV2/useElectricityV2). They return the Resource envelope, with explicit monetary units/currency/VAT, scoped cursor pages, concrete aggregate section types and Estonian and English interface text. Existing functions/hooks keep application/json and their existing types. Each transport pins its Accept header; mixing representations through constructor/per-call headers cannot silently change the declared DTO. Canonical and legacy query cache entries are separate, with the same account-change fencing. V2 helpers retain native input bodies; Money helpers support the explicitly published canonical monetary inputs described below.
 
-Pass lang in canonical query options (et/en/ru/lv/lt/fi) so the query cache also tracks language changes. Canonical GET /catalog/i18n returns the same complete key set in every locale. Bound data objects expose selected text in localized (for example weather.current.localized.description and forecast days[].localized.text); keep original columns for source context. Unknown custom translations are null. Publisher/user text and content-language options retain their own language. Canonical narration-metadata requests use lang for the interface and contentLanguage=et for the supported narration; named legacy functions retain lang=et. All supported canonical operations accept an IANA tz query override.
+Pass lang in canonical query options (`et` or `en`) so the query cache also tracks language changes. Canonical GET /catalog/i18n returns the same complete key set in every locale. Bound data objects expose selected text in localized (for example weather.current.localized.description and forecast days[].localized.text); keep original columns for source context. Unknown custom translations are null. Publisher/user text and content-language options retain their own language. Canonical narration-metadata requests use lang for the interface and contentLanguage=et for the supported narration; named legacy functions retain lang=et. All supported canonical operations accept an IANA tz query override.
 
 ```ts
 import { getApiV1ElectricityV2 } from '@hommik/api-client';
@@ -77,7 +77,7 @@ Use the exact unit, currency and tax basis from the generated type. Electricity 
 
 Read `useCapabilitiesV2({ params: { query: { region: 'EE', pageSize: 200 } } })` to obtain the current inventory. The response is `data.items`/`data.nextCursor`; follow cursors when requesting smaller pages. `useCapabilities` and native helpers are also available. Add `deviceId` only for an owned display and `orgId` for a verified organization scope. Cache keys include those parameters and the authentication scope. The default polling interval is one minute; mutations invalidate active client queries.
 
-Use each item's `available` and `localized.reason`; its `name` and each reason's `message` also contain all six translations. `admin.console` means site administration, which organization membership alone does not grant. Unknown hardware, missing configuration and unimplemented modules are explicit states. Current device limits are uncapped; image storage/display sharing has its own capabilities and bounded limits, while the full photo product and billing remain unimplemented. Specialized endpoint limits and data freshness remain authoritative. Hardware controls that require a local probe identify it in `requires`.
+Use each item's `available` and `localized.reason`; its `name` and each reason's `message` also contain both translations. `admin.console` means site administration, which organization membership alone does not grant. Unknown hardware, missing configuration and unimplemented modules are explicit states. Current device limits are uncapped; image storage/display sharing has its own capabilities and bounded limits, while the full photo product and billing remain unimplemented. Specialized endpoint limits and data freshness remain authoritative. Hardware controls that require a local probe identify it in `requires`.
 
 The protected Pi proxy supports canonical helpers/Money inputs on its permitted JSON routes from agent7.2.10. These calls use the online transport and preserve backend errors. Use the existing native device-feed helper for the agent's offline rendering cache. A canonical request never receives a legacy cached DTO. Pairing/ownership changes reject pending responses. The capability response supplies an agent-validated generation header; its JSON context does not gain a generation field.
 
@@ -142,3 +142,17 @@ is exported for a development selector. `useStream` accepts the same `query` and
 scenario or clock fail `STREAM_CHECKPOINT_MISMATCH`. Never persist a checkpoint
 across control changes or reuse it for normal/live data. See root `DEMO.md` for
 the exact fixture semantics and private billing-preview limitation.
+
+## Changelog
+
+### 28.0.0
+
+- Breaking. Removed helpers and operation types for retired routes, including
+  market comparison, ferries, roads and signal predictions. Interface and
+  preference languages are now `et | en`.
+- Alert-rule requests and responses now type `params` by rule `type`. The
+  `price` branch further narrows by `params.kind`, and the `aurora` branch
+  exposes `thresholdKp`.
+- Increment the major version when a regenerated contract breaks client
+  compatibility. Local `file:` consumers using `install-links=true` should
+  rebuild and reinstall the package to pick up the new version.

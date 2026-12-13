@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv, type ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
+import { buildPortal } from "./scripts/build-portal.mjs";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -34,7 +35,21 @@ export default defineConfig(({ mode }) => {
     },
   };
   return {
-    plugins: [react()],
+    plugins: [
+      react(),
+      {
+        // The captive portal is not part of the app: one self-contained page next to it (scripts/build-portal.mjs).
+        name: "hommik-captive-portal",
+        apply: "build",
+        async writeBundle(options) {
+          await buildPortal(process.cwd(), options.dir ?? "dist");
+        },
+      },
+    ],
+    // One copy of React and TanStack Query, even if the API client is ever linked instead of copied.
+    resolve: { dedupe: ["react", "react-dom", "@tanstack/react-query"] },
+    // The manifest lets scripts/bundle-report.mjs measure each entry's initial JavaScript.
+    build: { manifest: true },
     server: {
       port: 5173,
       strictPort: true,

@@ -4,7 +4,11 @@ import { db } from '../db/client.js';
 import { config } from '../config.js';
 import { seed } from '../db/seed.js';
 import { loadFixtures } from './fixtures.js';
-import { defaultPreferences, persistPreferences } from '../services/preferences.js';
+import {
+  defaultPreferences,
+  normalizePreferences,
+  persistPreferences,
+} from '../services/preferences.js';
 import { ZONE } from '../lib/time.js';
 import { assertFixtureDatabase } from '../../scripts/test-environment.mjs';
 import { assertFrontendDemo } from './demo-guard.js';
@@ -42,8 +46,12 @@ export async function seedDemo(options: { refresh?: boolean } = {}) {
   }
   await seed();
   await loadFixtures();
-  const defaults = await defaultPreferences(),
-    passwordHash = await bcrypt.hash('Hommik-demo-2026!', 12);
+  const defaults = await defaultPreferences();
+  const demoPreferences = await normalizePreferences(defaults, {
+    features: { enabled: [...defaults.features.enabled, 'markets'] },
+    markets: { watchlist: ['TAL1T', 'AAPL'] },
+  });
+  const passwordHash = await bcrypt.hash('Hommik-demo-2026!', 12);
   for (const [email, displayName, role] of [
     ['mari@hommik.example', 'Mari', 'admin'],
     ['juri@hommik.example', 'Jüri', 'user'],
@@ -59,7 +67,7 @@ export async function seedDemo(options: { refresh?: boolean } = {}) {
       },
       update: { displayName, passwordHash, role, emailVerified: true },
     });
-    await persistPreferences(user.id, defaults);
+    await persistPreferences(user.id, demoPreferences);
     const holdingId = `demo-holding-${user.id}`;
     await db.holding.upsert({
       where: { id: holdingId },

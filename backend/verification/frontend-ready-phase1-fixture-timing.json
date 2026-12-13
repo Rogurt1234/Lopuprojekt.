@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-04T19:10:21.850Z",
+  "timings": [
+    {
+      "operation": "cold-reference-seed",
+      "milliseconds": 3179
+    },
+    {
+      "operation": "cold-fixture-load",
+      "milliseconds": 17341
+    },
+    {
+      "operation": "warm-reference-seed",
+      "milliseconds": 951
+    },
+    {
+      "operation": "warm-fixture-load",
+      "milliseconds": 14731
+    }
+  ]
+}

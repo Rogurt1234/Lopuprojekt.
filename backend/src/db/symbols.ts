@@ -1,3 +1,5 @@
+import type { Language } from '../lib/localization.js';
+
 const rows: [string, string, string, string, string, string?][] = [
   ['EFT1T', 'EfTEN Real Estate Fund', 'TLN', 'EUR', 'stock'],
   ['HAE1T', 'Harju Elekter Group', 'TLN', 'EUR', 'stock'],
@@ -64,3 +66,16 @@ export const INSTRUMENTS = rows.map(
     return { symbol, name, exchange, currency, kind, providerSymbol, active: true };
   },
 );
+
+const estonianInstrumentNames: Record<string, string> = {
+  BRENT: 'Brenti toornafta futuur',
+  GOLD: 'Kulla futuur',
+};
+
+export function localizedInstrument<T extends { symbol: string; name: string }>(
+  instrument: T,
+  language: Language,
+): T {
+  const name = language === 'et' ? estonianInstrumentNames[instrument.symbol] : undefined;
+  return name ? { ...instrument, name } : instrument;
+}

@@ -438,9 +438,9 @@
     },
     {
       "operation": "GET /api/v1/auth/me",
-      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "scenarios": ["slow"],
       "emptyFields": [],
-      "unchangedReason": null
+      "unchangedReason": "Session and preference reads have no upstream source"
     },
     {
       "operation": "GET /api/v1/baltic/grid",
@@ -1121,9 +1121,9 @@
     },
     {
       "operation": "GET /api/v1/me/feature-flags",
-      "scenarios": ["stale", "error-upstream", "error-not-configured", "slow"],
+      "scenarios": ["stale", "slow"],
       "emptyFields": [],
-      "unchangedReason": null
+      "unchangedReason": "Session and preference reads have no upstream source"
     },
     {
       "operation": "GET /api/v1/me/feedback",
@@ -1229,9 +1229,9 @@
     },
     {
       "operation": "GET /api/v1/me/preferences",
-      "scenarios": ["error-upstream", "error-not-configured", "slow"],
+      "scenarios": ["slow"],
       "emptyFields": [],
-      "unchangedReason": null
+      "unchangedReason": "Session and preference reads have no upstream source"
     },
     {
       "operation": "GET /api/v1/me/push-settings",

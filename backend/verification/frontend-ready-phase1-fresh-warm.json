@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-12-04T19:50:52.846Z",
+  "finishedAt": "2026-12-04T19:51:06.710Z",
+  "results": [
+    {
+      "name": "news",
+      "status": "fulfilled",
+      "milliseconds": 13861
+    },
+    {
+      "name": "weather",
+      "status": "fulfilled",
+      "milliseconds": 10657
+    },
+    {
+      "name": "currency",
+      "status": "fulfilled",
+      "milliseconds": 8524
+    },
+    {
+      "name": "electricity-today",
+      "status": "fulfilled",
+      "milliseconds": 10733
+    },
+    {
+      "name": "electricity-tomorrow",
+      "status": "fulfilled",
+      "milliseconds": 10745
+    }
+  ],
+  "articles": 1110,
+  "fixtures": 0,
+  "events": 42,
+  "mode": "real",
+  "source": "Actual source ingestion and cache fetches; no fixture import"
+}

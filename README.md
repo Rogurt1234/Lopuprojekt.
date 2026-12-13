@@ -1,5 +1,14 @@
 # Hommik
 
+## Esitlus ühe klõpsuga / One-click presentation
+
+Windowsis topeltklõpsa **Käivita Hommik.bat**. Peatamiseks ava **Peata Hommik.bat**.
+macOS-is ava **start.command**. Vaja on Node.js 24 LTS-i.
+
+Demo konto / account **mari@hommik.example**, parool / password **Hommik-demo-2026!**.
+K?ivitusaken n?itab brauseri ja kohaliku Prisma Studio aadresse.
+[Kooliesitluse juhend / School guide](SCHOOL.md) ? [Avaliku varulingi juhend / Public backup](DEPLOY.md)
+
 ```sh
 # Install Node >=20.19 and Python >=3.12, then open this repository.
 docker compose up -d db

@@ -95097,28 +95097,143 @@ export interface operations {
         };
         content: {
           'application/json': {
-            rules: {
-              /** Format: date-time */
-              createdAt: string;
-              enabled: boolean;
-              id: string;
-              lastEvaluatedAt: string | null;
-              minSeverity: number;
-              params: {
-                [key: string]: unknown;
-              };
-              /** @enum {string} */
-              type:
-                | 'aurora'
-                | 'layer'
-                | 'country'
-                | 'keyword'
-                | 'interconnector'
-                | 'electricity'
-                | 'price';
-              /** Format: date-time */
-              updatedAt: string;
-            }[];
+            rules: (
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    thresholdKp: number;
+                  };
+                  /** @constant */
+                  type: 'aurora';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    threshold: number;
+                  };
+                  /** @constant */
+                  type: 'electricity';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    bbox?: [number, number, number, number];
+                    /** @enum {string} */
+                    layer:
+                      | 'earthquakes'
+                      | 'natural'
+                      | 'disasters'
+                      | 'wildfires'
+                      | 'news-events'
+                      | 'conflict'
+                      | 'weather-alerts'
+                      | 'flights'
+                      | 'ships'
+                      | 'cables'
+                      | 'energy';
+                  };
+                  /** @constant */
+                  type: 'layer';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    iso2: string;
+                  };
+                  /** @constant */
+                  type: 'country';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    keyword: string;
+                  };
+                  /** @constant */
+                  type: 'keyword';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                    statuses: ('reduced' | 'outage')[];
+                  };
+                  /** @constant */
+                  type: 'interconnector';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params:
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'market';
+                        symbol: string;
+                        threshold: number;
+                      }
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'electricity';
+                        threshold: number;
+                      };
+                  /** @constant */
+                  type: 'price';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+            )[];
             /** @constant */
             stale: false;
             /** Format: date-time */
@@ -95126,26 +95241,129 @@ export interface operations {
           };
           'application/vnd.hommik.v2+json': {
             data: {
-              items: {
-                createdAt: string & (unknown & unknown);
-                enabled: boolean;
-                id: string;
-                lastEvaluatedAt: (string & (unknown & unknown)) | null;
-                minSeverity: number;
-                params: {
-                  [key: string]: unknown;
-                };
-                /** @enum {string} */
-                type:
-                  | 'aurora'
-                  | 'layer'
-                  | 'country'
-                  | 'keyword'
-                  | 'interconnector'
-                  | 'electricity'
-                  | 'price';
-                updatedAt: string & (unknown & unknown);
-              }[];
+              items: (
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      thresholdKp: number;
+                    };
+                    /** @constant */
+                    type: 'aurora';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      direction: 'above' | 'below';
+                      threshold: number;
+                    };
+                    /** @constant */
+                    type: 'electricity';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      bbox?: [number, number, number, number];
+                      /** @enum {string} */
+                      layer:
+                        | 'earthquakes'
+                        | 'natural'
+                        | 'disasters'
+                        | 'wildfires'
+                        | 'news-events'
+                        | 'conflict'
+                        | 'weather-alerts'
+                        | 'flights'
+                        | 'ships'
+                        | 'cables'
+                        | 'energy';
+                    };
+                    /** @constant */
+                    type: 'layer';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      iso2: string;
+                    };
+                    /** @constant */
+                    type: 'country';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      keyword: string;
+                    };
+                    /** @constant */
+                    type: 'keyword';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                      statuses: ('reduced' | 'outage')[];
+                    };
+                    /** @constant */
+                    type: 'interconnector';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params:
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'market';
+                          symbol: string;
+                          threshold: number;
+                        }
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'electricity';
+                          threshold: number;
+                        };
+                    /** @constant */
+                    type: 'price';
+                    updatedAt: string & (unknown & unknown);
+                  }
+              )[];
               nextCursor: string | null;
               selection: {
                 /** @constant */
@@ -95488,23 +95706,107 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': {
-          enabled?: boolean;
-          id: string;
-          minSeverity?: number;
-          params?: {
-            [key: string]: unknown;
-          };
-          /** @enum {string} */
-          type?:
-            | 'aurora'
-            | 'layer'
-            | 'country'
-            | 'keyword'
-            | 'interconnector'
-            | 'electricity'
-            | 'price';
-        };
+        'application/json':
+          | {
+              enabled?: boolean;
+              id: string;
+              minSeverity?: number;
+              params?: {
+                thresholdKp: number;
+              };
+              /** @constant */
+              type?: 'aurora';
+            }
+          | {
+              enabled?: boolean;
+              id: string;
+              minSeverity?: number;
+              params?: {
+                /** @enum {string} */
+                direction: 'above' | 'below';
+                threshold: number;
+              };
+              /** @constant */
+              type?: 'electricity';
+            }
+          | {
+              enabled?: boolean;
+              id: string;
+              minSeverity?: number;
+              params?: {
+                bbox?: [number, number, number, number];
+                /** @enum {string} */
+                layer:
+                  | 'earthquakes'
+                  | 'natural'
+                  | 'disasters'
+                  | 'wildfires'
+                  | 'news-events'
+                  | 'conflict'
+                  | 'weather-alerts'
+                  | 'flights'
+                  | 'ships'
+                  | 'cables'
+                  | 'energy';
+              };
+              /** @constant */
+              type?: 'layer';
+            }
+          | {
+              enabled?: boolean;
+              id: string;
+              minSeverity?: number;
+              params?: {
+                iso2: string;
+              };
+              /** @constant */
+              type?: 'country';
+            }
+          | {
+              enabled?: boolean;
+              id: string;
+              minSeverity?: number;
+              params?: {
+                keyword: string;
+              };
+              /** @constant */
+              type?: 'keyword';
+            }
+          | {
+              enabled?: boolean;
+              id: string;
+              minSeverity?: number;
+              params?: {
+                /** @enum {string} */
+                id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                statuses: ('reduced' | 'outage')[];
+              };
+              /** @constant */
+              type?: 'interconnector';
+            }
+          | {
+              enabled?: boolean;
+              id: string;
+              minSeverity?: number;
+              params?:
+                | {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    /** @constant */
+                    kind: 'market';
+                    symbol: string;
+                    threshold: number;
+                  }
+                | {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    /** @constant */
+                    kind: 'electricity';
+                    threshold: number;
+                  };
+              /** @constant */
+              type?: 'price';
+            };
       };
     };
     responses: {
@@ -95517,51 +95819,267 @@ export interface operations {
         };
         content: {
           'application/json': {
-            rule: {
-              /** Format: date-time */
-              createdAt: string;
-              enabled: boolean;
-              id: string;
-              lastEvaluatedAt: string | null;
-              minSeverity: number;
-              params: {
-                [key: string]: unknown;
-              };
-              /** @enum {string} */
-              type:
-                | 'aurora'
-                | 'layer'
-                | 'country'
-                | 'keyword'
-                | 'interconnector'
-                | 'electricity'
-                | 'price';
-              /** Format: date-time */
-              updatedAt: string;
-            };
+            rule:
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    thresholdKp: number;
+                  };
+                  /** @constant */
+                  type: 'aurora';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    threshold: number;
+                  };
+                  /** @constant */
+                  type: 'electricity';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    bbox?: [number, number, number, number];
+                    /** @enum {string} */
+                    layer:
+                      | 'earthquakes'
+                      | 'natural'
+                      | 'disasters'
+                      | 'wildfires'
+                      | 'news-events'
+                      | 'conflict'
+                      | 'weather-alerts'
+                      | 'flights'
+                      | 'ships'
+                      | 'cables'
+                      | 'energy';
+                  };
+                  /** @constant */
+                  type: 'layer';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    iso2: string;
+                  };
+                  /** @constant */
+                  type: 'country';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    keyword: string;
+                  };
+                  /** @constant */
+                  type: 'keyword';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                    statuses: ('reduced' | 'outage')[];
+                  };
+                  /** @constant */
+                  type: 'interconnector';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params:
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'market';
+                        symbol: string;
+                        threshold: number;
+                      }
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'electricity';
+                        threshold: number;
+                      };
+                  /** @constant */
+                  type: 'price';
+                  /** Format: date-time */
+                  updatedAt: string;
+                };
           };
           'application/vnd.hommik.v2+json': {
             data: {
-              rule: {
-                createdAt: string & (unknown & unknown);
-                enabled: boolean;
-                id: string;
-                lastEvaluatedAt: (string & (unknown & unknown)) | null;
-                minSeverity: number;
-                params: {
-                  [key: string]: unknown;
-                };
-                /** @enum {string} */
-                type:
-                  | 'aurora'
-                  | 'layer'
-                  | 'country'
-                  | 'keyword'
-                  | 'interconnector'
-                  | 'electricity'
-                  | 'price';
-                updatedAt: string & (unknown & unknown);
-              };
+              rule:
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      thresholdKp: number;
+                    };
+                    /** @constant */
+                    type: 'aurora';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      direction: 'above' | 'below';
+                      threshold: number;
+                    };
+                    /** @constant */
+                    type: 'electricity';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      bbox?: [number, number, number, number];
+                      /** @enum {string} */
+                      layer:
+                        | 'earthquakes'
+                        | 'natural'
+                        | 'disasters'
+                        | 'wildfires'
+                        | 'news-events'
+                        | 'conflict'
+                        | 'weather-alerts'
+                        | 'flights'
+                        | 'ships'
+                        | 'cables'
+                        | 'energy';
+                    };
+                    /** @constant */
+                    type: 'layer';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      iso2: string;
+                    };
+                    /** @constant */
+                    type: 'country';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      keyword: string;
+                    };
+                    /** @constant */
+                    type: 'keyword';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                      statuses: ('reduced' | 'outage')[];
+                    };
+                    /** @constant */
+                    type: 'interconnector';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params:
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'market';
+                          symbol: string;
+                          threshold: number;
+                        }
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'electricity';
+                          threshold: number;
+                        };
+                    /** @constant */
+                    type: 'price';
+                    updatedAt: string & (unknown & unknown);
+                  };
             };
             /** @enum {string} */
             locale: 'et' | 'en';
@@ -95717,22 +96235,100 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': {
-          enabled?: boolean;
-          minSeverity?: number;
-          params: {
-            [key: string]: unknown;
-          };
-          /** @enum {string} */
-          type:
-            | 'aurora'
-            | 'layer'
-            | 'country'
-            | 'keyword'
-            | 'interconnector'
-            | 'electricity'
-            | 'price';
-        };
+        'application/json':
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params: {
+                thresholdKp: number;
+              };
+              /** @constant */
+              type: 'aurora';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params: {
+                /** @enum {string} */
+                direction: 'above' | 'below';
+                threshold: number;
+              };
+              /** @constant */
+              type: 'electricity';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params: {
+                bbox?: [number, number, number, number];
+                /** @enum {string} */
+                layer:
+                  | 'earthquakes'
+                  | 'natural'
+                  | 'disasters'
+                  | 'wildfires'
+                  | 'news-events'
+                  | 'conflict'
+                  | 'weather-alerts'
+                  | 'flights'
+                  | 'ships'
+                  | 'cables'
+                  | 'energy';
+              };
+              /** @constant */
+              type: 'layer';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params: {
+                iso2: string;
+              };
+              /** @constant */
+              type: 'country';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params: {
+                keyword: string;
+              };
+              /** @constant */
+              type: 'keyword';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params: {
+                /** @enum {string} */
+                id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                statuses: ('reduced' | 'outage')[];
+              };
+              /** @constant */
+              type: 'interconnector';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params:
+                | {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    /** @constant */
+                    kind: 'market';
+                    symbol: string;
+                    threshold: number;
+                  }
+                | {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    /** @constant */
+                    kind: 'electricity';
+                    threshold: number;
+                  };
+              /** @constant */
+              type: 'price';
+            };
       };
     };
     responses: {
@@ -95745,51 +96341,267 @@ export interface operations {
         };
         content: {
           'application/json': {
-            rule: {
-              /** Format: date-time */
-              createdAt: string;
-              enabled: boolean;
-              id: string;
-              lastEvaluatedAt: string | null;
-              minSeverity: number;
-              params: {
-                [key: string]: unknown;
-              };
-              /** @enum {string} */
-              type:
-                | 'aurora'
-                | 'layer'
-                | 'country'
-                | 'keyword'
-                | 'interconnector'
-                | 'electricity'
-                | 'price';
-              /** Format: date-time */
-              updatedAt: string;
-            };
+            rule:
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    thresholdKp: number;
+                  };
+                  /** @constant */
+                  type: 'aurora';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    threshold: number;
+                  };
+                  /** @constant */
+                  type: 'electricity';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    bbox?: [number, number, number, number];
+                    /** @enum {string} */
+                    layer:
+                      | 'earthquakes'
+                      | 'natural'
+                      | 'disasters'
+                      | 'wildfires'
+                      | 'news-events'
+                      | 'conflict'
+                      | 'weather-alerts'
+                      | 'flights'
+                      | 'ships'
+                      | 'cables'
+                      | 'energy';
+                  };
+                  /** @constant */
+                  type: 'layer';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    iso2: string;
+                  };
+                  /** @constant */
+                  type: 'country';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    keyword: string;
+                  };
+                  /** @constant */
+                  type: 'keyword';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                    statuses: ('reduced' | 'outage')[];
+                  };
+                  /** @constant */
+                  type: 'interconnector';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params:
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'market';
+                        symbol: string;
+                        threshold: number;
+                      }
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'electricity';
+                        threshold: number;
+                      };
+                  /** @constant */
+                  type: 'price';
+                  /** Format: date-time */
+                  updatedAt: string;
+                };
           };
           'application/vnd.hommik.v2+json': {
             data: {
-              rule: {
-                createdAt: string & (unknown & unknown);
-                enabled: boolean;
-                id: string;
-                lastEvaluatedAt: (string & (unknown & unknown)) | null;
-                minSeverity: number;
-                params: {
-                  [key: string]: unknown;
-                };
-                /** @enum {string} */
-                type:
-                  | 'aurora'
-                  | 'layer'
-                  | 'country'
-                  | 'keyword'
-                  | 'interconnector'
-                  | 'electricity'
-                  | 'price';
-                updatedAt: string & (unknown & unknown);
-              };
+              rule:
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      thresholdKp: number;
+                    };
+                    /** @constant */
+                    type: 'aurora';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      direction: 'above' | 'below';
+                      threshold: number;
+                    };
+                    /** @constant */
+                    type: 'electricity';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      bbox?: [number, number, number, number];
+                      /** @enum {string} */
+                      layer:
+                        | 'earthquakes'
+                        | 'natural'
+                        | 'disasters'
+                        | 'wildfires'
+                        | 'news-events'
+                        | 'conflict'
+                        | 'weather-alerts'
+                        | 'flights'
+                        | 'ships'
+                        | 'cables'
+                        | 'energy';
+                    };
+                    /** @constant */
+                    type: 'layer';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      iso2: string;
+                    };
+                    /** @constant */
+                    type: 'country';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      keyword: string;
+                    };
+                    /** @constant */
+                    type: 'keyword';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                      statuses: ('reduced' | 'outage')[];
+                    };
+                    /** @constant */
+                    type: 'interconnector';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params:
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'market';
+                          symbol: string;
+                          threshold: number;
+                        }
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'electricity';
+                          threshold: number;
+                        };
+                    /** @constant */
+                    type: 'price';
+                    updatedAt: string & (unknown & unknown);
+                  };
             };
             /** @enum {string} */
             locale: 'et' | 'en';
@@ -96092,22 +96904,100 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': {
-          enabled?: boolean;
-          minSeverity?: number;
-          params?: {
-            [key: string]: unknown;
-          };
-          /** @enum {string} */
-          type?:
-            | 'aurora'
-            | 'layer'
-            | 'country'
-            | 'keyword'
-            | 'interconnector'
-            | 'electricity'
-            | 'price';
-        };
+        'application/json':
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params?: {
+                thresholdKp: number;
+              };
+              /** @constant */
+              type?: 'aurora';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params?: {
+                /** @enum {string} */
+                direction: 'above' | 'below';
+                threshold: number;
+              };
+              /** @constant */
+              type?: 'electricity';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params?: {
+                bbox?: [number, number, number, number];
+                /** @enum {string} */
+                layer:
+                  | 'earthquakes'
+                  | 'natural'
+                  | 'disasters'
+                  | 'wildfires'
+                  | 'news-events'
+                  | 'conflict'
+                  | 'weather-alerts'
+                  | 'flights'
+                  | 'ships'
+                  | 'cables'
+                  | 'energy';
+              };
+              /** @constant */
+              type?: 'layer';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params?: {
+                iso2: string;
+              };
+              /** @constant */
+              type?: 'country';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params?: {
+                keyword: string;
+              };
+              /** @constant */
+              type?: 'keyword';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params?: {
+                /** @enum {string} */
+                id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                statuses: ('reduced' | 'outage')[];
+              };
+              /** @constant */
+              type?: 'interconnector';
+            }
+          | {
+              enabled?: boolean;
+              minSeverity?: number;
+              params?:
+                | {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    /** @constant */
+                    kind: 'market';
+                    symbol: string;
+                    threshold: number;
+                  }
+                | {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    /** @constant */
+                    kind: 'electricity';
+                    threshold: number;
+                  };
+              /** @constant */
+              type?: 'price';
+            };
       };
     };
     responses: {
@@ -96120,51 +97010,267 @@ export interface operations {
         };
         content: {
           'application/json': {
-            rule: {
-              /** Format: date-time */
-              createdAt: string;
-              enabled: boolean;
-              id: string;
-              lastEvaluatedAt: string | null;
-              minSeverity: number;
-              params: {
-                [key: string]: unknown;
-              };
-              /** @enum {string} */
-              type:
-                | 'aurora'
-                | 'layer'
-                | 'country'
-                | 'keyword'
-                | 'interconnector'
-                | 'electricity'
-                | 'price';
-              /** Format: date-time */
-              updatedAt: string;
-            };
+            rule:
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    thresholdKp: number;
+                  };
+                  /** @constant */
+                  type: 'aurora';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    direction: 'above' | 'below';
+                    threshold: number;
+                  };
+                  /** @constant */
+                  type: 'electricity';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    bbox?: [number, number, number, number];
+                    /** @enum {string} */
+                    layer:
+                      | 'earthquakes'
+                      | 'natural'
+                      | 'disasters'
+                      | 'wildfires'
+                      | 'news-events'
+                      | 'conflict'
+                      | 'weather-alerts'
+                      | 'flights'
+                      | 'ships'
+                      | 'cables'
+                      | 'energy';
+                  };
+                  /** @constant */
+                  type: 'layer';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    iso2: string;
+                  };
+                  /** @constant */
+                  type: 'country';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    keyword: string;
+                  };
+                  /** @constant */
+                  type: 'keyword';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params: {
+                    /** @enum {string} */
+                    id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                    statuses: ('reduced' | 'outage')[];
+                  };
+                  /** @constant */
+                  type: 'interconnector';
+                  /** Format: date-time */
+                  updatedAt: string;
+                }
+              | {
+                  /** Format: date-time */
+                  createdAt: string;
+                  enabled: boolean;
+                  id: string;
+                  lastEvaluatedAt: string | null;
+                  minSeverity: number;
+                  params:
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'market';
+                        symbol: string;
+                        threshold: number;
+                      }
+                    | {
+                        /** @enum {string} */
+                        direction: 'above' | 'below';
+                        /** @constant */
+                        kind: 'electricity';
+                        threshold: number;
+                      };
+                  /** @constant */
+                  type: 'price';
+                  /** Format: date-time */
+                  updatedAt: string;
+                };
           };
           'application/vnd.hommik.v2+json': {
             data: {
-              rule: {
-                createdAt: string & (unknown & unknown);
-                enabled: boolean;
-                id: string;
-                lastEvaluatedAt: (string & (unknown & unknown)) | null;
-                minSeverity: number;
-                params: {
-                  [key: string]: unknown;
-                };
-                /** @enum {string} */
-                type:
-                  | 'aurora'
-                  | 'layer'
-                  | 'country'
-                  | 'keyword'
-                  | 'interconnector'
-                  | 'electricity'
-                  | 'price';
-                updatedAt: string & (unknown & unknown);
-              };
+              rule:
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      thresholdKp: number;
+                    };
+                    /** @constant */
+                    type: 'aurora';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      direction: 'above' | 'below';
+                      threshold: number;
+                    };
+                    /** @constant */
+                    type: 'electricity';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      bbox?: [number, number, number, number];
+                      /** @enum {string} */
+                      layer:
+                        | 'earthquakes'
+                        | 'natural'
+                        | 'disasters'
+                        | 'wildfires'
+                        | 'news-events'
+                        | 'conflict'
+                        | 'weather-alerts'
+                        | 'flights'
+                        | 'ships'
+                        | 'cables'
+                        | 'energy';
+                    };
+                    /** @constant */
+                    type: 'layer';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      iso2: string;
+                    };
+                    /** @constant */
+                    type: 'country';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      keyword: string;
+                    };
+                    /** @constant */
+                    type: 'keyword';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params: {
+                      /** @enum {string} */
+                      id: 'estlink-1' | 'estlink-2' | 'ee-lv';
+                      statuses: ('reduced' | 'outage')[];
+                    };
+                    /** @constant */
+                    type: 'interconnector';
+                    updatedAt: string & (unknown & unknown);
+                  }
+                | {
+                    createdAt: string & (unknown & unknown);
+                    enabled: boolean;
+                    id: string;
+                    lastEvaluatedAt: (string & (unknown & unknown)) | null;
+                    minSeverity: number;
+                    params:
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'market';
+                          symbol: string;
+                          threshold: number;
+                        }
+                      | {
+                          /** @enum {string} */
+                          direction: 'above' | 'below';
+                          /** @constant */
+                          kind: 'electricity';
+                          threshold: number;
+                        };
+                    /** @constant */
+                    type: 'price';
+                    updatedAt: string & (unknown & unknown);
+                  };
             };
             /** @enum {string} */
             locale: 'et' | 'en';

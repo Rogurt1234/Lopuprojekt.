@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-04T11:35:15.511Z",
+  "mode": "read-only ordinary dashboard requests; no feedback, delivery, synthesis or mutations",
+  "rows": [
+    {
+      "path": "/api/v1/news?sort=top&limit=20",
+      "status": 200,
+      "ms": 972,
+      "available": null,
+      "stale": false,
+      "count": 20,
+      "error": null
+    },
+    {
+      "path": "/api/v1/news?sort=latest&limit=20",
+      "status": 200,
+      "ms": 936,
+      "available": null,
+      "stale": false,
+      "count": 20,
+      "error": null
+    },
+    {
+      "path": "/api/v1/events?minImportance=30&limit=100",
+      "status": 200,
+      "ms": 4413,
+      "available": null,
+      "stale": false,
+      "count": 100,
+      "error": null
+    },
+    {
+      "path": "/api/v1/layers/news-events?zoom=2",
+      "status": 200,
+      "ms": 2917,
+      "available": false,
+      "stale": true,
+      "count": 21,
+      "error": null
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { warmTransportSearch } from '../services/transport.js';
 import { precomputeElectricitySummaries } from '../services/energy-data.js';
 import { marketQuotes } from '../services/market-data.js';
 import { getCurrency } from '../services/currency.js';
-import { DEFAULT_WATCHLIST } from '../db/seed.js';
+import { INSTRUMENTS } from '../db/symbols.js';
 import { ZONE } from '../lib/time.js';
 import { clusterStories } from '../services/stories.js';
 import { checkPriceAlerts } from '../services/electricity-tools.js';
@@ -58,7 +58,7 @@ export async function refreshWatchlists() {
   const preferences = await db.preferences.findMany({ select: { watchlist: true } });
   const symbols = [
     ...new Set([
-      ...DEFAULT_WATCHLIST,
+      ...INSTRUMENTS.filter((item) => item.active).map((item) => item.symbol),
       ...preferences.flatMap((row) => z.array(z.string()).parse(row.watchlist)),
     ]),
   ];

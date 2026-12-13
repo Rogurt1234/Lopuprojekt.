@@ -11,8 +11,8 @@ import {
   layerSchema,
   collectionSchema,
   ruleSchema,
-  alertTypeSchema,
-  jsonObject,
+  ruleInputSchema,
+  ruleWithFields,
   notificationSchema,
   connectorIdSchema,
 } from './v4-types.js';
@@ -207,18 +207,25 @@ export const macroSchema = o({
   sourceUrl: s,
   ...m,
 });
-export const rulePatch = o({
-  type: alertTypeSchema.optional(),
-  params: jsonObject.optional(),
+const ruleSettings = {
   minSeverity: n.int().min(0).max(100).optional(),
   enabled: z.boolean().optional(),
-});
-const ruleCreate = o({
-  type: alertTypeSchema,
-  params: jsonObject,
-  minSeverity: n.int().min(0).max(100).optional(),
-  enabled: z.boolean().optional(),
-});
+};
+export const ruleCreate = ruleWithFields(ruleSettings);
+function rulePatchSchema<Shape extends z.ZodRawShape>(shape: Shape) {
+  return z.union(
+    ruleInputSchema.options.map((rule) =>
+      o({
+        ...ruleSettings,
+        ...shape,
+        type: rule.shape.type.optional(),
+        params: rule.shape.params.optional(),
+      }),
+    ),
+  );
+}
+export const rulePatch = rulePatchSchema({});
+export const rulePatchWithId = rulePatchSchema({ id: s.min(1).max(200) });
 const ruleResult = o({ rule: ruleSchema });
 const countKeys = Object.fromEntries(
   [
@@ -319,7 +326,7 @@ export const v4Endpoints: Endpoint[] = [
     method: 'put',
     path: '/me/alert-rules',
     auth: true,
-    body: rulePatch.extend({ id: s.min(1) }),
+    body: rulePatchWithId,
     response: ruleResult,
   },
   { method: 'delete', path: '/me/alert-rules', auth: true, body: o({ id: s.min(1) }), status: 204 },

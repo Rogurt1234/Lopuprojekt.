@@ -129,6 +129,7 @@ export async function airport(
           ? 'DATE_NOT_ADVERTISED'
           : null,
     ),
+    attribution: language === 'et' ? 'Allikas: Tallinna lennujaam' : 'Source: Tallinn Airport',
     available: available && Boolean(result.data),
   };
 }

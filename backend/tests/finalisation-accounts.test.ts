@@ -77,6 +77,22 @@ afterAll(async () => {
   await db.$disconnect();
 });
 
+it('starts registered readers with stocks disabled and an empty watchlist', async () => {
+  const preferences = (await user.get('/api/v1/me/preferences').expect(200)).body;
+  expect(preferences.markets.watchlist).toEqual([]);
+  expect(preferences.watchlist).toEqual([]);
+  expect(preferences.features.enabled).not.toContain('markets');
+  expect(preferences.layout).not.toContain('markets');
+  const { questions } = (await user.get('/api/v1/onboarding/questions').expect(200)).body;
+  expect(questions).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ id: 'stocks', defaultAnswer: false }),
+      expect.objectContaining({ id: 'watchlist', defaultAnswer: [], visible: false }),
+    ]),
+  );
+  expect((await user.get('/api/v1/markets').expect(200)).body.quotes).toEqual([]);
+});
+
 it('gates every declared data operation before validation and never creates guest sessions', async () => {
   expect(Prisma.dmmf.datamodel.models.some((model) => model.name === 'GuestSession')).toBe(false);
   for (const endpoint of endpoints) {

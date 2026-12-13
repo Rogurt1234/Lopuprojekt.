@@ -12,5 +12,22 @@
     { "path": "/api/v1/markets/AAPL", "operation": "GET /api/v1/markets/{symbol}" },
     { "path": "/api/v1/me/automations/savings", "operation": "GET /api/v1/me/automations/savings" },
     { "path": "/api/v1/me/automations/mock-id", "operation": "GET /api/v1/me/automations/{id}" }
+  ],
+  "sessionReads": [
+    {
+      "path": "/api/v1/auth/me",
+      "scenarios": ["slow"],
+      "unchangedReason": "Session and preference reads have no upstream source"
+    },
+    {
+      "path": "/api/v1/me/feature-flags",
+      "scenarios": ["stale", "slow"],
+      "unchangedReason": "Session and preference reads have no upstream source"
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "scenarios": ["slow"],
+      "unchangedReason": "Session and preference reads have no upstream source"
+    }
   ]
 }

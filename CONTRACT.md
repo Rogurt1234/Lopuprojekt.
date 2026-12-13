@@ -245,6 +245,58 @@ volatile reset snapshots without replay IDs; departures use the requesting
 owner's walking/filter context. Reconnect triggers fresh transport snapshots.
 The same behavior and HTTP headers apply to explicit mock mode.
 
+### Frontend review follow-up
+
+Signal, airport, Baltic interconnector and feature catalogue display text uses
+the selected Estonian or English presentation language. The mock `policy` rate
+label is `Baasintress` in Estonian and `Policy rate` in English. Commodity and
+airport `attribution` fields carry short localized source credits. Provider
+licensing and redistribution notes are available with operator source metadata.
+Interconnector `statusBasis` and missing feature sample messages are localized.
+
+Mock quotes, charts and commodity signals share one synthetic price series per
+instrument. Daily changes come from the preceding trading session, and price
+history ends at the quoted close. Mock central banks follow separate synthetic
+policy calendars with dated rate decisions. Market instrument display names
+such as `Kulla futuur` and `Brenti toornafta futuur` use the selected language.
+
+Mock news uses a small set of fictional stories with coverage from relevant
+outlets. `outletCount` in the story list and digest counts editorial outlets.
+Multiple feeds from one publisher count once, including ERR's language feeds
+and BBC World and BBC Business. The digest captures that count when it is
+built. Article lists can be narrowed by reader preferences, and the live story
+list can include newer coverage.
+
+New registrations start with stocks disabled and an empty watchlist in both
+`markets.watchlist` and the top-level projection. Seeded demo accounts opt in
+to a two-symbol watchlist. Existing accounts keep their saved preferences.
+`GET /stream` accepts at most 20 symbols per subscription.
+
+The mock `error-upstream` and `error-not-configured` scenarios keep session,
+preferences and feature-flag reads available through their normal handlers.
+The `slow` scenario can still delay those reads.
+
+Alert rule payloads are discriminated by `type` in OpenAPI. The `price` branch
+also uses `params.kind` to distinguish instrument prices from electricity.
+Updates may send `type`, `params` or both. The resulting rule must be valid in
+all cases, and supplied `params` replace the whole object. Aurora uses
+`params: {thresholdKp: number}` from 0 to 9, inclusive, against the observed
+planetary Kp index.
+
+#### Frontend handoff for client 28.0.0
+
+- Show the localized rate and instrument names, source credits, interconnector
+  explanations, and feature catalogue section errors from the existing fields.
+  Licensing and redistribution text is in operator source metadata.
+- Use the returned editorial `outletCount` when displaying reach in stories
+  and digests. A publisher can contribute several source feeds.
+- New preferences start with stocks disabled and an empty watchlist. Fetch
+  explicit symbols for examples and subscribe to at most 20 symbols at a time.
+- The two mock upstream-error scenarios preserve session and settings reads,
+  so signed-in pages can render their individual failure states.
+- Narrow alert rules by `type` and price rules by `params.kind`. Version 28
+  also reflects the retired operations and the `et | en` language contract.
+
 ## S&P reference correction (specified before adapter change)
 
 The DataHub CSV returned200 but retained AES and TECH after they disappeared
@@ -1801,6 +1853,12 @@ than `/markets/:symbol`, and `/me/automations/savings` uses its own policy rathe
 than `/me/automations/:id`. Exact resolution regressions are specified in
 [v30-scenario-routing.json](backend/src/mocks/data/v30-scenario-routing.json).
 
+`GET /auth/me`, `GET /me/preferences` and `GET /me/feature-flags` use the
+ordinary authenticated result for `error-upstream` and
+`error-not-configured`. Their policy carries the reason
+`Session and preference reads have no upstream source`. They support `slow`.
+The feature-flag read also supports `stale`.
+
 `X-Hommik-Scenario` selects one of the following read fixtures in explicit
 non-production mock/demo mode only:
 
@@ -1827,7 +1885,7 @@ type ScenarioPolicy = {
 
 The exact operation matrix is
 [development-policies.json](backend/src/api/development-policies.json), covering
-all 324 current OpenAPI operations. Each operation publishes this policy as
+all current OpenAPI operations. Each operation publishes this policy as
 `x-hommik-development` and documents the optional header when applicable. New
 operations must receive an explicit policy before implementation. Unsupported
 combinations return the ordinary authorized result. Mandatory identities,
@@ -4620,7 +4678,7 @@ type OnboardingState = {
 
 The sectioned document is canonical. Top-level city/sources/topics/watchlist/layout/language and the two existing reading/digest flags are compatibility projections; clients must not treat them as independent settings. `/me/preferences` returns this document; PUT accepts a deep partial sectioned document or the previous flat patch and atomically updates the canonical document and legacy projections. Unknown fields, duplicate panels/sources and enabled/hidden overlap are 400. Version 6 is the preferences schema version even when the API contract later advances. The old relational preference fields are migrated, not discarded. Accounts existing before the migration become onboarding-completed and never receive a new onboarding prompt.
 
-Defaults: canonical Tallinn/Europe-Tallinn location with geolocation off; five original panels enabled in their prior order; balanced 50/50 Estonia/world news, all active sources, et/en languages, no mutes; v5 energy defaults with paysForElectricity true; existing/default watchlist, no market presets, crypto/commodities off, EUR base; news-events/earthquakes/natural map layers and Baltic preset; no favourite stops; price/breaking notifications off, quiet hours 23:00–07:00, in-app digest disabled at 07:00; Estonian/system/comfortable/system display preferences and no selected voice. Dates/times use validated IANA zones and HH:mm strings. Coordinates are normalized to the selected canonical city unless useGeolocation is true; `/cities/nearest` never persists the raw query coordinates.
+Defaults: canonical Tallinn/Europe-Tallinn location with geolocation off; news, weather, electricity and currency panels enabled; balanced 50/50 Estonia/world news, all active sources, et/en languages, no mutes; v5 energy defaults with paysForElectricity true; empty watchlist for new registrations, no market presets, crypto/commodities off, EUR base; news-events/earthquakes/natural map layers and Baltic preset; no favourite stops; price/breaking notifications off, quiet hours 23:00–07:00, in-app digest disabled at 07:00; Estonian/system/comfortable/system display preferences and no selected voice. Dates/times use validated IANA zones and HH:mm strings. Coordinates are normalized to the selected canonical city unless useGeolocation is true; `/cities/nearest` never persists the raw query coordinates.
 
 ### Auth and guest lifecycle
 
@@ -4945,13 +5003,16 @@ type CountryPage = {
 
 ### Alert rules and private notifications
 
-`AlertRule={id:string,type:'layer'|'country'|'keyword'|'interconnector'|'price',params:RuleParams,minSeverity:number,enabled:boolean,createdAt:Timestamp,updatedAt:Timestamp,lastEvaluatedAt:Timestamp|null}`; severity is 0–100. `RuleParams` is discriminated by rule type:
+`AlertRule` has `id:string`, `minSeverity:number`, `enabled:boolean`, `createdAt:Timestamp`, `updatedAt:Timestamp` and `lastEvaluatedAt:Timestamp|null` alongside the `type` and `params` pair. Severity is an integer from 0 to 100. `type` discriminates the following strict `params` shapes:
 
 - layer: `{layer:LayerId,bbox?:BBox}`;
 - country: `{iso2:string}`;
 - keyword: `{keyword:string}` (2–100 characters; matches normalized stored feature/news text);
 - interconnector: `{id:'estlink-1'|'estlink-2'|'ee-lv',statuses:('reduced'|'outage')[]}`;
 - price: `{kind:'market',symbol:string,direction:'above'|'below',threshold:number}` or `{kind:'electricity',direction:'above'|'below',threshold:number}`. Market thresholds use listing currency; electricity thresholds use EUR cents/kWh including configured VAT. Price matches have severity 100; reduced/outage interconnector matches have severity 60/100. Unknown/stale current prices or unknown status do not trigger.
+
+- `electricity` takes `{direction:'above'|'below',threshold:number}` in final VAT-inclusive EUR cents/kWh. Both electricity forms allow -1000 through 1000000.
+- `aurora` takes `{thresholdKp:number}` in the inclusive range 0–9. It evaluates recent observed planetary Kp. Severity is Kp scaled to 0–100 and rounded.
 
 - Authenticated `GET /me/alert-rules` → `{rules:AlertRule[],updatedAt,stale:false}`.
 - Authenticated `POST /me/alert-rules` accepts `{type,params,minSeverity?:number,enabled?:boolean}` → 201 `{rule:AlertRule}`; defaults 50/true; maximum 100 rules per user.

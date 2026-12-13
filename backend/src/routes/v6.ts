@@ -29,6 +29,7 @@ import { closeUserStreams } from '../services/stream.js';
 import { mapPresets } from '../services/maps/presets.js';
 import { assertHouseholdDeletion } from '../services/households/account.js';
 import { requestEnergy } from '../services/request-energy.js';
+import { requestUiLocale } from '../lib/ui-locale.js';
 import { additionalAccountData } from '../services/account-export.js';
 export const v6Router = Router({ caseSensitive: true });
 v6Router.get('/onboarding', async (req, res) => {
@@ -69,7 +70,7 @@ v6Router.get('/catalog/i18n', (req, res) => {
   res.json({ ...localizationCatalog(selected), messages: uiCatalogueMessages(selected) });
 });
 v6Router.get('/catalog/features', async (req, res) => {
-  res.json(await featureCatalog(req.user?.id, await requestEnergy(req)));
+  res.json(await featureCatalog(req.user?.id, await requestEnergy(req), requestUiLocale(req, res)));
 });
 v6Router.get('/catalog/news', async (_req, res) => {
   res.json(await newsCatalog());

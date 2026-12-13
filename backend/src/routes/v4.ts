@@ -1,10 +1,10 @@
-import { requestLanguage } from '../lib/localization.js';
+import { requestUiLocale } from '../lib/ui-locale.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { requireUser } from '../middleware/auth.js';
 import { AppError } from '../lib/errors.js';
 import { layerIds, type LayerId } from '../api/v4-types.js';
-import { rulePatch, timeInput } from '../api/v4-schemas.js';
+import { ruleCreate, rulePatch, rulePatchWithId, timeInput } from '../api/v4-schemas.js';
 import { queryBox } from '../services/maps/geo.js';
 import { listLayers, layerCollection, timelineSummary } from '../services/maps/layers.js';
 import { interconnectors, grid, incidents } from '../services/maps/baltic.js';
@@ -37,8 +37,8 @@ v4Router.get('/layers/:id', async (req, res) => {
     .parse(req.query);
   res.json(await layerCollection(layer as LayerId, { ...input, bbox: queryBox(input.bbox) }));
 });
-v4Router.get('/baltic/interconnectors', async (_req, res) => {
-  res.json(await interconnectors());
+v4Router.get('/baltic/interconnectors', async (req, res) => {
+  res.json(await interconnectors(requestUiLocale(req, res)));
 });
 v4Router.get('/baltic/grid', async (_req, res) => {
   res.json(await grid());
@@ -68,10 +68,10 @@ v4Router.get('/countries/:iso2', async (req, res) => {
   res.json(await countryPage(id(req.params.iso2), req.user?.id, language));
 });
 v4Router.get('/signals/central-banks', async (req, res) => {
-  res.json(await centralBanks(requestLanguage(req, res)));
+  res.json(await centralBanks(requestUiLocale(req, res)));
 });
-v4Router.get('/signals/commodities', async (_req, res) => {
-  res.json(await commodities());
+v4Router.get('/signals/commodities', async (req, res) => {
+  res.json(await commodities(requestUiLocale(req, res)));
 });
 v4Router.get('/signals/macro', async (req, res) => {
   const { region } = z
@@ -94,21 +94,11 @@ v4Router.get('/me/alert-rules', requireUser, async (req, res) => {
   res.json(await listRules(req.user!.id));
 });
 v4Router.post('/me/alert-rules', requireUser, async (req, res) => {
-  const input = z
-    .object({
-      type: z.string(),
-      params: z.record(z.string(), z.unknown()),
-      minSeverity: z.number().int().min(0).max(100).optional(),
-      enabled: z.boolean().optional(),
-    })
-    .strict()
-    .parse(req.body);
+  const input = ruleCreate.parse(req.body);
   res.status(201).json({ rule: await createRule(req.user!.id, input) });
 });
 v4Router.put('/me/alert-rules', requireUser, async (req, res) => {
-  const { id: ruleId, ...input } = rulePatch
-    .extend({ id: z.string().min(1).max(200) })
-    .parse(req.body);
+  const { id: ruleId, ...input } = rulePatchWithId.parse(req.body);
   res.json({ rule: await updateRule(req.user!.id, ruleId, input) });
 });
 v4Router.delete('/me/alert-rules', requireUser, async (req, res) => {

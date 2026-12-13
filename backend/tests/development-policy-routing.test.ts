@@ -5,6 +5,11 @@ import fixture from '../src/mocks/data/v30-scenario-routing.json' with { type: '
 it.each(fixture.cases)('resolves $path to its own policy', ({ path, operation }) =>
   expect(developmentPolicyForPath('GET', path)?.operation ?? null).toBe(operation),
 );
+it.each(fixture.sessionReads)(
+  'keeps upstream errors away from local reads at $path',
+  ({ path, scenarios, unchangedReason }) =>
+    expect(developmentPolicyForPath('GET', path)).toMatchObject({ scenarios, unchangedReason }),
+);
 it.each(policies.operations)('keeps policy resolution faithful for $operation', ({ operation }) => {
   const [method, path] = operation.split(' ');
   expect(

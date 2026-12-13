@@ -8,10 +8,7 @@ import { seedMapReference } from './v4-seed.js';
 import { SOURCE_TIMEZONES } from '../lib/publication-date.js';
 import { VERIFIED_OFFICIAL_FEEDS } from '../services/official-sources/definitions.js';
 
-export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'markets', 'currency'];
-export const DEFAULT_WATCHLIST = INSTRUMENTS.filter((item) => item.active).map(
-  (item) => item.symbol,
-);
+export const DEFAULT_LAYOUT = ['news', 'weather', 'electricity', 'currency'];
 export const SOURCES = [
   ...VERIFIED_OFFICIAL_FEEDS,
   {

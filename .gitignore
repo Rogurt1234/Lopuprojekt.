@@ -1,3 +1,14 @@
 /node_modules/
 /.env
 /backups/
+
+# Local tool output and secrets
+.playwright-mcp/
+**/.env
+!**/.env.example
+*.log
+*.db
+*.db-wal
+*.db-shm
+Thumbs.db
+.DS_Store

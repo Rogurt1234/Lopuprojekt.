@@ -2,18 +2,20 @@ import { spawnSync } from "node:child_process";
 import { access } from "node:fs/promises";
 import path from "node:path";
 import { ensurePythonPip } from "./python-environment.mjs";
+import { developmentDatabase } from './development-database.mjs';
 import { findPython } from "./find-python.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error("Run npm run setup from the repository root");
-function run(command, args, directory = root) {
+function run(command, args, directory = root, env = process.env) {
   const result = spawnSync(command, args, {
     cwd: directory,
+    env,
     stdio: "inherit",
     windowsHide: true,
   });
   if (result.error) throw result.error;
-  if (result.status !== 0) process.exit(result.status ?? 1);
+  if (result.status !== 0) throw new Error("Setup step failed: " + args[0]);
 }
 const exists = (file) =>
   access(file).then(
@@ -36,7 +38,11 @@ async function install(directory) {
 for (const directory of directories) await install(directory);
 run(process.execPath, [npm, "run", "client:build"]);
 if (hasFrontend) await install(frontend);
-run(process.execPath, ["scripts/setup-real.mjs"], path.join(root, "backend"));
+const database = await developmentDatabase();
+try {
+  run(process.execPath, ['scripts/setup-real.mjs'], path.join(root, 'backend'), database.env);
+  await database.migrateEnvironment();
+} finally { await database.stop(); }
 const forecast = path.join(root, "forecast");
 const python = path.join(
   forecast,

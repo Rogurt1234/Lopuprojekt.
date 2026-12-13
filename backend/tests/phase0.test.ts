@@ -124,7 +124,7 @@ describe('phase 0 regressions', () => {
     const search = await viewerRequest(app).get('/api/v1/markets/search?q=apple').expect(200);
     expect(search.body.instruments[0].symbol).toBe('AAPL');
     const defaults = await viewerRequest(app).get('/api/v1/dashboard').expect(200);
-    expect(defaults.body.watchlist.length).toBeGreaterThanOrEqual(40);
+    expect(defaults.body.watchlist).toEqual([]);
     for (const range of ['intraday', '1M', '6M', '1Y', '5Y']) {
       const detail = await viewerRequest(app)
         .get(`/api/v1/markets/AAPL?range=${range}`)

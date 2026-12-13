@@ -19,12 +19,15 @@ const viewer = authenticatedRequests(),
   app = createApp(),
   mode = config.MOCK_MODE;
 beforeAll(async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-08T10:00:00Z'));
   config.MOCK_MODE = true;
   await seed();
   await loadFixtures();
 }, 60000);
 afterAll(async () => {
   config.MOCK_MODE = mode;
+  vi.useRealTimers();
   await db.$disconnect();
 });
 it('parses only named Euribor tenors, preserves a negative rate and never fills a missing value with zero', () => {

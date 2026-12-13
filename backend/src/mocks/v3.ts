@@ -7,12 +7,8 @@ import { GEOTAG_VERSION, geotagArticle, backfillGeotags } from '../services/geot
 import { clusterStories } from '../services/stories.js';
 import { synchronizeEvents, eventById } from '../services/events.js';
 import { publishStream, publishPriceTick } from '../services/stream.js';
-import {
-  aggregateCandles,
-  rangeDays,
-  type MarketRange,
-  type CandleInterval,
-} from '../services/market-candles.js';
+import type { MarketRange, CandleInterval } from '../services/market-candles.js';
+import { fixtureChart, mockMarketSeries } from './market-fixtures.js';
 export function mockFx(currency: string, date: string) {
   const base: Record<string, number> = {
     EUR: 1,
@@ -37,82 +33,13 @@ export async function mockChart(
   interval: CandleInterval,
   period?: { from: string; to: string },
 ) {
-  const instrument = await db.instrument.findUniqueOrThrow({ where: { symbol } }),
-    now = DateTime.utc(),
-    start = period
-      ? DateTime.fromISO(period.from, { zone: 'UTC' })
-      : now.minus({ days: rangeDays[range] });
-  const days = Math.min(21000, Math.max(1, Math.ceil(now.diff(start, 'days').days))),
-    base =
-      instrument.exchange === 'TLN'
-        ? 1.5
-        : instrument.kind === 'crypto'
-          ? 55000
-          : 150 + (symbol.charCodeAt(0) % 30) * 3;
-  const daily = interval === '1d' || interval === '1wk' || interval === '1mo',
-    size =
-      interval === '1m'
-        ? 1
-        : interval === '5m'
-          ? 5
-          : interval === '15m'
-            ? 15
-            : interval === '30m'
-              ? 30
-              : 60;
-  const stamps = daily
-    ? Array.from({ length: days + 1 }, (_, i) =>
-        start.plus({ days: i }).set({ hour: 14, minute: 30, second: 0, millisecond: 0 }),
-      ).filter((date) => instrument.kind === 'crypto' || date.weekday <= 5)
-    : Array.from({ length: Math.min(2500, Math.max(24, (days * 8 * 60) / size)) }, (_, i) =>
-        now
-          .minus({ minutes: (Math.min(2500, Math.max(24, (days * 8 * 60) / size)) - 1 - i) * size })
-          .startOf('minute'),
-      );
-  const raw = stamps
-    .filter((stamp) => stamp.toMillis() <= now.toMillis())
-    .map((stamp, index) => {
-      const close =
-        base * (0.8 + (index / Math.max(1, stamps.length)) * 0.2 + Math.sin(index / 12) * 0.01);
-      return {
-        time: stamp.toISO()!,
-        open: close * 0.998,
-        high: close * 1.008,
-        low: close * 0.992,
-        close,
-        volume: 50000 + index * 731,
-      };
-    });
-  const candles = ['1wk', '1mo'].includes(interval) ? aggregateCandles(raw, interval) : raw;
-  const last = candles.at(-1)!;
-  return {
-    meta: {
-      currency: instrument.currency,
-      regularMarketPrice: last.close,
-      regularMarketTime: Date.parse(last.time) / 1000,
-      previousClose: last.open,
-      chartPreviousClose: candles[0]!.open,
-      regularMarketChangePercent: 1.3,
-      regularMarketVolume: last.volume,
-      fiftyTwoWeekLow: base * 0.7,
-      fiftyTwoWeekHigh: base * 1.2,
-      longName: instrument.name,
-    },
-    candles,
-    dividends:
-      daily && candles.length > 10
-        ? [{ time: candles[Math.floor(candles.length / 2)]!.time, amount: 0.2 }]
-        : [],
-    dividendsAvailable: daily,
-    splits: [],
-    provider: 'fixture',
-  };
+  const instrument = await db.instrument.findUniqueOrThrow({ where: { symbol } });
+  return fixtureChart(instrument, Date.now(), range, interval, period);
 }
-export async function loadV3Fixtures() {
+export async function loadV3Fixtures(now: DateTime = DateTime.utc()) {
   if (!config.MOCK_MODE && config.NODE_ENV !== 'test')
     throw new Error('V3 fixtures require explicit mock mode or an isolated test.');
-  const now = DateTime.utc(),
-    ttl = 24 * 3600_000;
+  const ttl = 24 * 3600_000;
   const groups = [
     {
       id: 'kyiv',
@@ -196,7 +123,21 @@ export async function loadV3Fixtures() {
   for (const [index, instrument] of (
     await db.instrument.findMany({ orderBy: { symbol: 'asc' } })
   ).entries()) {
-    const base = instrument.exchange === 'TLN' ? 1.5 : 150 + index * 3;
+    const series = mockMarketSeries(instrument.symbol, +now, instrument.kind === 'crypto');
+    const base = series.current.close;
+    const history = fixtureChart(instrument, +now, '1M', '1d').candles;
+    const quote = {
+      symbol: instrument.symbol,
+      name: instrument.name,
+      exchange: instrument.exchange,
+      currency: instrument.currency,
+      price: base,
+      change: series.change,
+      changePct: series.changePct,
+      sparkline: history.slice(-24).map((candle) => candle.close),
+    };
+    await writeCache('quote:' + instrument.symbol, quote, ttl, 'fixture');
+    await writeCache('market:v2:' + instrument.symbol, quote, ttl, 'fixture');
     await writeCache(
       `v3:profile:${instrument.symbol}`,
       {
@@ -217,23 +158,31 @@ export async function loadV3Fixtures() {
     );
     for (const range of ['1D', '5D', '1M', '6M', '1Y', '5Y'] as const) {
       const interval = range === '1D' ? '5m' : range === '5D' ? '15m' : '1d';
-      await writeCache(
-        `v3:chart:${instrument.symbol}:${range}:${interval}`,
-        await mockChart(instrument.symbol, range, interval),
-        ttl,
-        'fixture',
-      );
+      const chart = fixtureChart(instrument, +now, range, interval);
+      await writeCache(`v3:chart:${instrument.symbol}:${range}:${interval}`, chart, ttl, 'fixture');
+      if (range !== '5D') {
+        const legacyRange = range === '1D' ? 'intraday' : range;
+        await writeCache(
+          `history:${instrument.symbol}:${legacyRange}`,
+          chart.candles,
+          ttl,
+          'fixture',
+        );
+      }
     }
   }
   const baltic = (
     await db.instrument.findMany({ where: { exchange: { in: ['TLN', 'RIG', 'VLN'] } } })
-  ).map((row, index) => ({
-    symbol: row.symbol,
-    price: 1.5 + index / 10,
-    changePct: index % 2 ? -0.5 : 1.2,
-    volume: 10000 + index * 1000,
-    sector: index % 2 ? 'Financials' : 'Industrials',
-  }));
+  ).map((row, index) => {
+    const { current, changePct } = mockMarketSeries(row.symbol, +now);
+    return {
+      symbol: row.symbol,
+      price: current.close,
+      changePct,
+      volume: current.volume,
+      sector: index % 2 ? 'Financials' : 'Industrials',
+    };
+  });
   await writeCache('v3:baltic:daily', baltic, ttl, 'fixture');
   await writeCache(
     'v3:baltic:capitalization',
@@ -302,13 +251,13 @@ export async function loadV3Fixtures() {
       'fixture',
     );
   }
-  const chart = await mockChart('AAPL', '1D', '5m');
+  const { current } = mockMarketSeries('AAPL', +now);
   await publishPriceTick(
     {
       symbol: 'AAPL',
-      price: chart.meta.regularMarketPrice,
+      price: current.close,
       currency: 'USD',
-      time: now.toISO()!,
+      time: current.time,
       live: false,
       provider: 'fixture',
       updatedAt: now.toISO()!,

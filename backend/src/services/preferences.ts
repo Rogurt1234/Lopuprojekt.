@@ -2,7 +2,7 @@ import { localizedCity } from '../lib/localization.js';
 import { Prisma } from '@prisma/client';
 import { db } from '../db/client.js';
 import { databaseWrite } from '../db/write.js';
-import { DEFAULT_LAYOUT, DEFAULT_WATCHLIST } from '../db/seed.js';
+import { DEFAULT_LAYOUT } from '../db/seed.js';
 import { preferencesSchema } from '../validation.js';
 import { preferencesDocumentSchema, type PreferencesDocument } from '../api/preferences-types.js';
 import { defaultEnergy, energySettingsSchema } from '../api/energy-types.js';
@@ -53,7 +53,7 @@ export async function defaultPreferences(): Promise<PreferencesDocument> {
     },
     energy: { ...defaultEnergy, paysForElectricity: true },
     markets: {
-      watchlist: DEFAULT_WATCHLIST,
+      watchlist: [],
       presets: [],
       showCrypto: false,
       showCommodities: false,
@@ -83,7 +83,7 @@ export async function defaultPreferences(): Promise<PreferencesDocument> {
     city,
     sources,
     topics: [],
-    watchlist: DEFAULT_WATCHLIST,
+    watchlist: [],
     layout: DEFAULT_LAYOUT,
     language: 'et',
     readingHistoryEnabled: true,

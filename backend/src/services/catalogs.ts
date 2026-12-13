@@ -1,11 +1,14 @@
 import { db } from '../db/client.js';
+import type { Language } from '../lib/localization.js';
+import { bankData, localizedBankData } from './signals/central-banks.js';
 import { visibleArticleWhere, visibleEventWhere } from './admin/curation.js';
 import { panelSchema } from '../validation.js';
 import { tariffCatalog, priceFinal, energySettings } from './energy.js';
 import type { EnergySettings } from '../api/energy-types.js';
 import { listLayers } from './maps/layers.js';
 import { mapPresets } from './maps/presets.js';
-import { INSTRUMENTS } from '../db/symbols.js';
+import { INSTRUMENTS, localizedInstrument } from '../db/symbols.js';
+import { quoteSchema } from './markets.js';
 import { NEWS_CATEGORIES, CATEGORY_LABELS } from '../lib/news-categories.js';
 import { muteSuggestions } from '../lib/mute-suggestions.js';
 import gazetteerCountries from '../../prisma/data/gazetteer-countries.json' with { type: 'json' };
@@ -76,8 +79,9 @@ const labels = [
 function sampleValue<T>(result: PromiseSettledResult<T>): T | null {
   return result.status === 'fulfilled' ? result.value : null;
 }
-export async function featureCatalog(userId?: string, guest?: EnergySettings) {
+export async function featureCatalog(userId?: string, guest?: EnergySettings, locale?: Language) {
   const preferences = await getPreferences(userId);
+  const language = locale ?? preferences.language;
   const results = await Promise.allSettled([
     db.article.findFirst({
       where: { ...visibleArticleWhere(), source: { active: true } },
@@ -108,6 +112,8 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
     signals = sampleValue(results[7]),
     transport = sampleValue(results[8]),
     digest = sampleValue(results[9]);
+  const bank = bankData.safeParse(signals?.payload);
+  const quote = quoteSchema.safeParse(markets?.payload);
   const samples: Record<string, unknown> = {
     news: article
       ? {
@@ -138,13 +144,13 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
             .catch(() => ({ prices: [] }))
         ).prices[0] ?? null)
       : null,
-    markets: markets?.payload ?? null,
+    markets: quote.success ? localizedInstrument(quote.data, language) : (markets?.payload ?? null),
     currency: currency?.payload ?? null,
     map: event
       ? { title: event.title, location: event.location, importance: event.importance }
       : null,
     baltic: baltic?.payload ?? null,
-    signals: signals?.payload ?? null,
+    signals: bank.success ? localizedBankData(bank.data, language) : null,
     transport: transport?.payload ?? null,
     digest: digest ? marketSafeDigest(digest.content, digest.marketPolicy) : null,
   };
@@ -161,7 +167,11 @@ export async function featureCatalog(userId?: string, guest?: EnergySettings) {
     sections: Object.fromEntries(
       panelSchema.options.map((id) => [
         id,
-        snapshotSection(samples[id], Boolean(expiries[id] && +expiries[id]! < Date.now())),
+        snapshotSection(
+          samples[id],
+          Boolean(expiries[id] && +expiries[id]! < Date.now()),
+          language,
+        ),
       ]),
     ),
     features: panelSchema.options.map((id, i) => ({

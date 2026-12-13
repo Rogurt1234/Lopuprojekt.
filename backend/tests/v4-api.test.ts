@@ -153,12 +153,15 @@ it('requires authentication for every alert-rule mutation', async () => {
       )
       .expect(401);
 });
-it('creates all five alert types, checks params and owns CRUD aliases', async () => {
+it('creates every alert rule variant, checks params and owns CRUD aliases', async () => {
   const inputs = [
     { type: 'layer', params: { layer: 'earthquakes', bbox: [9, 19, 11, 21] } },
     { type: 'country', params: { iso2: 'fi' } },
     { type: 'keyword', params: { keyword: 'earthquake' } },
     { type: 'interconnector', params: { id: 'estlink-2', statuses: ['outage'] } },
+    { type: 'electricity', params: { direction: 'below', threshold: -1 } },
+    { type: 'price', params: { kind: 'electricity', direction: 'above', threshold: 25 } },
+    { type: 'aurora', params: { thresholdKp: 5.5 } },
     {
       type: 'price',
       params: { kind: 'market', symbol: 'aapl', direction: 'above', threshold: 0.01 },
@@ -171,7 +174,7 @@ it('creates all five alert types, checks params and owns CRUD aliases', async ()
   }
   ruleId = ids.at(-1)!;
   const listed = await member.get('/api/v1/me/alert-rules').expect(200);
-  expect(listed.body.rules).toHaveLength(5);
+  expect(listed.body.rules).toHaveLength(inputs.length);
   expect(
     listed.body.rules.some((rule: { params: { iso2?: string } }) => rule.params.iso2 === 'FI'),
   ).toBe(true);
@@ -238,6 +241,48 @@ it('evaluates fresh prices, deduplicates, rearms and keeps notifications private
   expect((await evaluateAlertRules(userId)).created).toBe(0);
   await member.delete('/api/v1/me/alert-rules/' + ruleId).expect(204);
 });
+it('round-trips an aurora rule through canonical reads and validates partial edits', async () => {
+  const endpoint = '/api/v1/me/alert-rules';
+  const accept = 'application/vnd.hommik.v2+json';
+  const create = await member
+    .post(endpoint)
+    .set('Accept', accept)
+    .send({ type: 'aurora', params: { thresholdKp: 0 } })
+    .expect(201);
+  const { id } = create.body.data.rule;
+  expect(create.body.data.rule).toMatchObject({ type: 'aurora', params: { thresholdKp: 0 } });
+  const update = await member
+    .put(endpoint)
+    .set('Accept', accept)
+    .send({ id, params: { thresholdKp: 9 } })
+    .expect(200);
+  expect(update.body.data.rule).toMatchObject({ type: 'aurora', params: { thresholdKp: 9 } });
+  await member
+    .put(endpoint + '/' + id)
+    .send({ params: { thresholdKp: 9.1 } })
+    .expect(400);
+  await member
+    .put(endpoint + '/' + id)
+    .send({ type: 'country' })
+    .expect(400);
+  await member
+    .put(endpoint + '/' + id)
+    .send({ type: 'country', params: { thresholdKp: 4 } })
+    .expect(400);
+  const read = await member.get(endpoint).set('Accept', accept).expect(200);
+  expect(read.body.data.items).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ id, type: 'aurora', params: { thresholdKp: 9 } }),
+    ]),
+  );
+  const otherType = await member
+    .put(endpoint + '/' + id)
+    .send({ type: 'country', params: { iso2: 'fi' } })
+    .expect(200);
+  expect(otherType.body.rule).toMatchObject({ type: 'country', params: { iso2: 'FI' } });
+  await member.delete(endpoint + '/' + id).expect(204);
+});
+
 it('preserves explicit unavailable states without ever making network calls in mock mode', async () => {
   expect(network).not.toHaveBeenCalled();
   const health = await viewerRequest(app).get('/health').expect(200);

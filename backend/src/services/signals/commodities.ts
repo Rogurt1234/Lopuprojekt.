@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Language } from '../../lib/localization.js';
 import { provider, sourceJson } from '../maps/provider.js';
 import { currencyHistory } from '../currency-history.js';
 import { sourceConfigured } from '../maps/sources.js';
@@ -148,7 +149,7 @@ export function parseCommodity(value: unknown) {
     observedAt: new Date(raw.regularMarketTime * 1000).toISOString(),
   };
 }
-export async function commodities() {
+export async function commodities(language: Language = 'et') {
   await (await import('../flags/index.js')).assertFeatureRule('data.signals');
   const fx = sourceConfigured('commodities')
     ? await currencyHistory('USD', 110)
@@ -207,7 +208,7 @@ export async function commodities() {
         observedAt: result.data?.observedAt ?? null,
         source: 'Yahoo Finance',
         sourceUrl: `https://finance.yahoo.com/quote/${encodeURIComponent(definition.symbol)}/`,
-        attribution: 'Yahoo Finance / underlying exchange; futures, personal/noncommercial use',
+        attribution: language === 'et' ? 'Allikas: Yahoo Finance' : 'Source: Yahoo Finance',
         available: result.available,
         updatedAt: result.updatedAt,
         stale: result.stale || Boolean(result.data && result.data.currency !== 'EUR' && fx.stale),

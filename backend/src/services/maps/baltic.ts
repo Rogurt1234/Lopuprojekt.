@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Language } from '../../lib/localization.js';
 import { db } from '../../db/client.js';
 import { visibleArticleWhere } from '../admin/curation.js';
 import { provider, sourceJson } from './provider.js';
@@ -46,7 +47,7 @@ export function flows() {
     ),
   );
 }
-export async function interconnectors() {
+export async function interconnectors(language: Language = 'et') {
   await (await import('../flags/index.js')).assertFeatureRule('data.electricity');
   const query = recentQuery(),
     [flow, fi, lv] = await Promise.all([
@@ -83,6 +84,10 @@ export async function interconnectors() {
       return 'normal';
     return null;
   };
+  const finlandStatusBasis =
+    language === 'et'
+      ? 'Eleringi mõõdetud kaablivoog ja Soome piiri netoülekandevõimsus. Piiri võimsus pole kaablite kaupa jaotatud.'
+      : 'Elering measured cable flow and FI border NTC; no split of border capacity';
   const items = [
     {
       id: 'estlink-1' as const,
@@ -94,7 +99,7 @@ export async function interconnectors() {
       capacityExportMw: null,
       capacityImportMw: null,
       status: status(fiCap, current?.estlink_1, 350),
-      statusBasis: 'Elering measured cable flow and FI border NTC; no split of border capacity',
+      statusBasis: finlandStatusBasis,
       observedAt: current ? new Date(current.timestamp * 1000).toISOString() : null,
       available: flow.available,
     },
@@ -108,7 +113,7 @@ export async function interconnectors() {
       capacityExportMw: null,
       capacityImportMw: null,
       status: status(fiCap, current?.estlink_2, 650),
-      statusBasis: 'Elering measured cable flow and FI border NTC; no split of border capacity',
+      statusBasis: finlandStatusBasis,
       observedAt: current ? new Date(current.timestamp * 1000).toISOString() : null,
       available: flow.available,
     },
@@ -122,7 +127,10 @@ export async function interconnectors() {
       capacityExportMw: lvCap?.out_ntc ?? null,
       capacityImportMw: lvCap?.in_ntc ?? null,
       status: status(lvCap, current?.latvia, null),
-      statusBasis: 'Aggregate EE–LV directional NTC; no fixed seasonal nameplate assumed',
+      statusBasis:
+        language === 'et'
+          ? 'Eesti–Läti piiri netoülekandevõimsus suundade kaupa. Hooajalist nimivõimsust ei eeldata.'
+          : 'Aggregate EE–LV directional NTC; no fixed seasonal nameplate assumed',
       observedAt: current ? new Date(current.timestamp * 1000).toISOString() : null,
       available: flow.available && lv.available,
     },

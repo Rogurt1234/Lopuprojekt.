@@ -15,7 +15,7 @@ const policyRate = z.object({
   ratePct: z.number(),
   from: z.string().nullable(),
 });
-const bankData = z.object({
+export const bankData = z.object({
   rates: z.array(policyRate).min(1),
   nextMeeting: z.string().nullable(),
 });
@@ -140,6 +140,7 @@ const bankLabels: Record<string, readonly [string, string, string]> = {
   boe: ['Inglismaa Pank', 'Bank of England', 'Банк Англии'],
 };
 const rateLabels: Record<string, readonly [string, string, string]> = {
+  policy: ['Baasintress', 'Policy rate', 'Policy rate'],
   deposit: ['Hoiustamise püsivõimalus', 'Deposit facility', 'Депозитная ставка'],
   refinancing: [
     'Põhilised refinantseerimisoperatsioonid',
@@ -159,9 +160,16 @@ const rateLabels: Record<string, readonly [string, string, string]> = {
   ],
   'bank-rate': ['Põhiintressimäär', 'Bank Rate', 'Ключевая ставка'],
 };
+export function localizedBankData(data: z.infer<typeof bankData>, language: Language) {
+  const index = language === 'et' ? 0 : 1;
+  return {
+    ...data,
+    rates: data.rates.map((rate) => ({ ...rate, name: rateLabels[rate.id]?.[index] ?? rate.name })),
+  };
+}
 export async function centralBanks(language: Language = 'et') {
   await (await import('../flags/index.js')).assertFeatureRule('data.signals');
-  const index = language === 'et' ? 0 : language === 'en' ? 1 : 2;
+  const index = language === 'et' ? 0 : 1;
   const banks = await Promise.all(
     definitions.map(async (definition) => {
       const result = await provider(
@@ -212,10 +220,7 @@ export async function centralBanks(language: Language = 'et') {
       return {
         id: definition.id,
         name: bankLabels[definition.id]![index],
-        rates: (result.data?.rates ?? []).map((rate) => ({
-          ...rate,
-          name: rateLabels[rate.id]?.[index] ?? rate.name,
-        })),
+        rates: result.data ? localizedBankData(result.data, language).rates : [],
         nextMeeting: result.data?.nextMeeting ?? null,
         meetingSourceUrl: definition.meetingSourceUrl,
         source: definition.name,

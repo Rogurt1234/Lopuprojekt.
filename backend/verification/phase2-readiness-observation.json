@@ -1,0 +1,596 @@
+{
+  "capturedAt": "2026-12-04T11:32:45.148Z",
+  "health": [
+    {
+      "port": 3001,
+      "http": 200,
+      "ms": 256,
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T11:32:35.661Z"
+      },
+      "mode": "real",
+      "jobsEnabled": true
+    },
+    {
+      "port": 3002,
+      "http": 200,
+      "ms": 203,
+      "database": "ok",
+      "readiness": {
+        "ready": true,
+        "draining": false,
+        "reason": "ok",
+        "checkedAt": "2026-12-04T11:32:39.119Z"
+      },
+      "mode": "real",
+      "jobsEnabled": false
+    }
+  ],
+  "jobs": [
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:45.103Z",
+      "finishedAt": "2026-12-04T11:32:45.134Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:40.037Z",
+      "finishedAt": "2026-12-04T11:32:40.054Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:35.049Z",
+      "finishedAt": "2026-12-04T11:32:35.066Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:30.076Z",
+      "finishedAt": "2026-12-04T11:32:30.126Z",
+      "error": null
+    },
+    {
+      "name": "home-refresh",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:30.062Z",
+      "finishedAt": "2026-12-04T11:32:30.096Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:25.028Z",
+      "finishedAt": "2026-12-04T11:32:25.050Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:20.109Z",
+      "finishedAt": "2026-12-04T11:32:20.185Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:15.037Z",
+      "finishedAt": "2026-12-04T11:32:15.056Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:10.026Z",
+      "finishedAt": "2026-12-04T11:32:10.046Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:05.046Z",
+      "finishedAt": "2026-12-04T11:32:05.064Z",
+      "error": null
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.429Z",
+      "finishedAt": "2026-12-04T11:32:02.719Z",
+      "error": "JOB_FAILED"
+    },
+    {
+      "name": "global-flights",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.416Z",
+      "finishedAt": "2026-12-04T11:32:01.721Z",
+      "error": null
+    },
+    {
+      "name": "home-refresh",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.405Z",
+      "finishedAt": "2026-12-04T11:32:00.832Z",
+      "error": null
+    },
+    {
+      "name": "notification-email",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.391Z",
+      "finishedAt": "2026-12-04T11:32:00.789Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.380Z",
+      "finishedAt": "2026-12-04T11:32:00.763Z",
+      "error": null
+    },
+    {
+      "name": "narration",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.354Z",
+      "finishedAt": "2026-12-04T11:32:00.776Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.342Z",
+      "finishedAt": "2026-12-04T11:32:01.758Z",
+      "error": null
+    },
+    {
+      "name": "map-retention",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.331Z",
+      "finishedAt": "2026-12-04T11:32:01.743Z",
+      "error": null
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.314Z",
+      "finishedAt": "2026-12-04T11:32:00.726Z",
+      "error": null
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.302Z",
+      "finishedAt": "2026-12-04T11:32:00.745Z",
+      "error": null
+    },
+    {
+      "name": "automation-plans",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.287Z",
+      "finishedAt": "2026-12-04T11:32:00.705Z",
+      "error": null
+    },
+    {
+      "name": "digests",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:32:00.270Z",
+      "finishedAt": "2026-12-04T11:32:00.446Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:31:55.663Z",
+      "finishedAt": "2026-12-04T11:31:55.700Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:31:48.721Z",
+      "finishedAt": "2026-12-04T11:31:50.666Z",
+      "error": null
+    },
+    {
+      "name": "map-layers",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:37.228Z",
+      "finishedAt": "2026-12-04T11:31:52.331Z",
+      "error": "JOB_FAILED"
+    },
+    {
+      "name": "national-transit",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:37.198Z",
+      "finishedAt": "2026-12-04T11:31:57.396Z",
+      "error": "JOB_FAILED"
+    },
+    {
+      "name": "narration-cleanup",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.989Z",
+      "finishedAt": "2026-12-04T11:31:37.214Z",
+      "error": null
+    },
+    {
+      "name": "narration",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.976Z",
+      "finishedAt": "2026-12-04T11:31:37.181Z",
+      "error": null
+    },
+    {
+      "name": "push-cleanup",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.928Z",
+      "finishedAt": "2026-12-04T11:31:37.954Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.574Z",
+      "finishedAt": "2026-12-04T11:31:37.133Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.536Z",
+      "finishedAt": "2026-12-04T11:31:37.912Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.428Z",
+      "finishedAt": "2026-12-04T11:31:37.900Z",
+      "error": null
+    },
+    {
+      "name": "data-quality",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.411Z",
+      "finishedAt": "2026-12-04T11:31:37.965Z",
+      "error": null
+    },
+    {
+      "name": "notification-email",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.393Z",
+      "finishedAt": "2026-12-04T11:31:37.100Z",
+      "error": null
+    },
+    {
+      "name": "alert-rules",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.382Z",
+      "finishedAt": "2026-12-04T11:31:37.112Z",
+      "error": null
+    },
+    {
+      "name": "market-retention",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.339Z",
+      "finishedAt": "2026-12-04T11:31:37.857Z",
+      "error": null
+    },
+    {
+      "name": "cleanup",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.326Z",
+      "finishedAt": "2026-12-04T11:31:48.926Z",
+      "error": null
+    },
+    {
+      "name": "markets",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.314Z",
+      "finishedAt": "2026-12-04T11:31:50.899Z",
+      "error": null
+    },
+    {
+      "name": "currency",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.299Z",
+      "finishedAt": "2026-12-04T11:31:37.078Z",
+      "error": null
+    },
+    {
+      "name": "electricity",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.284Z",
+      "finishedAt": "2026-12-04T11:31:37.145Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:31:36.269Z",
+      "finishedAt": "2026-12-04T11:31:58.419Z",
+      "error": null
+    },
+    {
+      "name": "classifier-evaluation",
+      "status": "success",
+      "trigger": "manual",
+      "startedAt": "2026-12-04T11:28:52.039Z",
+      "finishedAt": "2026-12-04T11:28:52.096Z",
+      "error": null
+    },
+    {
+      "name": "currency",
+      "status": "success",
+      "trigger": "manual",
+      "startedAt": "2026-12-04T11:28:40.888Z",
+      "finishedAt": "2026-12-04T11:28:40.918Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:30.068Z",
+      "finishedAt": "2026-12-04T11:14:30.114Z",
+      "error": null
+    },
+    {
+      "name": "home-refresh",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:30.062Z",
+      "finishedAt": "2026-12-04T11:14:30.075Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:25.602Z",
+      "finishedAt": "2026-12-04T11:14:27.199Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:20.804Z",
+      "finishedAt": "2026-12-04T11:14:22.331Z",
+      "error": null
+    },
+    {
+      "name": "national-transit",
+      "status": "failed",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.743Z",
+      "finishedAt": "2026-12-04T11:31:37.007Z",
+      "error": "JOB_INTERRUPTED"
+    },
+    {
+      "name": "map-layers",
+      "status": "skipped",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.633Z",
+      "finishedAt": "2026-12-04T11:14:13.633Z",
+      "error": "LEASE_HELD"
+    },
+    {
+      "name": "narration-cleanup",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.610Z",
+      "finishedAt": "2026-12-04T11:14:13.750Z",
+      "error": null
+    },
+    {
+      "name": "narration",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.602Z",
+      "finishedAt": "2026-12-04T11:14:13.738Z",
+      "error": null
+    },
+    {
+      "name": "push-cleanup",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.555Z",
+      "finishedAt": "2026-12-04T11:14:13.950Z",
+      "error": null
+    },
+    {
+      "name": "push-delivery",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.250Z",
+      "finishedAt": "2026-12-04T11:14:13.680Z",
+      "error": null
+    },
+    {
+      "name": "email-retention",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.115Z",
+      "finishedAt": "2026-12-04T11:14:13.936Z",
+      "error": null
+    },
+    {
+      "name": "analytics-retention",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.109Z",
+      "finishedAt": "2026-12-04T11:14:13.931Z",
+      "error": null
+    },
+    {
+      "name": "data-quality",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.101Z",
+      "finishedAt": "2026-12-04T11:14:13.962Z",
+      "error": null
+    },
+    {
+      "name": "notification-email",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.094Z",
+      "finishedAt": "2026-12-04T11:14:13.665Z",
+      "error": null
+    },
+    {
+      "name": "alert-rules",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.089Z",
+      "finishedAt": "2026-12-04T11:14:13.671Z",
+      "error": null
+    },
+    {
+      "name": "market-retention",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.050Z",
+      "finishedAt": "2026-12-04T11:14:13.913Z",
+      "error": null
+    },
+    {
+      "name": "cleanup",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.045Z",
+      "finishedAt": "2026-12-04T11:14:21.167Z",
+      "error": null
+    },
+    {
+      "name": "markets",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.040Z",
+      "finishedAt": "2026-12-04T11:14:30.668Z",
+      "error": null
+    },
+    {
+      "name": "currency",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.030Z",
+      "finishedAt": "2026-12-04T11:14:13.650Z",
+      "error": null
+    },
+    {
+      "name": "electricity",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.025Z",
+      "finishedAt": "2026-12-04T11:14:13.686Z",
+      "error": null
+    },
+    {
+      "name": "news",
+      "status": "success",
+      "trigger": "startup",
+      "startedAt": "2026-12-04T11:14:13.016Z",
+      "finishedAt": "2026-12-04T11:14:30.601Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:05.026Z",
+      "finishedAt": "2026-12-04T11:14:05.040Z",
+      "error": null
+    },
+    {
+      "name": "home-refresh",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:00.364Z",
+      "finishedAt": "2026-12-04T11:14:01.005Z",
+      "error": null
+    },
+    {
+      "name": "home-actions",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:00.358Z",
+      "finishedAt": "2026-12-04T11:14:01.106Z",
+      "error": null
+    },
+    {
+      "name": "household-invites",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:00.351Z",
+      "finishedAt": "2026-12-04T11:14:00.994Z",
+      "error": null
+    },
+    {
+      "name": "household-reminders",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:00.344Z",
+      "finishedAt": "2026-12-04T11:14:00.999Z",
+      "error": null
+    },
+    {
+      "name": "automation-plans",
+      "status": "success",
+      "trigger": "cron",
+      "startedAt": "2026-12-04T11:14:00.336Z",
+      "finishedAt": "2026-12-04T11:14:00.989Z",
+      "error": null
+    }
+  ],
+  "independentElapsedMs": 290
+}

@@ -8,6 +8,8 @@ import { createApp } from '../src/app.js';
 import { config } from '../src/config.js';
 import { db } from '../src/db/client.js';
 import { seed } from '../src/db/seed.js';
+import { INSTRUMENTS } from '../src/db/symbols.js';
+import { quoteSchema } from '../src/services/markets.js';
 import { loadFixtures } from '../src/mocks/fixtures.js';
 import { defaultPreferences, persistPreferences } from '../src/services/preferences.js';
 import { registerDevice, pairingCode, pairDevice } from '../src/services/devices.js';
@@ -62,6 +64,150 @@ afterAll(async () => {
   if (userId) await db.user.deleteMany({ where: { id: userId } });
   await db.$disconnect();
 });
+it.each(['et', 'en'] as const)('localizes reader-facing fixture text in %s', async (language) => {
+  const paths = [
+    'signals/central-banks',
+    'signals/commodities',
+    'transport/airport',
+    'baltic/interconnectors',
+    'catalog/features',
+  ];
+  for (const accept of ['application/json', CANONICAL_JSON]) {
+    const results = [];
+    for (const path of paths) {
+      const response = await viewerRequest(app)
+        .get('/api/v1/' + path)
+        .set('Accept', accept)
+        .set('Accept-Language', language)
+        .expect(200);
+      expect(response.get('Vary')).toContain('Accept-Language');
+      results.push(accept === CANONICAL_JSON ? response.body.data : response.body);
+    }
+    const [banks, commodities, airport, baltic, catalog] = results;
+    const bankItems = accept === CANONICAL_JSON ? banks.items : banks.banks;
+    const links = accept === CANONICAL_JSON ? baltic.items : baltic.interconnectors;
+    expect(bankItems).toHaveLength(3);
+    for (const bank of bankItems)
+      expect(bank.rates[0].name).toBe(language === 'et' ? 'Baasintress' : 'Policy rate');
+    expect(commodities.items).toHaveLength(4);
+    for (const item of commodities.items)
+      expect(item.attribution).toBe(
+        language === 'et' ? 'Allikas: Yahoo Finance' : 'Source: Yahoo Finance',
+      );
+    expect(airport.attribution).toBe(
+      language === 'et' ? 'Allikas: Tallinna lennujaam' : 'Source: Tallinn Airport',
+    );
+    expect(links).toHaveLength(3);
+    expect(catalog.sections.digest.error.message).toBe(
+      language === 'et'
+        ? 'Selle jaotise kohta pole andmeid.'
+        : 'No observation is available for this section.',
+    );
+    if (language === 'et')
+      expect(JSON.stringify(results)).not.toMatch(
+        /Policy rate|personal\/noncommercial use|redistribution terms unclear|no split of border capacity|no fixed seasonal nameplate assumed|No observation is available for this section\./i,
+      );
+  }
+});
+
+it('serves the same varied mock observation in markets, charts and commodity signals', async () => {
+  const agent = viewerRequest(app);
+  const symbols = INSTRUMENTS.map((row) => row.symbol).join(',');
+  const markets = await agent
+    .get('/api/v1/markets')
+    .query({ symbols })
+    .set('Accept-Language', 'et')
+    .expect(200);
+  const quotes = markets.body.quotes as z.infer<typeof quoteSchema>[];
+  expect(quotes).toHaveLength(INSTRUMENTS.length);
+  expect(new Set(quotes.map((quote) => quote.changePct)).size).toBeGreaterThan(10);
+  expect(quotes.some((quote) => quote.changePct < 0)).toBe(true);
+  expect(quotes.some((quote) => quote.changePct > 0)).toBe(true);
+  for (const quote of quotes) {
+    expect(quote.sparkline.at(-1)).toBe(quote.price);
+    expect(
+      new Set(quote.sparkline.slice(1).map((price, i) => price - quote.sparkline[i]!)).size,
+    ).toBeGreaterThan(2);
+  }
+
+  const signals = await agent.get('/api/v1/signals/commodities').expect(200);
+  expect(new Set(signals.body.items.map((row: { changePct: number }) => row.changePct)).size).toBe(
+    4,
+  );
+  for (const [symbol, id, label] of [
+    ['BRENT', 'brent', 'Brenti toornafta futuur'],
+    ['GOLD', 'gold', 'Kulla futuur'],
+  ] as const) {
+    const quote = quotes.find((row) => row.symbol === symbol)!;
+    const signal = signals.body.items.find((row: { id: string }) => row.id === id);
+    expect(quote.name).toBe(label);
+    expect(quote).toMatchObject({
+      price: signal.price,
+      currency: signal.currency,
+      changePct: signal.changePct,
+    });
+    expect(quote.sparkline).toEqual(
+      signal.history.slice(-quote.sparkline.length).map((row: { price: number }) => row.price),
+    );
+    const detail = await agent.get('/api/v1/markets/' + symbol).expect(200);
+    const chart = await agent.get('/api/v1/markets/' + symbol + '/candles?range=1D').expect(200);
+    expect(detail.body.history.at(-1).close).toBe(quote.price);
+    expect(chart.body.candles.at(-1).close).toBe(quote.price);
+  }
+  const english = await agent
+    .get('/api/v1/markets?symbols=GOLD')
+    .set('Accept-Language', 'en')
+    .expect(200);
+  expect(english.body.quotes[0].name).toBe('Gold futures');
+});
+
+it('seeds individual central bank meeting and policy effective dates', async () => {
+  const { body } = await viewerRequest(app).get('/api/v1/signals/central-banks').expect(200);
+  const today = new Date().toISOString().slice(0, 10);
+  const banks = body.banks as { nextMeeting: string; rates: { from: string }[] }[];
+  expect(banks).toHaveLength(3);
+  expect(new Set(banks.map((bank) => bank.nextMeeting)).size).toBeGreaterThan(1);
+  expect(new Set(banks.map((bank) => bank.rates[0]!.from)).size).toBeGreaterThan(1);
+  for (const bank of banks) {
+    expect(bank.nextMeeting >= today).toBe(true);
+    expect(bank.rates[0]!.from < today).toBe(true);
+  }
+});
+
+it.each(['error-upstream', 'error-not-configured'] as const)(
+  'keeps the signed-in session and settings readable during %s',
+  async (scenario) => {
+    for (const path of ['auth/me', 'me/preferences', 'me/feature-flags']) {
+      const session = () =>
+        request(app)
+          .get('/api/v1/' + path)
+          .set('Cookie', cookie);
+      const baseline = await session().expect(200);
+      const controlled = await session().set('X-Hommik-Scenario', scenario).expect(200);
+      expect(controlled.get('X-Hommik-Scenario')).toBe(scenario);
+      expect(controlled.body).toMatchObject({
+        ...baseline.body,
+        ...(baseline.body.updatedAt
+          ? {
+              updatedAt: expect.any(String),
+            }
+          : {}),
+      });
+      await request(app)
+        .get('/api/v1/' + path)
+        .set('X-Hommik-Scenario', scenario)
+        .expect(401);
+    }
+    const below = await viewerRequest(app)
+      .get('/api/v1/signals/central-banks')
+      .set('X-Hommik-Scenario', scenario)
+      .expect(503);
+    expect(below.body.error.code).toBe(
+      scenario === 'error-upstream' ? 'UPSTREAM_UNAVAILABLE' : 'NOT_CONFIGURED',
+    );
+  },
+);
+
 function schema(path: string, canonical: boolean) {
   const endpoint = endpoints.find((row) => row.method === 'get' && row.path === path)!;
   return canonical ? canonicalModel(endpoint).schema : endpoint.response!;

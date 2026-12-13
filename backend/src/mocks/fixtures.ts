@@ -4,12 +4,12 @@ import { loadImageFixtures } from './v35-images.js';
 import { loadClientErrorFixtures } from './v36-client-errors.js';
 import { assertFixtureDatabase } from '../../scripts/test-environment.mjs';
 import { config } from '../config.js';
-import { CITIES, SOURCES } from '../db/seed.js';
+import { CITIES } from '../db/seed.js';
+import { loadNewsFixtures } from './news-fixtures.js';
 import { writeCache as saveCache } from '../services/cache.js';
 const writeCache = (key: string, payload: unknown, ttl: number) =>
   saveCache(key, payload, ttl, 'fixture');
 import { dayRange, ZONE } from '../lib/time.js';
-import { INSTRUMENTS } from '../db/symbols.js';
 import { loadV3Fixtures } from './v3.js';
 import { loadV4Fixtures } from './v4.js';
 import { loadV7Fixtures } from './v7.js';
@@ -32,11 +32,6 @@ import { loadCoverageFixtures } from './v22-coverage.js';
 import { loadStorySummaryFixtures } from './v23-summary.js';
 import { loadOfficialSourceFixtures } from './v24-official.js';
 import { loadClassifierFixtures } from './v25-classifiers.js';
-import {
-  normalizeArticleUrl,
-  normalizeTitle,
-  categoryForTopic,
-} from '../lib/news-normalization.js';
 
 export async function loadFixtures() {
   assertFixtureDatabase({
@@ -49,44 +44,7 @@ export async function loadFixtures() {
   const now = DateTime.now().setZone(ZONE),
     hour = now.startOf('hour');
   const ttl = 24 * 60 * 60_000;
-  for (const source of SOURCES) {
-    for (let index = 0; index < 5; index++) {
-      const id = `fixture-${source.id}-${index}`;
-      const data = {
-        sourceId: source.id,
-        guid: id,
-        title:
-          source.language === 'ru'
-            ? `${source.name}: ${['В Эстонии выросло производство возобновляемой энергии', 'В Таллине откроют новую трамвайную линию', 'Европейские рынки начали день ростом', 'Учёные Тарту представили новое исследование', 'Культурные события выходных'][index]}`
-            : [
-                `${source.name}: Eesti taastuvenergia tootmine kasvas`,
-                `${source.name}: Tallinnas avatakse uus trammiliin`,
-                `${source.name}: Euroopa turud alustasid päeva tõusuga`,
-                `${source.name}: Tartu teadlased tutvustavad uut uuringut`,
-                `${source.name}: Nädalavahetuse kultuurisündmused`,
-              ][index]!,
-        summary:
-          source.language === 'ru'
-            ? 'Пример статьи для проверки ленты, фильтров и сохранения в режиме разработки.'
-            : 'Arendusrežiimi näidisartikkel Hommiku uudisvoo, filtrite ja salvestamise katsetamiseks.',
-        url: `https://example.com/hommik/${id}`,
-        imageUrl: null,
-        topic: ['business', 'estonia', 'business', 'science', 'culture'][index]!,
-        publishedAt: now.minus({ minutes: index * 30 + SOURCES.indexOf(source) }).toJSDate(),
-        publishedAtEstimated: false,
-        fetchedAt: new Date(),
-      };
-      Object.assign(data, {
-        origin: 'fixture',
-        normalizedUrl: normalizeArticleUrl(data.url),
-        normalizedTitle: normalizeTitle(data.title),
-        region: source.region ?? 'ee',
-        category: categoryForTopic(data.topic),
-      });
-      await db.article.upsert({ where: { id }, create: { id, ...data }, update: data });
-    }
-    await writeCache(`rss:${source.id}`, { count: 5 }, ttl);
-  }
+  await loadNewsFixtures(now, ttl);
   for (const city of CITIES) {
     await writeCache(
       `air:${city.id}`,
@@ -215,36 +173,8 @@ export async function loadFixtures() {
         },
         ttl,
       );
-  for (const [index, instrument] of INSTRUMENTS.entries()) {
-    const price = instrument.kind === 'crypto' ? [55000, 1800, 80][index % 3]! : 20 + index * 3.17;
-    const quote = {
-      symbol: instrument.symbol,
-      name: instrument.name,
-      exchange: instrument.exchange,
-      currency: instrument.currency,
-      price,
-      change: price * 0.01,
-      changePct: 1,
-      sparkline: Array.from({ length: 24 }, (_, i) => price * (0.98 + i / 1200)),
-    };
-    await writeCache(`quote:${instrument.symbol}`, quote, ttl);
-    await writeCache(`market:v2:${instrument.symbol}`, quote, ttl);
-    const history = Array.from({ length: 30 }, (_, i) => ({
-      time: now
-        .minus({ days: 29 - i })
-        .toUTC()
-        .toISO(),
-      open: price * (0.97 + i / 1000),
-      high: price * (1 + i / 1000),
-      low: price * (0.95 + i / 1000),
-      close: price * (0.98 + i / 1000),
-      volume: 10000 + i * 100,
-    }));
-    for (const range of ['intraday', '1M', '6M', '1Y', '5Y'])
-      await writeCache(`history:${instrument.symbol}:${range}`, history, ttl);
-  }
-  await loadV3Fixtures();
-  await loadV4Fixtures();
+  await loadV3Fixtures(now.toUTC());
+  await loadV4Fixtures(now.toJSDate());
   await loadV7Fixtures();
   await loadV8Fixtures();
   if ((await import('../config.js')).config.MOCK_MODE) await loadForecastFixtures();

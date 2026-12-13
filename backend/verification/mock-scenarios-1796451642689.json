@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05T06:23:00.851Z",
+  "qualified": false,
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "exitCode": 1,
+      "complete": true,
+      "passed": 420,
+      "failed": 1,
+      "report": "verification/audit-mock-scenarios-1796451642689-baseline.json",
+      "log": "verification/audit-mock-scenarios-1796451642689-baseline.log"
+    }
+  ],
+  "expected": [
+    "baseline"
+  ]
+}

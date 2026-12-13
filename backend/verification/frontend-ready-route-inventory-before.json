@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-12-04T12:15:58.244Z",
+  "implementedRoutes": 322,
+  "specOperations": 321,
+  "missing": [
+    {
+      "method": "get",
+      "path": "/api/openapi.json"
+    }
+  ],
+  "duplicates": [],
+  "unresolved": []
+}

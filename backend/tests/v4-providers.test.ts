@@ -368,9 +368,15 @@ it('reads official bank rates and their published meeting dates', async () => {
     if (url.includes('Bank-Rate')) return new Response('<tr><td>05 Nov 26</td><td>4.00</td></tr>');
     return new Response('Next due: 17 December 2026');
   });
-  const result = await centralBanks();
-  expect(result.banks.every((bank) => bank.available && bank.nextMeeting)).toBe(true);
-  expect(result.banks[0]!.rates).toHaveLength(3);
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
+  try {
+    const result = await centralBanks();
+    expect(result.banks.every((bank) => bank.available && bank.nextMeeting)).toBe(true);
+    expect(result.banks[0]!.rates).toHaveLength(3);
+  } finally {
+    vi.useRealTimers();
+  }
 });
 it('returns futures with truthful units', async () => {
   mock.mockImplementation(async (input) =>

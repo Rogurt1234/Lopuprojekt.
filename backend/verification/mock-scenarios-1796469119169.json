@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05T11:13:52.275Z",
+  "qualified": false,
+  "scenarios": [
+    {
+      "scenario": "error-upstream",
+      "exitCode": 1,
+      "complete": false,
+      "passed": 651,
+      "failed": 20,
+      "report": "verification/audit-mock-scenarios-1796469119169-error-upstream.json",
+      "log": "verification/audit-mock-scenarios-1796469119169-error-upstream.log"
+    }
+  ],
+  "expected": [
+    "error-upstream"
+  ]
+}

@@ -10,7 +10,7 @@ import { radar, radarTile } from '../services/daily/radar.js';
 import { nature, nowcast } from '../services/daily/nature.js';
 import { publicHolidays } from '../services/daily/holidays.js';
 import { fastData } from '../services/fast-data.js';
-import { requestLanguage } from '../lib/localization.js';
+import { requestUiLocale } from '../lib/ui-locale.js';
 export const dailyRouter = Router({ caseSensitive: true });
 const today = () => localDate();
 dailyRouter.get('/transport/status', async (_req, res) => {
@@ -24,7 +24,7 @@ dailyRouter.get('/transport/airport', async (req, res) => {
     })
     .strict()
     .parse(req.query);
-  res.json(await fastData(() => airport(query.direction, query.date, requestLanguage(req, res))));
+  res.json(await fastData(() => airport(query.direction, query.date, requestUiLocale(req, res))));
 });
 dailyRouter.get('/weather/radar', async (_req, res) => {
   res.json(await radar());

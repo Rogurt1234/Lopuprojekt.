@@ -133,15 +133,6 @@ export const notificationSchema = strict({
   severity: z.number().min(0).max(100).nullable(),
   data: jsonObject.nullable(),
 });
-export const alertTypeSchema = z.enum([
-  'aurora',
-  'layer',
-  'country',
-  'keyword',
-  'interconnector',
-  'electricity',
-  'price',
-]);
 export const connectorIdSchema = z.enum(['estlink-1', 'estlink-2', 'ee-lv']);
 export const ruleInputSchema = z.discriminatedUnion('type', [
   strict({ type: z.literal('aurora'), params: strict({ thresholdKp: z.number().min(0).max(9) }) }),
@@ -162,7 +153,7 @@ export const ruleInputSchema = z.discriminatedUnion('type', [
       iso2: z
         .string()
         .regex(/^[A-Za-z]{2}$/)
-        .transform((v) => v.toUpperCase()),
+        .toUpperCase(),
     }),
   }),
   strict({
@@ -184,12 +175,7 @@ export const ruleInputSchema = z.discriminatedUnion('type', [
     params: z.discriminatedUnion('kind', [
       strict({
         kind: z.literal('market'),
-        symbol: z
-          .string()
-          .trim()
-          .min(1)
-          .max(20)
-          .transform((v) => v.toUpperCase()),
+        symbol: z.string().trim().min(1).max(20).toUpperCase(),
         direction: z.enum(['above', 'below']),
         threshold: z.number().positive().max(1e12),
       }),
@@ -201,10 +187,16 @@ export const ruleInputSchema = z.discriminatedUnion('type', [
     ]),
   }),
 ]);
-export const ruleSchema = strict({
+export function ruleWithFields<Shape extends z.ZodRawShape>(shape: Shape) {
+  const [first, ...rest] = ruleInputSchema.options;
+  return z.discriminatedUnion('type', [
+    first.extend(shape),
+    ...rest.map((rule) => rule.extend(shape)),
+  ]);
+}
+
+export const ruleSchema = ruleWithFields({
   id: z.string(),
-  type: alertTypeSchema,
-  params: jsonObject,
   minSeverity: z.number().int().min(0).max(100),
   enabled: z.boolean(),
   createdAt: timestamp,

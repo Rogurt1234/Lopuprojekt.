@@ -4,6 +4,7 @@ import { effectiveFeatures } from '../services/flags/index.js';
 import { onFlagInvalidation } from '../services/flags/store.js';
 import { marketPolicyId } from '../services/market-policy.js';
 import { requestContext } from '../lib/request-context.js';
+import { requestUiLocale } from '../lib/ui-locale.js';
 import { developmentReadKey } from '../lib/development-controls.js';
 import { config } from '../config.js';
 import { db } from '../db/client.js';
@@ -43,7 +44,7 @@ export const readSnapshots: RequestHandler = async (req, res, next) => {
         flags.flags.map((row) => [row.key, row.available, row.revision]),
         req.originalUrl,
         req.get('Accept'),
-        context?.locale,
+        requestUiLocale(req, res),
         context?.calendar,
         developmentReadKey(),
       ]),

@@ -1,5 +1,6 @@
 import { languageSchema, localizedCity, requestLanguage } from '../lib/localization.js';
 import { Router } from 'express';
+import { requestUiLocale } from '../lib/ui-locale.js';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import {
@@ -147,14 +148,14 @@ dataRouter.get('/markets', async (req, res) => {
         .transform((values) => [...new Set(values)])
         .parse(query.symbols.split(','))
     : (await getPreferences(req.user?.id)).watchlist;
-  res.json(await marketQuotes(symbols));
+  res.json(await marketQuotes(symbols, requestUiLocale(req, res)));
 });
 dataRouter.get('/markets/search', async (req, res) => {
   const { q } = z
     .object({ q: z.string().max(100).default('') })
     .strict()
     .parse(req.query);
-  res.json(await instrumentSearch(q));
+  res.json(await instrumentSearch(q, requestUiLocale(req, res)));
 });
 dataRouter.get('/markets/:symbol', async (req, res) => {
   const symbol = symbolSchema.parse(req.params.symbol),
@@ -162,7 +163,7 @@ dataRouter.get('/markets/:symbol', async (req, res) => {
       .object({ range: rangeSchema.default('1M') })
       .strict()
       .parse(req.query);
-  res.json(await marketDetail(symbol, range));
+  res.json(await marketDetail(symbol, range, requestUiLocale(req, res)));
 });
 dataRouter.get('/currency', async (req, res) => {
   noQuery.parse(req.query);

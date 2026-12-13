@@ -1,0 +1,26 @@
+[
+  {
+    "endpoint": "screen",
+    "bytes": 16257,
+    "encoding": "gzip",
+    "budgetBytes": 80000
+  },
+  {
+    "endpoint": "feed",
+    "bytes": 15337,
+    "encoding": "gzip",
+    "budgetBytes": 60000
+  },
+  {
+    "endpoint": "agenda",
+    "bytes": 1733,
+    "encoding": "gzip",
+    "budgetBytes": 20000
+  },
+  {
+    "endpoint": "remote",
+    "bytes": 996,
+    "encoding": "gzip",
+    "budgetBytes": 40000
+  }
+]

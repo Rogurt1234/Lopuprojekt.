@@ -1,4 +1,6 @@
 import { databaseWrite } from '../db/write.js';
+import { localizedInstrument } from '../db/symbols.js';
+import type { Language } from '../lib/localization.js';
 import { z } from 'zod';
 import { db } from '../db/client.js';
 import { cached } from './cache.js';
@@ -92,14 +94,17 @@ async function cryptoQuotes() {
         ),
   );
 }
-export async function instrumentSearch(q: string) {
+export async function instrumentSearch(q: string, language: Language = 'en') {
   const instruments = await db.instrument.findMany({ orderBy: { symbol: 'asc' } });
   return {
     instruments: instruments
       .filter((item) =>
-        `${item.symbol} ${item.name}`.toLocaleLowerCase('et').includes(q.toLocaleLowerCase('et')),
+        `${item.symbol} ${item.name} ${localizedInstrument(item, language).name}`
+          .toLocaleLowerCase('et')
+          .includes(q.toLocaleLowerCase('et')),
       )
-      .slice(0, 50),
+      .slice(0, 50)
+      .map((item) => localizedInstrument(item, language)),
     updatedAt: new Date().toISOString(),
     stale: false,
   };
@@ -193,7 +198,7 @@ async function quoteFor(symbol: string) {
   if (!instrument) throw new AppError(404, 'INSTRUMENT_NOT_FOUND', 'Unknown instrument.');
   return marketProvider().quote(instrument);
 }
-export async function marketQuotes(symbols: string[]) {
+export async function marketQuotes(symbols: string[], language: Language = 'en') {
   await (await import('./flags/index.js')).assertFeatureRule('data.markets');
   const results: Awaited<ReturnType<typeof quoteFor>>[] = [];
   let failed = false;
@@ -206,12 +211,16 @@ export async function marketQuotes(symbols: string[]) {
   if (symbols.length && !results.length)
     throw new AppError(503, 'UPSTREAM_UNAVAILABLE', 'No market quotes are currently available.');
   return {
-    quotes: results.map((item) => item.data),
+    quotes: results.map((item) => localizedInstrument(item.data, language)),
     updatedAt: results.map((item) => item.updatedAt).sort()[0] ?? new Date().toISOString(),
     stale: failed || results.some((item) => item.stale),
   };
 }
-export async function marketDetail(symbol: string, range: z.infer<typeof rangeSchema>) {
+export async function marketDetail(
+  symbol: string,
+  range: z.infer<typeof rangeSchema>,
+  language: Language = 'en',
+) {
   const instrument = await db.instrument.findUnique({ where: { symbol } });
   if (!instrument) throw new AppError(404, 'INSTRUMENT_NOT_FOUND', 'Unknown instrument.');
   if (licensedMarketMode()) {
@@ -222,8 +231,8 @@ export async function marketDetail(symbol: string, range: z.infer<typeof rangeSc
       provider.chart(instrument, mappedRange, range === 'intraday' ? '5m' : '1d'),
     ]);
     return {
-      instrument,
-      quote: quote.data,
+      instrument: localizedInstrument(instrument, language),
+      quote: localizedInstrument(quote.data, language),
       range,
       history: chart.data.candles,
       updatedAt: [quote.updatedAt, chart.updatedAt].sort()[0]!,
@@ -233,7 +242,7 @@ export async function marketDetail(symbol: string, range: z.infer<typeof rangeSc
   let quote: z.infer<typeof quoteSchema> | null = null,
     stale = false;
   try {
-    const result = await marketQuotes([symbol]);
+    const result = await marketQuotes([symbol], language);
     quote = result.quotes[0] ?? null;
     stale = result.stale;
   } catch {
@@ -271,7 +280,7 @@ export async function marketDetail(symbol: string, range: z.infer<typeof rangeSc
       },
     );
     return {
-      instrument,
+      instrument: localizedInstrument(instrument, language),
       quote,
       range,
       history: result.data,
@@ -290,7 +299,7 @@ export async function marketDetail(symbol: string, range: z.infer<typeof rangeSc
   });
   if (rows.length) updatedAt = rows.at(-1)!.time.toISOString();
   return {
-    instrument,
+    instrument: localizedInstrument(instrument, language),
     quote,
     range,
     history: rows.map((row) => ({

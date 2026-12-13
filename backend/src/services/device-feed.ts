@@ -279,7 +279,11 @@ export async function deviceFeed(device: Device) {
             type: 'baltic',
             panel: 'baltic',
             load: async () => {
-              const results = await Promise.allSettled([grid(), interconnectors(), incidents()]);
+              const results = await Promise.allSettled([
+                grid(),
+                interconnectors(preferences.language),
+                incidents(),
+              ]);
               return {
                 grid: results[0]!.status === 'fulfilled' ? results[0]!.value : null,
                 interconnectors: results[1]!.status === 'fulfilled' ? results[1]!.value : null,
@@ -338,7 +342,7 @@ export async function deviceFeed(device: Device) {
             load: async () => {
               const r = await Promise.allSettled([
                 centralBanks(preferences.language),
-                commodities(),
+                commodities(preferences.language),
                 macro('ee'),
               ]);
               return {
